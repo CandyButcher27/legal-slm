@@ -31,6 +31,30 @@ in view. That is the standard arrangement and it is what the model sees at
 inference when generating a fresh document; --seq-prefix re-emits the current
 document's tags at every sequence start if you want to test the alternative.
 
+ORDER IS A PIPELINE STEP, NOT AN AFTERTHOUGHT. The Day 4 data-strategy lecture
+puts ORDER at step 6 of Source -> Filter -> Dedup -> Clean -> Mix -> ORDER ->
+Evaluate -> Iterate, described as "curriculum: what the model sees when", with
+the recipe: "broad data first; concentrate your highest-quality and
+instruction-style data late in training (MiniCPM's two-phase recipe, Hu et al.
+2024)". Two mechanisms implement that here.
+
+  INTERLEAVING. An earlier version of this script concatenated files in sorted
+  filename order, which would have fed the model 2.9M FineWeb web pages, then
+  all US case law, then all 5.46M Indian High Court documents, in blocks. That
+  is the worst available ordering: it invites catastrophic forgetting and the
+  model never sees the domains mixed. Documents are now drawn round-robin from
+  every source at once, in proportion to source size, through a shuffle buffer.
+
+  TWO PHASES. The last --anneal-frac of the budget is drawn from the
+  highest-quality pool — statutes, Supreme Court judgments, and the
+  instruction-style posttrain slice — mixed with broad data at --anneal-ratio.
+  This aligns with the WSD learning-rate schedule the run uses: the decay phase
+  and the anneal data cover the same stretch of training.
+
+QUARANTINE AND MASKED SLICES ARE EXCLUDED by default. `indian_legal_QUARANTINE`
+is the IL-TUR CJPE set, whose text is corrupted at 3.18% of all words, and
+`indian_legal_MASKED` is masked contract data. --include-quarantined overrides.
+
 uint16 requires the vocabulary to fit in 65,535. Both 16K and 32K candidates
 do; the script asserts it rather than trusting the caller.
 """
@@ -94,6 +118,67 @@ def prefix_tokens(r, tok, cache):
         ids = tok.encode(s).ids
         cache[key] = ids
     return cache[key]
+
+
+SKIP_SLICE_SUFFIX = ("_QUARANTINE", "_MASKED")
+
+
+def is_anneal(r) -> bool:
+    """The high-quality, instruction-style pool for the late phase.
+
+    Statutes are the highest value per token in the corpus, Supreme Court
+    judgments are the binding interpretation the demo is judged on, and
+    `posttrain` is the instruction-style data the lecture names explicitly.
+    """
+    return (r.get("slice") in ("statutes", "posttrain")
+            or r.get("court_level") == "supreme")
+
+
+def interleave(files, cols, skip_quarantined, buf_size, rnd):
+    """Yield documents drawn from every source at once, size-proportionally.
+
+    Round-robin in blocks rather than one document at a time: per round each
+    file contributes a share of ROUND documents proportional to its bytes, and
+    the round is emitted from a shuffle buffer. This mixes domains throughout
+    training instead of presenting them in blocks, which is the whole point of
+    the ordering step.
+    """
+    ROUND = 2000
+    readers, sizes, names = [], [], []
+    for f in files:
+        pf = pq.ParquetFile(f)
+        avail = [c for c in cols if c in pf.schema_arrow.names]
+
+        def gen(pf=pf, avail=avail):
+            for b in pf.iter_batches(batch_size=500, columns=avail):
+                yield from b.to_pylist()
+        readers.append(gen())
+        sizes.append(os.path.getsize(f))
+        names.append(os.path.basename(f))
+    total = sum(sizes) or 1
+    quota = [max(1, int(round(ROUND * s / total))) for s in sizes]
+    alive = [True] * len(readers)
+    buf = []
+    while any(alive):
+        for i, rd in enumerate(readers):
+            if not alive[i]:
+                continue
+            for _ in range(quota[i]):
+                try:
+                    r = next(rd)
+                except StopIteration:
+                    alive[i] = False
+                    break
+                sl = r.get("slice") or ""
+                if not skip_quarantined or not sl.endswith(SKIP_SLICE_SUFFIX):
+                    buf.append((names[i], r))
+        if len(buf) >= buf_size:
+            rnd.shuffle(buf)
+            for item in buf:
+                yield item
+            buf = []
+    rnd.shuffle(buf)
+    yield from buf
 
 
 def repeats(doc_id: str, w: float) -> int:
@@ -161,6 +246,16 @@ def main():
                     help="re-emit structural tags at every sequence start")
     ap.add_argument("--no-weights", action="store_true",
                     help="disable upsampling; every document once")
+    ap.add_argument("--anneal-frac", type=float, default=0.10,
+                    help="share of the budget spent on the late high-quality "
+                         "phase; 0 disables the curriculum")
+    ap.add_argument("--anneal-ratio", type=float, default=0.5,
+                    help="share of phase-2 tokens drawn from the anneal pool "
+                         "rather than broad data")
+    ap.add_argument("--shuffle-buffer", type=int, default=20000,
+                    help="documents held for local shuffling during interleave")
+    ap.add_argument("--include-quarantined", action="store_true",
+                    help="pack the _QUARANTINE and _MASKED slices too")
     a = ap.parse_args()
 
     # A shard must hold a whole number of sequences, or the trainer cannot
@@ -198,32 +293,64 @@ def main():
     cols = ["id", "text", "slice", "source", "jurisdiction", "doc_type",
             "law_era", "year", "court_level"]
 
-    print(f"\npacking to {a.out}, cap {a.max_tokens/1e9:.2f}B tokens")
-    for f in files:
-        base = os.path.basename(f)
-        avail = [c for c in cols if c in pq.ParquetFile(f).schema_arrow.names]
-        for b in pq.ParquetFile(f).iter_batches(batch_size=500, columns=avail):
-            for r in b.to_pylist():
+    import random
+    rnd = random.Random(SEED)
+    phase1_cap = int(a.max_tokens * (1 - a.anneal_frac))
+    anneal_ids = []          # (file, row dict) kept for the late phase
+
+    print(f"\n[phase 1] broad, interleaved across {len(files)} sources, "
+          f"cap {phase1_cap/1e9:.2f}B tokens")
+    for base, r in interleave(files, cols, not a.include_quarantined,
+                              a.shuffle_buffer, rnd):
+        if r["id"] in held:
+            seen_held.add(r["id"])
+            continue
+        ids = prefix_tokens(r, tok, cache) + tok.encode(r["text"]).ids + [eot]
+        k = 1 if a.no_weights else repeats(r["id"], weight_of(r))
+        reps_hist[k] += 1
+        for _ in range(k):
+            w.add(ids)
+            per_slice[r.get("slice")] += len(ids)
+            per_source[base] += len(ids)
+        n_docs += 1
+        if a.anneal_frac > 0 and is_anneal(r):
+            anneal_ids.append(ids)
+        if w.total >= phase1_cap:
+            print(f"  phase 1 cap reached at {w.total/1e9:.2f}B")
+            break
+
+    if a.anneal_frac > 0 and anneal_ids:
+        pool = sum(len(x) for x in anneal_ids)
+        want = a.max_tokens - w.total
+        from_pool = int(want * a.anneal_ratio)
+        rep = from_pool / max(1, pool)
+        print(f"\n[phase 2] anneal, {want/1e9:.2f}B tokens "
+              f"({100*a.anneal_ratio:.0f}% from the high-quality pool)")
+        print(f"  pool: {len(anneal_ids):,} documents, {pool/1e6:.1f}M tokens "
+              f"-> repeated {rep:.1f}x to fill {from_pool/1e6:.0f}M")
+        if rep > 4:
+            print(f"  WARNING: {rep:.1f}x repetition is high. Lower "
+                  f"--anneal-frac or --anneal-ratio, or widen the pool.")
+        emitted = 0
+        while emitted < from_pool and w.total < a.max_tokens:
+            rnd.shuffle(anneal_ids)
+            for ids in anneal_ids:
+                w.add(ids)
+                emitted += len(ids)
+                per_slice["ANNEAL"] += len(ids)
+                if emitted >= from_pool or w.total >= a.max_tokens:
+                    break
+        # remainder of phase 2 is broad data, re-drawn
+        if w.total < a.max_tokens:
+            for base, r in interleave(files, cols, not a.include_quarantined,
+                                      a.shuffle_buffer, rnd):
                 if r["id"] in held:
-                    seen_held.add(r["id"])
                     continue
                 ids = prefix_tokens(r, tok, cache) + tok.encode(r["text"]).ids + [eot]
-                k = 1 if a.no_weights else repeats(r["id"], weight_of(r))
-                reps_hist[k] += 1
-                for _ in range(k):
-                    w.add(ids)
-                    per_slice[r.get("slice")] += len(ids)
-                    per_source[base] += len(ids)
-                n_docs += 1
+                w.add(ids)
+                per_slice[r.get("slice")] += len(ids)
                 if w.total >= a.max_tokens:
                     break
-            if w.total >= a.max_tokens:
-                break
-        print(f"  {base[:38]:40s}{per_source[base]/1e6:>10.1f}M tokens  "
-              f"(running {w.total/1e9:.2f}B)", flush=True)
-        if w.total >= a.max_tokens:
-            print("  token cap reached")
-            break
     w.close()
 
     # ---- the guard -------------------------------------------------------
