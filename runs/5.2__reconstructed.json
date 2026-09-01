@@ -1,0 +1,14 @@
+{
+ "stage": "5.2",
+ "script": "build_blocklist.py",
+ "argv": [],
+ "reconstructed": true,
+ "reconstructed_from": "runs/logs/blocklist_scan.log",
+ "reconstructed_note": "Timing is the log file's modification time, not a measured duration. The commit is the first commit that tracked this script; git did not exist when the stage ran.",
+ "git_commit": "9c2296ab4b3225f9bf21d872fb46d3113ee165f1",
+ "git_dirty": null,
+ "ended": "2026-08-30 09:56:46",
+ "produced": "MinHash and numeric fingerprints over 1,572 evaluation documents, then a contamination scan of the corpus against them.",
+ "outputs": {},
+ "log_bytes": 582
+}

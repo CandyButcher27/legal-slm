@@ -1,0 +1,42 @@
+{
+ "stage": "5.3",
+ "script": "carve_eval.py",
+ "argv": [
+  "--outcome",
+  "2000",
+  "--statute",
+  "500",
+  "--ppl-tokens",
+  "20000000"
+ ],
+ "reconstructed": true,
+ "reconstructed_from": "runs/logs/carve3.log",
+ "reconstructed_note": "Timing is the log file's modification time, not a measured duration. The commit is the first commit that tracked this script; git did not exist when the stage ran.",
+ "git_commit": "9c2296ab4b3225f9bf21d872fb46d3113ee165f1",
+ "git_dirty": null,
+ "ended": "2026-09-01 07:51:51",
+ "produced": "Held out the evaluation sets and wrote heldout_ids.json. carve.log and carve2.log are earlier runs of the same stage.",
+ "outputs": {
+  "data/eval": {
+   "outcome_prediction.json": {
+    "bytes": 20804597
+   },
+   "ppl_general.json": {
+    "bytes": 92935868
+   },
+   "ppl_global_legal.json": {
+    "bytes": 91367646
+   },
+   "ppl_indian_legal.json": {
+    "bytes": 90152639
+   },
+   "ppl_statutes.json": {
+    "bytes": 89862722
+   },
+   "statute_id.json": {
+    "bytes": 755550
+   }
+  }
+ },
+ "log_bytes": 836
+}

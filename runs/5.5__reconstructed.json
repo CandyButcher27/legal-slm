@@ -1,0 +1,109 @@
+{
+ "stage": "5.5",
+ "script": "filter_corpus.py",
+ "argv": [],
+ "reconstructed": true,
+ "reconstructed_from": "runs/logs/filter.log",
+ "reconstructed_note": "Timing is the log file's modification time, not a measured duration. The commit is the first commit that tracked this script; git did not exist when the stage ran.",
+ "git_commit": "9c2296ab4b3225f9bf21d872fb46d3113ee165f1",
+ "git_dirty": null,
+ "ended": "2026-09-01 20:26:03",
+ "produced": "Quality filtering, v1 thresholds. Superseded by 5.5b; retained so the v1 to v2 comparison stays checkable.",
+ "outputs": {
+  "data/filtered": {
+   "bns_scenarios__raw.parquet": {
+    "bytes": 1202928,
+    "rows": 2480
+   },
+   "fineweb_edu__sample-10BT.parquet": {
+    "bytes": 5829641976,
+    "rows": 2657826
+   },
+   "hfforlegal__us.parquet": {
+    "bytes": 3134744120,
+    "rows": 505187
+   },
+   "highcourt__hc.parquet": {
+    "bytes": 4440658700,
+    "rows": 3801021
+   },
+   "iltur__cjpe_train.parquet": {
+    "bytes": 178497110,
+    "rows": 31161
+   },
+   "indiacode__central_acts.parquet": {
+    "bytes": 11256688,
+    "rows": 46849
+   },
+   "injudgements__kanoon.parquet": {
+    "bytes": 183210589,
+    "rows": 11748
+   },
+   "inlegalllama__cpt.parquet": {
+    "bytes": 557849128,
+    "rows": 133456
+   },
+   "ipc_bns_map__mapping.parquet": {
+    "bytes": 156084,
+    "rows": 434
+   },
+   "nyayaanumana__all_courts.parquet": {
+    "bytes": 2559123331,
+    "rows": 664132
+   },
+   "open_australian__corpus.parquet": {
+    "bytes": 2676463242,
+    "rows": 220569
+   },
+   "pile_of_law__canadian_decisions.parquet": {
+    "bytes": 49873805,
+    "rows": 8157
+   },
+   "pile_of_law__cfr.parquet": {
+    "bytes": 108984556,
+    "rows": 1255
+   },
+   "pile_of_law__constitutions.parquet": {
+    "bytes": 5578347,
+    "rows": 145
+   },
+   "pile_of_law__courtlisteneropinions.0.parquet": {
+    "bytes": 1534366619,
+    "rows": 406567
+   },
+   "pile_of_law__courtlisteneropinions.1.parquet": {
+    "bytes": 1535088312,
+    "rows": 240333
+   },
+   "pile_of_law__echr.parquet": {
+    "bytes": 33462256,
+    "rows": 7065
+   },
+   "pile_of_law__eurlex.parquet": {
+    "bytes": 232356257,
+    "rows": 94194
+   },
+   "pile_of_law__state_code.parquet": {
+    "bytes": 530975285,
+    "rows": 5536
+   },
+   "pile_of_law__us_bills.parquet": {
+    "bytes": 294237513,
+    "rows": 80133
+   },
+   "pile_of_law__uscode.parquet": {
+    "bytes": 45566141,
+    "rows": 501
+   },
+   "tathyanyaya__nyayafacts.parquet": {
+    "bytes": 22267924,
+    "rows": 12970
+   },
+   "vidhikdastaavej__docgen.parquet": {
+    "bytes": 75845227,
+    "rows": 9914
+   }
+  }
+ },
+ "log_bytes": 3039
+}

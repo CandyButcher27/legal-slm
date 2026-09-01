@@ -20,3 +20,7 @@ data/drop_samples.json
 __pycache__/
 *.pyc
 .venv/
+
+# run records and their logs ARE tracked
+!runs/
+!runs/**
