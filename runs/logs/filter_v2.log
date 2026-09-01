@@ -3,3 +3,4 @@
 source                                    in      kept   keep%   chars in  chars out  top reason
 ----------------------------------------------------------------------------------------------------
   bns_scenarios__raw.parquet           2,480     2,480  100.0%      0.01G      0.01G  -
+  fineweb_edu__sample-10BT.parquet 2,902,747 2,645,491   91.1%     13.83G     13.57G  short 244,003

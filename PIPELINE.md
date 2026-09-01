@@ -22,11 +22,12 @@ torch/datasets/transformers and behaves differently without saying so.
 | 5.1b migrate to schema v1 | `build_corpus_v2.py` | `--migrate` | `data/clean/` **overwritten in place** | `5.1b__reconstructed.json` |
 | 5.1c convert Tier B/C | `build_corpus_v2.py` | `--tierbc --cap-tokens 3000000000` | `data/clean/` | `5.1c__reconstructed.json` |
 | 5.2 eval blocklist | `build_blocklist.py` | `python build_blocklist.py` | `blocklist_sigs.npy`, `blocklist_nums.json` | `5.2__reconstructed.json` |
-| 5.3 carve eval sets | `carve_eval.py` | `--outcome 2000 --statute 500 --ppl-tokens 20000000` | `data/eval/`, `data/heldout_ids.json` | `5.3__reconstructed.json` |
+| 5.3 carve eval sets | `carve_eval.py` | `--outcome 2000 --statute 500 --ppl-tokens 20000000` | `data/eval/`, `data/heldout_ids.json` | `5.3__reconstructed.json` — **ids are wrong, superseded** |
 | 5.5 quality filter v1 | `filter_corpus.py` | `python filter_corpus.py` | `data/filtered/`, `data/filter_report.json` | `5.5__reconstructed.json` |
 | 5.5b quality filter v2 | `filter_corpus_v2.py` | `python run_stage.py 5.5b filter_corpus_v2.py` | `data/filtered2/`, `data/rejected/` | *not yet run* |
 | 5.6a exact dedup | `dedup_corpus.py` | `python run_stage.py 5.6a dedup_corpus.py` | `data/dedup/`, `dedup_clusters/conflicts.parquet` | *not yet run* |
 | 5.6b near-duplicate | *not written* | — | — | — |
+| 5.3b re-carve eval | `carve_eval_v2.py` | `python run_stage.py 5.3b carve_eval_v2.py -- --src data/dedup` | `data/eval2/`, `heldout_ids_v2.json` | *not yet run* |
 | 5.7 case clustering | *not written* | — | — | — |
 | 5.8 tokenizer | *not written* | — | — | — |
 | 5.9 pack | *not written* | — | `data/shards/` | — |

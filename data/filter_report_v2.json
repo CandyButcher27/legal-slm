@@ -6,5 +6,19 @@
   "chars_out": 5455416,
   "vocab": 3602,
   "reasons": {}
+ },
+ "fineweb_edu__sample-10BT.parquet": {
+  "docs_in": 2902747,
+  "docs_kept": 2645491,
+  "chars_in": 13825355317,
+  "chars_out": 13572407830,
+  "vocab": 61378,
+  "reasons": {
+   "short": 244003,
+   "garbage": 12870,
+   "lang": 346,
+   "wordlen": 19,
+   "alpha": 18
+  }
  }
 }

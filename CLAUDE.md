@@ -454,3 +454,24 @@ the converted corpus so the id comes from the document.
 The 5.2 blocklist scan reported ZERO text contamination. If the statute eval
 text is in the corpus — and it is, both come from India Code — that scan should
 have flagged it. Re-run and establish why before trusting the figure.
+
+### Fix: carve the eval sets AFTER dedup (2026-09-02)
+
+`carve_eval_v2.py` replaces `carve_eval.py`. Two changes:
+
+- Ids come from the document, never synthesised. The statute task is carved
+  from the converted corpus, where line 0 of `text` is the Act title, line 1
+  the section heading, and the rest the body — verified on 100% of 22,000
+  sampled records — so no join back to `sukantan/nyaya-acts` is needed.
+- It runs AFTER deduplication, reading `data/dedup`. Carving before dedup let
+  a held-out document have a surviving duplicate under another id, which the
+  packer's id-based exclusion would never catch. Carving afterwards removes
+  that failure mode by construction, and means a held-out-aware deduper is NOT
+  needed.
+
+It refuses to write unless every held-out id resolves to the document the eval
+item was built from — not merely that the id exists. The old ids score 0/140 on
+that check, so the guard would have caught the original bug on the first run.
+
+Revised stage order: 5.5b -> 5.6a -> 5.6b -> 5.7 -> 5.3b re-carve -> 5.8
+decontamination -> 5.9 -> tokenizer -> pack.
