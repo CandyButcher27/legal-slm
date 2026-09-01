@@ -1,0 +1,34 @@
+{
+ "eval_docs": 1572,
+ "thresholds": {
+  "text": 0.8,
+  "nums": 0.55
+ },
+ "sources": {
+  "NyayaAnumana": {
+   "scanned": 690616,
+   "text_match": 0,
+   "num_match": 35
+  },
+  "InLegalLlama-CPT": {
+   "scanned": 136714,
+   "text_match": 0,
+   "num_match": 490
+  },
+  "InJudgements": {
+   "scanned": 11970,
+   "text_match": 0,
+   "num_match": 40
+  },
+  "HighCourt": {
+   "scanned": 5280279,
+   "text_match": 0,
+   "num_match": 7
+  },
+  "IL-TUR/cjpe-train": {
+   "scanned": 31912,
+   "text_match": 0,
+   "num_match": 16
+  }
+ }
+}

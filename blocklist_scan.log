@@ -1,0 +1,9 @@
+blocklist: 1572 eval documents
+
+  NyayaAnumana           scanned  690,616 | text      0 | nums     35 | contaminated     35 ( 0.01%)
+  InLegalLlama-CPT       scanned  136,714 | text      0 | nums    490 | contaminated    490 ( 0.36%)
+  InJudgements           scanned   11,970 | text      0 | nums     40 | contaminated     40 ( 0.33%)
+  HighCourt              scanned 5,280,279 | text      0 | nums      7 | contaminated      7 ( 0.00%)
+  IL-TUR/cjpe-train      scanned   31,912 | text      0 | nums     16 | contaminated     16 ( 0.05%)
+
+report -> D:\SLM++\blocklist.json

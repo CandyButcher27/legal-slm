@@ -1,0 +1,37 @@
+waiting for the Tier A migration to finish ...
+  still migrating, 15 min elapsed
+migration finished after 17 min
+
+  bns_scenarios__raw.parquet                 17 cols  ok
+  highcourt__hc.parquet                      17 cols  ok
+  iltur__cjpe_train.parquet                  17 cols  ok
+  indiacode__central_acts.parquet            17 cols  ok
+  injudgements__kanoon.parquet               17 cols  ok
+  inlegalllama__cpt.parquet                  17 cols  ok
+  ipc_bns_map__mapping.parquet               17 cols  ok
+  nyayaanumana__all_courts.parquet           17 cols  ok
+  tathyanyaya__nyayafacts.parquet            17 cols  ok
+  vidhikdastaavej__docgen.parquet            17 cols  ok
+
+all Tier A files on schema v1.
+
+==================================================================
+[5.1] Tier B/C conversion
+==================================================================
+
+[5.1] converting Tier B/C  (cap 3.0B tokens/source)
+
+Traceback (most recent call last):
+  File "D:\SLM++\build_corpus_v2.py", line 313, in <module>
+    tier_bc(a.cap_tokens)
+  File "D:\SLM++\build_corpus_v2.py", line 264, in tier_bc
+    _flush(writers, out, buf)
+  File "D:\SLM++\build_corpus_v2.py", line 275, in _flush
+    writers[out].write_table(t)
+  File "D:\SLM++\.venv\Lib\site-packages\pyarrow\parquet\core.py", line 1216, in write_table
+    self.writer.write_table(table, row_group_size=row_group_size)
+  File "pyarrow/_parquet.pyx", line 2473, in pyarrow._parquet.ParquetWriter.write_table
+    check_status(self.writer.get()
+  File "pyarrow/error.pxi", line 92, in pyarrow.lib.check_status
+    raise convert_status(status)
+pyarrow.lib.ArrowMemoryError: realloc of size 2153462208 failed

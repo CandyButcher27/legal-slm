@@ -1,0 +1,20 @@
+blocklist loaded: 1572 eval documents
+
+[1/3] outcome prediction (clean CJPE replacement)
+labels joined from source: 702,945  (cached for next run)
+  scanned 702,884 | contaminated skipped 0
+  label distribution: {'1': 370702, '0': 269172}
+  -> 2,000 items  {'0': 1000, '1': 1000}
+
+[2/3] statute identification
+  45,885 sections across 872 Acts
+  -> 500 items, 4-way multiple choice
+
+[3/3] held-out perplexity per slice
+  general           18,612 docs      88.0M chars (~  20.0M tokens)
+  global_legal       5,186 docs      88.1M chars (~  20.0M tokens)
+  indian_legal      10,298 docs      88.0M chars (~  20.0M tokens)
+  statutes           5,374 docs      88.1M chars (~  20.0M tokens)
+
+held out 41,663 document ids -> D:\SLM++\data\heldout_ids.json
+The packer MUST skip these ids. Nothing here may enter training.

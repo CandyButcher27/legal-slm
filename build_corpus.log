@@ -1,0 +1,50 @@
+
+[indian_legal          ] nyayaanumana/all_courts
+    only the daily_orders_multi CSV - the other members are nested subsets
+      702,884 docs |   8.40 GB chars | ~  1909.7M tokens | dropped 61 short
+
+[indian_legal          ] inlegalllama/cpt
+    38k SC + 100k HC, purpose-built for continued pretraining
+      138,311 docs |   1.77 GB chars | ~   403.3M tokens | dropped 10 short
+
+[indian_legal          ] injudgements/kanoon
+    cleanest full judgments in the set; real court/url metadata
+       11,970 docs |   0.62 GB chars | ~   140.9M tokens | dropped 0 short
+
+[indian_legal          ] highcourt/hc
+    AUDIT: 'instruction' is ONE template with a filename-derived year that is wrong pre-2016 (year_1
+    5,461,190 docs |  20.06 GB chars | ~  4558.9M tokens | dropped 39,350 short
+
+[indian_legal_QUARANTINE] iltur/cjpe_train
+    AUDIT: 97% of documents corrupted (con/cou/com -> 'company', 306k occurrences). QUARANTINED - do
+       32,291 docs |   0.61 GB chars | ~   138.2M tokens | dropped 14 short
+
+[indian_legal_MASKED   ] vidhikdastaavej/docgen
+    AUDIT: heavily anonymised ([ORG], [FAC]) - 134 placeholders per 10 docs. Pretraining on it teach
+       10,856 docs |   0.41 GB chars | ~    94.2M tokens | dropped 836 short
+
+[statutes              ] indiacode/central_acts
+    53,788 sections. IPC-era, contains no BNS.
+       51,889 docs |   0.58 GB chars | ~   132.9M tokens | dropped 1,899 short
+
+[indian_legal          ] tathyanyaya/nyayafacts
+    facts + reasoning; SFT-shaped but the text is genuine
+       13,607 docs |   0.07 GB chars | ~    15.8M tokens | dropped 22 short
+
+[posttrain             ] ipc_bns_map/mapping
+    563 pairs WITH both statute texts - the BNS bare-act source. Post-training only. 13/13 spot-chec
+          557 docs |   0.00 GB chars | ~     0.2M tokens | dropped 6 short
+
+[posttrain             ] bns_scenarios/raw
+    use raw.jsonl only - final_dense + skipped partition it exactly
+        2,480 docs |   0.01 GB chars | ~     1.2M tokens | dropped 0 short
+
+============================================================================
+  indian_legal                6,327,962 docs  ~   7028.6M tokens
+  statutes                       51,889 docs  ~    132.9M tokens
+  posttrain                       3,037 docs  ~      1.5M tokens
+  indian_legal_QUARANTINE        32,291 docs  ~    138.2M tokens
+  indian_legal_MASKED            10,856 docs  ~     94.2M tokens
+  PRETRAIN-ELIGIBLE                      ~     7.16B tokens
+
+manifest -> D:\SLM++\data\manifest.json

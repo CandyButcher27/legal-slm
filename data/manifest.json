@@ -1,0 +1,92 @@
+{
+ "nyayaanumana__all_courts": {
+  "docs": 702884,
+  "chars": 8402560600,
+  "skipped_short": 61,
+  "est_tokens": 1909672863,
+  "slice": "indian_legal",
+  "note": "only the daily_orders_multi CSV - the other members are nested subsets",
+  "path": "D:\\SLM++\\data\\clean\\nyayaanumana__all_courts.parquet"
+ },
+ "inlegalllama__cpt": {
+  "docs": 138311,
+  "chars": 1774389386,
+  "skipped_short": 10,
+  "est_tokens": 403270314,
+  "slice": "indian_legal",
+  "note": "38k SC + 100k HC, purpose-built for continued pretraining",
+  "path": "D:\\SLM++\\data\\clean\\inlegalllama__cpt.parquet"
+ },
+ "injudgements__kanoon": {
+  "docs": 11970,
+  "chars": 620128199,
+  "skipped_short": 0,
+  "est_tokens": 140938227,
+  "slice": "indian_legal",
+  "note": "cleanest full judgments in the set; real court/url metadata",
+  "path": "D:\\SLM++\\data\\clean\\injudgements__kanoon.parquet"
+ },
+ "highcourt__hc": {
+  "docs": 5461190,
+  "chars": 20059212326,
+  "skipped_short": 39350,
+  "est_tokens": 4558911892,
+  "slice": "indian_legal",
+  "note": "AUDIT: 'instruction' is ONE template with a filename-derived year that is wrong pre-2016 (year_1950 holds 2001-2003). Use 'output' only; derive year from the text.",
+  "path": "D:\\SLM++\\data\\clean\\highcourt__hc.parquet"
+ },
+ "iltur__cjpe_train": {
+  "docs": 32291,
+  "chars": 608174108,
+  "skipped_short": 14,
+  "est_tokens": 138221388,
+  "slice": "indian_legal_QUARANTINE",
+  "note": "AUDIT: 97% of documents corrupted (con/cou/com -> 'company', 306k occurrences). QUARANTINED - do not pretrain until repaired.",
+  "path": "D:\\SLM++\\data\\clean\\iltur__cjpe_train.parquet"
+ },
+ "vidhikdastaavej__docgen": {
+  "docs": 10856,
+  "chars": 414318239,
+  "skipped_short": 836,
+  "est_tokens": 94163236,
+  "slice": "indian_legal_MASKED",
+  "note": "AUDIT: heavily anonymised ([ORG], [FAC]) - 134 placeholders per 10 docs. Pretraining on it teaches placeholder emission.",
+  "path": "D:\\SLM++\\data\\clean\\vidhikdastaavej__docgen.parquet"
+ },
+ "indiacode__central_acts": {
+  "docs": 51889,
+  "chars": 584661162,
+  "skipped_short": 1899,
+  "est_tokens": 132877536,
+  "slice": "statutes",
+  "note": "53,788 sections. IPC-era, contains no BNS.",
+  "path": "D:\\SLM++\\data\\clean\\indiacode__central_acts.parquet"
+ },
+ "tathyanyaya__nyayafacts": {
+  "docs": 13607,
+  "chars": 69473689,
+  "skipped_short": 22,
+  "est_tokens": 15789474,
+  "slice": "indian_legal",
+  "note": "facts + reasoning; SFT-shaped but the text is genuine",
+  "path": "D:\\SLM++\\data\\clean\\tathyanyaya__nyayafacts.parquet"
+ },
+ "ipc_bns_map__mapping": {
+  "docs": 557,
+  "chars": 987775,
+  "skipped_short": 6,
+  "est_tokens": 224494,
+  "slice": "posttrain",
+  "note": "563 pairs WITH both statute texts - the BNS bare-act source. Post-training only. 13/13 spot-checks correct.",
+  "path": "D:\\SLM++\\data\\clean\\ipc_bns_map__mapping.parquet"
+ },
+ "bns_scenarios__raw": {
+  "docs": 2480,
+  "chars": 5455416,
+  "skipped_short": 0,
+  "est_tokens": 1239867,
+  "slice": "posttrain",
+  "note": "use raw.jsonl only - final_dense + skipped partition it exactly",
+  "path": "D:\\SLM++\\data\\clean\\bns_scenarios__raw.parquet"
+ }
+}

@@ -1,0 +1,339 @@
+# SLM++
+
+Small-language-model coursework and experiments. Two active threads: a
+two-phase "GPT-2 from scratch" assignment, and dataset sizing work for a
+future pretraining corpus choice.
+
+## Layout
+
+```
+D:\SLM++
+├─ gpt2\gpt2\           the assignment (self-contained, has its own README)
+│  ├─ src\mini_gpt2\    phase1.py + phase2.py are the ONLY editable files
+│  ├─ tests\            5 test files, 32 tests, fully visible
+│  └─ handouts\         phase_1.pdf, phase_2.pdf
+├─ Lectures\
+├─ verify_datasets.py   HF corpus token-availability checker
+└─ requirements.txt
+```
+
+## Environment
+
+- Python 3.12.10, venv at `D:\SLM++\.venv`
+- torch 2.13.0+cu130, datasets 5.0.1, huggingface_hub 1.27.0, transformers 5.15.0
+- Windows 11. The console is cp1252: printing Devanagari/Gujarati raises
+  `UnicodeEncodeError` unless you call
+  `sys.stdout.reconfigure(encoding="utf-8", errors="replace")` first.
+- The HF cache cannot use symlinks on this machine (warns, still works).
+
+## gpt2 assignment
+
+Both phases are complete and all 32 tests pass, including the two `slow`
+overfit checks.
+
+```bash
+cd D:\SLM++\gpt2\gpt2
+python -m pytest -q                       # full suite
+python scripts/train_demo.py --phase 1 --steps 100
+```
+
+Originals of the unimplemented scaffolds are preserved as
+`src\mini_gpt2\phase1_old.py` and `phase2_old.py` for diffing against the
+filled-in versions. Do not delete them without asking.
+
+### Contract details the tests enforce
+
+- Attribute names in phase1 and phase2 must match exactly — the parity tests
+  call `load_state_dict(..., strict=True)` across the two phases.
+- Phase 2's causal mask must be `register_buffer(..., persistent=False)` so it
+  stays out of the `state_dict` and parity loading still works.
+- The token embedding must be the only vocabulary-sized parameter; logits are
+  tied weights, never a separate `lm_head`.
+- Phase 1 attention must gate SDPA dropout on `self.training`, or eval-mode
+  parity with Phase 2 fails.
+- Overlong-context errors must be `ValueError` containing the word "context";
+  tests match on it with `(?i)context`.
+- Phase 2 has an AST check banning ~17 high-level calls (`F.linear`,
+  `F.softmax`, `nn.Linear`, `F.scaled_dot_product_attention`, ...). Allowed:
+  `masked_fill`, `nn.init.*`, `torch.rand_like`, `gather`, `tril`, `arange`.
+
+## Dataset verification
+
+`verify_datasets.py` estimates token availability without downloading corpora.
+Findings that cost real debugging time:
+
+- A `.py` in the repo does NOT mean the dataset is dead. What matters is
+  whether data files sit next to it:
+  - script-ONLY repos are dead on `datasets` >= 3.0 (`RuntimeError: Dataset
+    scripts are no longer supported`): `ncbi/pubmed`, `pmc/open_access`.
+    Use `MedRAG/pubmed` (1,166 plain JSONL shards, 70 GB) instead.
+  - script + data files still load fine on datasets 5.0.1, because the loader
+    resolves `data/` and `dataset_info.json` and never runs the script:
+    `TomTBT/pmc_open_access_section` and `_xml` both stream normally via
+    `load_dataset(rid, "commercial", split="train", streaming=True)`.
+- `dataset_info.json` inside a repo gives EXACT `num_examples` and `num_bytes`
+  per subset with no download and no datasets-server guessing. Always check for
+  it before falling back to estimates.
+- `AutoTokenizer.from_pretrained("gpt2")` FAILS on transformers 5.15.0
+  ("Couldn't instantiate the backend tokenizer ... need sentencepiece or
+  tiktoken"). Use `"openai-community/gpt2"`, which loads clean (vocab 50257).
+- Never size a corpus from repo file bytes — that is compressed size. Use
+  `num_bytes_memory` from datasets-server.
+- `bytes/4` as a token proxy only holds for English. Measured bytes/token
+  under GPT-2 BPE: English 4.27, Devanagari 1.69.
+- datasets-server returns `partial: true` for large corpora. `num_rows` is
+  only what it converted. `estimated_num_rows` is better but is sometimes just
+  a copy of the partial count (it is, for MedRAG/pubmed). Cross-check against
+  raw file bytes / avg record bytes — `tier3_rowcount_from_files()` does this.
+- Sangraha is NOT gated. `verified`/`unverified` configs use bare language
+  codes (`hin`, `mar`, `guj`); only `synthetic` uses `hin_Deva`-style splits.
+
+## Option C: Indian legal — availability verified 2026-08
+
+Bottom line (SUPERSEDED — see the 2026-08-27 recheck sections below, which
+raise this to ~6.70B once InLegalLlama-CPT and the unlisted org repos are
+counted, and correct the BNS claim): ~3.9B tokens of usable text (3.4B HF text
++ ~0.5B from SC PDFs). Traps found while measuring:
+
+- `labofsahil/Indian-Supreme-Court-Judgments` (also mirrored as `salman14/...`
+  and `balamurugan205799/...`) advertises 130 GB, but that is 70.9 GB of `.tar`
+  plus 59.6 GB of `.zip` containing **PDFs**. Its parquet holds metadata only
+  (title, judge, citation, `raw_html` of a language dropdown) — 42,846 rows,
+  ZERO judgment text. The tar and zip trees are the SAME content in two formats
+  (zip/tar byte ratio 0.90), so do not add them.
+  Measured 2026-08: the PDFs DO carry a digital text layer at every year
+  sampled (1950, 1985, 2010, 2024 — 1,800-2,700 chars/page, pypdf extracts
+  cleanly), so no OCR is needed. But the volume is small: only **42,837 English
+  PDFs** across 1950-2025, averaging 9,458 tokens/judgment =>
+  **~0.4-0.5B tokens**, not the ~32B a bytes/4 proxy would claim. The 22.4 GB
+  of English PDF bytes are mostly page images, at 0.0227 tokens per PDF byte.
+  The regional tree (48.3 GB) is Hindi/Punjabi/etc. translations of the same
+  judgments — relevant to Option A, not to English legal.
+- `Immanuel30303/Indian-High-Court-Judgments-all` — 5,500,540 rows, 19.85 GB
+  uncompressed. Schema is `['instruction','output']`: instruction-tuning data,
+  not a raw pretraining corpus. Measured 556 tok/row on `output` alone =>
+  ~3.1B tokens; ~4.8B if you also concatenate the `instruction` side.
+- `sukantan/nyaya-acts` — 53,788 sections (measured 899 tok/row => 48.4M tok) of Indian central acts (India Code
+  scrape) with real structure (`act_short_title`, `section_number`,
+  `section_content`). General statutes, NOT BNS-specific.
+- `jayadityagandham9/ILDC_35k_COMPLETE` 38,904 rows / ~180M tok;
+  `ninadn/indian-legal` 7,130 rows / ~50M tok;
+  `sujantkumarkv/indian_legal_corpus` 1,288 rows / ~5M tok.
+- `Exploration-Lab/IL-TUR` and `opennyaiorg/InJudgements_dataset` exist but
+  datasets-server returns 401 — size them by another route.
+- `law-ai/InLegalBERT` is a **model** repo. `dataset_info()` raises
+  `RepositoryNotFoundError` (401) on it; use `model_info()`. Its 27 GB training
+  corpus is NOT published as an HF dataset — do not plan around it.
+- BNS by NAME is absent: hub searches for "Bharatiya Nyaya Sanhita", "Nyaya
+  Sanhita", "Bharatiya Sakshya" and "Nagarik Suraksha" all return NO datasets.
+  Do NOT conclude from that search alone that BNS text is unavailable — see the
+  correction below.
+
+### CORRECTION: BNS statute text IS on the Hub (checked 2026-08-27)
+
+An earlier pass in this project counted repo file sizes, found ~2M tokens, and
+concluded "no BNS bare act exists". Both halves were wrong, and the error came
+from sizing repos without opening their columns.
+
+- `*/IPC_and_BNS_transformation` (four byte-identical mirrors, md5
+  `9d3f5c9de5526bb1`; use `nandhakumarg/`) is 563 rows of `prompts` + `response`.
+  The `response` column is a PYTHON REPR, not JSON — parse it with
+  `ast.literal_eval`, not `json.loads`. Every row carries six fields with NO
+  nulls: `IPC Section`, `IPC Heading`, `IPC Descriptions`, `BNS Section`,
+  `BNS Heading`, `BNS description`.
+- `BNS description` holds real statute text. It covers 343 of the 358 BNS
+  sections (96%, 86.8K tokens), paired with 92.5K tokens of IPC section text.
+  So this file doubles as the BNS bare act and as the RAG index source.
+- 563 IPC sections map onto 459 BNS sections: the reform consolidated many to
+  one (BNS 127 absorbs 9 IPC sections, BNS 181 absorbs 7). 28 rows are marked
+  "Repealed in BNS" — valuable negative training signal.
+- The REAL gap is structural, not missing text: the file is keyed by IPC
+  section, so offences BNS created fresh have no row. The 15 absent sections
+  include s.111 organised crime, s.112 petty organised crime and s.113
+  terrorism — exactly what a demo gets asked about. Hand-add them.
+
+Token accounting, de-duplicated (the earlier ~2M was a naive sum):
+
+- `iamhimanshu95/bns-statutory-triage-sft` — `final_dense` (2,219 rows) and
+  `skipped` (261) PARTITION `raw` (2,480) exactly; they are processing stages,
+  not three datasets. Naive sum 1.81M -> 1.14M de-duplicated by scenario.
+- plus `BNS_IPC_Enriched.csv` 78.6K (468 rows) and IPC_and_BNS_transformation
+  287.5K (563 rows) = **1.51M tokens total**, not 2M.
+- `load_dataset` on `iamhimanshu95/...` raises `DatasetGenerationError` (mixed
+  schemas across the files). Load each file individually.
+
+LESSON: repo file listings and datasets-server row counts do not reveal what is
+inside a column. When a dataset matters, open a record before declaring what it
+does or does not contain.
+
+## Verified by real shard download (2026-08)
+
+Downloaded one parquet/arrow shard per split and tokenised it, rather than
+trusting streamed heads. Supersedes the earlier estimates.
+
+| split | rows | tok/row | bytes/tok | dup% | tokens |
+|---|---|---|---|---|---|
+| sangraha verified/hin | 16.09M | 2,983 | 1.69 | 1.7% | 48.0B |
+| sangraha verified/mar |  5.29M | 3,504 | 1.69 | 0.0% | 18.5B |
+| sangraha verified/guj |  3.71M | 5,417 | 1.01 | 0.0% | 20.1B |
+| sangraha verified/eng | 17.48M |   654 | 4.15 | 0.06% | 11.4B |
+| PMC section (3 subsets) | 5.21M | 6,358 | 4.46 | 0.0% | 33.1B |
+
+- Sangraha hi+mr+gu = **86.6B**, not the 72B first estimated. The error was
+  reusing Hindi tok/row for mar/guj; Gujarati is nearly 2x longer per row.
+- `estimated_num_rows` runs ~8% LOW vs real shard counts (ratio 1.08-1.09
+  across all three languages). It errs low; `num_rows` errs catastrophically low.
+- Sangraha `eng` exists (50 shards of ~600 MB, 349,526 rows each = 17.48M rows)
+  but rows are SHORT: 654 tok/row vs 2,983 for hin, so English = 11.4B only.
+  Row counts look balanced against hin; token counts are ~4x apart.
+  Its `estimated_num_rows` (15.02M) runs 16% low, worse than the Indic 8%.
+- Gujarati bytes/token 1.01 means GPT-2 BPE fragments it to near byte level.
+  That 20.1B is a tokenizer artifact and will shrink a lot under a custom BPE.
+- Data is clean. Within-shard duplicates, exact vs whitespace/case-normalised:
+  hin 1.67%/1.67%, mar 0%/0%, guj 0%/0%, eng 0.03%/0.06%. Normalisation adds
+  nothing for the Indic scripts (no case distinction, whitespace already
+  normalised upstream) and only doubles a negligible rate for English.
+  Empty rows ~0% everywhere. PMC drops ~10% of articles as under 200 chars.
+  CAVEAT: within-shard only (~1-2% of each corpus). Cross-shard redundancy is
+  untested and would need a MinHash pass; treat these as lower bounds.
+- Pick shards by index, not by smallest size: the last shard of a repo is
+  often partial (PMC 00198 had 9,674 rows vs ~17k typical).
+
+## Legal_SLM_Plan.pdf catalogue — checked 2026-08-27
+
+Source: the Legal_SLM_Plan.pdf in the user's Downloads (17 pp, 88 links).
+Plan targets a 300M legal model, ~6-8B tokens, data freeze 30 Aug 2026.
+
+Overlap with what we had already checked is small (3 of 9). The plan and our
+own measurements agree that open Indian legal text is ~1.5-2.5B (plan) vs
+~3.9B (measured) — both well under the 6B a 300M model needs, which is why the
+plan pivots to "legal English with an upsampled Indian slice".
+
+Gating status (blocks work until `hf auth login`):
+- `gated='auto'` (instant on login): NyayaAnumana, IL-TUR, InJudgements,
+  LegalSeg, aalap, InLegalNER. All returned 401 unauthenticated.
+- `gated='manual'` (human approval, can take days): BOTH
+  `free-law/Caselaw_Access_Project` AND `TeraflopAI/Caselaw_Access_Project`.
+  The plan implies the TeraflopAI mirror avoids the gate; it does NOT — the two
+  are byte-identical at 38.07 GB. Request access early or substitute
+  pile-of-law courtlisteneropinions.
+- Not gated: pile-of-law, open-australian-legal-corpus, all Tier C.
+
+Script-based, so dead on datasets 5.0.1 (`RuntimeError: Dataset scripts are no
+longer supported`):
+- `pile-of-law/pile-of-law` — BUT the `.xz` files load directly via
+  data_files="hf://datasets/pile-of-law/pile-of-law/data/train.<subset>.jsonl.xz".
+  Note the subset names have NO underscore: `courtlisteneropinions.0`, not
+  `courtlistener_opinions`. 44.1 GB total .xz; the plan's recommended subsets
+  are 23.0 GB of that.
+- `coastalcph/multi_eurlex` — worse: its only data file is
+  `data/multi_eurlex.tar.gz`, so with the script dead there is no supported
+  load path. Treat as unavailable.
+
+Measured tok/row (GPT-2 BPE, streamed samples):
+- open-australian-legal-corpus 9,336 tok/row, 3.86 B/tok (split is `corpus`,
+  NOT `train`)
+- pile-of-law/uscode 1,111,280 tok/row (rows are whole USC titles)
+- pile-of-law/eurlex 2,317 tok/row, 5.03 B/tok
+- L-NLProc/VidhikDastaavej 14,619 tok/row over 11,825 rows = ~173M
+- TathyaNyaya NyayaFacts 2,345 tok/row over 25,431 rows = ~60M
+
+## Tier A measured after gated access granted (2026-08-27)
+
+Gating is TWO steps: `hf auth login` authenticates (401 -> 403), then you must
+click "Agree and access repository" on each dataset page (403 -> 200). Login
+alone is NOT enough. CAP (`free-law` and `TeraflopAI`, byte-identical mirrors)
+is `gated='manual'` and stayed 403 pending human review.
+
+NyayaAnumana-Classification-Data: 7 zips / 52.20 GB uncompressed, 0.217
+tokens/byte (4.6 B/tok). The zips are NOT independent corpora — `binary_*` and
+`ternary_*` are the same cases relabelled, and train/dev/test are splits of one
+collection. Worse, the CSVs INSIDE a zip are nested supersets:
+  CJPE_ext_SCI_multi_wo_RoD.csv                      565 MB  (SCI only)
+  CJPE_ext_SCI_HCs_multi.csv                       6,070 MB  (SCI + HCs)
+  CJPE_ext_SCI_HCs_Tribunals_daily_orders_multi.csv 8,387 MB (everything)
+So the corpus is the LARGEST CSV alone = ~1.82B tokens. Counting all zips gives
+11.33B and counting one zip gives 4.95B; both are wrong. ~1.8B confirms the
+plan's own "1.5-2.5B est." — the first plan figure that verified rather than
+needing correction. Download only `binary_multi_train.zip` and extract only the
+`..._daily_orders_multi.csv` member.
+
+IL-TUR (8 configs, all splits non-partial): cjpe/multi_train 32,305 rows /
+978 MB ~= 213M tokens (cjpe/single_train measured 6,862 tok/row); lsi/train
+42,750 rows / 338 MB; bail/train_all 123,742 rows / 1,034 MB (overlaps
+train_specific); summ/train 7,030 rows / 225 MB. Train splits total ~2.7 GB
+~= 590M tokens BEFORE removing internal overlap.
+
+InJudgements: 11,970 rows / 596 MB, 12,460 tok/row => ~130-150M tokens.
+
+OVERLAP WARNING: NyayaAnumana, ILDC/CJPE and IL-TUR's cjpe splits are all built
+from Indian Kanoon scrapes of the same courts. They overlap rather than add.
+Realistic unique Indian slice is ~2B tokens, NOT the sum of catalogue rows.
+
+## Cross-dataset MinHash on Indian legal corpora (2026-08-27)
+
+125,013 docs sketched across NyayaAnumana-SCI, IL-TUR cjpe, ILDC-35k,
+InJudgements. 64 perms, 16x4 LSH bands, verified at >=0.8 Jaccard, Union-Find
+so the figure counts removable DOCUMENTS not pairs. 38.23% removable overall.
+
+  IL-TUR/multi_train   32,086 / 32,086  (100.0%) overlap with another source
+  IL-TUR/single_train   5,082 /  5,082  (100.0%)
+  IL-TUR/test           1,517 /  1,517  (100.0%)
+  ILDC-35k             38,685 / 38,685  (100.0%)
+  InJudgements              0 / 11,970  (  0.0%)
+  NyayaAnumana-SCI          0 / 35,673  (  0.0%)
+
+- IL-TUR `cjpe` and ILDC-35k are THE SAME CORPUS, 100%. The plan lists them as
+  separate Tier A rows; drop ILDC, it adds zero unique tokens.
+- IL-TUR's CJPE `test` split lies wholly INSIDE ILDC's train split. Holding out
+  test per-dataset is not enough — exclude it from every source or the
+  benchmark is contaminated.
+- NyayaAnumana and InJudgements are genuinely disjoint. Verified three ways
+  after the strided-sketch confound was suspected (Nyaya mean 15,737 chars vs
+  ILDC 24,307, so different strides could cause false negatives): full-shingle
+  Jaccard median 0.003 / max 0.323, containment median 0.011 / max 0.511, and
+  the LSH run over all docs. ID sets are incomparable by construction
+  (`SupremeCourt_2005_285` vs `2020_1`) so that check proved nothing.
+
+CORRECTION: an earlier claim in this session that the Indian slice was
+"~2-3B unique, not ~6B" was WRONG. Redundancy is confined to the IL-TUR/ILDC
+pair. Unique Tier A is ~6.4B tokens, close to the catalogue sum.
+
+METHOD NOTE: strided MinHash sketches (fixed shingle cap across variable-length
+docs) produce FALSE NEGATIVES when comparing differently-preprocessed corpora,
+because different lengths give different strides and sample different
+positions. False positives are not possible, so a 100% match stands regardless;
+only near-zero results need the full-shingle re-check.
+
+## High Court set overlap — the last large gap, closed (2026-08-27)
+
+`Immanuel30303/Indian-High-Court-Judgments-all` (3.10B tokens, the single
+largest Indian entry) was MinHashed against 90,000 reference documents:
+60,000 from `InLegalLlama-CPT` (which contains 100k HC documents) and 30,000
+from NyayaAnumana's all-courts CSV.
+
+  near-identical (Jaccard >= 0.8)      0 / 15,000  (0.00%)
+  fragment (containment >= 0.7)        0 / 15,000  (0.00%)
+
+Two measures were needed because HC rows average 556 tokens while the
+reference judgments average ~2,500 — a genuine excerpt would score low Jaccard
+but high containment. Both came back zero.
+
+The zero has real statistical power: reference coverage of InLegalLlama was
+43%, so a 50% overlap would have produced ~3,200 hits. Substantial duplication
+is ruled out, not merely unobserved. The likely reason is the schema — the HC
+set is `instruction`/`output` shaped, i.e. short generated Q&A about judgments
+rather than judgment text, so it is textually distinct despite covering the
+same courts.
+
+FINAL Indian legal totals: ~6.72B all-in, ~3.62B counting raw pretraining text
+only (i.e. excluding the 3.10B SFT-shaped HC set). Use ~3.62B when the question
+is "how much raw legal text do we have"; ~6.72B only if instruction-shaped data
+counts as pretraining input.
+
+Rough totals: Sangraha verified hi+mr+gu ~72B tokens (~121B with unverified);
+MedRAG/pubmed abstracts ~7.6B; PMC full text (`pmc_open_access_section`, all
+three licence subsets, 5.21M articles / 139.9 GB) ~32B, of which the
+`commercial` subset alone is ~23B. Indic figures are upper bounds under
+GPT-2's BPE. PMC measured 4.41 bytes/token, 7,768 tok/article (sections plus
+`body`, verified non-overlapping on a 100-row sample of `commercial`).

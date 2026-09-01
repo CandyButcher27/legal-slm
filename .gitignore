@@ -1,0 +1,22 @@
+# corpora and caches — regenerable, hundreds of GB
+hf_cache/
+data/clean/
+data/filtered/
+data/filtered2/
+data/rejected/
+data/eval/
+data/dedup/
+data/shards/
+*.parquet
+*.npy
+lid.176.bin
+
+# large intermediates that ARE kept as reports
+!data/*.json
+data/nyaya_labels.json
+data/ref_vocab.json
+data/drop_samples.json
+
+__pycache__/
+*.pyc
+.venv/

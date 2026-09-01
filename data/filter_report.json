@@ -1,0 +1,263 @@
+{
+ "bns_scenarios__raw.parquet": {
+  "docs_in": 2480,
+  "docs_kept": 2480,
+  "chars_in": 5455416,
+  "chars_out": 5455416,
+  "reasons": {}
+ },
+ "fineweb_edu__sample-10BT.parquet": {
+  "docs_in": 2902747,
+  "docs_kept": 2657826,
+  "chars_in": 13825355317,
+  "chars_out": 13642426389,
+  "reasons": {
+   "short": 244003,
+   "alpha": 490,
+   "lang": 412,
+   "wordlen": 16
+  }
+ },
+ "hfforlegal__us.parquet": {
+  "docs_in": 524033,
+  "docs_kept": 505187,
+  "chars_in": 9354356643,
+  "chars_out": 9261033063,
+  "reasons": {
+   "short": 14643,
+   "lang": 367,
+   "alpha": 2823,
+   "long": 1,
+   "duplines": 34,
+   "wordlen": 978
+  }
+ },
+ "highcourt__hc.parquet": {
+  "docs_in": 5461190,
+  "docs_kept": 3801021,
+  "chars_in": 20059212326,
+  "chars_out": 16139114154,
+  "reasons": {
+   "short": 974388,
+   "alpha": 507832,
+   "lang": 170913,
+   "wordlen": 7036
+  }
+ },
+ "iltur__cjpe_train.parquet": {
+  "docs_in": 32291,
+  "docs_kept": 31161,
+  "chars_in": 608174108,
+  "chars_out": 592696057,
+  "reasons": {
+   "short": 1109,
+   "alpha": 3,
+   "long": 10,
+   "lang": 8
+  }
+ },
+ "indiacode__central_acts.parquet": {
+  "docs_in": 51889,
+  "docs_kept": 46849,
+  "chars_in": 584661162,
+  "chars_out": 582970678,
+  "reasons": {
+   "short": 4944,
+   "alpha": 96
+  }
+ },
+ "injudgements__kanoon.parquet": {
+  "docs_in": 11970,
+  "docs_kept": 11748,
+  "chars_in": 620128199,
+  "chars_out": 601171102,
+  "reasons": {
+   "lang": 189,
+   "duplines": 21,
+   "alpha": 8,
+   "long": 4
+  }
+ },
+ "inlegalllama__cpt.parquet": {
+  "docs_in": 138311,
+  "docs_kept": 133456,
+  "chars_in": 1774389386,
+  "chars_out": 1770906135,
+  "reasons": {
+   "short": 4834,
+   "lang": 16,
+   "alpha": 5
+  }
+ },
+ "ipc_bns_map__mapping.parquet": {
+  "docs_in": 557,
+  "docs_kept": 434,
+  "chars_in": 987775,
+  "chars_out": 909686,
+  "reasons": {
+   "short": 122,
+   "alpha": 1
+  }
+ },
+ "nyayaanumana__all_courts.parquet": {
+  "docs_in": 702884,
+  "docs_kept": 664132,
+  "chars_in": 8402560600,
+  "chars_out": 8366349436,
+  "reasons": {
+   "short": 37916,
+   "lang": 590,
+   "alpha": 73,
+   "wordlen": 173
+  }
+ },
+ "open_australian__corpus.parquet": {
+  "docs_in": 233775,
+  "docs_kept": 220569,
+  "chars_in": 9210591314,
+  "chars_out": 8791794988,
+  "reasons": {
+   "short": 6430,
+   "alpha": 6367,
+   "duplines": 157,
+   "lang": 251,
+   "wordlen": 1
+  }
+ },
+ "pile_of_law__canadian_decisions.parquet": {
+  "docs_in": 8485,
+  "docs_kept": 8157,
+  "chars_in": 149917117,
+  "chars_out": 148864910,
+  "reasons": {
+   "lang": 61,
+   "short": 262,
+   "alpha": 2,
+   "duplines": 3
+  }
+ },
+ "pile_of_law__cfr.parquet": {
+  "docs_in": 1605,
+  "docs_kept": 1255,
+  "chars_in": 595272905,
+  "chars_out": 481953249,
+  "reasons": {
+   "alpha": 346,
+   "duplines": 1,
+   "lang": 3
+  }
+ },
+ "pile_of_law__constitutions.parquet": {
+  "docs_in": 145,
+  "docs_kept": 145,
+  "chars_in": 21413214,
+  "chars_out": 21413214,
+  "reasons": {}
+ },
+ "pile_of_law__courtlisteneropinions.0.parquet": {
+  "docs_in": 490603,
+  "docs_kept": 406567,
+  "chars_in": 4544510134,
+  "chars_out": 4375244401,
+  "reasons": {
+   "short": 50498,
+   "alpha": 33017,
+   "lang": 494,
+   "duplines": 14,
+   "wordlen": 13
+  }
+ },
+ "pile_of_law__courtlisteneropinions.1.parquet": {
+  "docs_in": 261524,
+  "docs_kept": 240333,
+  "chars_in": 4431702760,
+  "chars_out": 4341248436,
+  "reasons": {
+   "short": 7857,
+   "alpha": 13127,
+   "lang": 191,
+   "wordlen": 11,
+   "duplines": 5
+  }
+ },
+ "pile_of_law__echr.parquet": {
+  "docs_in": 7100,
+  "docs_kept": 7065,
+  "chars_in": 101778446,
+  "chars_out": 101689026,
+  "reasons": {
+   "lang": 3,
+   "short": 32
+  }
+ },
+ "pile_of_law__eurlex.parquet": {
+  "docs_in": 101563,
+  "docs_kept": 94194,
+  "chars_in": 1134567298,
+  "chars_out": 994916610,
+  "reasons": {
+   "alpha": 6293,
+   "lang": 492,
+   "short": 567,
+   "wordlen": 16,
+   "long": 1
+  }
+ },
+ "pile_of_law__state_code.parquet": {
+  "docs_in": 5678,
+  "docs_kept": 5536,
+  "chars_in": 2254521261,
+  "chars_out": 2198671129,
+  "reasons": {
+   "alpha": 87,
+   "duplines": 48,
+   "lang": 7
+  }
+ },
+ "pile_of_law__us_bills.parquet": {
+  "docs_in": 84785,
+  "docs_kept": 80133,
+  "chars_in": 1098664251,
+  "chars_out": 1086763710,
+  "reasons": {
+   "short": 4412,
+   "alpha": 215,
+   "duplines": 16,
+   "wordlen": 8,
+   "lang": 1
+  }
+ },
+ "pile_of_law__uscode.parquet": {
+  "docs_in": 505,
+  "docs_kept": 501,
+  "chars_in": 193460910,
+  "chars_out": 192313767,
+  "reasons": {
+   "lang": 2,
+   "alpha": 1,
+   "short": 1
+  }
+ },
+ "tathyanyaya__nyayafacts.parquet": {
+  "docs_in": 13607,
+  "docs_kept": 12970,
+  "chars_in": 69473689,
+  "chars_out": 69080999,
+  "reasons": {
+   "short": 636,
+   "alpha": 1
+  }
+ },
+ "vidhikdastaavej__docgen.parquet": {
+  "docs_in": 10856,
+  "docs_kept": 9914,
+  "chars_in": 414318239,
+  "chars_out": 344390957,
+  "reasons": {
+   "lang": 611,
+   "alpha": 75,
+   "duplines": 71,
+   "short": 185
+  }
+ }
+}

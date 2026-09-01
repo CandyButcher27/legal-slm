@@ -1,0 +1,14 @@
+[5.1] migrating Tier A to schema v1 (17 fields)
+
+outcome labels available: 702,945
+
+  bns_scenarios__raw.parquet                  2,480 docs | qualified  95.0% | bns  93.4% | outcome 0
+  highcourt__hc.parquet                   5,461,190 docs | qualified  14.6% | bns  14.6% | outcome 0
+  iltur__cjpe_train.parquet                  32,291 docs | qualified  19.9% | bns  19.7% | outcome 0
+  indiacode__central_acts.parquet            51,889 docs | qualified   2.7% | bns   2.7% | outcome 0
+  injudgements__kanoon.parquet               11,970 docs | qualified  20.1% | bns  19.9% | outcome 0
+  inlegalllama__cpt.parquet                 138,311 docs | qualified  21.9% | bns  21.8% | outcome 0
+  ipc_bns_map__mapping.parquet                  557 docs | qualified  99.8% | bns  99.8% | outcome 0
+  nyayaanumana__all_courts.parquet          702,884 docs | qualified  13.5% | bns  13.4% | outcome 702,884
+  tathyanyaya__nyayafacts.parquet            13,607 docs | qualified   4.6% | bns   4.6% | outcome 0
+  vidhikdastaavej__docgen.parquet            10,856 docs | qualified   0.0% | bns   0.0% | outcome 0
