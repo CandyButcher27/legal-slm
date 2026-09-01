@@ -88,7 +88,10 @@ def main():
     a = ap.parse_args()
 
     args = a.rest[1:] if a.rest[:1] == ["--"] else a.rest
-    dirty = bool(git("status", "--porcelain"))
+    # runs/ holds this run's own record and log, so a live run dirties it by
+    # definition. Dirtiness here must mean changed CODE, or the guard fires on
+    # the log file the stage is writing at that moment.
+    dirty = bool(git("status", "--porcelain", "--", ".", ":!runs"))
     if dirty and not a.allow_dirty:
         print("working tree is dirty; commit first so the recorded hash means "
               "something, or pass --allow-dirty")
