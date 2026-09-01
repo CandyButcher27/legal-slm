@@ -513,3 +513,38 @@ account and terms review. For a v2 corpus the order is AIKosh (register,
 enumerate via API), e-Gazette (check for date-ranged bulk export), data.gov.in
 (browse for text-bearing sets), Sansad (scrape bills directly), then e-Courts
 full text via an official eCommittee data-access request.
+
+## Stage 5.8 decontamination, and a bug class to watch (2026-09-02)
+
+`decontaminate.py` builds a Bloom filter of every 13-gram in the eval sets and
+probes each corpus document at 32 evenly spaced positions, flagging at >=3 hits.
+
+THE SELF-TEST CAUGHT A SILENT FAILURE. Probing a document that had just been
+indexed returned 2/32 hits instead of all of them. Cause: `bits[idx] |= mask`
+is BUFFERED fancy indexing — with duplicate indices numpy reads before writing,
+so bits set by an earlier duplicate are overwritten and lost. Fixed with
+`np.bitwise_or.at`, which is unbuffered. After the fix: same document 19/19,
+unrelated 0, partial overlap 8/19 (exactly right for a 20-word shared prefix),
+false positives 0/20,000 against a 0.5% target.
+
+A Bloom filter that under-reports passes any "it runs" check and reports
+near-zero contamination. This is the most likely explanation for the stage 5.2
+blocklist scan reporting ZERO text contamination across 6.15M documents. Re-run
+`build_blocklist.py` with the same scrutiny before trusting that figure.
+
+Thresholds are chosen from the printed hit distribution, not assumed. >=1 hit
+would discard a large share of the corpus because legal boilerplate genuinely
+recurs — "in the high court of judicature at bombay ordinary original civil
+jurisdiction" is a legitimate 13-gram in thousands of unrelated judgments.
+
+Design costs, stated rather than hidden: 32 probes per document targets
+wholesale overlap and can miss a single shared passage (that is 5.6b's job);
+Bloom false positives only ever discard an extra training document, never admit
+a contaminated one.
+
+DECONTAMINATION IS THE BACKSTOP FOR ID-MISMATCH BUGS. On the test subset it
+flagged 20.3%, which is an artefact that proves the design: the old `data/eval`
+was carved BEFORE dedup, so eval documents' duplicates survive under different
+ids, and decontamination caught them BY TEXT where id-based exclusion could not.
+With eval2 carved post-dedup the rate should fall to roughly the eval documents
+themselves plus genuine near-overlaps.

@@ -1,0 +1,99 @@
+{
+ "4096": {
+  "per_slice": {
+   "indian_legal": {
+    "docs": 29,
+    "tokens": 41777,
+    "words": 27175,
+    "bytes": 166423,
+    "tok_per_word": 1.5373321067157313,
+    "bytes_per_tok": 3.9836034181487423
+   },
+   "posttrain": {
+    "docs": 57,
+    "tokens": 27454,
+    "words": 19578,
+    "bytes": 119448,
+    "tok_per_word": 1.4022882827663705,
+    "bytes_per_tok": 4.350841407445181
+   },
+   "statutes": {
+    "docs": 150,
+    "tokens": 56746,
+    "words": 38300,
+    "bytes": 227325,
+    "tok_per_word": 1.4816187989556135,
+    "bytes_per_tok": 4.0060092341310405
+   }
+  },
+  "citations": {
+   "Section 302 IPC": 4,
+   "Section 103 BNS": 4,
+   "AIR 1973 SC 1461": 8,
+   "(2019) 4 SCC 1": 6,
+   "Criminal Appeal No. 1234 of 2005": 10,
+   "W.P.(C) No. 373 of 1996": 12,
+   "2021 SCC OnLine SC 456": 10
+  },
+  "phrases": {
+   "Supreme Court of India": 6,
+   "High Court of Judicature at Bombay": 9,
+   "with respect to": 3,
+   "subject to the provisions of this Act": 9,
+   "learned counsel for the petitioner": 7,
+   "beyond reasonable doubt": 6,
+   "the impugned judgment and order dated": 6,
+   "writ petition is disposed of with the aforesaid directions": 10
+  },
+  "path": "C:/Users/AKHILE~1/AppData/Local/Temp/claude/D--SLM--/0c976333-f4ca-4c63-836e-0c79b7a37db5/scratchpad/tok\\bpe_4096.json"
+ },
+ "8192": {
+  "per_slice": {
+   "indian_legal": {
+    "docs": 29,
+    "tokens": 37358,
+    "words": 27175,
+    "bytes": 166423,
+    "tok_per_word": 1.374719411223551,
+    "bytes_per_tok": 4.45481556828524
+   },
+   "posttrain": {
+    "docs": 57,
+    "tokens": 25291,
+    "words": 19578,
+    "bytes": 119448,
+    "tok_per_word": 1.2918071304525487,
+    "bytes_per_tok": 4.722944921118184
+   },
+   "statutes": {
+    "docs": 150,
+    "tokens": 51976,
+    "words": 38300,
+    "bytes": 227325,
+    "tok_per_word": 1.3570757180156658,
+    "bytes_per_tok": 4.373653224565184
+   }
+  },
+  "citations": {
+   "Section 302 IPC": 3,
+   "Section 103 BNS": 3,
+   "AIR 1973 SC 1461": 6,
+   "(2019) 4 SCC 1": 6,
+   "Criminal Appeal No. 1234 of 2005": 10,
+   "W.P.(C) No. 373 of 1996": 12,
+   "2021 SCC OnLine SC 456": 8
+  },
+  "phrases": {
+   "Supreme Court of India": 5,
+   "High Court of Judicature at Bombay": 7,
+   "with respect to": 3,
+   "subject to the provisions of this Act": 8,
+   "learned counsel for the petitioner": 7,
+   "beyond reasonable doubt": 5,
+   "the impugned judgment and order dated": 6,
+   "writ petition is disposed of with the aforesaid directions": 9
+  },
+  "path": "C:/Users/AKHILE~1/AppData/Local/Temp/claude/D--SLM--/0c976333-f4ca-4c63-836e-0c79b7a37db5/scratchpad/tok\\bpe_8192.json"
+ },
+ "verdict": "V=8,192 WINS by 7.6% net"
+}

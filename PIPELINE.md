@@ -28,9 +28,10 @@ torch/datasets/transformers and behaves differently without saying so.
 | 5.6a exact dedup | `dedup_corpus.py` | `python run_stage.py 5.6a dedup_corpus.py` | `data/dedup/`, `dedup_clusters/conflicts.parquet` | *not yet run* |
 | 5.6b near-duplicate | *not written* | — | — | — |
 | 5.3b re-carve eval | `carve_eval_v2.py` | `python run_stage.py 5.3b carve_eval_v2.py -- --src data/dedup` | `data/eval2/`, `heldout_ids_v2.json` | *not yet run* |
-| 5.7 case clustering | *not written* | — | — | — |
-| 5.8 tokenizer | *not written* | — | — | — |
-| 5.9 pack | *not written* | — | `data/shards/` | — |
+| 5.7 court + case key | `enrich_court.py` | `python run_stage.py 5.7 enrich_court.py -- --src data/dedup` | `data/enriched/` | *not yet run* |
+| 5.8 decontamination | `decontaminate.py` | `python run_stage.py 5.8 decontaminate.py -- --src data/enriched --eval data/eval2` | `data/decontaminated/` | *not yet run* |
+| 5.10 tokenizer | `train_tokenizer.py` | `python run_stage.py 5.10 train_tokenizer.py -- --src data/decontaminated` | `data/tokenizer/` | *not yet run* |
+| 5.11 pack | `pack_corpus.py` | `python run_stage.py 5.11 pack_corpus.py -- --tokenizer data/tokenizer/bpe_32768.json` | `data/shards/` | *not yet run* |
 
 Support code, not pipeline stages:
 

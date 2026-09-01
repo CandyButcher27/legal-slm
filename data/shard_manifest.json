@@ -1,0 +1,45 @@
+{
+ "tokenizer": "C:/Users/AKHILE~1/AppData/Local/Temp/claude/D--SLM--/0c976333-f4ca-4c63-836e-0c79b7a37db5/scratchpad/tok/bpe_8192.json",
+ "vocab": 8192,
+ "seq_len": 1024,
+ "total_tokens": 30001635,
+ "sequences": 29298,
+ "documents": 24439,
+ "shards": [
+  {
+   "file": "shard_0000.bin",
+   "tokens": 7999488
+  },
+  {
+   "file": "shard_0001.bin",
+   "tokens": 7999488
+  },
+  {
+   "file": "shard_0002.bin",
+   "tokens": 7999488
+  },
+  {
+   "file": "shard_0003.bin",
+   "tokens": 6002688
+  }
+ ],
+ "heldout_excluded": 0,
+ "weights_applied": true,
+ "repeat_histogram": {
+  "1": 14089,
+  "2": 83,
+  "3": 10267
+ },
+ "tokens_per_slice": {
+  "indian_legal": 17013618,
+  "statutes": 10863485,
+  "posttrain": 624256,
+  "ANNEAL": 1500276
+ },
+ "tokens_per_source": {
+  "tathyanyaya__nyayafacts.parquet": 15699865,
+  "indiacode__central_acts.parquet": 10710840,
+  "bns_scenarios__raw.parquet": 519074,
+  "ipc_bns_map__mapping.parquet": 70227
+ }
+}

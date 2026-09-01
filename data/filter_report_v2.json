@@ -20,5 +20,21 @@
    "wordlen": 19,
    "alpha": 18
   }
+ },
+ "hfforlegal__us.parquet": {
+  "docs_in": 524033,
+  "docs_kept": 507091,
+  "chars_in": 9354356643,
+  "chars_out": 9289049696,
+  "vocab": 52604,
+  "reasons": {
+   "short": 14643,
+   "lang": 362,
+   "garbage": 222,
+   "alpha": 51,
+   "wordlen": 1649,
+   "long": 1,
+   "duplines": 14
+  }
  }
 }
