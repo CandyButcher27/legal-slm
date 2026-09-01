@@ -1,0 +1,97 @@
+{
+ "Exploration-Lab/IL-TUR": {
+  "revision": "d16219ad0423cc181ec8460d930fd10a907664b6",
+  "files": 41,
+  "blob_bytes": 0
+ },
+ "HFforLegal/case-law": {
+  "revision": "dc0151fad300088cc7c21773bd3d680e0a514311",
+  "files": 24,
+  "blob_bytes": 0
+ },
+ "HuggingFaceFW/fineweb-edu": {
+  "revision": "87f09149ef4734204d70ed1d046ddc9ca3f2b8f9",
+  "files": 14,
+  "blob_bytes": 0
+ },
+ "HuggingFaceTB/smoltalk": {
+  "revision": "5feaf2fd3ffca7c237fc38d1861bc30365d48ffa",
+  "files": 57,
+  "blob_bytes": 0
+ },
+ "Immanuel30303/Indian-High-Court-Judgments-all": {
+  "revision": "0326faa6228fd7f9e6884b21f07078b7b1d48f6d",
+  "files": 102,
+  "blob_bytes": 0
+ },
+ "L-NLProc/InLegalLlama-training-data": {
+  "revision": "91453101ebc33c4e49c9eb7376235aca1f18065b",
+  "files": 2,
+  "blob_bytes": 0
+ },
+ "L-NLProc/NyayaAnumana-Classification-Data": {
+  "revision": "3c63270628ea55931c39f988878deeec5373445a",
+  "files": 1,
+  "blob_bytes": 3041905522
+ },
+ "L-NLProc/TathyaNyaya-and-FactLegalLlama-NyayaFacts-Datasets": {
+  "revision": "ec51b90b8a6c8758d07b78e9e6372ec6d5e2b935",
+  "files": 6,
+  "blob_bytes": 0
+ },
+ "L-NLProc/VidhikDastaavej": {
+  "revision": "88c6e0cd7a416df6053e2fbe89af98b7f36a95eb",
+  "files": 5,
+  "blob_bytes": 0
+ },
+ "anuragiiser/ILDC_expert": {
+  "revision": "c496e0a77443b298c615551531024e4aeaa513a0",
+  "files": 1,
+  "blob_bytes": 0
+ },
+ "cais/mmlu": {
+  "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+  "files": 181,
+  "blob_bytes": 0
+ },
+ "coastalcph/lex_glue": {
+  "revision": "c23fdff1a6bf74e0e1a71cb86f1e781d37da888c",
+  "files": 23,
+  "blob_bytes": 1174
+ },
+ "iamhimanshu95/bns-statutory-triage-sft": {
+  "revision": "a5958c167a174561dc6a39cdbd791a722608e4d7",
+  "files": 8,
+  "blob_bytes": 3613
+ },
+ "nandhakumarg/IPC_and_BNS_transformation": {
+  "revision": "638968f25c2e30bb901f427cfde768e52921788f",
+  "files": 3,
+  "blob_bytes": 0
+ },
+ "nguha/legalbench": {
+  "revision": "daec8237410aa23e3faf4bc41ad8b3a7e1696826",
+  "files": 332,
+  "blob_bytes": 0
+ },
+ "opennyaiorg/InJudgements_dataset": {
+  "revision": "0fed351b1eb042ae6eee252b3983cba75da7e8b5",
+  "files": 4,
+  "blob_bytes": 0
+ },
+ "pile-of-law/pile-of-law": {
+  "revision": "2e96169e7e4b43f8ea36230515ebb44b27423b94",
+  "files": 10,
+  "blob_bytes": 0
+ },
+ "sukantan/nyaya-acts": {
+  "revision": "22d71e5d1e50c95c538e021596db6e5e6a57e301",
+  "files": 4,
+  "blob_bytes": 0
+ },
+ "umarbutler/open-australian-legal-corpus": {
+  "revision": "ef45e3fec41a960919a31149eee6dab9aa39f725",
+  "files": 5,
+  "blob_bytes": 0
+ }
+}
