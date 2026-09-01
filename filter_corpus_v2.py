@@ -208,6 +208,10 @@ def main():
                     help="documents per file, for a quick pass")
     ap.add_argument("--only", default=None,
                     help="substring: process only matching files")
+    ap.add_argument("--skip-existing", action="store_true",
+                    help="skip sources whose output parquet already opens "
+                         "cleanly; a truncated footer means the writer was "
+                         "killed mid-file, so that file is reprocessed")
     a = ap.parse_args()
 
     os.makedirs(OUT, exist_ok=True)
@@ -218,6 +222,24 @@ def main():
     files = sorted(glob.glob(os.path.join(CLEAN, "*.parquet")))
     if a.only:
         files = [f for f in files if a.only in os.path.basename(f)]
+    if a.skip_existing:
+        # An intact parquet footer proves the writer closed the file, so the
+        # source is complete. A truncated file fails to open and is redone.
+        keep = []
+        for f in files:
+            out_f = os.path.join(OUT, os.path.basename(f))
+            try:
+                pq.ParquetFile(out_f)
+                print(f"  skip (already complete)  {os.path.basename(f)}")
+            except Exception:
+                keep.append(f)
+        files = keep
+        if os.path.exists(REPORT):
+            try:
+                report.update(json.load(open(REPORT, encoding="utf-8")))
+                print(f"  merged {len(report)} entries from the previous report")
+            except Exception:
+                pass
 
     print(f"{'source':34s}{'in':>10}{'kept':>10}{'keep%':>8}"
           f"{'chars in':>11}{'chars out':>11}  top reason")
