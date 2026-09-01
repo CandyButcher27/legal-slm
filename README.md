@@ -25,7 +25,7 @@ not hold the corpus — see [What is not here](#what-is-not-here).
 | 5.8 decontamination | `decontaminate.py` | written, tested |
 | 5.10 tokenizer A/B | `train_tokenizer.py` | written, tested |
 | 5.11 pack to shards | `pack_corpus.py` | written, tested |
-| training | — | not written |
+| training | `train.py` | written, proxy-tested on GPU |
 
 `PIPELINE.md` is the authoritative stage map, with exact invocations and the
 places where reproducibility is imperfect.
