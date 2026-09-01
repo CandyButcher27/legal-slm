@@ -36,5 +36,32 @@
    "long": 1,
    "duplines": 14
   }
+ },
+ "highcourt__hc.parquet": {
+  "docs_in": 5461190,
+  "docs_kept": 4507576,
+  "chars_in": 20059212326,
+  "chars_out": 16228167432,
+  "vocab": 23799,
+  "reasons": {
+   "short": 78525,
+   "garbage": 162527,
+   "alpha": 526288,
+   "lang": 170241,
+   "wordlen": 16033
+  }
+ },
+ "iltur__cjpe_train.parquet": {
+  "docs_in": 32291,
+  "docs_kept": 31163,
+  "chars_in": 608174108,
+  "chars_out": 592699970,
+  "vocab": 61906,
+  "reasons": {
+   "short": 1109,
+   "long": 10,
+   "lang": 8,
+   "garbage": 1
+  }
  }
 }

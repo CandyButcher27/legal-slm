@@ -5,3 +5,4 @@ source                                    in      kept   keep%   chars in  chars
   bns_scenarios__raw.parquet           2,480     2,480  100.0%      0.01G      0.01G  -
   fineweb_edu__sample-10BT.parquet 2,902,747 2,645,491   91.1%     13.83G     13.57G  short 244,003
   hfforlegal__us.parquet             524,033   507,091   96.8%      9.35G      9.29G  short 14,643
+  highcourt__hc.parquet            5,461,190 4,507,576   82.5%     20.06G     16.23G  alpha 526,288

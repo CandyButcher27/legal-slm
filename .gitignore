@@ -24,3 +24,14 @@ __pycache__/
 # run records and their logs ARE tracked
 !runs/
 !runs/**
+
+# source text from gated datasets — must never be published
+samples.json
+samples.csv
+data/eval2/
+data/eval/
+data/drop_samples.json
+data/nyaya_labels.json
+
+# third-party course material, not ours to redistribute
+Lectures/
