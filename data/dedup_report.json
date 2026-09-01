@@ -1,0 +1,37 @@
+{
+ "level": 3,
+ "documents": 62733,
+ "distinct_level3": 46449,
+ "distinct_level4": 46449,
+ "removable": 16284,
+ "clusters": 2382,
+ "cross_source_clusters": 0,
+ "statute_vs_judgment_clusters": 0,
+ "cross_source_pairs": {},
+ "merged_fields": {},
+ "conflicts": 0,
+ "per_source": {
+  "bns_scenarios__raw.parquet": {
+   "in": 2480,
+   "kept": 2480,
+   "dropped": 0
+  },
+  "indiacode__central_acts.parquet": {
+   "in": 46849,
+   "kept": 30570,
+   "dropped": 16279
+  },
+  "ipc_bns_map__mapping.parquet": {
+   "in": 434,
+   "kept": 434,
+   "dropped": 0
+  },
+  "tathyanyaya__nyayafacts.parquet": {
+   "in": 12970,
+   "kept": 12965,
+   "dropped": 5
+  }
+ },
+ "total_in": 62733,
+ "total_kept": 46449
+}

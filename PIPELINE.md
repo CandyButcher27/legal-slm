@@ -25,7 +25,8 @@ torch/datasets/transformers and behaves differently without saying so.
 | 5.3 carve eval sets | `carve_eval.py` | `--outcome 2000 --statute 500 --ppl-tokens 20000000` | `data/eval/`, `data/heldout_ids.json` | `5.3__reconstructed.json` |
 | 5.5 quality filter v1 | `filter_corpus.py` | `python filter_corpus.py` | `data/filtered/`, `data/filter_report.json` | `5.5__reconstructed.json` |
 | 5.5b quality filter v2 | `filter_corpus_v2.py` | `python run_stage.py 5.5b filter_corpus_v2.py` | `data/filtered2/`, `data/rejected/` | *not yet run* |
-| 5.6 dedup | *not written* | — | `data/dedup/` | — |
+| 5.6a exact dedup | `dedup_corpus.py` | `python run_stage.py 5.6a dedup_corpus.py` | `data/dedup/`, `dedup_clusters/conflicts.parquet` | *not yet run* |
+| 5.6b near-duplicate | *not written* | — | — | — |
 | 5.7 case clustering | *not written* | — | — | — |
 | 5.8 tokenizer | *not written* | — | — | — |
 | 5.9 pack | *not written* | — | `data/shards/` | — |
@@ -84,6 +85,23 @@ the alphabetic ratio over all characters including whitespace, so heavily
 indented sources failed on formatting: 99% of CourtListener's alpha drops and
 87% of CFR's pass once whitespace is excluded, and those were the longest
 documents in the corpus.
+
+**5.6a — exact dedup.** Hashes the whole document collapsed to one line, so
+reformatting cannot defeat a match but any content difference can. Metadata is
+merged across each cluster rather than the losers being discarded, which makes
+source ordering nearly moot; licence is the exception and is inverted, so the
+most restrictive licence in a cluster wins and a permissive copy cannot launder
+a research-only restriction. Ordering is by canonical authority — statutes
+first — after an earlier draft ranked by metadata richness and wrongly put
+statutes below judgments.
+
+On a four-file test subset this found that **India Code is denormalised**:
+46,849 documents and 583.0M characters collapse to 30,570 and 41.7M, so 34.75%
+of documents but **92.8% of characters** are duplicate. 2,381 of 2,382 clusters
+have perfectly consecutive member ids — the source stores one record per
+sub-clause while each record carries the entire section text, so Income-tax Act
+s.10 appears 2,241 times at 25,806 words. Duplicate pairs were read and
+confirmed byte-identical before the result was accepted.
 
 ---
 

@@ -337,3 +337,120 @@ three licence subsets, 5.21M articles / 139.9 GB) ~32B, of which the
 `commercial` subset alone is ~23B. Indic figures are upper bounds under
 GPT-2's BPE. PMC measured 4.41 bytes/token, 7,768 tok/article (sections plus
 `body`, verified non-overlapping on a 100-row sample of `commercial`).
+
+## Deduplication — stage 5.6a design and findings (2026-09-02)
+
+`dedup_corpus.py` implements exact dedup. Two passes over the data with a sort
+between: hashes only in pass 1 (metadata for 8.9M rows would cost ~1 GB on a
+machine with 3 GB free), metadata fetched in pass 2 for clustered rows only,
+survivors written in pass 3.
+
+- The hash covers the WHOLE document collapsed to one line. `re.sub(r"\s+"," ")`
+  matches newlines, so a 62-line statute becomes one string with the same word
+  count — verified on the Customs Tariff Act 1975 record: 14,841 chars / 62
+  newlines / 2,613 words in, 14,840 / 0 / 2,613 out. Reformatting therefore
+  cannot defeat a match; any content difference can, which is 5.6b's job.
+- The digest is stored as two `uint64` columns, not bytes. Bytes force an
+  object-dtype array and a Python comparison per row; two integer columns keep
+  the sort and run-detection vectorised at 9M rows.
+- Both level-3 (whitespace + case) and level-4 (also curly quotes, en/em
+  dashes) hashes are computed every run and the delta is reported, so the
+  choice is settled by measurement. On the four-file test subset level 4 merged
+  ZERO additional clusters.
+
+### Metadata is merged, not discarded
+
+Within a cluster the texts are identical, so `court` can be taken from one copy
+and `outcome` from another losslessly. This removes almost all the stakes from
+the source ordering, which now decides only which `id`/`source` label the
+survivor carries plus tie-breaks on conflicting fields, all logged to
+`data/dedup_conflicts.parquet`.
+
+LICENCE IS INVERTED: the most restrictive licence in a cluster wins. Four
+licences are in play and `research (see card)` sits on four files; taking
+"first non-null by rank" there would silently launder a restriction.
+
+### Ordering is by canonical authority, not metadata richness
+
+An earlier draft ranked sources by which had `court`/`url` populated, which put
+statutes BELOW judgments. That was wrong twice: it would let a judgment's
+reproduction of a section outrank the section itself, and it contradicts the 3x
+sampling weight the plan gives statutes. Since merging removed the
+metadata-loss concern, the only criterion left is which copy is the source of
+record.
+
+    statutes (indiacode, ipc_bns_map) -> injudgements -> nyayaanumana ->
+    inlegalllama -> iltur -> tathyanyaya/vidhik -> highcourt ->
+    global statutes -> global judgments -> fineweb_edu
+
+### India Code is denormalised — the largest finding so far
+
+Measured on the four-file test subset:
+
+    indiacode  before  46,849 docs  583.0M chars  ~132.5M tokens
+               after   30,570 docs   41.7M chars  ~  9.5M tokens
+               34.75% of documents removed -> 92.8% of CHARACTERS removed
+
+2,381 of 2,382 clusters (100.0%) have perfectly consecutive member ids. The
+source stores one record per sub-clause but each record carries the ENTIRE
+section text, so a section with 2,241 sub-clauses appears 2,241 times in full.
+
+    Income-tax Act s.10 "Incomes not included in total income"  25,806 w x 2,241
+    Income-tax Act s.2  "Definitions"                           13,359 w x   579
+    Merchant Shipping Act "Penalties"                            8,279 w x   316
+
+Untreated, one section would appear 2,241 times in training. The earlier
+~48M-token estimate for India Code was wrong in both directions: the converted
+corpus is 132.5M tokens and the unique content is 9.5M. Duplicate pairs were
+read and confirmed byte-identical before the result was accepted.
+
+The same shape as the High Court set (16.2% of documents, 34.5% of characters):
+in both, the duplicated documents are the long ones. Do not size dedup impact
+from document counts.
+
+## Evaluation integrity — BROKEN, found 2026-09-02
+
+Only `carve_eval.py` references `heldout_ids.json`. Neither `filter_corpus_v2.py`
+nor `dedup_corpus.py` reads it. The original design excluded held-out documents
+only at pack time, which is sound alone but not once dedup exists.
+
+### The statute_id exclusion points at the wrong documents
+
+`carve_eval.py:193` does `held.add(f"indiacode:central_acts:{num}")` where `num`
+is the SECTION NUMBER from `sukantan/nyaya-acts`, while corpus ids are ROW
+INDICES assigned by `build_corpus.py`. The two numbering schemes overlap
+numerically, so the ids look valid and are not.
+
+    statute_id eval items                  500
+    distinct ids they produce              193   sections collide across Acts
+    those ids that exist in the corpus     140
+    those matching the correct document      0   every one is wrong
+
+    held id  indiacode:central_acts:1
+      eval item  "This Act may be called the National Council for Teacher
+                  Education Act, 1993"
+      corpus doc "The Customs Tariff Act, 1975 - Duties specified in the
+                  Schedules to be levied"
+
+So all 500 statute eval documents remain in the training stream, and 140
+unrelated documents are wrongly excluded. 53 held ids match nothing at all.
+
+LESSON: never synthesise a held-out id from source-repo fields. Carve eval from
+the converted corpus so the id comes from the document.
+
+### Two further gaps
+
+- Dedup can defeat id-based exclusion: if a held-out document has an exact
+  duplicate under another id and the survivor is the non-held-out copy, the
+  eval text re-enters training under an id the packer will not skip. Measured
+  0 of 198 clusters on the four-file test subset — not a guarantee at scale.
+  Fix: any cluster containing held-out content drops EVERY member.
+- Eval sets were carved from `data/clean`, before filtering, so the perplexity
+  sets can contain documents 5.5b rejects. Not contamination, but perplexity is
+  then measured on a different distribution than training.
+
+### Also unexplained
+
+The 5.2 blocklist scan reported ZERO text contamination. If the statute eval
+text is in the corpus — and it is, both come from India Code — that scan should
+have flagged it. Re-run and establish why before trusting the figure.

@@ -1,0 +1,10 @@
+{
+ "bns_scenarios__raw.parquet": {
+  "docs_in": 2480,
+  "docs_kept": 2480,
+  "chars_in": 5455416,
+  "chars_out": 5455416,
+  "vocab": 3602,
+  "reasons": {}
+ }
+}

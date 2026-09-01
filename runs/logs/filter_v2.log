@@ -1,0 +1,5 @@
+[5.5b] D:\SLM++\.venv\Scripts\python.exe -u D:\SLM++\filter_corpus_v2.py
+
+source                                    in      kept   keep%   chars in  chars out  top reason
+----------------------------------------------------------------------------------------------------
+  bns_scenarios__raw.parquet           2,480     2,480  100.0%      0.01G      0.01G  -
