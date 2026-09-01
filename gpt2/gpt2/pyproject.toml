@@ -1,0 +1,17 @@
+[project]
+name = "mini-gpt2-assignment"
+version = "1.0.0"
+description = "A self-guided two-phase GPT-2 from scratch assignment"
+requires-python = ">=3.10"
+dependencies = [
+    "torch>=2.1",
+    "pytest>=7",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+markers = [
+    "slow: a small end-to-end learning check",
+]
+
