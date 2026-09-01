@@ -475,3 +475,41 @@ that check, so the guard would have caught the original bug on the first run.
 
 Revised stage order: 5.5b -> 5.6a -> 5.6b -> 5.7 -> 5.3b re-carve -> 5.8
 decontamination -> 5.9 -> tokenizer -> pack.
+
+## Government_Legal_Datasets.pdf — availability assessed 2026-09-02
+
+Six government sources proposed as non-overlapping additions. All seven
+endpoints respond 200, but NONE is usable in bulk. Probed, not assumed:
+
+| source | bulk access | blocker |
+|---|---|---|
+| judgments.ecourts.gov.in | no | 31 CAPTCHA references on the full-text search |
+| ecourts.gov.in | no | 14 login, 7 captcha, 1 OTP |
+| egazette.gov.in | no | registration required |
+| aikosh.indiaai.gov.in | unclear | 20 register / 7 login; catalogue + API behind it |
+| data.gov.in | API works | 183,124 mostly-statistical resources |
+| sansad.in | no | HF mirrors are empty |
+
+TRAP: the data.gov.in list API accepts `q=` and IGNORES it. `q=judgment` and
+`q=zzzznonsense` both return total=183124. Any per-keyword count from that
+endpoint is meaningless; finding text-bearing legal datasets needs a different
+endpoint or manual browsing.
+
+The Sansad mirrors are not corpora: `bebhuvan1/sansad-corpus` is 1.4 MB, a
+single `pilot-0001` folder from one session of the 18th Lok Sabha, and
+`RohitSingh001/sansad-saathi-data` is 0 MB (README only). Hub searches for
+"gazette india", "ecourts" and "indian legal notification" return NOTHING, so
+there is no mirror to shortcut the scraping.
+
+Assessment: the document's priority ordering is sound and its top pick is
+well-aimed — Gazette notifications from 2024-2026 are exactly the current
+material missing from our post-BNS gap (406 documents of 597,427 dated 2024+).
+Its caution that e-Courts is metadata rather than full text is confirmed. Its
+screening checklist duplicates what `verify_datasets.py` already does.
+
+Feasibility for the 3 Sep training run: ZERO. CAPTCHA-protected government
+services will not be worked around, and registration-gated sources need an
+account and terms review. For a v2 corpus the order is AIKosh (register,
+enumerate via API), e-Gazette (check for date-ranged bulk export), data.gov.in
+(browse for text-bearing sets), Sansad (scrape bills directly), then e-Courts
+full text via an official eCommittee data-access request.
