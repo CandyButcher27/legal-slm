@@ -1,0 +1,211 @@
+#!/usr/bin/env python3
+"""
+enrich_court.py — stage 5.7, court level, canonical court name, and case key.
+
+Reads data/dedup/*.parquet, writes data/enriched/*.parquet. Input untouched.
+Adds three fields to the schema:
+
+    court_level   supreme | high | unknown     <- the structural token
+    court         canonical court name         <- metadata, overwrites in place
+    case_key      TYPE|NUMBER|YEAR from the caption
+
+WHY THIS EXISTS. The `court` field is populated on only two sources —
+injudgements and hfforlegal, 100% each, ~0% everywhere else — so a
+<COURT_*> structural token built from the schema alone would be absent from
+about 95% of documents and would teach the model almost nothing. The
+information is in the corpus, just not in the column: extracting it takes
+Indian-source coverage to a measured 92.3%.
+
+THREE ROUTES, IN PRIORITY ORDER. None is sufficient alone:
+
+    existing court field   injudgements, hfforlegal        100%
+    id prefix              nyayaanumana                    100%
+    caption closed-list    highcourt 92.9%, iltur 55.2%, inlegalllama 36.6%
+
+A CLOSED LIST, NOT AN OPEN PATTERN. A general "HIGH COURT OF <name>" regex
+scored 12.5% on the High Court set and produced garbage such as "Gujarat At
+Ahmedabad First A", because stage 5.1 collapsed the whitespace the pattern
+relied on as a delimiter. Matching against the ~25 named Indian High Courts
+scored 92.9% on the same text. There is a small fixed set of courts; exploit it.
+
+CANONICALISATION IS NOT OPTIONAL. The corpus carries Orissa/Odisha,
+Gauhati/Guwahati, Punjab & Haryana / Punjab and Haryana, and NyayaAnumana's own
+id prefix misspells Gauhati as "Guahati". Without a canonical map these become
+separate tokens splitting one court's data.
+
+NO TRIBUNAL HEURISTIC. An earlier pass matched TRIBUNAL|COMMISSION anywhere in
+the opening and reported 3,685 tribunal documents in InLegalLlama; those are
+Supreme Court and High Court judgments *about* tribunal decisions. Matching a
+mention is not identifying the issuing court, and a wrong label is worse than
+`unknown`.
+
+    python run_stage.py 5.7 enrich_court.py -- --src data/dedup
+"""
+from __future__ import annotations
+
+import argparse
+import glob
+import os
+import re
+import sys
+from collections import Counter
+
+import pyarrow as pa
+import pyarrow.parquet as pq
+
+sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+
+SRC = r"D:\SLM++\data\dedup"
+OUT = r"D:\SLM++\data\enriched"
+
+HIGH_COURTS = [
+    "Allahabad", "Andhra Pradesh", "Bombay", "Calcutta", "Chhattisgarh",
+    "Delhi", "Gauhati", "Guwahati", "Guahati", "Gujarat", "Himachal Pradesh",
+    "Jammu and Kashmir", "Jammu & Kashmir", "Jharkhand", "Karnataka", "Kerala",
+    "Madhya Pradesh", "Madras", "Manipur", "Meghalaya", "Orissa", "Odisha",
+    "Patna", "Punjab and Haryana", "Punjab & Haryana", "Rajasthan", "Sikkim",
+    "Telangana", "Tripura", "Uttarakhand", "Uttaranchal",
+]
+CANON = {
+    "Guwahati": "Gauhati", "Guahati": "Gauhati",
+    "Odisha": "Orissa",
+    "Jammu & Kashmir": "Jammu and Kashmir",
+    "Punjab & Haryana": "Punjab and Haryana",
+    "Uttaranchal": "Uttarakhand",
+    "Mp": "Madhya Pradesh", "Kolkata": "Calcutta", "Bangalore": "Karnataka",
+    "Mumbai": "Bombay", "Chennai": "Madras", "Cuttack": "Orissa",
+    "Ahmedabad": "Gujarat", "Jammu": "Jammu and Kashmir",
+}
+_alt = "|".join(re.escape(h) for h in HIGH_COURTS)
+HC_AFTER = re.compile(r"HIGH\s+COURT\b.{0,60}?\b(" + _alt + r")\b", re.I | re.S)
+HC_BEFORE = re.compile(r"\b(" + _alt + r")\b.{0,40}?\bHIGH\s+COURT\b", re.I | re.S)
+SC_RE = re.compile(r"SUPREME\s+COURT\s+OF\s+INDIA", re.I)
+ID_PREFIX = re.compile(r"(SupremeCourt|[A-Z][A-Za-z]+)_")
+CAPTION = re.compile(
+    r"([A-Z][A-Za-z\.\(\)\-\s]{2,45}?)\s*(?:No|NO|Nos)\.?\s*[:\s]*"
+    r"(\d{1,6})\s*(?:of|OF|/)\s*(\d{4})")
+
+HEAD = 1500          # captions live at the very start; scanning more adds noise
+
+
+def canon(name: str) -> str:
+    n = re.sub(r"\s+", " ", name).strip().title()
+    n = n.replace(" And ", " and ").replace(" Of ", " of ")
+    return CANON.get(n, n)
+
+
+# Only these document types can have an issuing court. Without this gate the
+# caption matcher assigns courts to statutes, because Acts frequently mention
+# "the High Court of Delhi" in their own text — 231 India Code sections were
+# labelled that way on the first smoke test. Same failure as the tribunal
+# heuristic: a mention is not the issuing court.
+COURT_BEARING = {"judgment"}
+
+
+def court_of(text: str, doc_id: str, existing: str | None,
+             doc_type: str | None = None):
+    """Return (court_level, court_name). Priority: field, id prefix, caption."""
+    if doc_type is not None and doc_type not in COURT_BEARING:
+        return "not_applicable", None
+    if existing:
+        n = canon(existing)
+        if re.search(r"supreme", existing, re.I):
+            return "supreme", "Supreme Court"
+        return "high" if n in {canon(h) for h in HIGH_COURTS} else "unknown", n
+
+    m = ID_PREFIX.match(doc_id.split(":")[-1])
+    if m:
+        if m.group(1) == "SupremeCourt":
+            return "supreme", "Supreme Court"
+        return "high", canon(m.group(1))
+
+    head = text[:HEAD]
+    if SC_RE.search(head):
+        return "supreme", "Supreme Court"
+    for rx in (HC_AFTER, HC_BEFORE):
+        m = rx.search(head)
+        if m:
+            return "high", canon(m.group(1))
+    return "unknown", None
+
+
+def case_key_of(text: str):
+    m = CAPTION.search(text[:900])
+    if not m:
+        return None
+    typ = re.sub(r"[^A-Z]", "", m.group(1).upper())[-14:]
+    return f"{typ}|{m.group(2)}|{m.group(3)}"
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--src", default=SRC)
+    ap.add_argument("--out", default=OUT)
+    ap.add_argument("--limit", type=int, default=None)
+    a = ap.parse_args()
+
+    files = sorted(glob.glob(os.path.join(a.src, "*.parquet")))
+    if not files:
+        print(f"no parquet in {a.src} — has dedup finished?")
+        return 1
+    os.makedirs(a.out, exist_ok=True)
+
+    print(f"{'source':34s}{'docs':>10}{'court':>9}{'%':>7}{'case_key':>10}{'%':>7}  top courts")
+    print("-" * 104)
+    grand = Counter()
+
+    for f in files:
+        base = os.path.basename(f)
+        pf = pq.ParquetFile(f)
+        schema = pf.schema_arrow
+        for name, typ in (("court_level", pa.string()), ("case_key", pa.string())):
+            if name not in schema.names:
+                schema = schema.append(pa.field(name, typ))
+
+        w = None
+        n = nc = nk = 0
+        courts = Counter()
+        levels = Counter()
+        for b in pf.iter_batches(batch_size=1000):
+            rows = []
+            for r in b.to_pylist():
+                lvl, name = court_of(r["text"], r["id"], r.get("court"),
+                                     r.get("doc_type"))
+                r["court_level"] = lvl
+                r["court"] = name
+                r["case_key"] = (case_key_of(r["text"])
+                                 if r.get("doc_type") in COURT_BEARING else None)
+                if lvl not in ("unknown", "not_applicable"):
+                    nc += 1
+                    courts[name] += 1
+                levels[lvl] += 1
+                if r["case_key"]:
+                    nk += 1
+                rows.append(r)
+                n += 1
+            if rows:
+                w = w or pq.ParquetWriter(os.path.join(a.out, base), schema,
+                                          compression="zstd")
+                w.write_table(pa.Table.from_pylist(rows, schema=schema))
+            if a.limit and n >= a.limit:
+                break
+        if w:
+            w.close()
+        grand.update(levels)
+        top = ", ".join(k for k, _ in courts.most_common(3) if k)
+        print(f"  {base[:32]:32s}{n:>10,}{nc:>9,}{100*nc/max(1,n):>6.1f}%"
+              f"{nk:>10,}{100*nk/max(1,n):>6.1f}%  {top[:34]}", flush=True)
+
+    tot = sum(grand.values())
+    print("-" * 104)
+    print(f"  court_level distribution over {tot:,} documents:")
+    for k, v in grand.most_common():
+        print(f"    {k:10s}{v:>12,}  {100*v/max(1,tot):5.1f}%")
+    print(f"\n  enriched -> {a.out}")
+    print("  court_level is the structural token; `court` stays metadata "
+          "(too many sparse values to tokenise).")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
