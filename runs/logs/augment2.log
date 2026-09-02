@@ -1,0 +1,17 @@
+[5.9] D:\SLM++\.venv\Scripts\python.exe -u D:\SLM++\augment_bns.py --src data\decontaminated --out data\augmented
+
+  IPC->BNS table: 563 mappings, looked up by key
+  headings: 548 IPC, 321 BNS
+
+source                                  docs  annotated      %   chars added
+------------------------------------------------------------------------------
+  bns_scenarios__raw                     2,480      2,223  89.6%          0.5M
+  fineweb_edu__sample-10BT           2,571,052          0   0.0%          0.0M
+  hfforlegal__us                           524          0   0.0%          0.0M
+  highcourt__hc                      3,867,766    720,221  18.6%        204.6M
+  iltur__cjpe_train                     30,103      6,041  20.1%          2.8M
+  indiacode__central_acts               35,409        487   1.4%          0.1M
+  injudgements__kanoon                   9,277      1,943  20.9%          1.1M
+  inlegalllama__cpt                      2,373        215   9.1%          0.1M
+  ipc_bns_map__mapping                     549          0   0.0%          0.0M
+  nyayaanumana__all_courts             543,688     70,362  12.9%         29.0M

@@ -198,7 +198,7 @@ def main():
     for f in files:
         base = os.path.basename(f)
         for b in pq.ParquetFile(f).iter_batches(batch_size=1000,
-                                                columns=["id", "text", "slice"]):
+                                                columns=["uid", "id", "text", "slice"]):
             for r in b.to_pylist():
                 seen[base] += 1
                 h = ngram_hashes(r["text"], limit=N_PROBE)
@@ -211,7 +211,7 @@ def main():
                     if r.get("slice") in protected:
                         prot_hits[base] += 1      # reported, not removed
                         continue
-                    flagged.append(r["id"])
+                    flagged.append(r["uid"])
                     per_source[base] += 1
         pr = f"  +{prot_hits[base]:,} protected" if prot_hits[base] else ""
         print(f"  {base[:38]:40s}{seen[base]:>10,} docs  "
@@ -253,7 +253,7 @@ def main():
         w = None
         n = kept = 0
         for b in pf.iter_batches(batch_size=1000):
-            rows = [r for r in b.to_pylist() if r["id"] not in drop]
+            rows = [r for r in b.to_pylist() if r["uid"] not in drop]
             n += b.num_rows
             kept += len(rows)
             if rows:
