@@ -84,3 +84,44 @@ input 23 files -> filtered 23 files
   inlegalllama__cpt.parquet                  133,454 ->     2,404  (98.20% removed)
   ipc_bns_map__mapping.parquet                   431 ->       431  ( 0.00% removed)
   nyayaanumana__all_courts.parquet           662,282 ->   577,528  (12.80% removed)
+  open_australian__corpus.parquet            226,229 ->   226,193  ( 0.02% removed)
+  pile_of_law__canadian_decisions.parque       8,160 ->     8,157  ( 0.04% removed)
+  pile_of_law__cfr.parquet                     1,532 ->     1,532  ( 0.00% removed)
+  pile_of_law__constitutions.parquet             145 ->       145  ( 0.00% removed)
+  pile_of_law__courtlisteneropinions.0.p     439,197 ->   428,270  ( 2.49% removed)
+  pile_of_law__courtlisteneropinions.1.p     253,163 ->   247,794  ( 2.12% removed)
+  pile_of_law__echr.parquet                    7,065 ->     7,065  ( 0.00% removed)
+  pile_of_law__eurlex.parquet                 98,296 ->    98,296  ( 0.00% removed)
+  pile_of_law__state_code.parquet              5,564 ->     5,559  ( 0.09% removed)
+  pile_of_law__us_bills.parquet               80,268 ->    80,268  ( 0.00% removed)
+  pile_of_law__uscode.parquet                    501 ->       501  ( 0.00% removed)
+  tathyanyaya__nyayafacts.parquet             12,970 ->    12,965  ( 0.04% removed)
+  vidhikdastaavej__docgen.parquet              9,972 ->     9,161  ( 8.13% removed)
+
+  TOTAL 9,696,562 -> 9,091,973  (6.24% removed)
+  report   -> D:\SLM++\data\dedup_report.json
+  clusters -> D:\SLM++\data\dedup_clusters.parquet
+  conflicts-> D:\SLM++\data\dedup_conflicts.parquet
+
+[5.6a] exit 0 in 43.4 min
+[5.6a] run record -> D:\SLM++\runs\5.6a__20260902-092640.json
+
+[5.6a] done in 44 min, 118 GB free
+  committed: Stage 5.6a (dedup_corpus.py) results
+
+==========================================================================
+[5.7] enrich_court.py   (estimated ~45 min)
+==========================================================================
+[5.7] D:\SLM++\.venv\Scripts\python.exe -u D:\SLM++\enrich_court.py --src data\dedup --out data\enriched
+
+source                                  docs    court      %  case_key      %  top courts
+--------------------------------------------------------------------------------------------------------
+  bns_scenarios__raw.parquet           2,480        0   0.0%         0   0.0%  
+  fineweb_edu__sample-10BT.parquet 2,614,619        0   0.0%         0   0.0%  
+  hfforlegal__us.parquet             505,415  498,362  98.6%       190   0.0%  Supreme Court
+  highcourt__hc.parquet            4,187,6883,372,390  80.5% 3,820,256  91.2%  Bombay, Patna, Punjab and Haryana
+  iltur__cjpe_train.parquet           30,532   16,932  55.5%    15,508  50.8%  Bombay, Allahabad, Delhi
+  indiacode__central_acts.parquet     35,409        0   0.0%         0   0.0%  
+  injudgements__kanoon.parquet         9,561    1,593  16.7%     4,205  44.0%  Supreme Court
+  inlegalllama__cpt.parquet            2,404    1,320  54.9%     1,950  81.1%  Bombay, Patna, Calcutta
+  ipc_bns_map__mapping.parquet           431        0   0.0%         0   0.0%  

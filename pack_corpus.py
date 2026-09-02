@@ -84,10 +84,19 @@ SEED = 20260902
 
 # Weights from the execution plan. Everything not listed is 1.0.
 def weight_of(r) -> float:
+    """Upsampling weight. Court weights apply to INDIAN courts only.
+
+    Without the jurisdiction guard, court_level=="supreme" also matched every
+    US state supreme court - roughly 498,000 documents - and would have given
+    them the weighting intended for the Supreme Court of India.
+    """
     dt, sl = r.get("doc_type"), r.get("slice")
     lvl, yr = r.get("court_level"), r.get("year") or 0
+    jur = (r.get("jurisdiction") or "").lower()[:2]
     if dt == "statute" and sl == "statutes":
         return 3.0                       # smallest slice, highest value/token
+    if jur != "in":
+        return 1.0
     if lvl == "supreme":
         return 3.0 if yr >= 2015 else 2.0
     if lvl == "high" and yr >= 2015:

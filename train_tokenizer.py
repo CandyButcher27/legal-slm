@@ -61,7 +61,8 @@ SPECIAL = (
     + [f"<|jur:{j}|>" for j in ("in", "us", "au", "ca", "eu", "uk", "xx")]
     + [f"<|doc:{d}|>" for d in ("judgment", "statute", "bill", "contract",
                                 "commentary", "instruction", "web")]
-    + [f"<|court:{c}|>" for c in ("supreme", "high", "unknown", "na")]
+    + [f"<|court:{c}|>" for c in ("supreme", "high", "foreign",
+                                "unknown", "na")]
     + [f"<|era:{e}|>" for e in ("ipc", "bns", "na")]
     + [f"<|decade:{d}|>" for d in ("pre1950", "1950", "1960", "1970", "1980",
                                    "1990", "2000", "2010", "2020", "unk")]

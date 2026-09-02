@@ -103,10 +103,23 @@ COURT_BEARING = {"judgment"}
 
 
 def court_of(text: str, doc_id: str, existing: str | None,
-             doc_type: str | None = None):
-    """Return (court_level, court_name). Priority: field, id prefix, caption."""
+             doc_type: str | None = None, jurisdiction: str | None = None):
+    """Return (court_level, court_name). Priority: field, id prefix, caption.
+
+    court_level describes position in the INDIAN hierarchy. Anything from
+    another jurisdiction is `foreign`, with its real name preserved.
+
+    The first version matched /supreme/ in the court field regardless of
+    jurisdiction, so "Georgia Supreme Court", "Alabama Supreme Court" and 498k
+    other US state cases became court="Supreme Court", court_level="supreme".
+    That destroyed the real court name, and — because pack_corpus.py upsamples
+    court_level=="supreme" at 2-3x — it would have applied the Supreme Court of
+    India's weighting to half a million US state judgments.
+    """
     if doc_type is not None and doc_type not in COURT_BEARING:
         return "not_applicable", None
+    if jurisdiction and jurisdiction.lower()[:2] != "in":
+        return "foreign", canon(existing) if existing else None
     if existing:
         n = canon(existing)
         if re.search(r"supreme", existing, re.I):
@@ -170,12 +183,12 @@ def main():
             rows = []
             for r in b.to_pylist():
                 lvl, name = court_of(r["text"], r["id"], r.get("court"),
-                                     r.get("doc_type"))
+                                     r.get("doc_type"), r.get("jurisdiction"))
                 r["court_level"] = lvl
                 r["court"] = name
                 r["case_key"] = (case_key_of(r["text"])
                                  if r.get("doc_type") in COURT_BEARING else None)
-                if lvl not in ("unknown", "not_applicable"):
+                if lvl not in ("unknown", "not_applicable", "foreign"):
                     nc += 1
                     courts[name] += 1
                 levels[lvl] += 1

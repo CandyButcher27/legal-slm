@@ -99,6 +99,9 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--now", action="store_true", help="do not wait for 5.5b")
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--start-at", default=None,
+                    help="skip stages before this one, e.g. 5.7, "
+                         "when an earlier stage already completed")
     a = ap.parse_args()
 
     print("=" * 74)
