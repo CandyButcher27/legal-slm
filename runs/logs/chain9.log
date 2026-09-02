@@ -1,0 +1,25 @@
+==========================================================================
+chain: 5.6a -> 5.7 -> 5.3b -> 5.8 -> 5.10, stopping before packing
+==========================================================================
+  5.6a  dedup_corpus.py          ~1.5 h   --src data\filtered2 --out data\dedup
+  5.7   enrich_court.py         ~45 min   --src data\dedup --out data\enriched
+  5.3b  carve_eval_v2.py        ~45 min   --src data\enriched
+  5.8   decontaminate.py         ~1.5 h   --src data\enriched --eval data\eval2 --out data\decontaminated
+  5.10  train_tokenizer.py         ~2 h   --src data\decontaminated
+
+  disk free on D: 118 GB (the chain writes roughly three more copies of the corpus)
+
+input 23 files -> filtered 23 files
+
+starting at 5.7, skipping ['5.6a']
+
+==========================================================================
+[5.7] enrich_court.py   (estimated ~45 min)
+==========================================================================
+[5.7] D:\SLM++\.venv\Scripts\python.exe -u D:\SLM++\enrich_court.py --src data\dedup --out data\enriched
+
+source                                  docs    court      %  case_key      %  top courts
+--------------------------------------------------------------------------------------------------------
+  bns_scenarios__raw.parquet           2,480        0   0.0%         0   0.0%  
+  fineweb_edu__sample-10BT.parquet 2,614,619        0   0.0%         0   0.0%  
+  hfforlegal__us.parquet             505,415        0   0.0%       190   0.0%  
