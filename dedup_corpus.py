@@ -14,10 +14,18 @@ near-misses are stage 5.6b's job, not this one's.
     level 3 (default)  strip, collapse whitespace, lowercase
     level 4            also normalise curly quotes and en/em dashes
 
-Both hashes are always computed and the report states how many additional
-clusters level 4 would have merged, so the choice between them is settled by
-the run rather than by assertion. Only the chosen level decides what is
-removed.
+Level 4 is off by default and enabled with --level4. It doubles the
+large-string allocation per document, and on the four-file test it merged ZERO
+additional clusters, so the measurement is not worth the cost on every run.
+
+HASHING RUNS ONE SUBPROCESS PER FILE. In a single process, memory grew at a
+measured 230 MB per 100k documents and extrapolated to 26.7 GB against 15.8 GB
+of RAM. The key arrays were only 11 MB at 700k documents, so they were never
+the cause: pyarrow held 645 MB after 300k documents and `release_unused()`
+reclaimed none of it, because the parquet reader keeps row-group buffers alive
+across `iter_batches`. Ending the process is the only reliable way to return
+that memory, so each file is hashed by its own subprocess and the key tables
+are concatenated afterwards. It parallelises for free — see --workers.
 
 WHY EXACT BEFORE MINHASH. A single MinHash pass at 0.80 would catch these too,
 so this stage is an optimisation and a precision choice rather than a
@@ -50,10 +58,13 @@ from __future__ import annotations
 
 import argparse
 import glob
+import gc
 import hashlib
 import json
 import os
 import re
+import shutil
+import subprocess
 import sys
 from collections import Counter, defaultdict
 
@@ -154,7 +165,84 @@ def stem(f):
 
 # ------------------------------------------------------------------ pass 1
 
-def pass1_hashes(files):
+def hash_one_file(path, file_id, rank, out_path, level4=False):
+    """Hash one source and write its key columns. Run as a subprocess.
+
+    MEMORY IS BOUNDED BY PROCESS LIFETIME, deliberately. Hashing the whole
+    corpus in one process grew at a measured 230 MB per 100k documents,
+    extrapolating to 26.7 GB against 15.8 GB of RAM. The arrays were only 11 MB
+    at 700k documents, so they were never the cause: `pa.total_allocated_bytes`
+    showed 645 MB held by pyarrow after 300k documents, and
+    `release_unused()` reclaimed none of it — the parquet reader keeps
+    row-group buffers alive across iter_batches. Ending the process is the only
+    reliable way to give that memory back, so each file gets its own.
+    """
+    from array import array
+    h3hi, h3lo, h4hi, h4lo = (array("Q") for _ in range(4))
+    fid, rnk = array("B"), array("B")
+    rid = array("I")
+    n = 0
+    for b in pq.ParquetFile(path).iter_batches(batch_size=500, columns=["text"]):
+        for s in b.column("text").to_pylist():
+            n3 = norm3(s)
+            a, c = digest2(n3)
+            h3hi.append(a); h3lo.append(c)
+            if level4:
+                d, e = digest2(n3.translate(QUOTES))
+                h4hi.append(d); h4lo.append(e)
+            fid.append(file_id); rid.append(n); rnk.append(rank)
+            n += 1
+    cols = {"h3hi": np.frombuffer(h3hi, dtype=np.uint64),
+            "h3lo": np.frombuffer(h3lo, dtype=np.uint64),
+            "file_id": np.frombuffer(fid, dtype=np.uint8),
+            "row_id": np.frombuffer(rid, dtype=np.uint32),
+            "rank": np.frombuffer(rnk, dtype=np.uint8)}
+    if level4:
+        cols["h4hi"] = np.frombuffer(h4hi, dtype=np.uint64)
+        cols["h4lo"] = np.frombuffer(h4lo, dtype=np.uint64)
+    pq.write_table(pa.table(cols), out_path, compression="zstd")
+    return n
+
+
+def pass1_subprocess(files, level4=False, workers=3):
+    """Hash every file, one subprocess each, then concatenate the key tables."""
+    import concurrent.futures as cf
+    tmp = os.path.join(os.path.dirname(KEYS), "_keys_parts")
+    os.makedirs(tmp, exist_ok=True)
+    jobs = []
+    for i, f in enumerate(files):
+        jobs.append((f, i, RANK.get(stem(f), DEFAULT_RANK),
+                     os.path.join(tmp, f"{i:03d}.parquet")))
+
+    def spawn(job):
+        f, i, r, out = job
+        cmd = [sys.executable, "-u", os.path.abspath(__file__),
+               "--hash-one", f, "--file-id", str(i), "--rank", str(r),
+               "--hash-out", out]
+        if level4:
+            cmd.append("--level4")
+        rc = subprocess.run(cmd, capture_output=True, text=True)
+        return stem(f), rc.returncode, rc.stdout.strip(), out
+
+    done = 0
+    with cf.ThreadPoolExecutor(max_workers=workers) as ex:
+        for name, rc, out, path in ex.map(spawn, jobs):
+            done += 1
+            if rc != 0:
+                raise SystemExit(f"hashing {name} failed: {out[:300]}")
+            print(f"  [{done:>2}/{len(jobs)}] hashed {name[:40]:42s}{out:>12}",
+                  flush=True)
+
+    parts = [pq.read_table(j[3]) for j in jobs]
+    t = pa.concat_tables(parts)
+    del parts
+    gc.collect()
+    pq.write_table(t, KEYS, compression="zstd")
+    shutil.rmtree(tmp, ignore_errors=True)
+    return t
+
+
+def pass1_hashes(files, level4=False):
     """Emit hashes only — no metadata.
 
     Metadata is fetched later, and only for rows that turn out to share a
@@ -175,25 +263,38 @@ def pass1_hashes(files):
     for i, f in enumerate(files):
         n = 0
         r_ = RANK.get(stem(f), DEFAULT_RANK)
-        for b in pq.ParquetFile(f).iter_batches(batch_size=2000, columns=cols):
-            for r in b.to_pylist():
-                a, c = digest2(norm3(r["text"]))
-                d, e = digest2(norm4(r["text"]))
-                h3hi.append(a); h3lo.append(c); h4hi.append(d); h4lo.append(e)
+        for b in pq.ParquetFile(f).iter_batches(batch_size=500, columns=cols):
+            for s in b.column("text").to_pylist():
+                # normalise ONCE. The first version called norm3(text) and
+                # norm4(text), and norm4 calls norm3 internally, so every
+                # document allocated three multi-kilobyte strings. Over
+                # millions of documents that churn fragmented the heap to
+                # 6.1 GB with 1.1 GB of RAM left, before even reaching the
+                # 4.5M-document High Court file.
+                n3 = norm3(s)
+                a, c = digest2(n3)
+                h3hi.append(a); h3lo.append(c)
+                if level4:
+                    d, e = digest2(n3.translate(QUOTES))
+                    h4hi.append(d); h4lo.append(e)
                 fid.append(i); rid.append(n); rnk.append(r_)
                 n += 1
+            del b
+        gc.collect()
         print(f"  hashed {stem(f)[:38]:40s}{n:>10,}", flush=True)
     # np.frombuffer is a view over the array's own memory: no copy, so peak
     # usage does not double at the moment the table is built.
-    t = pa.table({
+    cols_out = {
         "h3hi": np.frombuffer(h3hi, dtype=np.uint64),
         "h3lo": np.frombuffer(h3lo, dtype=np.uint64),
-        "h4hi": np.frombuffer(h4hi, dtype=np.uint64),
-        "h4lo": np.frombuffer(h4lo, dtype=np.uint64),
         "file_id": np.frombuffer(fid, dtype=np.uint8),
         "row_id": np.frombuffer(rid, dtype=np.uint32),
         "rank": np.frombuffer(rnk, dtype=np.uint8),
-    })
+    }
+    if level4:
+        cols_out["h4hi"] = np.frombuffer(h4hi, dtype=np.uint64)
+        cols_out["h4lo"] = np.frombuffer(h4lo, dtype=np.uint64)
+    t = pa.table(cols_out)
     pq.write_table(t, KEYS, compression="zstd")
     return t
 
@@ -214,9 +315,11 @@ def cluster(t, level):
         return order, np.flatnonzero(brk)
 
     hi3 = t.column("h3hi").to_numpy(); lo3 = t.column("h3lo").to_numpy()
-    hi4 = t.column("h4hi").to_numpy(); lo4 = t.column("h4lo").to_numpy()
     o3, s3 = runs(hi3, lo3)
-    o4, s4 = runs(hi4, lo4)
+    if "h4hi" in t.column_names:
+        o4, s4 = runs(t.column("h4hi").to_numpy(), t.column("h4lo").to_numpy())
+    else:
+        o4, s4 = o3, s3
     n3, n4 = len(s3), len(s4)
 
     order, starts = (o3, s3) if level == 3 else (o4, s4)
@@ -279,7 +382,19 @@ def merge(rows):
 
 def main():
     ap = argparse.ArgumentParser()
+    ap.add_argument("--hash-one", default=None,
+                    help="internal: hash a single file and exit")
+    ap.add_argument("--hash-out", default=None)
+    ap.add_argument("--file-id", type=int, default=0)
+    ap.add_argument("--rank", type=int, default=10)
+    ap.add_argument("--workers", type=int, default=3,
+                    help="parallel hashing subprocesses")
     ap.add_argument("--level", type=int, choices=(3, 4), default=3)
+    ap.add_argument("--level4", action="store_true",
+                    help="also compute the level-4 hash to report what it "
+                         "would merge. Off by default: it doubles the "
+                         "large-string allocation per document, and the "
+                         "four-file test showed it merges ZERO extra clusters.")
     ap.add_argument("--dry-run", action="store_true",
                     help="report only; do not write data/dedup/")
     ap.add_argument("--reuse-keys", action="store_true",
@@ -288,6 +403,12 @@ def main():
                     help="input directory; defaults to data/filtered2")
     ap.add_argument("--out", default=OUT, help="output directory")
     a = ap.parse_args()
+
+    if a.hash_one:
+        n = hash_one_file(a.hash_one, a.file_id, a.rank,
+                          a.hash_out, a.level4)
+        print(f"{n:,}")
+        return 0
 
     files = sorted(glob.glob(os.path.join(a.src, "*.parquet")))
     if not files:
@@ -302,7 +423,7 @@ def main():
         t = pq.read_table(KEYS)
         print(f"  reused {KEYS}  {t.num_rows:,} rows")
     else:
-        t = pass1_hashes(files)
+        t = pass1_subprocess(files, a.level4, a.workers)
     total = t.num_rows
 
     print(f"\n[2/4] clustering at level {a.level}")
