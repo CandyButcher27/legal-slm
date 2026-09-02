@@ -1,0 +1,43 @@
+==========================================================================
+chain: 5.6a -> 5.7 -> 5.3b -> 5.8 -> 5.10, stopping before packing
+==========================================================================
+  5.6a  dedup_corpus.py          ~1.5 h   --src data\filtered2 --out data\dedup
+  5.7   enrich_court.py         ~45 min   --src data\dedup --out data\enriched
+  5.3b  carve_eval_v2.py        ~45 min   --src data\enriched
+  5.8   decontaminate.py         ~1.5 h   --src data\enriched --eval data\eval2 --out data\decontaminated
+  5.10  train_tokenizer.py         ~2 h   --src data\decontaminated
+
+  disk free on D: 96 GB (the chain writes roughly three more copies of the corpus)
+
+input 23 files -> filtered 23 files
+  committed: Stage 5.5b results
+
+starting at 5.3b, skipping ['5.6a', '5.7']
+
+==========================================================================
+[5.3b] carve_eval_v2.py   (estimated ~45 min)
+==========================================================================
+[5.3b] D:\SLM++\.venv\Scripts\python.exe -u D:\SLM++\carve_eval_v2.py --src data\enriched
+
+[1/4] statute identification
+  29,513 sections across 872 Acts
+  -> 500 items, 4-way multiple choice
+
+[2/4] outcome prediction
+  label distribution: {'accept': 317232, 'reject': 235852}
+  -> 2,000 items  {'reject': 1000, 'accept': 1000}
+
+[3/4] held-out perplexity per slice
+    slice                available   holdout cap  % of slice
+    general               13420.4M         88.0M        0.7%
+    global_legal          32501.0M         88.0M        0.3%
+    indian_legal          21007.7M         88.0M        0.4%
+    statutes                 43.1M          2.2M        5.0%
+
+    slice                docs      chars     tokens  % of slice
+    general            17,178      88.0M      20.0M        0.7%
+    global_legal        7,331      88.0M      20.0M        0.3%
+    indian_legal       15,080      88.0M      20.0M        0.4%
+    statutes            1,894       2.2M       0.5M        5.0%
+
+[4/4] verifying every held-out id resolves to its own document
