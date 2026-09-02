@@ -1,0 +1,15 @@
+==========================================================================
+chain: 5.6a -> 5.7 -> 5.3b -> 5.8 -> 5.10, stopping before packing
+==========================================================================
+  5.6a  dedup_corpus.py          ~1.5 h   --src data\filtered2 --out data\dedup
+  5.7   enrich_court.py         ~45 min   --src data\dedup --out data\enriched
+  5.3b  carve_eval_v2.py        ~45 min   --src data\enriched
+  5.8   decontaminate.py         ~1.5 h   --src data\enriched --eval data\eval2 --out data\decontaminated
+  5.10  train_tokenizer.py         ~2 h   --src data\decontaminated
+
+  disk free on D: 151 GB (the chain writes roughly three more copies of the corpus)
+
+waiting for stage 5.5b to finish ...
+  still filtering, 15 min waited, 10 files done
+  still filtering, 30 min waited, 10 files done
+  still filtering, 45 min waited, 11 files done

@@ -1,0 +1,43 @@
+  skip (already complete)  bns_scenarios__raw.parquet
+  skip (already complete)  fineweb_edu__sample-10BT.parquet
+  skip (already complete)  hfforlegal__us.parquet
+  skip (already complete)  highcourt__hc.parquet
+  skip (already complete)  iltur__cjpe_train.parquet
+  skip (already complete)  indiacode__central_acts.parquet
+  skip (already complete)  injudgements__kanoon.parquet
+  skip (already complete)  inlegalllama__cpt.parquet
+  skip (already complete)  ipc_bns_map__mapping.parquet
+  skip (already complete)  nyayaanumana__all_courts.parquet
+  merged 10 entries from the previous report
+source                                    in      kept   keep%   chars in  chars out  top reason
+----------------------------------------------------------------------------------------------------
+  open_australian__corpus.parquet    233,775   226,229   96.8%      9.21G      9.10G  short 6,430
+  pile_of_law__canadian_decisions.     8,485     8,160   96.2%      0.15G      0.15G  short 262
+  pile_of_law__cfr.parquet             1,605     1,532   95.5%      0.60G      0.57G  alpha 45
+  pile_of_law__constitutions.parqu       145       145  100.0%      0.02G      0.02G  -
+  pile_of_law__courtlisteneropinio   490,603   439,197   89.5%      4.54G      4.49G  short 50,498
+  pile_of_law__courtlisteneropinio   261,524   253,163   96.8%      4.43G      4.40G  short 7,857
+  pile_of_law__echr.parquet            7,100     7,065   99.5%      0.10G      0.10G  short 32
+  pile_of_law__eurlex.parquet        101,563    98,296   96.8%      1.13G      1.04G  alpha 1,679
+  pile_of_law__state_code.parquet      5,678     5,564   98.0%      2.25G      2.21G  alpha 70
+  pile_of_law__us_bills.parquet       84,785    80,268   94.7%      1.10G      1.09G  short 4,412
+  pile_of_law__uscode.parquet            505       501   99.2%      0.19G      0.19G  lang 3
+  tathyanyaya__nyayafacts.parquet     13,607    12,970   95.3%      0.07G      0.07G  short 636
+  vidhikdastaavej__docgen.parquet     10,856     9,972   91.9%      0.41G      0.35G  lang 621
+----------------------------------------------------------------------------------------------------
+  TOTAL                            1,220,231 1,143,062   93.7%     24.22G     23.79G
+
+  tokens: 5.50B -> 5.41B (1.8% removed)
+
+  drops by reason:
+    alpha          528,732  (43.33% of all docs)
+    short          452,032  (37.04% of all docs)
+    garbage        179,156  (14.68% of all docs)
+    lang           173,704  (14.24% of all docs)
+    wordlen         18,082  ( 1.48% of all docs)
+    duplines           299  ( 0.02% of all docs)
+    long                16  ( 0.00% of all docs)
+
+  report   -> D:\SLM++\data\filter_report_v2.json
+  kept     -> D:\SLM++\data\filtered2
+  rejected -> D:\SLM++\data\rejected  (every drop, with drop_reason)
