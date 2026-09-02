@@ -41,3 +41,46 @@ starting at 5.3b, skipping ['5.6a', '5.7']
     statutes            1,894       2.2M       0.5M        5.0%
 
 [4/4] verifying every held-out id resolves to its own document
+  held-out ids              43,983
+  resolved in the corpus    43,983
+  MISSING                        0
+  resolved but WRONG doc         0
+  verification passed
+
+  eval sets -> D:\SLM++\data\eval2
+  held out 43,983 document ids -> D:\SLM++\data\heldout_ids_v2.json
+  The packer MUST skip these ids. Nothing here may enter training.
+
+[5.3b] exit 0 in 13.5 min
+[5.3b] run record -> D:\SLM++\runs\5.3b__20260902-175954.json
+
+[5.3b] done in 14 min, 95 GB free
+  committed: Stage 5.3b (carve_eval_v2.py) results
+
+==========================================================================
+[5.8] decontaminate.py   (estimated ~1.5 h)
+==========================================================================
+[5.8] D:\SLM++\.venv\Scripts\python.exe -u D:\SLM++\decontaminate.py --src data\enriched --eval data\eval2 --out data\decontaminated
+
+[1/3] reading eval sets from data\eval2
+  outcome_prediction.json              2,000 text fields
+  ppl_general.json                    17,178 text fields
+  ppl_global_legal.json                7,331 text fields
+  ppl_indian_legal.json               15,080 text fields
+  ppl_statutes.json                    1,894 text fields
+  statute_id.json                        500 text fields
+  43,983 texts, ~46.6M words -> ~46.6M 13-grams
+  bloom: 64 MB, k=8, target fpr 0.5%
+    indexed 20,000/43,983
+    indexed 40,000/43,983
+
+[2/3] probing the corpus, 32 probes per document, flag at >= 3
+  bns_scenarios__raw.parquet                   2,480 docs        32 flagged    1.29%
+  fineweb_edu__sample-10BT.parquet         2,614,619 docs    43,595 flagged    1.67%
+  hfforlegal__us.parquet                     505,415 docs    14,685 flagged    2.91%
+  highcourt__hc.parquet                    4,187,688 docs   320,066 flagged    7.64%
+  iltur__cjpe_train.parquet                   30,532 docs       454 flagged    1.49%
+  indiacode__central_acts.parquet             35,409 docs     8,198 flagged   23.15%
+  injudgements__kanoon.parquet                 9,561 docs       278 flagged    2.91%
+  inlegalllama__cpt.parquet                    2,404 docs        32 flagged    1.33%
+  ipc_bns_map__mapping.parquet                   549 docs       511 flagged   93.08%

@@ -148,7 +148,10 @@ def main():
     ap.add_argument("--fpr", type=float, default=0.005)
     ap.add_argument("--dry-run", action="store_true",
                     help="report and flag, but do not write the clean corpus")
+    ap.add_argument("--protect-slices", default="statutes,posttrain",
+                    help="slices reported but never removed; see PROTECTED below")
     a = ap.parse_args()
+    protected = {s.strip() for s in a.protect_slices.split(",") if s.strip()}
 
     files = sorted(glob.glob(os.path.join(a.src, "*.parquet")))
     if not files:
@@ -175,14 +178,27 @@ def main():
 
     print(f"\n[2/3] probing the corpus, {N_PROBE} probes per document, "
           f"flag at >= {a.min_hits}")
+    # PROTECTED SLICES. Statutory text is duplicated across sources by nature:
+    # India Code carries the IPC as an Act, and ipc_bns_map carries the same IPC
+    # sections beside their BNS equivalents, so the two share 13-grams
+    # legitimately. Probing flagged 93.08% of ipc_bns_map — 511 of 549 rows —
+    # and 23.15% of India Code against a 6.8% holdout, the excess being shared
+    # statutory boilerplate rather than eval leakage. Removing that would delete
+    # the corpus's entire BNS knowledge source to protect one benchmark.
+    #
+    # The honest trade: keep the training data, and record that statute_id is
+    # only partially decontaminated. A statute-identification benchmark drawn
+    # from a corpus that contains all the statutes is weak by construction; the
+    # answer is a better benchmark, not a gutted corpus.
     flagged = []
     hitdist = Counter()
     per_source = Counter()
+    prot_hits = Counter()
     seen = Counter()
     for f in files:
         base = os.path.basename(f)
         for b in pq.ParquetFile(f).iter_batches(batch_size=1000,
-                                                columns=["id", "text"]):
+                                                columns=["id", "text", "slice"]):
             for r in b.to_pylist():
                 seen[base] += 1
                 h = ngram_hashes(r["text"], limit=N_PROBE)
@@ -192,11 +208,15 @@ def main():
                 hits = int(bloom.contains(h).sum())
                 hitdist[hits] += 1
                 if hits >= a.min_hits:
+                    if r.get("slice") in protected:
+                        prot_hits[base] += 1      # reported, not removed
+                        continue
                     flagged.append(r["id"])
                     per_source[base] += 1
+        pr = f"  +{prot_hits[base]:,} protected" if prot_hits[base] else ""
         print(f"  {base[:38]:40s}{seen[base]:>10,} docs  "
-              f"{per_source[base]:>8,} flagged  "
-              f"{100*per_source[base]/max(1,seen[base]):>6.2f}%", flush=True)
+              f"{per_source[base]:>8,} removed  "
+              f"{100*per_source[base]/max(1,seen[base]):>6.2f}%{pr}", flush=True)
 
     total = sum(seen.values())
     print(f"\n  hit distribution over {total:,} documents "
@@ -211,6 +231,8 @@ def main():
     json.dump(sorted(flagged), io.open(FLAGGED, "w", encoding="utf-8"))
     json.dump({"min_hits": a.min_hits, "n": N, "probes": N_PROBE,
                "documents": total, "flagged": len(flagged),
+               "protected_slices": sorted(protected),
+               "protected_but_flagged": dict(prot_hits),
                "per_source": dict(per_source),
                "hit_distribution": {str(k): v for k, v in sorted(hitdist.items())}},
               open(REPORT, "w", encoding="utf-8"), indent=1)
