@@ -2,36 +2,44 @@
  "16384": {
   "per_slice": {
    "general": {
-    "docs": 477,
-    "tokens": 583964,
-    "words": 395712,
-    "bytes": 2447525,
-    "tok_per_word": 1.475729823710173,
-    "bytes_per_tok": 4.191225828989459
+    "docs": 476,
+    "tokens": 650046,
+    "words": 436345,
+    "bytes": 2730565,
+    "tok_per_word": 1.4897523748410089,
+    "bytes_per_tok": 4.200571959522865
    },
    "global_legal": {
-    "docs": 51,
-    "tokens": 412847,
-    "words": 299782,
-    "bytes": 2014688,
-    "tok_per_word": 1.3771574010447591,
-    "bytes_per_tok": 4.879987016982078
+    "docs": 61,
+    "tokens": 712628,
+    "words": 507975,
+    "bytes": 3263391,
+    "tok_per_word": 1.402880062995226,
+    "bytes_per_tok": 4.579375213996643
    },
    "indian_legal": {
-    "docs": 290,
-    "tokens": 502758,
-    "words": 384472,
-    "bytes": 2321680,
-    "tok_per_word": 1.3076582950123805,
-    "bytes_per_tok": 4.617887731274291
+    "docs": 291,
+    "tokens": 494162,
+    "words": 378488,
+    "bytes": 2284200,
+    "tok_per_word": 1.305621314282091,
+    "bytes_per_tok": 4.622370801478058
    },
    "posttrain": {
-    "docs": 44,
-    "tokens": 20310,
-    "words": 15790,
-    "bytes": 96969,
-    "tok_per_word": 1.2862571247625079,
-    "bytes_per_tok": 4.774446085672083
+    "docs": 58,
+    "tokens": 24274,
+    "words": 18839,
+    "bytes": 115142,
+    "tok_per_word": 1.288497266309252,
+    "bytes_per_tok": 4.743429183488506
+   },
+   "statutes": {
+    "docs": 690,
+    "tokens": 182453,
+    "words": 139255,
+    "bytes": 824314,
+    "tok_per_word": 1.3102078919966966,
+    "bytes_per_tok": 4.5179525686067095
    }
   },
   "citations": {
@@ -58,36 +66,44 @@
  "32768": {
   "per_slice": {
    "general": {
-    "docs": 477,
-    "tokens": 541401,
-    "words": 395712,
-    "bytes": 2447525,
-    "tok_per_word": 1.3681692746239689,
-    "bytes_per_tok": 4.52072493401379
+    "docs": 476,
+    "tokens": 599937,
+    "words": 436345,
+    "bytes": 2730565,
+    "tok_per_word": 1.3749143453001638,
+    "bytes_per_tok": 4.551419565721067
    },
    "global_legal": {
-    "docs": 51,
-    "tokens": 399074,
-    "words": 299782,
-    "bytes": 2014688,
-    "tok_per_word": 1.331214015517943,
-    "bytes_per_tok": 5.048407062349339
+    "docs": 61,
+    "tokens": 688010,
+    "words": 507975,
+    "bytes": 3263391,
+    "tok_per_word": 1.354417048083075,
+    "bytes_per_tok": 4.743231929768463
    },
    "indian_legal": {
-    "docs": 290,
-    "tokens": 485834,
-    "words": 384472,
-    "bytes": 2321680,
-    "tok_per_word": 1.2636394847999335,
-    "bytes_per_tok": 4.778751590049276
+    "docs": 291,
+    "tokens": 477375,
+    "words": 378488,
+    "bytes": 2284200,
+    "tok_per_word": 1.261268521062755,
+    "bytes_per_tok": 4.784917517674784
    },
    "posttrain": {
-    "docs": 44,
-    "tokens": 19647,
-    "words": 15790,
-    "bytes": 96969,
-    "tok_per_word": 1.2442685243825207,
-    "bytes_per_tok": 4.935562681325393
+    "docs": 58,
+    "tokens": 23601,
+    "words": 18839,
+    "bytes": 115142,
+    "tok_per_word": 1.252773501778226,
+    "bytes_per_tok": 4.878691580865217
+   },
+   "statutes": {
+    "docs": 690,
+    "tokens": 178019,
+    "words": 139255,
+    "bytes": 824314,
+    "tok_per_word": 1.2783670245233565,
+    "bytes_per_tok": 4.630483263022486
    }
   },
   "citations": {
@@ -101,7 +117,7 @@
   },
   "phrases": {
    "Supreme Court of India": 4,
-   "High Court of Judicature at Bombay": 7,
+   "High Court of Judicature at Bombay": 6,
    "with respect to": 3,
    "subject to the provisions of this Act": 7,
    "learned counsel for the petitioner": 5,
@@ -111,5 +127,5 @@
   },
   "path": "D:\\SLM++\\data\\tokenizer\\bpe_32768.json"
  },
- "verdict": "V=16,384 WINS: the 4.9% token saving does not cover the 5.3% parameter cost"
+ "verdict": "V=16,384 WINS: the 4.7% token saving does not cover the 5.3% parameter cost"
 }
