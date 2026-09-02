@@ -87,13 +87,11 @@ def commit(msg):
     """
     if not git("status", "--porcelain", "--", ".", ":!runs"):
         return
+    body = msg + "\n\nCo-Authored-By: Claude Opus 5 <noreply@anthropic.com>"
     subprocess.run(["git", "add", "-A"], cwd=ROOT)
     subprocess.run(["git", "-c", "user.name=CandyButcher27",
                     "-c", "user.email=169124276+CandyButcher27@users.noreply.github.com",
-                    "commit", "-q", "-m", msg + "
-
-Co-Authored-By: "
-                    "Claude Opus 5 <noreply@anthropic.com>"], cwd=ROOT)
+                    "commit", "-q", "-m", body], cwd=ROOT)
     print(f"  committed: {msg}")
 
 
@@ -142,14 +140,7 @@ def main():
         shutil.rmtree(ev)
 
     # run_stage refuses a dirty tree, and 5.5b has been writing its report.
-    if git("status", "--porcelain", "--", ".", ":!runs"):
-        print("  committing 5.5b outputs so the run records point at real code")
-        subprocess.run(["git", "add", "-A"], cwd=ROOT)
-        subprocess.run(["git", "-c", "user.name=CandyButcher27",
-                        "-c", "user.email=169124276+CandyButcher27@users.noreply.github.com",
-                        "commit", "-q", "-m",
-                        "Stage 5.5b results\n\nCo-Authored-By: Claude Opus 5 "
-                        "<noreply@anthropic.com>"], cwd=ROOT)
+    commit("Stage 5.5b results")
 
     for stage, script, args, est in STAGES:
         print("\n" + "=" * 74)
@@ -168,6 +159,7 @@ def main():
                   "Fix the cause rather than skipping the stage.")
             return code
         print(f"\n[{stage}] done in {dt:.0f} min, {free_gb():.0f} GB free")
+        commit(f"Stage {stage} ({script}) results")
 
     print("\n" + "=" * 74)
     print("chain complete. Packing is NOT run automatically.")
