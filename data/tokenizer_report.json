@@ -3,48 +3,48 @@
   "per_slice": {
    "general": {
     "docs": 475,
-    "tokens": 579315,
+    "tokens": 579343,
     "words": 389200,
     "bytes": 2410205,
-    "tok_per_word": 1.4884763617677286,
-    "bytes_per_tok": 4.160439484563666
+    "tok_per_word": 1.488548304213772,
+    "bytes_per_tok": 4.16023840798974
    },
    "global_legal": {
     "docs": 156,
-    "tokens": 566933,
+    "tokens": 567039,
     "words": 389132,
     "bytes": 2360403,
-    "tok_per_word": 1.4569169330715541,
-    "bytes_per_tok": 4.163460232514248
+    "tok_per_word": 1.4571893342104993,
+    "bytes_per_tok": 4.162681931930608
    },
    "indian_legal": {
-    "docs": 287,
-    "tokens": 509691,
-    "words": 390941,
-    "bytes": 2356146,
-    "tok_per_word": 1.3037542749417432,
-    "bytes_per_tok": 4.6226949269263145
+    "docs": 286,
+    "tokens": 509148,
+    "words": 390557,
+    "bytes": 2354498,
+    "tok_per_word": 1.303645818664113,
+    "bytes_per_tok": 4.624388193609716
    },
    "posttrain": {
-    "docs": 55,
-    "tokens": 23889,
-    "words": 18529,
-    "bytes": 113371,
-    "tok_per_word": 1.2892762696313886,
-    "bytes_per_tok": 4.745740717485035
+    "docs": 54,
+    "tokens": 25433,
+    "words": 19565,
+    "bytes": 120369,
+    "tok_per_word": 1.299923332481472,
+    "bytes_per_tok": 4.73278810993591
    },
    "statutes": {
     "docs": 698,
-    "tokens": 202834,
-    "words": 153404,
-    "bytes": 909291,
-    "tok_per_word": 1.3222210633360278,
-    "bytes_per_tok": 4.482931855606062
+    "tokens": 179906,
+    "words": 135672,
+    "bytes": 806049,
+    "tok_per_word": 1.3260363228963972,
+    "bytes_per_tok": 4.4803897590964175
    }
   },
   "citations": {
    "Section 302 IPC": 3,
-   "Section 103 BNS": 4,
+   "Section 103 BNS": 3,
    "AIR 1973 SC 1461": 5,
    "(2019) 4 SCC 1": 6,
    "Criminal Appeal No. 1234 of 2005": 8,
@@ -67,43 +67,43 @@
   "per_slice": {
    "general": {
     "docs": 475,
-    "tokens": 535171,
+    "tokens": 535206,
     "words": 389200,
     "bytes": 2410205,
-    "tok_per_word": 1.3750539568345324,
-    "bytes_per_tok": 4.503616601049011
+    "tok_per_word": 1.3751438848920863,
+    "bytes_per_tok": 4.503322085327892
    },
    "global_legal": {
     "docs": 156,
-    "tokens": 537824,
+    "tokens": 537840,
     "words": 389132,
     "bytes": 2360403,
-    "tok_per_word": 1.382111982566327,
-    "bytes_per_tok": 4.388801912893437
+    "tok_per_word": 1.3821530997193754,
+    "bytes_per_tok": 4.388671352074967
    },
    "indian_legal": {
-    "docs": 287,
-    "tokens": 492163,
-    "words": 390941,
-    "bytes": 2356146,
-    "tok_per_word": 1.2589188649949736,
-    "bytes_per_tok": 4.787328588292903
+    "docs": 286,
+    "tokens": 491723,
+    "words": 390557,
+    "bytes": 2354498,
+    "tok_per_word": 1.2590300519514437,
+    "bytes_per_tok": 4.788260870449419
    },
    "posttrain": {
-    "docs": 55,
-    "tokens": 23242,
-    "words": 18529,
-    "bytes": 113371,
-    "tok_per_word": 1.2543580333531221,
-    "bytes_per_tok": 4.877850443163239
+    "docs": 54,
+    "tokens": 24743,
+    "words": 19565,
+    "bytes": 120369,
+    "tok_per_word": 1.2646562739585996,
+    "bytes_per_tok": 4.864769833892414
    },
    "statutes": {
     "docs": 698,
-    "tokens": 197141,
-    "words": 153404,
-    "bytes": 909291,
-    "tok_per_word": 1.2851099058694688,
-    "bytes_per_tok": 4.612389102216181
+    "tokens": 175095,
+    "words": 135672,
+    "bytes": 806049,
+    "tok_per_word": 1.2905758004599328,
+    "bytes_per_tok": 4.60349524543819
    }
   },
   "citations": {

@@ -5,3 +5,74 @@ waiting for 5.8 to finish (23 output files expected) ...
   40 min waited, 0/23 files
   50 min waited, 2/23 files
   60 min waited, 19/23 files
+5.8 complete after 65 min of waiting
+stopping the stale chain (its stage list predates 5.9)
+relaunching from 5.9 with the corrected chain
+==========================================================================
+chain: 5.6a -> 5.7 -> 5.3b -> 5.8 -> 5.10, stopping before packing
+==========================================================================
+  5.6a  dedup_corpus.py          ~1.5 h   --src data\filtered2 --out data\dedup
+  5.7   enrich_court.py         ~45 min   --src data\dedup --out data\enriched
+  5.3b  carve_eval_v2.py        ~45 min   --src data\enriched
+  5.8   decontaminate.py         ~1.5 h   --src data\enriched --eval data\eval2 --out data\decontaminated
+  5.9   augment_bns.py          ~30 min   --src data\decontaminated --out data\augmented
+  5.10  train_tokenizer.py       ~5 min   --src data\augmented
+
+  disk free on D: 73 GB (the chain writes roughly three more copies of the corpus)
+
+input 23 files -> filtered 23 files
+  keeping D:\SLM++\data\eval2 — this run starts after 5.3b
+
+starting at 5.9, skipping ['5.6a', '5.7', '5.3b', '5.8']
+
+==========================================================================
+[5.9] augment_bns.py   (estimated ~30 min)
+==========================================================================
+[5.9] D:\SLM++\.venv\Scripts\python.exe -u D:\SLM++\augment_bns.py --src data\decontaminated --out data\augmented
+
+  IPC->BNS table: 563 mappings, looked up by key
+  headings: 548 IPC, 321 BNS
+
+source                                  docs  annotated      %   chars added
+------------------------------------------------------------------------------
+  bns_scenarios__raw                     2,480      2,223  89.6%          0.5M
+  fineweb_edu__sample-10BT           2,571,033          0   0.0%          0.0M
+  hfforlegal__us                       490,752          0   0.0%          0.0M
+  highcourt__hc                      3,866,927    719,800  18.6%        204.5M
+  iltur__cjpe_train                     30,097      6,038  20.1%          2.8M
+  indiacode__central_acts               35,409        487   1.4%          0.1M
+  injudgements__kanoon                   9,280      1,948  21.0%          1.1M
+  inlegalllama__cpt                      2,371        214   9.0%          0.1M
+  ipc_bns_map__mapping                     549          0   0.0%          0.0M
+  nyayaanumana__all_courts             543,702     70,398  12.9%         29.0M
+  open_australian__corpus              226,157          0   0.0%          0.0M
+  pile_of_law__canadian_decisions.       8,156          0   0.0%          0.0M
+  pile_of_law__cfr                       1,531          0   0.0%          0.0M
+  pile_of_law__constitutions.parqu         144          0   0.0%          0.0M
+  pile_of_law__courtlisteneropinio     427,640          0   0.0%          0.0M
+  pile_of_law__courtlisteneropinio     246,699          0   0.0%          0.0M
+  pile_of_law__echr                      7,064          0   0.0%          0.0M
+  pile_of_law__eurlex                   98,273          0   0.0%          0.0M
+  pile_of_law__state_code                5,555          0   0.0%          0.0M
+  pile_of_law__us_bills                 80,242          0   0.0%          0.0M
+  pile_of_law__uscode                      501          0   0.0%          0.0M
+  tathyanyaya__nyayafacts               12,889        605   4.7%          0.2M
+  vidhikdastaavej__docgen                9,159          1   0.0%          0.0M
+------------------------------------------------------------------------------
+  TOTAL                              8,676,610    801,714   9.2%        238.3M
+
+  ~51.8M tokens added (0.43% of a 12B corpus)
+  mappings per annotated document: {2: 577926, 3: 160006, 4: 36975, 5: 14755, 6: 6352, 7: 5700}
+  report -> D:\SLM++\data\augment_report.json
+  augmented corpus -> data\augmented
+  NOTE: the tokenizer must be retrained on this corpus before packing; new text shifts the BPE merges.
+
+[5.9] exit 0 in 10.8 min
+[5.9] run record -> D:\SLM++\runs\5.9__20260903-000705.json
+
+[5.9] done in 11 min, 51 GB free
+  committed: Stage 5.9 (augment_bns.py) results
+
+==========================================================================
+[5.10] train_tokenizer.py   (estimated ~5 min)
+==========================================================================
