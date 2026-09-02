@@ -1,0 +1,22 @@
+==========================================================================
+chain: 5.6a -> 5.7 -> 5.3b -> 5.8 -> 5.10, stopping before packing
+==========================================================================
+  5.6a  dedup_corpus.py          ~1.5 h   --src data\filtered2 --out data\dedup
+  5.7   enrich_court.py         ~45 min   --src data\dedup --out data\enriched
+  5.3b  carve_eval_v2.py        ~45 min   --src data\enriched
+  5.8   decontaminate.py         ~1.5 h   --src data\enriched --eval data\eval2 --out data\decontaminated
+  5.10  train_tokenizer.py         ~2 h   --src data\decontaminated
+
+  disk free on D: 141 GB (the chain writes roughly three more copies of the corpus)
+
+input 23 files -> filtered 23 files
+
+starting at 5.6a, skipping []
+
+==========================================================================
+[5.6a] dedup_corpus.py   (estimated ~1.5 h)
+==========================================================================
+[5.6a] D:\SLM++\.venv\Scripts\python.exe -u D:\SLM++\dedup_corpus.py --src data\filtered2 --out data\dedup
+
+[1/4] hashing 23 files
+  [ 1/23] hashed bns_scenarios__raw                               2,480

@@ -1,8 +1,8 @@
 {
  "level": 3,
- "documents": 9696562,
- "distinct_level3": 9091973,
- "distinct_level4": 9091973,
+ "documents": 9696680,
+ "distinct_level3": 9092091,
+ "distinct_level4": 9092091,
  "removable": 604589,
  "clusters": 387001,
  "cross_source_clusters": 133319,
@@ -60,8 +60,8 @@
    "dropped": 131050
   },
   "ipc_bns_map__mapping.parquet": {
-   "in": 431,
-   "kept": 431,
+   "in": 549,
+   "kept": 549,
    "dropped": 0
   },
   "nyayaanumana__all_courts.parquet": {
@@ -135,6 +135,6 @@
    "dropped": 811
   }
  },
- "total_in": 9696562,
- "total_kept": 9091973
+ "total_in": 9696680,
+ "total_kept": 9092091
 }
