@@ -134,9 +134,41 @@ def carve_outcome(src, n, held, provenance):
     return out
 
 
-def carve_ppl(src, tokens_per_slice, held, provenance):
-    """Held-out text per slice for bits-per-byte. ~4.4 chars per token."""
-    target = tokens_per_slice * 4.4
+def slice_sizes(src):
+    """Characters available per slice, so the holdout can be a fraction of it."""
+    tot = Counter()
+    for f in sorted(glob.glob(os.path.join(src, "*.parquet"))):
+        name = os.path.basename(f)[:-len(".parquet")]
+        for r in load(src, name, ["text", "slice"]):
+            sl = r["slice"]
+            if sl.endswith(("QUARANTINE", "MASKED")) or sl == "posttrain":
+                continue
+            tot[sl] += len(r["text"])
+    return tot
+
+
+def carve_ppl(src, tokens_per_slice, held, provenance, max_frac=0.05):
+    """Held-out text per slice for bits-per-byte. ~4.4 chars per token.
+
+    THE HOLDOUT IS CAPPED AS A FRACTION OF EACH SLICE. A flat 20M-token target
+    is fine for a large slice and ruinous for a small one: the `statutes` slice
+    holds only 9.6M tokens after dedup, so a flat target consumed 34,909 of
+    35,409 India Code documents — 98.6% of the source. Decontamination then
+    correctly removed the training copies, which would have left the corpus with
+    essentially no statutory text and made the 3x statute upsampling multiply
+    nothing.
+
+    A few hundred thousand tokens is ample for a stable bits-per-byte estimate,
+    so capping at max_frac of the slice costs the evaluation almost nothing and
+    protects the training data.
+    """
+    sizes = slice_sizes(src)
+    caps = {sl: min(tokens_per_slice * 4.4, c * max_frac)
+            for sl, c in sizes.items()}
+    print(f"    {'slice':16s}{'available':>14}{'holdout cap':>14}{'% of slice':>12}")
+    for sl in sorted(sizes):
+        print(f"    {sl:16s}{sizes[sl]/1e6:>13.1f}M{caps[sl]/1e6:>13.1f}M"
+              f"{100*caps[sl]/max(1, sizes[sl]):>11.1f}%")
     got = Counter()
     out = defaultdict(list)
     cols = ["uid", "id", "text", "slice", "jurisdiction", "doc_type",
@@ -147,15 +179,18 @@ def carve_ppl(src, tokens_per_slice, held, provenance):
             sl = r["slice"]
             if sl.endswith(("QUARANTINE", "MASKED")) or sl == "posttrain":
                 continue
-            if got[sl] >= target or r["uid"] in held:
+            if got[sl] >= caps.get(sl, 0) or r["uid"] in held:
                 continue
             out[sl].append({k: r[k] for k in cols})
             got[sl] += len(r["text"])
             held.add(r["uid"])
             provenance[r["uid"]] = r["text"][:200]
+    print("")
+    print(f"    {'slice':16s}{'docs':>9}{'chars':>11}{'tokens':>11}"
+          f"{'% of slice':>12}")
     for sl, c in sorted(got.items()):
-        print(f"    {sl:16s} {len(out[sl]):>7,} docs  {c/1e6:8.1f}M chars "
-              f"(~{c/4.4/1e6:6.1f}M tokens)")
+        print(f"    {sl:16s}{len(out[sl]):>9,}{c/1e6:>10.1f}M{c/4.4/1e6:>10.1f}M"
+              f"{100*c/max(1, sizes.get(sl, 1)):>11.1f}%")
     return out
 
 
