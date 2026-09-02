@@ -65,6 +65,10 @@ HIGH_COURTS = [
     "Madhya Pradesh", "Madras", "Manipur", "Meghalaya", "Orissa", "Odisha",
     "Patna", "Punjab and Haryana", "Punjab & Haryana", "Rajasthan", "Sikkim",
     "Telangana", "Tripura", "Uttarakhand", "Uttaranchal",
+    # variants observed in NyayaAnumana id prefixes and Indian Kanoon court
+    # names; without these they fell through to `unknown` or worse
+    "Punjab-Haryana", "Punjab", "Haryana", "Andhra", "Chattisgarh",
+    "Himachal", "Uttar Pradesh", "Bombay at Goa", "Kolkata",
 ]
 CANON = {
     "Guwahati": "Gauhati", "Guahati": "Gauhati",
@@ -75,6 +79,10 @@ CANON = {
     "Mp": "Madhya Pradesh", "Kolkata": "Calcutta", "Bangalore": "Karnataka",
     "Mumbai": "Bombay", "Chennai": "Madras", "Cuttack": "Orissa",
     "Ahmedabad": "Gujarat", "Jammu": "Jammu and Kashmir",
+    "Punjab-Haryana": "Punjab and Haryana", "Punjab": "Punjab and Haryana",
+    "Haryana": "Punjab and Haryana", "Andhra": "Andhra Pradesh",
+    "Chattisgarh": "Chhattisgarh", "Himachal": "Himachal Pradesh",
+    "Uttar Pradesh": "Allahabad", "Bombay at Goa": "Bombay",
 }
 _alt = "|".join(re.escape(h) for h in HIGH_COURTS)
 HC_AFTER = re.compile(r"HIGH\s+COURT\b.{0,60}?\b(" + _alt + r")\b", re.I | re.S)
@@ -101,6 +109,45 @@ def canon(name: str) -> str:
 # heuristic: a mention is not the issuing court.
 COURT_BEARING = {"judgment"}
 
+# Bodies that are NOT High Courts. Without this, any id prefix that was not
+# "SupremeCourt" was labelled `high`, which made 219,381 NyayaAnumana documents
+# — 41.65% of that source's "high" labels — High Court judgments when they are
+# tribunal rulings: "Income" (Income Tax Appellate Tribunal) 55,999,
+# "Consumer" 35,714, "Custom" 23,541, "Central" (Central Administrative
+# Tribunal) 9,819. court_level == "high" earns 1.5x upsampling, so the error
+# was not cosmetic.
+TRIBUNAL_HINTS = ("tribunal", "appellate", "income", "customs", "custom",
+                  "consumer", "central", "cegat", "cestat", "nclat", "nclt",
+                  "sat", "forum", "commission", "authority", "board")
+
+_HC_WORD = [(h, re.compile(r"\b" + re.escape(h) + r"\b", re.I))
+            for h in HIGH_COURTS]
+
+
+def level_from_name(name: str):
+    """Map any raw court string to (court_level, canonical name).
+
+    Substring matching on word boundaries, not equality. The first version
+    compared the whole field against the closed list, so Indian Kanoon's
+    "Delhi High Court" and "Calcutta High Court" failed to match the list entry
+    "Delhi" and fell through to `unknown` — 6,129 of injudgements' 9,561
+    documents. The word boundary matters too: it stops "Gujarati", a language
+    tag, from matching the court "Gujarat".
+    """
+    if not name:
+        return "unknown", None
+    s = str(name)
+    if re.search(r"supreme", s, re.I):
+        return "supreme", "Supreme Court"
+    if re.search(r"district", s, re.I):
+        return "district", canon(s)
+    for raw, rx in _HC_WORD:
+        if rx.search(s):
+            return "high", canon(raw)
+    if any(t in s.lower() for t in TRIBUNAL_HINTS):
+        return "tribunal", canon(s)
+    return "unknown", canon(s)
+
 
 def court_of(text: str, doc_id: str, existing: str | None,
              doc_type: str | None = None, jurisdiction: str | None = None):
@@ -121,16 +168,12 @@ def court_of(text: str, doc_id: str, existing: str | None,
     if jurisdiction and jurisdiction.lower()[:2] != "in":
         return "foreign", canon(existing) if existing else None
     if existing:
-        n = canon(existing)
-        if re.search(r"supreme", existing, re.I):
-            return "supreme", "Supreme Court"
-        return "high" if n in {canon(h) for h in HIGH_COURTS} else "unknown", n
+        return level_from_name(existing)
 
     m = ID_PREFIX.match(doc_id.split(":")[-1])
     if m:
-        if m.group(1) == "SupremeCourt":
-            return "supreme", "Supreme Court"
-        return "high", canon(m.group(1))
+        return level_from_name(m.group(1).replace("SupremeCourt",
+                                                  "Supreme Court"))
 
     head = text[:HEAD]
     if SC_RE.search(head):
