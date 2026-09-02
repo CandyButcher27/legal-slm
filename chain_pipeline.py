@@ -145,7 +145,17 @@ def main():
     # run_stage refuses a dirty tree, and 5.5b has been writing its report.
     commit("Stage 5.5b results")
 
-    for stage, script, args, est in STAGES:
+    stages = STAGES
+    if a.start_at:
+        names = [x[0] for x in STAGES]
+        if a.start_at not in names:
+            print(f"unknown stage {a.start_at}; expected one of {names}")
+            return 1
+        i = names.index(a.start_at)
+        stages = STAGES[i:]
+        print(f"\nstarting at {a.start_at}, skipping {names[:i]}")
+
+    for stage, script, args, est in stages:
         print("\n" + "=" * 74)
         print(f"[{stage}] {script}   (estimated {est})")
         print("=" * 74, flush=True)
