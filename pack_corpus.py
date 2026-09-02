@@ -380,18 +380,32 @@ def main():
     w.close()
 
     # ---- the guard -------------------------------------------------------
+    # THE INVARIANT IS "no eval document reached a shard", not "every held-out
+    # id was seen". Decontamination legitimately removes most held-out documents
+    # before packing — they overlap themselves at 32/32 probes — so requiring
+    # every id to be encountered aborts on correct behaviour. Absence is only
+    # acceptable when stage 5.8 explains it; anything else means the list does
+    # not match the data, which is the failure that made the original statute
+    # benchmark worthless.
     print(f"\nheld-out check")
+    removed_upstream = set()
+    cpath = os.path.join(os.path.dirname(a.heldout), "contaminated_ids.json")
+    if os.path.exists(cpath):
+        removed_upstream = set(json.load(open(cpath, encoding="utf-8"))) & held
+    unexplained = held - seen_held - removed_upstream
     print(f"  ids in {os.path.basename(a.heldout):<26s}{len(held):>10,}")
-    print(f"  encountered and skipped               {len(seen_held):>10,}")
-    missing = len(held) - len(seen_held)
-    if held and missing:
-        print(f"  NOT ENCOUNTERED                       {missing:>10,}")
-        print("\n  ABORTING: held-out ids that never appeared in the corpus mean "
-              "the exclusion list does not match the data.\n  This is exactly the "
-              "failure that made the original statute benchmark worthless. Fix "
-              "the list, do not pack around it.")
+    print(f"  encountered and skipped here          {len(seen_held):>10,}")
+    print(f"  already removed by decontamination    {len(removed_upstream):>10,}")
+    print(f"  UNEXPLAINED                           {len(unexplained):>10,}")
+    if unexplained:
+        for u in sorted(unexplained)[:5]:
+            print(f"      {u}")
+        print("\n  ABORTING: held-out ids that neither appear in the corpus nor "
+              "were removed upstream mean the exclusion list does not match the "
+              "data. Fix the list, do not pack around it.")
         return 2
-    print("  every held-out id was found and skipped")
+    print("  every held-out document is accounted for: skipped here or removed "
+          "upstream")
 
     manifest = {
         "tokenizer": a.tokenizer, "vocab": V, "seq_len": SEQ_LEN,

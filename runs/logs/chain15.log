@@ -1,0 +1,35 @@
+==========================================================================
+chain: 5.6a -> 5.7 -> 5.3b -> 5.8 -> 5.10, stopping before packing
+==========================================================================
+  5.6a  dedup_corpus.py          ~1.5 h   --src data\filtered2 --out data\dedup
+  5.7   enrich_court.py         ~45 min   --src data\dedup --out data\enriched
+  5.3b  carve_eval_v2.py        ~45 min   --src data\enriched
+  5.8   decontaminate.py         ~1.5 h   --src data\enriched --eval data\eval2 --out data\decontaminated
+  5.10  train_tokenizer.py         ~2 h   --src data\decontaminated
+
+  disk free on D: 95 GB (the chain writes roughly three more copies of the corpus)
+
+input 23 files -> filtered 23 files
+  keeping D:\SLM++\data\eval2 — this run starts after 5.3b
+
+starting at 5.8, skipping ['5.6a', '5.7', '5.3b']
+
+==========================================================================
+[5.8] decontaminate.py   (estimated ~1.5 h)
+==========================================================================
+[5.8] D:\SLM++\.venv\Scripts\python.exe -u D:\SLM++\decontaminate.py --src data\enriched --eval data\eval2 --out data\decontaminated
+
+[1/3] reading eval sets from data\eval2
+  outcome_prediction.json              2,000 text fields
+  ppl_general.json                    17,178 text fields
+  ppl_global_legal.json                7,331 text fields
+  ppl_indian_legal.json               15,080 text fields
+  ppl_statutes.json                    1,894 text fields
+  statute_id.json                        500 text fields
+  43,983 texts, ~46.6M words -> ~46.6M 13-grams
+  bloom: 64 MB, k=8, target fpr 0.5%
+    indexed 20,000/43,983
+    indexed 40,000/43,983
+
+[2/3] probing the corpus, 32 probes per document, flag at >= 3
+  bns_scenarios__raw.parquet                   2,480 docs         0 removed    0.00%  +37 protected
