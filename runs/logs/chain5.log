@@ -1,0 +1,86 @@
+==========================================================================
+chain: 5.6a -> 5.7 -> 5.3b -> 5.8 -> 5.10, stopping before packing
+==========================================================================
+  5.6a  dedup_corpus.py          ~1.5 h   --src data\filtered2 --out data\dedup
+  5.7   enrich_court.py         ~45 min   --src data\dedup --out data\enriched
+  5.3b  carve_eval_v2.py        ~45 min   --src data\enriched
+  5.8   decontaminate.py         ~1.5 h   --src data\enriched --eval data\eval2 --out data\decontaminated
+  5.10  train_tokenizer.py         ~2 h   --src data\decontaminated
+
+  disk free on D: 141 GB (the chain writes roughly three more copies of the corpus)
+
+input 23 files -> filtered 23 files
+
+==========================================================================
+[5.6a] dedup_corpus.py   (estimated ~1.5 h)
+==========================================================================
+[5.6a] D:\SLM++\.venv\Scripts\python.exe -u D:\SLM++\dedup_corpus.py --src data\filtered2 --out data\dedup
+
+[1/4] hashing 23 files
+  [ 1/23] hashed bns_scenarios__raw                               2,480
+  [ 2/23] hashed fineweb_edu__sample-10BT                     2,645,491
+  [ 3/23] hashed hfforlegal__us                                 507,091
+  [ 4/23] hashed highcourt__hc                                4,507,576
+  [ 5/23] hashed iltur__cjpe_train                               31,163
+  [ 6/23] hashed indiacode__central_acts                         51,767
+  [ 7/23] hashed injudgements__kanoon                            11,765
+  [ 8/23] hashed inlegalllama__cpt                              133,454
+  [ 9/23] hashed ipc_bns_map__mapping                               431
+  [10/23] hashed nyayaanumana__all_courts                       662,282
+  [11/23] hashed open_australian__corpus                        226,229
+  [12/23] hashed pile_of_law__canadian_decisions                  8,160
+  [13/23] hashed pile_of_law__cfr                                 1,532
+  [14/23] hashed pile_of_law__constitutions                         145
+  [15/23] hashed pile_of_law__courtlisteneropinions.0           439,197
+  [16/23] hashed pile_of_law__courtlisteneropinions.1           253,163
+  [17/23] hashed pile_of_law__echr                                7,065
+  [18/23] hashed pile_of_law__eurlex                             98,296
+  [19/23] hashed pile_of_law__state_code                          5,564
+  [20/23] hashed pile_of_law__us_bills                           80,268
+  [21/23] hashed pile_of_law__uscode                                501
+  [22/23] hashed tathyanyaya__nyayafacts                         12,970
+  [23/23] hashed vidhikdastaavej__docgen                          9,972
+
+[2/4] clustering at level 3
+  documents               9,696,562
+  distinct at level 3     9,091,973   removable     604,589 ( 6.24%)
+  distinct at level 4     9,091,973   removable     604,589 ( 6.24%)
+  level 4 merges 0 clusters beyond level 3 (0.000% of documents)
+
+[3/4] merging metadata across 387,001 clusters
+  metadata fineweb_edu__sample-10BT                  61,326 rows
+  metadata hfforlegal__us                            10,008 rows
+  metadata highcourt__hc                            455,145 rows
+  metadata iltur__cjpe_train                          1,252 rows
+  metadata indiacode__central_acts                   18,741 rows
+  metadata injudgements__kanoon                       4,039 rows
+  metadata inlegalllama__cpt                        131,053 rows
+  metadata nyayaanumana__all_courts                 282,706 rows
+  metadata open_australian__corpus                       68 rows
+  metadata pile_of_law__canadian_decisions                6 rows
+  metadata pile_of_law__courtlisteneropinions.0      20,251 rows
+  metadata pile_of_law__courtlisteneropinions.1       5,464 rows
+  metadata pile_of_law__state_code                       10 rows
+  metadata tathyanyaya__nyayafacts                        9 rows
+  metadata vidhikdastaavej__docgen                    1,512 rows
+  clusters spanning >1 source : 133,319
+  statute-vs-judgment clusters: 0
+     inlegalllama__cpt + nyayaanumana__all_courts                             126,533
+     hfforlegal__us + pile_of_law__courtlisteneropinions.1                      5,154
+     hfforlegal__us + pile_of_law__courtlisteneropinions.0                      1,540
+     pile_of_law__courtlisteneropinions.0 + pile_of_law__courtlisteneropini        90
+     highcourt__hc + injudgements__kanoon                                           2
+  fields recovered by merging : {'url': 6694}
+  field conflicts logged      : 0
+
+[4/4] writing survivors -> data\dedup
+  bns_scenarios__raw.parquet                   2,480 ->     2,480  ( 0.00% removed)
+  fineweb_edu__sample-10BT.parquet         2,645,491 -> 2,614,619  ( 1.17% removed)
+  hfforlegal__us.parquet                     507,091 ->   505,415  ( 0.33% removed)
+  highcourt__hc.parquet                    4,507,576 -> 4,187,688  ( 7.10% removed)
+  iltur__cjpe_train.parquet                   31,163 ->    30,532  ( 2.02% removed)
+  indiacode__central_acts.parquet             51,767 ->    35,409  (31.60% removed)
+  injudgements__kanoon.parquet                11,765 ->     9,561  (18.73% removed)
+  inlegalllama__cpt.parquet                  133,454 ->     2,404  (98.20% removed)
+  ipc_bns_map__mapping.parquet                   431 ->       431  ( 0.00% removed)
+  nyayaanumana__all_courts.parquet           662,282 ->   577,528  (12.80% removed)

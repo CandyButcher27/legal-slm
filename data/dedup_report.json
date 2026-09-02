@@ -1,14 +1,22 @@
 {
  "level": 3,
- "documents": 62733,
- "distinct_level3": 46449,
- "distinct_level4": 46449,
- "removable": 16284,
- "clusters": 2382,
- "cross_source_clusters": 0,
+ "documents": 9696562,
+ "distinct_level3": 9091973,
+ "distinct_level4": 9091973,
+ "removable": 604589,
+ "clusters": 387001,
+ "cross_source_clusters": 133319,
  "statute_vs_judgment_clusters": 0,
- "cross_source_pairs": {},
- "merged_fields": {},
+ "cross_source_pairs": {
+  "inlegalllama__cpt + nyayaanumana__all_courts": 126533,
+  "hfforlegal__us + pile_of_law__courtlisteneropinions.1": 5154,
+  "hfforlegal__us + pile_of_law__courtlisteneropinions.0": 1540,
+  "pile_of_law__courtlisteneropinions.0 + pile_of_law__courtlisteneropinions.1": 90,
+  "highcourt__hc + injudgements__kanoon": 2
+ },
+ "merged_fields": {
+  "url": 6694
+ },
  "conflicts": 0,
  "per_source": {
   "bns_scenarios__raw.parquet": {
@@ -16,22 +24,117 @@
    "kept": 2480,
    "dropped": 0
   },
+  "fineweb_edu__sample-10BT.parquet": {
+   "in": 2645491,
+   "kept": 2614619,
+   "dropped": 30872
+  },
+  "hfforlegal__us.parquet": {
+   "in": 507091,
+   "kept": 505415,
+   "dropped": 1676
+  },
+  "highcourt__hc.parquet": {
+   "in": 4507576,
+   "kept": 4187688,
+   "dropped": 319888
+  },
+  "iltur__cjpe_train.parquet": {
+   "in": 31163,
+   "kept": 30532,
+   "dropped": 631
+  },
   "indiacode__central_acts.parquet": {
-   "in": 46849,
-   "kept": 30570,
-   "dropped": 16279
+   "in": 51767,
+   "kept": 35409,
+   "dropped": 16358
+  },
+  "injudgements__kanoon.parquet": {
+   "in": 11765,
+   "kept": 9561,
+   "dropped": 2204
+  },
+  "inlegalllama__cpt.parquet": {
+   "in": 133454,
+   "kept": 2404,
+   "dropped": 131050
   },
   "ipc_bns_map__mapping.parquet": {
-   "in": 434,
-   "kept": 434,
+   "in": 431,
+   "kept": 431,
+   "dropped": 0
+  },
+  "nyayaanumana__all_courts.parquet": {
+   "in": 662282,
+   "kept": 577528,
+   "dropped": 84754
+  },
+  "open_australian__corpus.parquet": {
+   "in": 226229,
+   "kept": 226193,
+   "dropped": 36
+  },
+  "pile_of_law__canadian_decisions.parquet": {
+   "in": 8160,
+   "kept": 8157,
+   "dropped": 3
+  },
+  "pile_of_law__cfr.parquet": {
+   "in": 1532,
+   "kept": 1532,
+   "dropped": 0
+  },
+  "pile_of_law__constitutions.parquet": {
+   "in": 145,
+   "kept": 145,
+   "dropped": 0
+  },
+  "pile_of_law__courtlisteneropinions.0.parquet": {
+   "in": 439197,
+   "kept": 428270,
+   "dropped": 10927
+  },
+  "pile_of_law__courtlisteneropinions.1.parquet": {
+   "in": 253163,
+   "kept": 247794,
+   "dropped": 5369
+  },
+  "pile_of_law__echr.parquet": {
+   "in": 7065,
+   "kept": 7065,
+   "dropped": 0
+  },
+  "pile_of_law__eurlex.parquet": {
+   "in": 98296,
+   "kept": 98296,
+   "dropped": 0
+  },
+  "pile_of_law__state_code.parquet": {
+   "in": 5564,
+   "kept": 5559,
+   "dropped": 5
+  },
+  "pile_of_law__us_bills.parquet": {
+   "in": 80268,
+   "kept": 80268,
+   "dropped": 0
+  },
+  "pile_of_law__uscode.parquet": {
+   "in": 501,
+   "kept": 501,
    "dropped": 0
   },
   "tathyanyaya__nyayafacts.parquet": {
    "in": 12970,
    "kept": 12965,
    "dropped": 5
+  },
+  "vidhikdastaavej__docgen.parquet": {
+   "in": 9972,
+   "kept": 9161,
+   "dropped": 811
   }
  },
- "total_in": 62733,
- "total_kept": 46449
+ "total_in": 9696562,
+ "total_kept": 9091973
 }
