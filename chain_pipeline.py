@@ -12,7 +12,8 @@ Runs, in order, each through run_stage.py so every one leaves a run record:
     5.7   enrich_court.py       dedup      -> enriched
     5.3b  carve_eval_v2.py      enriched   -> eval2 + heldout_ids_v2.json
     5.8   decontaminate.py      enriched   -> decontaminated
-    5.10  train_tokenizer.py    decontaminated -> tokenizer/
+    5.9   augment_bns.py        decontaminated -> augmented
+    5.10  train_tokenizer.py    augmented      -> tokenizer/
 
 IT STOPS BEFORE PACKING, deliberately. Packing is the irreversible step — once
 documents are in uint16 shards they cannot be pulled back out — and it depends
@@ -52,8 +53,10 @@ STAGES = [
     ("5.8", "decontaminate.py",
      ["--src", r"data\enriched", "--eval", r"data\eval2",
       "--out", r"data\decontaminated"], "~1.5 h"),
+    ("5.9", "augment_bns.py",
+     ["--src", r"data\decontaminated", "--out", os.path.join("data", "augmented")], "~30 min"),
     ("5.10", "train_tokenizer.py",
-     ["--src", r"data\decontaminated"], "~2 h"),
+     ["--src", os.path.join("data", "augmented")], "~5 min"),
 ]
 
 
@@ -192,7 +195,7 @@ Next, by hand:
   2. Pack with the winner:
 
        python run_stage.py 5.11 pack_corpus.py -- \\
-           --src data/decontaminated \\
+           --src data/augmented \\
            --tokenizer data/tokenizer/bpe_<winner>.json \\
            --heldout data/heldout_ids_v2.json \\
            --max-tokens 12000000000
