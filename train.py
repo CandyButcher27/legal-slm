@@ -43,6 +43,7 @@ from __future__ import annotations
 
 import argparse
 import glob
+import io
 import json
 import math
 import os
@@ -197,6 +198,75 @@ class Shards:
         return (torch.from_numpy(x).to(device), torch.from_numpy(y).to(device))
 
 
+class SliceVal:
+    """Per-slice held-out text, scored as BITS PER BYTE.
+
+    WHY PER SLICE. A single blended validation loss averages away the one thing
+    worth watching during the anneal: if `general` degrades while `statutes`
+    improves, that is catastrophic forgetting, and a blended number hides it
+    exactly when the curriculum makes it most likely. The last 10% of training
+    concentrates on statutes, Supreme Court judgments and instruction-style
+    data, so the broad slices need their own line.
+
+    WHY BITS PER BYTE, NOT PERPLEXITY. Perplexity is per TOKEN, so a model with
+    better compression looks better while predicting the same text, and the
+    number cannot be compared against a model with a different tokenizer.
+    Dividing by UTF-8 bytes gives every model the same denominator, which is
+    what makes the figure quotable against SaulLM, Llama or anything else.
+
+        BPB = (sum NLL in nats / ln 2) / bytes of the same text
+    """
+
+    def __init__(self, evald, tok, seq_len, device, max_chars=500_000):
+        self.sets = {}
+        self.device = device
+        eot = tok.token_to_id("<|endoftext|>")
+        for f in sorted(glob.glob(os.path.join(evald, "ppl_*.json"))):
+            name = os.path.basename(f)[4:-5]
+            try:
+                docs = json.load(io.open(f, encoding="utf-8"))
+            except Exception:
+                continue
+            ids, nbytes, chars = [], 0, 0
+            for d in docs:
+                t = d.get("text") if isinstance(d, dict) else d
+                if not t:
+                    continue
+                ids.extend(tok.encode(t).ids + [eot])
+                nbytes += len(t.encode("utf-8"))
+                chars += len(t)
+                if chars >= max_chars:
+                    break
+            step = seq_len + 1
+            n = len(ids) // step
+            if n == 0:
+                continue
+            arr = np.asarray(ids[:n * step], dtype=np.int64).reshape(n, step)
+            # bytes are counted for the tokens actually scored, so dropping the
+            # ragged tail does not inflate the score
+            used = n * step / max(1, len(ids))
+            self.sets[name] = (torch.from_numpy(arr), nbytes * used)
+
+    def report(self, model, autocast, batch=4):
+        """Returns {slice: bits-per-byte}. Lower is better."""
+        out = {}
+        model.eval()
+        with torch.no_grad():
+            for name, (arr, nbytes) in self.sets.items():
+                total_nll = 0.0
+                for i in range(0, len(arr), batch):
+                    w = arr[i:i + batch].to(self.device)
+                    x, y = w[:, :-1], w[:, 1:]
+                    with autocast:
+                        logits, _ = model(x)
+                    total_nll += F.cross_entropy(
+                        logits.reshape(-1, logits.size(-1)).float(),
+                        y.reshape(-1), reduction="sum").item()
+                out[name] = total_nll / math.log(2) / max(1.0, nbytes)
+        model.train()
+        return out
+
+
 # -------------------------------------------------------------- schedule
 
 def wsd_lr(now, t_start, t_decay, t_end, step, warmup_steps, peak, floor_frac):
@@ -282,6 +352,10 @@ def main():
     p.add_argument("--log-every", type=int, default=20)
     p.add_argument("--val-every", type=int, default=500)
     p.add_argument("--val-tokens", type=int, default=2_000_000)
+    p.add_argument("--eval-dir", default="data/eval2",
+                   help="per-slice ppl_*.json for bits-per-byte")
+    p.add_argument("--bpb-chars", type=int, default=500_000,
+                   help="characters per slice held for the BPB report")
     p.add_argument("--tiny", action="store_true",
                    help="tiny config for a local proxy run")
     p.add_argument("--compile", action="store_true")
@@ -346,6 +420,19 @@ def main():
                 f"{cfg.vocab}. These shards were packed with a different "
                 f"tokenizer — re-pack, or point --tokenizer at the right one.")
 
+    sv = None
+    if a.tokenizer and os.path.isdir(a.eval_dir):
+        from tokenizers import Tokenizer as _Tk
+        sv = SliceVal(a.eval_dir, _Tk.from_file(a.tokenizer), cfg.seq_len,
+                      dev, a.bpb_chars)
+        if sv.sets:
+            print("bpb    per-slice held-out: " +
+                  ", ".join(f"{k} {len(v[0]):,}seq" for k, v in sv.sets.items()))
+        else:
+            sv = None
+    if sv is None:
+        print("bpb    no per-slice sets found — forgetting cannot be tracked")
+
     tok_per_step = a.micro_batch * a.grad_accum * cfg.seq_len
     print(f"batch  {a.micro_batch} x {a.grad_accum} x {cfg.seq_len} "
           f"= {tok_per_step:,} tokens/step")
@@ -382,6 +469,7 @@ def main():
                 if dev == "cuda" else torch.autocast(device_type="cpu",
                                                      dtype=torch.bfloat16))
     losses, last_ckpt, predecay_saved = [], time.time(), False
+    bpb_hist = []
     calib_t0, calib_tok = None, 0
     print(f"\n{'step':>7}{'loss':>9}{'lr':>10}{'tok/s':>11}{'MFU':>7}"
           f"{'tokens':>10}{'elapsed':>10}")
@@ -444,14 +532,21 @@ def main():
                 return 3
             print("  gate 2 passed\n")
 
-        if step % a.val_every == 0 and data.val_tokens:
-            model.eval()
-            with torch.no_grad(), autocast:
-                vl = sum(model(*data.val_batch(a.micro_batch, dev, k))[1].item()
-                         for k in range(4)) / 4
-            model.train()
-            print(f"  val loss {vl:.4f}  (ppl {math.exp(min(20, vl)):.1f})",
-                  flush=True)
+        if step % a.val_every == 0:
+            line = ""
+            if data.val_tokens:
+                model.eval()
+                with torch.no_grad(), autocast:
+                    vl = sum(model(*data.val_batch(a.micro_batch, dev, k))[1].item()
+                             for k in range(4)) / 4
+                model.train()
+                line = f"  val loss {vl:.4f}"
+            if sv:
+                bpb = sv.report(model, autocast)
+                line += "   BPB " + "  ".join(f"{k[:6]} {v:.3f}"
+                                              for k, v in sorted(bpb.items()))
+                bpb_hist.append((step, bpb))
+            print(line, flush=True)
 
         # ---- the pre-decay checkpoint: slot 2 resumes from this
         if not predecay_saved and time.time() >= t_decay:
@@ -488,6 +583,7 @@ def main():
     print(f"  final loss {sum(losses[-50:])/min(50,len(losses)):.4f}")
     print(f"  checkpoints in {a.out}")
     json.dump({"steps": step, "tokens": tokens_done, "seconds": el,
+               "bpb_history": bpb_hist,
                "params": np_all, "params_non_embedding": np_body,
                "final_loss": sum(losses[-50:])/min(50, len(losses)),
                "config": asdict(cfg)},
