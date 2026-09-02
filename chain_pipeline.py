@@ -136,11 +136,18 @@ def main():
         print(f"  WARNING: {n_in - n_out} file(s) produced no output. That is "
               f"expected only if a source was filtered to nothing.")
 
-    # Stale smoke-test output would otherwise be mixed into the real eval sets.
+    # Stale smoke-test output would otherwise be mixed into the real eval sets —
+    # but ONLY clear them when 5.3b is going to rebuild them. Clearing
+    # unconditionally deleted the real eval sets on a --start-at 5.8 restart,
+    # and 5.8 then failed with "no eval text found". A cleanup that runs when
+    # nothing will regenerate the output is just deletion.
+    will_recarve = a.start_at in (None, "5.6a", "5.7", "5.3b")
     ev = os.path.join(ROOT, "data", "eval2")
-    if os.path.isdir(ev) and glob.glob(os.path.join(ev, "*.json")):
-        print(f"  clearing smoke-test output from {ev}")
+    if will_recarve and os.path.isdir(ev) and glob.glob(os.path.join(ev, "*.json")):
+        print(f"  clearing {ev} — 5.3b will rebuild it")
         shutil.rmtree(ev)
+    elif os.path.isdir(ev):
+        print(f"  keeping {ev} — this run starts after 5.3b")
 
     # run_stage refuses a dirty tree, and 5.5b has been writing its report.
     commit("Stage 5.5b results")

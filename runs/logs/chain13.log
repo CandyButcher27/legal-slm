@@ -1,0 +1,29 @@
+==========================================================================
+chain: 5.6a -> 5.7 -> 5.3b -> 5.8 -> 5.10, stopping before packing
+==========================================================================
+  5.6a  dedup_corpus.py          ~1.5 h   --src data\filtered2 --out data\dedup
+  5.7   enrich_court.py         ~45 min   --src data\dedup --out data\enriched
+  5.3b  carve_eval_v2.py        ~45 min   --src data\enriched
+  5.8   decontaminate.py         ~1.5 h   --src data\enriched --eval data\eval2 --out data\decontaminated
+  5.10  train_tokenizer.py         ~2 h   --src data\decontaminated
+
+  disk free on D: 95 GB (the chain writes roughly three more copies of the corpus)
+
+input 23 files -> filtered 23 files
+  clearing smoke-test output from D:\SLM++\data\eval2
+
+starting at 5.8, skipping ['5.6a', '5.7', '5.3b']
+
+==========================================================================
+[5.8] decontaminate.py   (estimated ~1.5 h)
+==========================================================================
+[5.8] D:\SLM++\.venv\Scripts\python.exe -u D:\SLM++\decontaminate.py --src data\enriched --eval data\eval2 --out data\decontaminated
+
+[1/3] reading eval sets from data\eval2
+  no eval text found — nothing to decontaminate against
+
+[5.8] exit 1 in 0.0 min
+[5.8] run record -> D:\SLM++\runs\5.8__20260902-185337.json
+
+[5.8] FAILED with exit 1 after 0 min. Chain stopped.
+  The remaining stages depend on this output, and the guards that abort are the ones protecting the benchmark. Fix the cause rather than skipping the stage.
