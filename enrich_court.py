@@ -205,9 +205,16 @@ def court_of(text: str, doc_id: str, existing: str | None,
     if existing:
         return level_from_name(existing)
 
-    lvl, name = level_from_id(doc_id.split(":")[-1])
-    if lvl:
-        return lvl, name
+    # ONLY NyayaAnumana encodes the court in its id. Applying level_from_id to
+    # every source labelled 4.19M High Court documents as `tribunal` with the
+    # court named "5994", because highcourt ids are highcourt:hc:<rownum> and
+    # the shape matched nothing. Worse, because it always returned a level, the
+    # caption matcher below became dead code and that source lost the 92.9%
+    # coverage the captions were giving it.
+    if doc_id.startswith("nyayaanumana:"):
+        lvl, name = level_from_id(doc_id.split(":")[-1])
+        if lvl:
+            return lvl, name
 
     head = text[:HEAD]
     if SC_RE.search(head):
