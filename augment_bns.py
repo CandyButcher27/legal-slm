@@ -175,6 +175,28 @@ def pick(uid, n):
     return h % n
 
 
+def aligned_equivalents(quals, table):
+    """BNS list ALIGNED to sections_qualified: same length, same order.
+
+    build_corpus_v2 sorted the two columns independently, so element i of one
+    never corresponded to element i of the other. This rebuilds the column so
+    that the obvious reading — zip(sections_qualified, bns_equivalent) — is
+    correct by construction. Unmapped and repealed sections hold None rather
+    than being dropped, which is what made the lengths diverge before.
+    """
+    out = []
+    for q in quals or []:
+        ipc_no = (q or "").split(":", 1)[-1].strip()
+        bns_no = table.get(ipc_no)
+        if not bns_no:
+            out.append(None)
+        elif "repeal" in bns_no.lower():
+            out.append("BNS:REPEALED")
+        else:
+            out.append("BNS:" + bns_no)
+    return out
+
+
 def render(uid, quals, table, ipc_h, bns_h, max_items=6):
     """Build the correspondence block for one document, by KEY lookup."""
     seen, lines = set(), []
@@ -221,7 +243,7 @@ def main():
 
     print(f"\n{'source':34s}{'docs':>10}{'annotated':>11}{'%':>7}{'chars added':>14}")
     print("-" * 78)
-    tot_n = tot_a = tot_c = 0
+    tot_n = tot_a = tot_c = tot_r = 0
     per_source = {}
     tmpl_use = Counter()
 
@@ -232,7 +254,7 @@ def main():
         if "bns_annotated" not in schema.names:
             schema = schema.append(pa.field("bns_annotated", pa.bool_()))
         w = None
-        n = ann = added = 0
+        n = ann = added = realigned = 0
         for b in pf.iter_batches(batch_size=1000):
             rows = []
             for r in b.to_pylist():
@@ -244,6 +266,14 @@ def main():
                     block = render(r.get("uid") or r["id"],
                                    r["sections_qualified"], table,
                                    ipc_h, bns_h, a.max_items)
+                # Rewrite bns_equivalent so it is positionally aligned with
+                # sections_qualified. The column arrives misaligned from
+                # build_corpus_v2; leaving it that way means the obvious way to
+                # read it is the wrong way.
+                if r.get("sections_qualified"):
+                    r["bns_equivalent"] = aligned_equivalents(
+                        r["sections_qualified"], table)
+                    realigned += 1
                 if block:
                     r["text"] = r["text"] + block
                     r["bns_annotated"] = True
@@ -259,8 +289,8 @@ def main():
                 w.write_table(pa.Table.from_pylist(rows, schema=schema))
         if w:
             w.close()
-        tot_n += n; tot_a += ann; tot_c += added
-        per_source[base] = {"docs": n, "annotated": ann, "chars_added": added}
+        tot_n += n; tot_a += ann; tot_c += added; tot_r += realigned
+        per_source[base] = {"docs": n, "annotated": ann, "chars_added": added, "realigned": realigned}
         print(f"  {base[:32].replace('.parquet',''):34s}{n:>10,}{ann:>11,}"
               f"{100*ann/max(1,n):>6.1f}%{added/1e6:>13.1f}M", flush=True)
 
