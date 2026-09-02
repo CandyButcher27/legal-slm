@@ -118,3 +118,99 @@ source                                  docs    court      %  case_key      %  t
   bns_scenarios__raw.parquet                   2,480 docs        37 flagged    1.49%
   fineweb_edu__sample-10BT.parquet         2,614,619 docs    43,398 flagged    1.66%
   hfforlegal__us.parquet                     505,415 docs    14,554 flagged    2.88%
+  highcourt__hc.parquet                    4,187,688 docs   331,919 flagged    7.93%
+  iltur__cjpe_train.parquet                   30,532 docs       741 flagged    2.43%
+  indiacode__central_acts.parquet             35,409 docs    35,409 flagged  100.00%
+  injudgements__kanoon.parquet                 9,561 docs       644 flagged    6.74%
+  inlegalllama__cpt.parquet                    2,404 docs        54 flagged    2.25%
+  ipc_bns_map__mapping.parquet                   431 docs       426 flagged   98.84%
+  nyayaanumana__all_courts.parquet           577,528 docs    38,547 flagged    6.67%
+  open_australian__corpus.parquet            226,193 docs        37 flagged    0.02%
+  pile_of_law__canadian_decisions.parque       8,157 docs         3 flagged    0.04%
+  pile_of_law__cfr.parquet                     1,532 docs         0 flagged    0.00%
+  pile_of_law__constitutions.parquet             145 docs         2 flagged    1.38%
+  pile_of_law__courtlisteneropinions.0.p     428,270 docs       590 flagged    0.14%
+  pile_of_law__courtlisteneropinions.1.p     247,794 docs     1,062 flagged    0.43%
+  pile_of_law__echr.parquet                    7,065 docs         0 flagged    0.00%
+  pile_of_law__eurlex.parquet                 98,296 docs        27 flagged    0.03%
+  pile_of_law__state_code.parquet              5,559 docs         3 flagged    0.05%
+  pile_of_law__us_bills.parquet               80,268 docs        39 flagged    0.05%
+  pile_of_law__uscode.parquet                    501 docs         0 flagged    0.00%
+  tathyanyaya__nyayafacts.parquet             12,965 docs       156 flagged    1.20%
+  vidhikdastaavej__docgen.parquet              9,161 docs         1 flagged    0.01%
+
+  hit distribution over 9,091,973 documents (32 probes each):
+      0 hits    6,811,712  74.92%
+      1 hits    1,470,111  16.17%
+      2 hits      342,501   3.77%
+      3 hits      144,004   1.58%  <- flagged
+      4 hits       79,911   0.88%  <- flagged
+      5 hits       46,639   0.51%  <- flagged
+      6 hits       29,578   0.33%  <- flagged
+      7 hits       19,527   0.21%  <- flagged
+      8 hits       13,585   0.15%  <- flagged
+      9 hits        9,895   0.11%  <- flagged
+     10 hits        7,747   0.09%  <- flagged
+     11 hits        6,348   0.07%  <- flagged
+     12 hits        5,180   0.06%  <- flagged
+     13 hits        3,870   0.04%  <- flagged
+     14 hits        3,937   0.04%  <- flagged
+     15 hits        3,055   0.03%  <- flagged
+     16 hits        2,774   0.03%  <- flagged
+     17 hits        1,955   0.02%  <- flagged
+     18 hits        1,367   0.02%  <- flagged
+     19 hits        1,294   0.01%  <- flagged
+     20 hits          976   0.01%  <- flagged
+     21 hits        1,289   0.01%  <- flagged
+     22 hits        1,043   0.01%  <- flagged
+     23 hits          870   0.01%  <- flagged
+     24 hits          799   0.01%  <- flagged
+     25 hits          899   0.01%  <- flagged
+     26 hits        1,047   0.01%  <- flagged
+     27 hits        1,046   0.01%  <- flagged
+     28 hits        1,265   0.01%  <- flagged
+     29 hits        1,201   0.01%  <- flagged
+     30 hits          957   0.01%  <- flagged
+     31 hits          676   0.01%  <- flagged
+     32 hits       74,915   0.82%  <- flagged
+
+  flagged 467,649 of 9,091,973 (5.144%)
+  ids -> D:\SLM++\data\contaminated_ids.json
+
+[3/3] writing the clean corpus -> data\decontaminated
+  bns_scenarios__raw.parquet                   2,480 ->     2,443
+  fineweb_edu__sample-10BT.parquet         2,614,619 -> 2,571,220
+  hfforlegal__us.parquet                     505,415 ->       392
+  highcourt__hc.parquet                    4,187,688 -> 3,855,769
+  iltur__cjpe_train.parquet                   30,532 ->    29,791
+  indiacode__central_acts.parquet             35,409 ->         0
+  injudgements__kanoon.parquet                 9,561 ->     8,917
+  inlegalllama__cpt.parquet                    2,404 ->     2,350
+  ipc_bns_map__mapping.parquet                   431 ->         5
+  nyayaanumana__all_courts.parquet           577,528 ->   538,981
+  open_australian__corpus.parquet            226,193 ->   225,259
+  pile_of_law__canadian_decisions.parque       8,157 ->     8,152
+  pile_of_law__cfr.parquet                     1,532 ->     1,532
+  pile_of_law__constitutions.parquet             145 ->       143
+  pile_of_law__courtlisteneropinions.0.p     428,270 ->   369,308
+  pile_of_law__courtlisteneropinions.1.p     247,794 ->   188,789
+  pile_of_law__echr.parquet                    7,065 ->     7,065
+  pile_of_law__eurlex.parquet                 98,296 ->    97,639
+  pile_of_law__state_code.parquet              5,559 ->     5,503
+  pile_of_law__us_bills.parquet               80,268 ->    80,229
+  pile_of_law__uscode.parquet                    501 ->       501
+  tathyanyaya__nyayafacts.parquet             12,965 ->    12,809
+  vidhikdastaavej__docgen.parquet              9,161 ->     9,160
+
+  TOTAL 9,091,973 -> 8,015,957  (1,076,016 removed)
+  report -> D:\SLM++\data\decontamination_report.json
+
+[5.8] exit 0 in 89.9 min
+[5.8] run record -> D:\SLM++\runs\5.8__20260902-145830.json
+
+[5.8] done in 90 min, 77 GB free
+  committed: Stage 5.8 (decontaminate.py) results
+
+==========================================================================
+[5.10] train_tokenizer.py   (estimated ~2 h)
+==========================================================================
