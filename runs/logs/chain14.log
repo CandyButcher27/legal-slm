@@ -24,3 +24,68 @@ starting at 5.3b, skipping ['5.6a', '5.7']
 
 [2/4] outcome prediction
   label distribution: {'accept': 317232, 'reject': 235852}
+  -> 2,000 items  {'reject': 1000, 'accept': 1000}
+
+[3/4] held-out perplexity per slice
+    slice                available   holdout cap  % of slice
+    general               13420.4M         88.0M        0.7%
+    global_legal          32501.0M         88.0M        0.3%
+    indian_legal          21007.7M         88.0M        0.4%
+    statutes                 43.1M          2.2M        5.0%
+
+    slice                docs      chars     tokens  % of slice
+    general            17,178      88.0M      20.0M        0.7%
+    global_legal        7,331      88.0M      20.0M        0.3%
+    indian_legal       15,080      88.0M      20.0M        0.4%
+    statutes            1,894       2.2M       0.5M        5.0%
+
+[4/4] verifying every held-out id resolves to its own document
+  held-out ids              43,983
+  resolved in the corpus    43,983
+  MISSING                        0
+  resolved but WRONG doc         0
+  verification passed
+
+  eval sets -> D:\SLM++\data\eval2
+  held out 43,983 document ids -> D:\SLM++\data\heldout_ids_v2.json
+  The packer MUST skip these ids. Nothing here may enter training.
+
+[5.3b] exit 0 in 13.6 min
+[5.3b] run record -> D:\SLM++\runs\5.3b__20260902-190848.json
+
+[5.3b] done in 14 min, 95 GB free
+  committed: Stage 5.3b (carve_eval_v2.py) results
+
+==========================================================================
+[5.8] decontaminate.py   (estimated ~1.5 h)
+==========================================================================
+[5.8] D:\SLM++\.venv\Scripts\python.exe -u D:\SLM++\decontaminate.py --src data\enriched --eval data\eval2 --out data\decontaminated
+
+[1/3] reading eval sets from data\eval2
+  outcome_prediction.json              2,000 text fields
+  ppl_general.json                    17,178 text fields
+  ppl_global_legal.json                7,331 text fields
+  ppl_indian_legal.json               15,080 text fields
+  ppl_statutes.json                    1,894 text fields
+  statute_id.json                        500 text fields
+  43,983 texts, ~46.6M words -> ~46.6M 13-grams
+  bloom: 64 MB, k=8, target fpr 0.5%
+    indexed 20,000/43,983
+    indexed 40,000/43,983
+
+[2/3] probing the corpus, 32 probes per document, flag at >= 3
+  bns_scenarios__raw.parquet                   2,480 docs         0 removed    0.00%  +32 protected
+  fineweb_edu__sample-10BT.parquet         2,614,619 docs    43,566 removed    1.67%
+  hfforlegal__us.parquet                     505,415 docs    14,727 removed    2.91%
+  highcourt__hc.parquet                    4,187,688 docs   319,922 removed    7.64%
+  iltur__cjpe_train.parquet                   30,532 docs       429 removed    1.41%
+  indiacode__central_acts.parquet             35,409 docs         0 removed    0.00%  +8,162 protected
+  injudgements__kanoon.parquet                 9,561 docs       284 removed    2.97%
+  inlegalllama__cpt.parquet                    2,404 docs        31 removed    1.29%
+  ipc_bns_map__mapping.parquet                   549 docs         0 removed    0.00%  +511 protected
+  nyayaanumana__all_courts.parquet           577,528 docs    33,840 removed    5.86%
+  open_australian__corpus.parquet            226,193 docs        44 removed    0.02%
+  pile_of_law__canadian_decisions.parque       8,157 docs         3 removed    0.04%
+  pile_of_law__cfr.parquet                     1,532 docs         0 removed    0.00%
+  pile_of_law__constitutions.parquet             145 docs         1 removed    0.69%
+  pile_of_law__courtlisteneropinions.0.p     428,270 docs       658 removed    0.15%
