@@ -335,6 +335,16 @@ def main():
     data = Shards(a.shards, cfg.seq_len, a.val_tokens)
     print(f"data   {len(data.files)} shards, {data.total/1e9:.2f}B tokens, "
           f"{data.val_tokens/1e6:.1f}M held for validation")
+    # Shards and tokenizer must belong together. A stale shard from an earlier
+    # pack carries token ids from a different vocabulary; training on it teaches
+    # the model a scrambled mapping and nothing downstream would report it.
+    for arr, name in zip(data.arrays, data.files):
+        hi = int(arr[:2_000_000].max()) if len(arr) else 0
+        if hi >= cfg.vocab:
+            raise SystemExit(
+                f"{os.path.basename(name)} holds token id {hi}, beyond vocab "
+                f"{cfg.vocab}. These shards were packed with a different "
+                f"tokenizer — re-pack, or point --tokenizer at the right one.")
 
     tok_per_step = a.micro_batch * a.grad_accum * cfg.seq_len
     print(f"batch  {a.micro_batch} x {a.grad_accum} x {cfg.seq_len} "

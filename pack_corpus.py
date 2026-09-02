@@ -206,7 +206,22 @@ def repeats(doc_id: str, w: float) -> int:
 
 
 class ShardWriter:
-    def __init__(self, out, shard_tokens):
+    def __init__(self, out, shard_tokens, force=False):
+        # A RE-PACK MUST NOT LEAVE OLD SHARDS BEHIND. train.py globs *.bin, so
+        # a second run producing fewer shards would leave the old
+        # higher-numbered ones in place and the model would silently train on a
+        # mix of two corpora — with the stale half carrying whatever defect the
+        # re-pack was meant to fix. Refuse rather than guess.
+        if os.path.isdir(out):
+            stale = sorted(glob.glob(os.path.join(out, "*.bin")))
+            if stale and not force:
+                raise SystemExit(
+                    f"{out} already holds {len(stale)} shard(s). Packing again "
+                    f"would mix two corpora, because train.py reads every .bin "
+                    f"in the directory.\n  Delete them, or pass --force to "
+                    f"overwrite:\n    rm {out}\\*.bin")
+            for f in stale:
+                os.remove(f)
         os.makedirs(out, exist_ok=True)
         self.out, self.cap = out, shard_tokens
         self.buf = []
@@ -263,6 +278,8 @@ def main():
                          "rather than broad data")
     ap.add_argument("--shuffle-buffer", type=int, default=20000,
                     help="documents held for local shuffling during interleave")
+    ap.add_argument("--force", action="store_true",
+                    help="overwrite existing shards instead of refusing")
     ap.add_argument("--include-quarantined", action="store_true",
                     help="pack the _QUARANTINE and _MASKED slices too")
     a = ap.parse_args()
@@ -292,7 +309,7 @@ def main():
         print(f"no parquet in {a.src}")
         return 1
 
-    w = ShardWriter(a.out, a.shard_tokens)
+    w = ShardWriter(a.out, a.shard_tokens, a.force)
     cache = {}
     seen_held = set()
     per_slice = Counter()
