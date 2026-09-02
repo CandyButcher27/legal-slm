@@ -1,3 +1,6 @@
 warning: in the working copy of 'pack_corpus.py', LF will be replaced by CRLF the next time Git touches it
 warning: in the working copy of 'train.py', LF will be replaced by CRLF the next time Git touches it
 warning: in the working copy of 'runs/logs/chain14.err', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'runs/logs/chain14.err', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'data/tokenizer/bpe_16384.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'data/tokenizer/bpe_32768.json', LF will be replaced by CRLF the next time Git touches it

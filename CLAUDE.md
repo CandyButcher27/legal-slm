@@ -548,3 +548,33 @@ was carved BEFORE dedup, so eval documents' duplicates survive under different
 ids, and decontamination caught them BY TEXT where id-based exclusion could not.
 With eval2 carved post-dedup the rate should fall to roughly the eval documents
 themselves plus genuine near-overlaps.
+
+## `bns_equivalent` is UNRELIABLE — do not pair it positionally (2026-09-02)
+
+`build_corpus_v2.sections_of` builds the two list columns with independent
+sorts:
+
+    qual = sorted("IPC:" + s for s in q)
+    bns  = sorted({... for s in q if s in IPC2BNS})
+
+String sort puts `IPC:193` before `IPC:21`, while `BNS:2(28)` sorts before
+`BNS:229` because "(" precedes "2". The lists also differ in LENGTH whenever a
+cited section has no mapping, since `bns` is filtered by `if s in IPC2BNS`.
+
+So element i of `sections_qualified` has NEVER corresponded to element i of
+`bns_equivalent`. Pairing them positionally produced crossed annotations —
+"Section 193 IPC (Punishment for false evidence) is Section 2(28)" when 193
+maps to 229 — i.e. confidently stated false law, which for a legal model is the
+worst available failure mode. Both columns look populated and plausible, so
+nothing downstream would flag it.
+
+`augment_bns.py` therefore ignores the column and looks the mapping up BY KEY
+from `nandhakumarg/IPC_and_BNS_transformation` (563 mappings). Verified against
+ten known-correct pairs: 302->103, 420->318(4), 376->64, 120B->61(2), 307->109,
+193->229, 21->2(28), 34->3(5), 406->316(2), 498A->85.
+
+Treat `bns_equivalent` as a per-document SET of BNS sections mentioned, never
+as a parallel array. Anything needing the mapping should use the source table.
+
+LESSON: two list columns of the same length are not thereby aligned. This was
+found by building the augmentation, not by any pipeline stage.

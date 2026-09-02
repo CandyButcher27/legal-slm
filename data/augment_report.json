@@ -1,0 +1,19 @@
+{
+ "annotated": 1943,
+ "documents": 9826,
+ "chars_added": 1080496,
+ "templates": 10,
+ "max_items": 6,
+ "per_source": {
+  "injudgements__kanoon.parquet": {
+   "docs": 9277,
+   "annotated": 1943,
+   "chars_added": 1080496
+  },
+  "ipc_bns_map__mapping.parquet": {
+   "docs": 549,
+   "annotated": 0,
+   "chars_added": 0
+  }
+ }
+}
