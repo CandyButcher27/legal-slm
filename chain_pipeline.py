@@ -76,6 +76,27 @@ def git(*a):
                           text=True).stdout.strip()
 
 
+def commit(msg):
+    """Commit whatever a stage produced.
+
+    run_stage.py refuses a dirty tree, and every stage writes a report into
+    data/*.json which .gitignore deliberately tracks. Without a commit between
+    stages the second one refuses to start, so the chain would stop after 5.6a
+    with a confusing 'working tree is dirty'. Committing per stage is also the
+    better provenance: each run record lands beside the outputs it describes.
+    """
+    if not git("status", "--porcelain", "--", ".", ":!runs"):
+        return
+    subprocess.run(["git", "add", "-A"], cwd=ROOT)
+    subprocess.run(["git", "-c", "user.name=CandyButcher27",
+                    "-c", "user.email=169124276+CandyButcher27@users.noreply.github.com",
+                    "commit", "-q", "-m", msg + "
+
+Co-Authored-By: "
+                    "Claude Opus 5 <noreply@anthropic.com>"], cwd=ROOT)
+    print(f"  committed: {msg}")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--now", action="store_true", help="do not wait for 5.5b")

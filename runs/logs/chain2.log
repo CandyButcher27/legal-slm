@@ -10,3 +10,24 @@ chain: 5.6a -> 5.7 -> 5.3b -> 5.8 -> 5.10, stopping before packing
   disk free on D: 149 GB (the chain writes roughly three more copies of the corpus)
 
 waiting for stage 5.5b to finish ...
+  still filtering, 15 min waited, 11 files done
+  still filtering, 30 min waited, 11 files done
+  still filtering, 45 min waited, 15 files done
+  still filtering, 60 min waited, 15 files done
+  still filtering, 75 min waited, 16 files done
+  still filtering, 91 min waited, 18 files done
+  still filtering, 106 min waited, 20 files done
+5.5b finished after 113 min of waiting
+
+input 23 files -> filtered 23 files
+  clearing smoke-test output from D:\SLM++\data\eval2
+  committing 5.5b outputs so the run records point at real code
+
+==========================================================================
+[5.6a] dedup_corpus.py   (estimated ~1.5 h)
+==========================================================================
+[5.6a] D:\SLM++\.venv\Scripts\python.exe -u D:\SLM++\dedup_corpus.py --src data\filtered2 --out data\dedup
+
+[1/4] hashing 23 files
+  hashed bns_scenarios__raw                           2,480
+  hashed fineweb_edu__sample-10BT                 2,645,491
