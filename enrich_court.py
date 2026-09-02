@@ -248,9 +248,11 @@ def main():
         base = os.path.basename(f)
         pf = pq.ParquetFile(f)
         schema = pf.schema_arrow
-        for name, typ in (("court_level", pa.string()), ("case_key", pa.string())):
+        for name, typ in (("court_level", pa.string()), ("case_key", pa.string()),
+                          ("uid", pa.string())):
             if name not in schema.names:
                 schema = schema.append(pa.field(name, typ))
+        src_stem = base[:-len(".parquet")]
 
         w = None
         n = nc = nk = 0
@@ -261,6 +263,15 @@ def main():
             for r in b.to_pylist():
                 lvl, name = court_of(r["text"], r["id"], r.get("court"),
                                      r.get("doc_type"), r.get("jurisdiction"))
+                # A GLOBALLY UNIQUE KEY. `id` is not unique: build_corpus_v2
+                # numbers several sources by the write-buffer length, which
+                # resets on every flush, so ids cycle. 1,489,813 rows (16.4% of
+                # the corpus) share an id with another row —
+                # "hfforlegal:us:1307" appears 139 times. Excluding a held-out
+                # document by `id` would therefore remove up to 139 unrelated
+                # documents and still not uniquely identify the eval item.
+                # (source, row) is unique by construction.
+                r["uid"] = f"{src_stem}#{n:08d}"
                 r["court_level"] = lvl
                 r["court"] = name
                 r["case_key"] = (case_key_of(r["text"])

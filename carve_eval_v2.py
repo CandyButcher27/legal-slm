@@ -73,14 +73,14 @@ def carve_statute(src, n, held, provenance):
     The id is the document's own id, never reconstructed from anything.
     """
     rows = []
-    for r in load(src, "indiacode__central_acts", ["id", "text"]):
+    for r in load(src, "indiacode__central_acts", ["uid", "id", "text"]):
         parts = r["text"].split("\n")
         if len(parts) < 3:
             continue
         act = parts[0].strip()
         body = "\n".join(parts[2:]).strip()
         if act.lower().startswith("the ") and len(body) > 300:
-            rows.append((r["id"], act, body))
+            rows.append((r["uid"], act, body))
     if not rows:
         print("  no India Code documents found — skipping statute task")
         return []
@@ -110,8 +110,8 @@ def carve_outcome(src, n, held, provenance):
         return []
     labels = json.load(io.open(LABEL_CACHE, encoding="utf-8"))
     by = defaultdict(list)
-    cols = ["id", "text", "year", "slice", "jurisdiction", "doc_type",
-            "law_era", "court", "outcome"]
+    cols = ["uid", "id", "text", "year", "slice", "jurisdiction",
+            "doc_type", "law_era", "court", "outcome"]
     for r in load(src, "nyayaanumana__all_courts", cols):
         lb = r.get("outcome") or labels.get(r["id"].split(":", 2)[-1])
         if lb is None or not (800 < len(r["text"]) < 40000):
@@ -129,8 +129,8 @@ def carve_outcome(src, n, held, provenance):
         out += docs[:per]
     rnd.shuffle(out)
     for d in out:
-        held.add(d["id"])
-        provenance[d["id"]] = d["text"][:200]
+        held.add(d["uid"])
+        provenance[d["uid"]] = d["text"][:200]
     return out
 
 
@@ -139,20 +139,20 @@ def carve_ppl(src, tokens_per_slice, held, provenance):
     target = tokens_per_slice * 4.4
     got = Counter()
     out = defaultdict(list)
-    cols = ["id", "text", "slice", "jurisdiction", "doc_type", "law_era",
-            "court", "year", "source", "subset"]
+    cols = ["uid", "id", "text", "slice", "jurisdiction", "doc_type",
+            "law_era", "court", "year", "source", "subset"]
     for f in sorted(glob.glob(os.path.join(src, "*.parquet"))):
         name = os.path.basename(f)[:-len(".parquet")]
         for r in load(src, name, cols):
             sl = r["slice"]
             if sl.endswith(("QUARANTINE", "MASKED")) or sl == "posttrain":
                 continue
-            if got[sl] >= target or r["id"] in held:
+            if got[sl] >= target or r["uid"] in held:
                 continue
             out[sl].append({k: r[k] for k in cols})
             got[sl] += len(r["text"])
-            held.add(r["id"])
-            provenance[r["id"]] = r["text"][:200]
+            held.add(r["uid"])
+            provenance[r["uid"]] = r["text"][:200]
     for sl, c in sorted(got.items()):
         print(f"    {sl:16s} {len(out[sl]):>7,} docs  {c/1e6:8.1f}M chars "
               f"(~{c/4.4/1e6:6.1f}M tokens)")
@@ -170,13 +170,13 @@ def verify(src, held, provenance):
     wrong = []
     for f in sorted(glob.glob(os.path.join(src, "*.parquet"))):
         name = os.path.basename(f)[:-len(".parquet")]
-        for r in load(src, name, ["id", "text"]):
-            if r["id"] not in held:
+        for r in load(src, name, ["uid", "text"]):
+            if r["uid"] not in held:
                 continue
             found += 1
-            snippet = provenance.get(r["id"], "")[:120]
+            snippet = provenance.get(r["uid"], "")[:120]
             if snippet and snippet not in r["text"]:
-                wrong.append(r["id"])
+                wrong.append(r["uid"])
     missing = len(held) - found
     print(f"  held-out ids            {len(held):>8,}")
     print(f"  resolved in the corpus  {found:>8,}")

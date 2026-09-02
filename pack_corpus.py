@@ -299,8 +299,8 @@ def main():
     per_source = Counter()
     reps_hist = Counter()
     n_docs = 0
-    cols = ["id", "text", "slice", "source", "jurisdiction", "doc_type",
-            "law_era", "year", "court_level"]
+    cols = ["uid", "id", "text", "slice", "source", "jurisdiction",
+            "doc_type", "law_era", "year", "court_level"]
 
     import random
     rnd = random.Random(SEED)
@@ -311,11 +311,11 @@ def main():
           f"cap {phase1_cap/1e9:.2f}B tokens")
     for base, r in interleave(files, cols, not a.include_quarantined,
                               a.shuffle_buffer, rnd):
-        if r["id"] in held:
-            seen_held.add(r["id"])
+        if r["uid"] in held:
+            seen_held.add(r["uid"])
             continue
         ids = prefix_tokens(r, tok, cache) + tok.encode(r["text"]).ids + [eot]
-        k = 1 if a.no_weights else repeats(r["id"], weight_of(r))
+        k = 1 if a.no_weights else repeats(r["uid"], weight_of(r))
         reps_hist[k] += 1
         for _ in range(k):
             w.add(ids)
@@ -353,7 +353,7 @@ def main():
         if w.total < a.max_tokens:
             for base, r in interleave(files, cols, not a.include_quarantined,
                                       a.shuffle_buffer, rnd):
-                if r["id"] in held:
+                if r["uid"] in held:
                     continue
                 ids = prefix_tokens(r, tok, cache) + tok.encode(r["text"]).ids + [eot]
                 w.add(ids)
