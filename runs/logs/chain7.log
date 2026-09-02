@@ -1,0 +1,36 @@
+==========================================================================
+chain: 5.6a -> 5.7 -> 5.3b -> 5.8 -> 5.10, stopping before packing
+==========================================================================
+  5.6a  dedup_corpus.py          ~1.5 h   --src data\filtered2 --out data\dedup
+  5.7   enrich_court.py         ~45 min   --src data\dedup --out data\enriched
+  5.3b  carve_eval_v2.py        ~45 min   --src data\enriched
+  5.8   decontaminate.py         ~1.5 h   --src data\enriched --eval data\eval2 --out data\decontaminated
+  5.10  train_tokenizer.py         ~2 h   --src data\decontaminated
+
+  disk free on D: 118 GB (the chain writes roughly three more copies of the corpus)
+
+input 23 files -> filtered 23 files
+
+starting at 5.7, skipping ['5.6a']
+
+==========================================================================
+[5.7] enrich_court.py   (estimated ~45 min)
+==========================================================================
+[5.7] D:\SLM++\.venv\Scripts\python.exe -u D:\SLM++\enrich_court.py --src data\dedup --out data\enriched
+
+source                                  docs    court      %  case_key      %  top courts
+--------------------------------------------------------------------------------------------------------
+  bns_scenarios__raw.parquet           2,480        0   0.0%         0   0.0%  
+  fineweb_edu__sample-10BT.parquet 2,614,619        0   0.0%         0   0.0%  
+  hfforlegal__us.parquet             505,415        0   0.0%       190   0.0%  
+  highcourt__hc.parquet            4,187,6883,374,694  80.6% 3,820,256  91.2%  Bombay, Patna, Punjab and Haryana
+  iltur__cjpe_train.parquet           30,532   17,736  58.1%    15,508  50.8%  Bombay, Allahabad, Punjab and Hary
+  indiacode__central_acts.parquet     35,409        0   0.0%         0   0.0%  
+  injudgements__kanoon.parquet         9,561    9,561 100.0%     4,205  44.0%  Supreme Court, Delhi District Cour
+  inlegalllama__cpt.parquet            2,404    1,547  64.4%     1,950  81.1%  Bombay, Punjab and Haryana, Patna
+  ipc_bns_map__mapping.parquet           431        0   0.0%         0   0.0%  
+  nyayaanumana__all_courts.parquet   577,528  503,535  87.2%   175,414  30.4%  Income, Madras, Delhi
+  open_australian__corpus.parquet    226,193        0   0.0%     2,359   1.0%  
+  pile_of_law__canadian_decisions.     8,157        0   0.0%         0   0.0%  
+  pile_of_law__cfr.parquet             1,532        0   0.0%         0   0.0%  
+  pile_of_law__constitutions.parqu       145        0   0.0%         0   0.0%  

@@ -83,6 +83,10 @@ CANON = {
     "Haryana": "Punjab and Haryana", "Andhra": "Andhra Pradesh",
     "Chattisgarh": "Chhattisgarh", "Himachal": "Himachal Pradesh",
     "Uttar Pradesh": "Allahabad", "Bombay at Goa": "Bombay",
+    # NyayaAnumana id prefixes, as spelled in the data
+    "Gujarati": "Gujarat", "Punjab Harayana": "Punjab and Haryana",
+    "Karnataka": "Karnataka", "Bomhc": "Bombay",
+    "Chattishc": "Chhattisgarh", "Jodhpur": "Rajasthan",
 }
 _alt = "|".join(re.escape(h) for h in HIGH_COURTS)
 HC_AFTER = re.compile(r"HIGH\s+COURT\b.{0,60}?\b(" + _alt + r")\b", re.I | re.S)
@@ -109,19 +113,50 @@ def canon(name: str) -> str:
 # heuristic: a mention is not the issuing court.
 COURT_BEARING = {"judgment"}
 
-# Bodies that are NOT High Courts. Without this, any id prefix that was not
-# "SupremeCourt" was labelled `high`, which made 219,381 NyayaAnumana documents
-# — 41.65% of that source's "high" labels — High Court judgments when they are
-# tribunal rulings: "Income" (Income Tax Appellate Tribunal) 55,999,
-# "Consumer" 35,714, "Custom" 23,541, "Central" (Central Administrative
-# Tribunal) 9,819. court_level == "high" earns 1.5x upsampling, so the error
-# was not cosmetic.
+# Used only for court strings that are NOT NyayaAnumana ids — those go through
+# level_from_id, which reads the id structure and needs no name hints. These
+# hints are a fallback for free-text court fields from other sources.
 TRIBUNAL_HINTS = ("tribunal", "appellate", "income", "customs", "custom",
                   "consumer", "central", "cegat", "cestat", "nclat", "nclt",
                   "sat", "forum", "commission", "authority", "board")
 
 _HC_WORD = [(h, re.compile(r"\b" + re.escape(h) + r"\b", re.I))
             for h in HIGH_COURTS]
+
+
+_TRAIL = re.compile(r"_\d+_\d+(\(\d+\))?$")
+_HC_TOK = re.compile(r"(?:^|_)HC(?:_|$)", re.I)
+_HC_WORDS = re.compile(r"High_Court", re.I)
+
+
+def level_from_id(tail: str):
+    """Classify a NyayaAnumana id. Returns (level, name) or (None, None).
+
+    THE ID STRUCTURE IS THE SIGNAL, not the prefix's resemblance to a court
+    name. Across 577,528 documents there are 56 distinct id shapes and the
+    pattern is unambiguous: `<Court>_HC_<year>_<n>` is a High Court,
+    `SupremeCourt_<year>_<n>` is the Supreme Court, and the rest name a
+    tribunal outright — Income_Tax_Appellate 55,999, Consumer_Disputes 35,714,
+    Custom_Excise_and_Gold 23,541.
+
+    Reading the prefix as a name got this wrong twice. Treating every non-
+    "SupremeCourt" prefix as a High Court promoted 139k tribunal rulings; then
+    filtering those by name sent `Gujarati_HC` — 27,097 genuine Gujarat High
+    Court judgments — to `unknown`, because "Gujarati" looks like a language.
+    The `_HC` token settles it without guessing.
+    """
+    shape = _TRAIL.sub("", tail)
+    if not shape:
+        return None, None
+    if re.search(r"supreme", shape, re.I):
+        return "supreme", "Supreme Court"
+    if re.search(r"District_Court", shape, re.I):
+        return "district", canon(shape.split("_District_Court")[0]
+                                 .replace("_", " ")) + " District Court"
+    if _HC_TOK.search(shape) or _HC_WORDS.search(shape):
+        head = re.split(r"_HC|_High_Court", shape, flags=re.I)[0]
+        return "high", canon(head.replace("_", " "))
+    return "tribunal", canon(shape.replace("_", " "))
 
 
 def level_from_name(name: str):
@@ -170,10 +205,9 @@ def court_of(text: str, doc_id: str, existing: str | None,
     if existing:
         return level_from_name(existing)
 
-    m = ID_PREFIX.match(doc_id.split(":")[-1])
-    if m:
-        return level_from_name(m.group(1).replace("SupremeCourt",
-                                                  "Supreme Court"))
+    lvl, name = level_from_id(doc_id.split(":")[-1])
+    if lvl:
+        return lvl, name
 
     head = text[:HEAD]
     if SC_RE.search(head):
