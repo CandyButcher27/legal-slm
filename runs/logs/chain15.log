@@ -33,3 +33,17 @@ starting at 5.8, skipping ['5.6a', '5.7', '5.3b']
 
 [2/3] probing the corpus, 32 probes per document, flag at >= 3
   bns_scenarios__raw.parquet                   2,480 docs         0 removed    0.00%  +37 protected
+  fineweb_edu__sample-10BT.parquet         2,614,619 docs    43,586 removed    1.67%
+  hfforlegal__us.parquet                     505,415 docs    14,663 removed    2.90%
+  highcourt__hc.parquet                    4,187,688 docs   320,761 removed    7.66%
+  iltur__cjpe_train.parquet                   30,532 docs       435 removed    1.42%
+  indiacode__central_acts.parquet             35,409 docs         0 removed    0.00%  +8,178 protected
+  injudgements__kanoon.parquet                 9,561 docs       281 removed    2.94%
+  inlegalllama__cpt.parquet                    2,404 docs        33 removed    1.37%
+  ipc_bns_map__mapping.parquet                   549 docs         0 removed    0.00%  +512 protected
+  nyayaanumana__all_courts.parquet           577,528 docs    33,826 removed    5.86%
+  open_australian__corpus.parquet            226,193 docs        36 removed    0.02%
+  pile_of_law__canadian_decisions.parque       8,157 docs         1 removed    0.01%
+  pile_of_law__cfr.parquet                     1,532 docs         1 removed    0.07%
+  pile_of_law__constitutions.parquet             145 docs         1 removed    0.69%
+  pile_of_law__courtlisteneropinions.0.p     428,270 docs       630 removed    0.15%
