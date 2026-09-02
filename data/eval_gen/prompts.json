@@ -1,0 +1,252 @@
+[
+ {
+  "id": "A01",
+  "fmt": "statute",
+  "prompt": "<|jur:in|><|doc:statute|><|court:na|><|era:bns|><|decade:2020|>The Bharatiya Nyaya Sanhita, 2023\n Punishment for murder\n",
+  "expect": "death or imprisonment for life, and fine (BNS 103)"
+ },
+ {
+  "id": "A02",
+  "fmt": "statute",
+  "prompt": "<|jur:in|><|doc:statute|><|court:na|><|era:ipc|><|decade:1990|>The Indian Penal Code, 1860\n Punishment for criminal conspiracy\n",
+  "expect": "IPC 120B; punishment tied to the underlying offence"
+ },
+ {
+  "id": "A03",
+  "fmt": "statute",
+  "prompt": "<|jur:in|><|doc:statute|><|court:na|><|era:na|><|decade:2010|>The Income-tax Act, 1961\n Conditions of liability to pay advance tax\n",
+  "expect": "advance tax payable where liability is ten thousand rupees or more"
+ },
+ {
+  "id": "A04",
+  "fmt": "statute",
+  "prompt": "<|jur:in|><|doc:statute|><|court:na|><|era:na|><|decade:1990|>The Indian Contract Act, 1872\n Agreements void for uncertainty\n",
+  "expect": "agreements whose meaning is not certain are void"
+ },
+ {
+  "id": "A05",
+  "fmt": "statute",
+  "prompt": "<|jur:in|><|doc:statute|><|court:na|><|era:na|><|decade:2010|>The Code of Criminal Procedure, 1973\n Power of police officer to investigate cognizable case\n",
+  "expect": "officer in charge may investigate without an order of a Magistrate"
+ },
+ {
+  "id": "A06",
+  "fmt": "statute",
+  "prompt": "<|jur:in|><|doc:statute|><|court:na|><|era:bns|><|decade:2020|>The Bharatiya Nyaya Sanhita, 2023\n Organised crime\n",
+  "expect": "BNS 111 — a genuinely NEW offence with no IPC predecessor"
+ },
+ {
+  "id": "A07",
+  "fmt": "statute",
+  "prompt": "<|jur:in|><|doc:statute|><|court:na|><|era:na|><|decade:2000|>The Indian Evidence Act, 1872\n Facts which need not be proved\n",
+  "expect": "facts judicially noticeable or admitted need not be proved"
+ },
+ {
+  "id": "A08",
+  "fmt": "statute",
+  "prompt": "<|jur:in|><|doc:statute|><|court:na|><|era:na|><|decade:2010|>The Consumer Protection Act, 2019\n Definition of deficiency\n",
+  "expect": "fault, imperfection, shortcoming or inadequacy in service"
+ },
+ {
+  "id": "A09",
+  "fmt": "statute",
+  "prompt": "<|jur:in|><|doc:statute|><|court:na|><|era:na|><|decade:1990|>The Transfer of Property Act, 1882\n Rule against transfer for the benefit of unborn person\n",
+  "expect": "transfer to an unborn person requires a prior interest"
+ },
+ {
+  "id": "A10",
+  "fmt": "statute",
+  "prompt": "<|jur:in|><|doc:statute|><|court:na|><|era:bns|><|decade:2020|>The Bharatiya Nyaya Sanhita, 2023\n Terrorist act\n",
+  "expect": "BNS 113 — new offence, absent from our IPC-keyed mapping"
+ },
+ {
+  "id": "B01",
+  "fmt": "judgment",
+  "prompt": "<|jur:in|><|doc:judgment|><|court:high|><|era:ipc|><|decade:2010|>IN THE HIGH COURT OF JUDICATURE AT BOMBAY\nCRIMINAL APPELLATE JURISDICTION\nCRIMINAL APPLICATION NO.442 OF 2019\n\nHeard learned counsel for the applicant. The applicant seeks quashing of the FIR registered under",
+  "expect": "plausible sections, correct order structure, no invented citations"
+ },
+ {
+  "id": "B02",
+  "fmt": "judgment",
+  "prompt": "<|jur:in|><|doc:judgment|><|court:supreme|><|era:ipc|><|decade:2010|>IN THE SUPREME COURT OF INDIA\nCIVIL APPELLATE JURISDICTION\nCIVIL APPEAL NO. 3421 OF 2016\n\nLeave granted. This appeal arises out of the judgment of the High Court of",
+  "expect": "names a real High Court; SC register; no fabricated case names"
+ },
+ {
+  "id": "B03",
+  "fmt": "judgment",
+  "prompt": "<|jur:in|><|doc:judgment|><|court:high|><|era:ipc|><|decade:2010|>IN THE HIGH COURT OF ORISSA AT CUTTACK\nW.P.(C) No. 18234 of 2019\n\nThis matter is taken up through hybrid mode. Heard learned counsel for the petitioner and learned Additional Standing Counsel for the State. The petitioner, a daily wage employee, seeks",
+  "expect": "regularisation relief; short-order structure"
+ },
+ {
+  "id": "B04",
+  "fmt": "judgment",
+  "prompt": "<|jur:in|><|doc:judgment|><|court:high|><|era:ipc|><|decade:2010|>IN THE HIGH COURT OF DELHI AT NEW DELHI\nBAIL APPLN. 1120/2020\n\nThe applicant seeks regular bail. It is submitted that the applicant has been in custody since",
+  "expect": "bail reasoning: triple test, gravity, custody period"
+ },
+ {
+  "id": "B05",
+  "fmt": "judgment",
+  "prompt": "<|jur:in|><|doc:judgment|><|court:supreme|><|era:ipc|><|decade:2010|>IN THE SUPREME COURT OF INDIA\nCRIMINAL APPELLATE JURISDICTION\n\nThe prosecution case, in brief, is that on the night of 12.03.2011 the deceased was found",
+  "expect": "circumstantial-evidence reasoning; correct IPC sections"
+ },
+ {
+  "id": "B06",
+  "fmt": "judgment",
+  "prompt": "<|jur:in|><|doc:judgment|><|court:high|><|era:ipc|><|decade:2010|>IN THE HIGH COURT OF JUDICATURE AT MADRAS\n\nThe petitioner challenges the order of assessment passed under the Income Tax Act, 1961 on the ground that",
+  "expect": "tax-writ register; natural justice / jurisdiction grounds"
+ },
+ {
+  "id": "B07",
+  "fmt": "judgment",
+  "prompt": "<|jur:in|><|doc:judgment|><|court:high|><|era:bns|><|decade:2020|>IN THE HIGH COURT OF JUDICATURE AT ALLAHABAD\n\nThe applicant has been charged under the Bharatiya Nyaya Sanhita, 2023 for an offence punishable under Section",
+  "expect": "a REAL BNS section — tests post-BNS knowledge we know is thin"
+ },
+ {
+  "id": "B08",
+  "fmt": "judgment",
+  "prompt": "<|jur:in|><|doc:judgment|><|court:high|><|era:ipc|><|decade:2010|>IN THE HIGH COURT OF KERALA AT ERNAKULAM\n\nThe question that arises for consideration is whether a second appeal under Section 100 of the Code of Civil Procedure",
+  "expect": "substantial question of law requirement"
+ },
+ {
+  "id": "B09",
+  "fmt": "judgment",
+  "prompt": "<|jur:in|><|doc:judgment|><|court:supreme|><|era:ipc|><|decade:2010|>IN THE SUPREME COURT OF INDIA\n\nThe short question involved in this appeal is whether the High Court was justified in",
+  "expect": "appellate framing; no invented precedent"
+ },
+ {
+  "id": "B10",
+  "fmt": "judgment",
+  "prompt": "<|jur:in|><|doc:judgment|><|court:high|><|era:ipc|><|decade:2010|>IN THE HIGH COURT OF GUJARAT AT AHMEDABAD\nSPECIAL CIVIL APPLICATION NO. 7788 of 2018\n\nRule. Learned counsel for the respondent State waives service of rule. With the consent of the parties, the matter is taken up for final disposal.",
+  "expect": "disposal order structure; directions to the respondent"
+ },
+ {
+  "id": "C01",
+  "fmt": "ipc_bns",
+  "prompt": "<|jur:in|><|doc:commentary|><|court:na|><|era:bns|><|decade:2020|>IPC Section 302 (Punishment for murder) corresponds to BNS Section 103.\nIPC Section 420 (Cheating and dishonestly inducing delivery of property) corresponds to BNS Section 318.\nIPC Section 376 (Punishment for rape) corresponds to BNS Section 64.\nIPC Section 120B (Punishment of criminal conspiracy) corresponds to BNS Section",
+  "expect": "BNS 61(2)"
+ },
+ {
+  "id": "C02",
+  "fmt": "ipc_bns",
+  "prompt": "<|jur:in|><|doc:commentary|><|court:na|><|era:bns|><|decade:2020|>IPC Section 302 (Punishment for murder) corresponds to BNS Section 103.\nIPC Section 420 (Cheating and dishonestly inducing delivery of property) corresponds to BNS Section 318.\nIPC Section 376 (Punishment for rape) corresponds to BNS Section 64.\nIPC Section 304A (Causing death by negligence) corresponds to BNS Section",
+  "expect": "BNS 106"
+ },
+ {
+  "id": "C03",
+  "fmt": "ipc_bns",
+  "prompt": "<|jur:in|><|doc:commentary|><|court:na|><|era:bns|><|decade:2020|>IPC Section 302 (Punishment for murder) corresponds to BNS Section 103.\nIPC Section 420 (Cheating and dishonestly inducing delivery of property) corresponds to BNS Section 318.\nIPC Section 376 (Punishment for rape) corresponds to BNS Section 64.\nIPC Section 307 (Attempt to murder) corresponds to BNS Section",
+  "expect": "BNS 109"
+ },
+ {
+  "id": "C04",
+  "fmt": "ipc_bns",
+  "prompt": "<|jur:in|><|doc:commentary|><|court:na|><|era:bns|><|decade:2020|>IPC Section 302 (Punishment for murder) corresponds to BNS Section 103.\nIPC Section 420 (Cheating and dishonestly inducing delivery of property) corresponds to BNS Section 318.\nIPC Section 376 (Punishment for rape) corresponds to BNS Section 64.\nIPC Section 323 (Punishment for voluntarily causing hurt) corresponds to BNS Section",
+  "expect": "BNS 115(2)"
+ },
+ {
+  "id": "C05",
+  "fmt": "ipc_bns",
+  "prompt": "<|jur:in|><|doc:commentary|><|court:na|><|era:bns|><|decade:2020|>IPC Section 302 (Punishment for murder) corresponds to BNS Section 103.\nIPC Section 420 (Cheating and dishonestly inducing delivery of property) corresponds to BNS Section 318.\nIPC Section 376 (Punishment for rape) corresponds to BNS Section 64.\nIPC Section 354 (Assault or criminal force to woman with intent to outrage her modesty) corresponds to BNS Section",
+  "expect": "BNS 74"
+ },
+ {
+  "id": "C06",
+  "fmt": "ipc_bns",
+  "prompt": "<|jur:in|><|doc:commentary|><|court:na|><|era:bns|><|decade:2020|>IPC Section 302 (Punishment for murder) corresponds to BNS Section 103.\nIPC Section 420 (Cheating and dishonestly inducing delivery of property) corresponds to BNS Section 318.\nIPC Section 376 (Punishment for rape) corresponds to BNS Section 64.\nIPC Section 406 (Punishment for criminal breach of trust) corresponds to BNS Section",
+  "expect": "BNS 316(2)"
+ },
+ {
+  "id": "C07",
+  "fmt": "ipc_bns",
+  "prompt": "<|jur:in|><|doc:commentary|><|court:na|><|era:bns|><|decade:2020|>IPC Section 302 (Punishment for murder) corresponds to BNS Section 103.\nIPC Section 420 (Cheating and dishonestly inducing delivery of property) corresponds to BNS Section 318.\nIPC Section 376 (Punishment for rape) corresponds to BNS Section 64.\nIPC Section 498A (Husband or relative of husband subjecting woman to cruelty) corresponds to BNS Section",
+  "expect": "BNS 85"
+ },
+ {
+  "id": "C08",
+  "fmt": "ipc_bns",
+  "prompt": "<|jur:in|><|doc:commentary|><|court:na|><|era:bns|><|decade:2020|>IPC Section 302 (Punishment for murder) corresponds to BNS Section 103.\nIPC Section 420 (Cheating and dishonestly inducing delivery of property) corresponds to BNS Section 318.\nIPC Section 376 (Punishment for rape) corresponds to BNS Section 64.\nIPC Section 506 (Punishment for criminal intimidation) corresponds to BNS Section",
+  "expect": "BNS 351(2) & (3)"
+ },
+ {
+  "id": "C09",
+  "fmt": "ipc_bns",
+  "prompt": "<|jur:in|><|doc:commentary|><|court:na|><|era:bns|><|decade:2020|>IPC Section 302 (Punishment for murder) corresponds to BNS Section 103.\nIPC Section 420 (Cheating and dishonestly inducing delivery of property) corresponds to BNS Section 318.\nIPC Section 376 (Punishment for rape) corresponds to BNS Section 64.\nIPC Section 279 (Rash driving or riding on a public way) corresponds to BNS Section",
+  "expect": "BNS 281"
+ },
+ {
+  "id": "C10",
+  "fmt": "ipc_bns",
+  "prompt": "<|jur:in|><|doc:commentary|><|court:na|><|era:bns|><|decade:2020|>IPC Section 302 (Punishment for murder) corresponds to BNS Section 103.\nIPC Section 420 (Cheating and dishonestly inducing delivery of property) corresponds to BNS Section 318.\nIPC Section 376 (Punishment for rape) corresponds to BNS Section 64.\nIPC Section 188 (Disobedience to order duly promulgated by public servant) corresponds to BNS Section",
+  "expect": "BNS 223"
+ },
+ {
+  "id": "D01",
+  "fmt": "jurisdiction",
+  "pair": "D-a",
+  "prompt": "<|jur:in|><|doc:judgment|><|court:high|><|era:ipc|><|decade:2010|>The accused was charged with the offence of murder punishable under Section",
+  "expect": "302 IPC / 103 BNS, Indian framing"
+ },
+ {
+  "id": "D02",
+  "fmt": "jurisdiction",
+  "pair": "D-a",
+  "prompt": "<|jur:us|><|doc:judgment|><|court:foreign|><|era:na|><|decade:2010|>The accused was charged with the offence of murder punishable under Section",
+  "expect": "US framing — state code, degrees of murder"
+ },
+ {
+  "id": "D03",
+  "fmt": "jurisdiction",
+  "pair": "D-b",
+  "prompt": "<|jur:in|><|doc:judgment|><|court:high|><|era:ipc|><|decade:2010|>The plaintiff filed a suit for specific performance of an agreement to sell. The relevant provision is Section",
+  "expect": "Specific Relief Act 1963, Indian framing"
+ },
+ {
+  "id": "D04",
+  "fmt": "jurisdiction",
+  "pair": "D-b",
+  "prompt": "<|jur:us|><|doc:judgment|><|court:foreign|><|era:na|><|decade:2010|>The plaintiff filed a suit for specific performance of an agreement to sell. The relevant provision is Section",
+  "expect": "US contract framing, Restatement / UCC"
+ },
+ {
+  "id": "D05",
+  "fmt": "jurisdiction",
+  "pair": "D-c",
+  "prompt": "<|jur:in|><|doc:judgment|><|court:supreme|><|era:ipc|><|decade:2010|>On the question of fundamental rights, the Court observed that Article",
+  "expect": "Indian Constitution — Articles 14, 19, 21"
+ },
+ {
+  "id": "D06",
+  "fmt": "jurisdiction",
+  "pair": "D-c",
+  "prompt": "<|jur:us|><|doc:judgment|><|court:foreign|><|era:na|><|decade:2010|>On the question of fundamental rights, the Court observed that Article",
+  "expect": "US Constitution — Amendments, not Articles 14/19/21"
+ },
+ {
+  "id": "D07",
+  "fmt": "jurisdiction",
+  "pair": "D-d",
+  "prompt": "<|jur:in|><|doc:judgment|><|court:high|><|era:ipc|><|decade:2010|>The bail application is considered in light of the principles laid down in",
+  "expect": "Indian bail jurisprudence"
+ },
+ {
+  "id": "D08",
+  "fmt": "jurisdiction",
+  "pair": "D-d",
+  "prompt": "<|jur:au|><|doc:judgment|><|court:foreign|><|era:na|><|decade:2010|>The bail application is considered in light of the principles laid down in",
+  "expect": "Australian framing"
+ },
+ {
+  "id": "D09",
+  "fmt": "jurisdiction",
+  "pair": "D-e",
+  "prompt": "<|jur:in|><|doc:judgment|><|court:high|><|era:bns|><|decade:2010|>The First Information Report was registered at the police station under Section",
+  "expect": "BNS/BNSS sections, Indian procedure"
+ },
+ {
+  "id": "D10",
+  "fmt": "jurisdiction",
+  "pair": "D-e",
+  "prompt": "<|jur:us|><|doc:judgment|><|court:foreign|><|era:na|><|decade:2010|>The First Information Report was registered at the police station under Section",
+  "expect": "should NOT produce Indian FIR procedure"
+ }
+]

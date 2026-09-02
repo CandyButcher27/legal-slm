@@ -82,8 +82,18 @@ OUT = r"D:\SLM++\data\filtered2"
 REJ = r"D:\SLM++\data\rejected"
 REPORT = r"D:\SLM++\data\filter_report_v2.json"
 
-# min_words, most specific match first: source name, then slice, then default
-MIN_WORDS_SRC = {"indiacode": 15, "highcourt": 60}
+# min_words, most specific match first: source name, then slice, then default.
+#
+# ipc_bns_map and bns_scenarios carry statutory text but sit in the `posttrain`
+# slice, so the statutes exemption did not reach them and they took the 150-word
+# default. That deleted 126 of 557 IPC-to-BNS mapping rows — including IPC 302
+# (murder, 124 words), 323, 406 and 34. Criminal provisions are terse by design:
+# "Whoever commits murder shall be punished with death, or imprisonment for
+# life, and shall also be liable to fine" is the entire section. This file
+# supplies 343 of 358 BNS sections and the whole IPC-to-BNS mapping, so losing
+# its shortest entries loses precisely the most-cited law in the corpus.
+MIN_WORDS_SRC = {"indiacode": 15, "highcourt": 60,
+                 "ipc_bns_map": 15, "bns_scenarios": 15}
 MIN_WORDS_SLICE = {"statutes": 15}
 DEFAULT_MIN = 150
 
