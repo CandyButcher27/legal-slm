@@ -162,8 +162,16 @@ def pass1_hashes(files):
     gigabyte for a column that is irrelevant to every singleton, and this
     machine has ~3 GB free while the filter runs.
     """
+    # array.array, not Python lists. A list of 9.7M large ints costs a PyLong
+    # object plus a pointer for every entry — about 216 bytes per document
+    # across the seven columns, which measured 4.6 GB of private memory only
+    # two files in, against 15.8 GB of RAM. These are compact C buffers at 38
+    # bytes per document, roughly 370 MB for the whole corpus.
+    from array import array
+    h3hi, h3lo, h4hi, h4lo = (array("Q") for _ in range(4))
+    fid, rnk = array("B"), array("B")
+    rid = array("I")
     cols = ["text"]
-    h3hi, h3lo, h4hi, h4lo, fid, rid, rnk = ([] for _ in range(7))
     for i, f in enumerate(files):
         n = 0
         r_ = RANK.get(stem(f), DEFAULT_RANK)
@@ -175,11 +183,16 @@ def pass1_hashes(files):
                 fid.append(i); rid.append(n); rnk.append(r_)
                 n += 1
         print(f"  hashed {stem(f)[:38]:40s}{n:>10,}", flush=True)
+    # np.frombuffer is a view over the array's own memory: no copy, so peak
+    # usage does not double at the moment the table is built.
     t = pa.table({
-        "h3hi": pa.array(h3hi, pa.uint64()), "h3lo": pa.array(h3lo, pa.uint64()),
-        "h4hi": pa.array(h4hi, pa.uint64()), "h4lo": pa.array(h4lo, pa.uint64()),
-        "file_id": pa.array(fid, pa.uint8()), "row_id": pa.array(rid, pa.uint32()),
-        "rank": pa.array(rnk, pa.uint8()),
+        "h3hi": np.frombuffer(h3hi, dtype=np.uint64),
+        "h3lo": np.frombuffer(h3lo, dtype=np.uint64),
+        "h4hi": np.frombuffer(h4hi, dtype=np.uint64),
+        "h4lo": np.frombuffer(h4lo, dtype=np.uint64),
+        "file_id": np.frombuffer(fid, dtype=np.uint8),
+        "row_id": np.frombuffer(rid, dtype=np.uint32),
+        "rank": np.frombuffer(rnk, dtype=np.uint8),
     })
     pq.write_table(t, KEYS, compression="zstd")
     return t
