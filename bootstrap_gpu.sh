@@ -111,7 +111,8 @@ tmux new-session -d -s train "
     --out $CKPT \
     --end-by $END \
     --hf-repo $REPO_MODEL \
-    --arch modern \n    --micro-batch $MICRO --grad-accum $ACCUM --seq-len 1024 \
+    --arch modern \
+    --micro-batch $MICRO --grad-accum $ACCUM --seq-len 1024 \
     --ckpt-minutes 20 --val-every 500 \
     2>&1 | tee /workspace/train.log
 "
