@@ -559,8 +559,18 @@ def ensure_repo(repo, private=True):
     from huggingface_hub import HfApi
     api = HfApi()
     try:
-        api.create_repo(repo, repo_type="model", private=private, exist_ok=True)
-        info = api.model_info(repo)
+        # DO NOT CREATE IF IT ALREADY EXISTS. create_repo(exist_ok=True) still
+        # requires create rights on the namespace, so a token scoped to write
+        # one existing repo — the correct, least-privilege scoping — gets
+        # "403 Forbidden: You don't have the rights to create a model under
+        # the <org> namespace" and the run aborts even though it could push
+        # perfectly well. Ask first, create only if genuinely missing.
+        try:
+            info = api.model_info(repo)
+        except Exception:
+            api.create_repo(repo, repo_type="model", private=private,
+                            exist_ok=True)
+            info = api.model_info(repo)
         api.upload_file(
             path_or_fileobj=io.BytesIO(
                 f"training started {datetime.now().isoformat(timespec='seconds')}\n"
