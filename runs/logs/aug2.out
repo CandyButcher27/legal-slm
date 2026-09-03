@@ -1,0 +1,41 @@
+[5.9b] D:\SLM++\.venv\Scripts\python.exe -u D:\SLM++\augment_bns_v2.py --src data/decontaminated --out data/augmented2
+
+  IPC->BNS table: 563 mappings, looked up by key
+  headings: 548 IPC, 321 BNS
+
+source                                  docs  annotated      %   chars added
+------------------------------------------------------------------------------
+  bns_scenarios__raw                     2,480      2,223  89.6%          0.6M
+  fineweb_edu__sample-10BT           2,571,033          0   0.0%          0.0M
+  hfforlegal__us                       490,752          0   0.0%          0.0M
+  highcourt__hc                      3,866,927    719,800  18.6%        206.4M
+  iltur__cjpe_train                     30,097      6,038  20.1%          2.8M
+  indiacode__central_acts               35,409        487   1.4%          0.1M
+  injudgements__kanoon                   9,280      1,948  21.0%          1.1M
+  inlegalllama__cpt                      2,371        214   9.0%          0.1M
+  ipc_bns_map__mapping                     549          0   0.0%          0.0M
+  nyayaanumana__all_courts             543,702     70,398  12.9%         29.2M
+  open_australian__corpus              226,157          0   0.0%          0.0M
+  pile_of_law__canadian_decisions.       8,156          0   0.0%          0.0M
+  pile_of_law__cfr                       1,531          0   0.0%          0.0M
+  pile_of_law__constitutions.parqu         144          0   0.0%          0.0M
+  pile_of_law__courtlisteneropinio     427,640          0   0.0%          0.0M
+  pile_of_law__courtlisteneropinio     246,699          0   0.0%          0.0M
+  pile_of_law__echr                      7,064          0   0.0%          0.0M
+  pile_of_law__eurlex                   98,273          0   0.0%          0.0M
+  pile_of_law__state_code                5,555          0   0.0%          0.0M
+  pile_of_law__us_bills                 80,242          0   0.0%          0.0M
+  pile_of_law__uscode                      501          0   0.0%          0.0M
+  tathyanyaya__nyayafacts               12,889        605   4.7%          0.2M
+  vidhikdastaavej__docgen                9,159          1   0.0%          0.0M
+------------------------------------------------------------------------------
+  TOTAL                              8,676,610    801,714   9.2%        240.4M
+
+  ~52.3M tokens added (0.44% of a 12B corpus)
+  mappings per annotated document: {2: 577926, 3: 160006, 4: 36975, 5: 14755, 6: 6352, 7: 5700}
+  report -> D:\SLM++\data\augment_report_v2.json
+  augmented corpus -> data/augmented2
+  NOTE: the tokenizer must be retrained on this corpus before packing; new text shifts the BPE merges.
+
+[5.9b] exit 0 in 10.2 min
+[5.9b] run record -> D:\SLM++\runs\5.9b__20260903-104152.json

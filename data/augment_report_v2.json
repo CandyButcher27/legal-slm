@@ -1,0 +1,171 @@
+{
+ "annotated": 801714,
+ "documents": 8676610,
+ "chars_added": 240411115,
+ "retagged_era_both": 801714,
+ "templates": 10,
+ "max_items": 6,
+ "per_source": {
+  "bns_scenarios__raw.parquet": {
+   "docs": 2480,
+   "annotated": 2223,
+   "chars_added": 551021,
+   "realigned": 2355,
+   "retagged_era_both": 2223
+  },
+  "fineweb_edu__sample-10BT.parquet": {
+   "docs": 2571033,
+   "annotated": 0,
+   "chars_added": 0,
+   "realigned": 0,
+   "retagged_era_both": 0
+  },
+  "hfforlegal__us.parquet": {
+   "docs": 490752,
+   "annotated": 0,
+   "chars_added": 0,
+   "realigned": 0,
+   "retagged_era_both": 0
+  },
+  "highcourt__hc.parquet": {
+   "docs": 3866927,
+   "annotated": 719800,
+   "chars_added": 206376849,
+   "realigned": 726454,
+   "retagged_era_both": 719800
+  },
+  "iltur__cjpe_train.parquet": {
+   "docs": 30097,
+   "annotated": 6038,
+   "chars_added": 2780532,
+   "realigned": 6117,
+   "retagged_era_both": 6038
+  },
+  "indiacode__central_acts.parquet": {
+   "docs": 35409,
+   "annotated": 487,
+   "chars_added": 115607,
+   "realigned": 493,
+   "retagged_era_both": 487
+  },
+  "injudgements__kanoon.parquet": {
+   "docs": 9280,
+   "annotated": 1948,
+   "chars_added": 1089347,
+   "realigned": 1981,
+   "retagged_era_both": 1948
+  },
+  "inlegalllama__cpt.parquet": {
+   "docs": 2371,
+   "annotated": 214,
+   "chars_added": 88539,
+   "realigned": 223,
+   "retagged_era_both": 214
+  },
+  "ipc_bns_map__mapping.parquet": {
+   "docs": 549,
+   "annotated": 0,
+   "chars_added": 0,
+   "realigned": 548,
+   "retagged_era_both": 0
+  },
+  "nyayaanumana__all_courts.parquet": {
+   "docs": 543702,
+   "annotated": 70398,
+   "chars_added": 29184157,
+   "realigned": 71068,
+   "retagged_era_both": 70398
+  },
+  "open_australian__corpus.parquet": {
+   "docs": 226157,
+   "annotated": 0,
+   "chars_added": 0,
+   "realigned": 0,
+   "retagged_era_both": 0
+  },
+  "pile_of_law__canadian_decisions.parquet": {
+   "docs": 8156,
+   "annotated": 0,
+   "chars_added": 0,
+   "realigned": 0,
+   "retagged_era_both": 0
+  },
+  "pile_of_law__cfr.parquet": {
+   "docs": 1531,
+   "annotated": 0,
+   "chars_added": 0,
+   "realigned": 0,
+   "retagged_era_both": 0
+  },
+  "pile_of_law__constitutions.parquet": {
+   "docs": 144,
+   "annotated": 0,
+   "chars_added": 0,
+   "realigned": 0,
+   "retagged_era_both": 0
+  },
+  "pile_of_law__courtlisteneropinions.0.parquet": {
+   "docs": 427640,
+   "annotated": 0,
+   "chars_added": 0,
+   "realigned": 0,
+   "retagged_era_both": 0
+  },
+  "pile_of_law__courtlisteneropinions.1.parquet": {
+   "docs": 246699,
+   "annotated": 0,
+   "chars_added": 0,
+   "realigned": 0,
+   "retagged_era_both": 0
+  },
+  "pile_of_law__echr.parquet": {
+   "docs": 7064,
+   "annotated": 0,
+   "chars_added": 0,
+   "realigned": 0,
+   "retagged_era_both": 0
+  },
+  "pile_of_law__eurlex.parquet": {
+   "docs": 98273,
+   "annotated": 0,
+   "chars_added": 0,
+   "realigned": 0,
+   "retagged_era_both": 0
+  },
+  "pile_of_law__state_code.parquet": {
+   "docs": 5555,
+   "annotated": 0,
+   "chars_added": 0,
+   "realigned": 0,
+   "retagged_era_both": 0
+  },
+  "pile_of_law__us_bills.parquet": {
+   "docs": 80242,
+   "annotated": 0,
+   "chars_added": 0,
+   "realigned": 0,
+   "retagged_era_both": 0
+  },
+  "pile_of_law__uscode.parquet": {
+   "docs": 501,
+   "annotated": 0,
+   "chars_added": 0,
+   "realigned": 0,
+   "retagged_era_both": 0
+  },
+  "tathyanyaya__nyayafacts.parquet": {
+   "docs": 12889,
+   "annotated": 605,
+   "chars_added": 224752,
+   "realigned": 609,
+   "retagged_era_both": 605
+  },
+  "vidhikdastaavej__docgen.parquet": {
+   "docs": 9159,
+   "annotated": 1,
+   "chars_added": 311,
+   "realigned": 1,
+   "retagged_era_both": 1
+  }
+ }
+}

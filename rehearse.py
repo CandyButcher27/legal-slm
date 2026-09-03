@@ -110,8 +110,18 @@ def check_shards(shard_dir, tok_path, heldout, seq_len=1024):
     if len(txt.strip()) < 40:
         sys.exit("shard does not decode to readable text")
 
-    man = json.load(open(os.path.join(ROOT, "data", "shard_manifest.json"),
-                         encoding="utf-8"))
+    # A manifest beside the shards wins over the shared one in data/, because
+    # pack_corpus always writes data/shard_manifest.json and a later pack
+    # overwrites it — validating shards against another run's manifest would
+    # compare the wrong numbers and look like it passed.
+    cands = [os.path.join(shard_dir, "manifest.json"),
+             os.path.join(ROOT, "data", "shard_manifest.json")]
+    mpath = next((p for p in cands if os.path.exists(p)), None)
+    if not mpath:
+        print("  no manifest found — shard integrity checked, provenance not")
+        return
+    print(f"  manifest: {os.path.relpath(mpath, ROOT)}")
+    man = json.load(open(mpath, encoding="utf-8"))
     print(f"  manifest: {man['documents']:,} documents, "
           f"{man['heldout_excluded']:,} held-out excluded, "
           f"weights={man['weights_applied']}")
@@ -131,6 +141,13 @@ def main():
     ap.add_argument("--tokens", type=int, default=60_000_000)
     ap.add_argument("--minutes", type=float, default=12)
     ap.add_argument("--vocab", type=int, default=8192)
+    ap.add_argument("--shards", default=None,
+                    help="validate an EXISTING shard directory instead of "
+                         "packing a fresh one. This is how the real pack gets "
+                         "checked: a 12B run takes seven hours and its phase-2 "
+                         "anneal does not execute until hour six, so the way "
+                         "to test it is a short full pack first and then this "
+                         "against the result.")
     ap.add_argument("--full-model", action="store_true",
                     help="build the production 336M config in step 5; needs "
                          "~8 GB of VRAM and will OOM on a small laptop GPU")
@@ -141,7 +158,7 @@ def main():
         print(f"{a.src} is empty; falling back to {alt}")
         a.src = alt
     os.makedirs(WORK, exist_ok=True)
-    shard_dir = os.path.join(WORK, "shards")
+    shard_dir = a.shards or os.path.join(WORK, "shards")
     ckpt_dir = os.path.join(WORK, "ckpt")
 
     print(f"{'='*70}\n[1/5] schema and uid\n{'='*70}")
@@ -157,10 +174,17 @@ def main():
     else:
         print(f"\n[2/5] using the real tokenizer {tok_path}")
 
-    run(f"[3/5] pack {a.tokens/1e6:.0f}M tokens",
-        [PY, "-u", "pack_corpus.py", "--src", a.src, "--out", shard_dir,
-         "--tokenizer", tok_path, "--heldout", a.heldout,
-         "--max-tokens", str(a.tokens), "--shard-tokens", "20000000"])
+    if a.shards:
+        n = len(glob.glob(os.path.join(shard_dir, "*.bin")))
+        if not n:
+            sys.exit(f"--shards {shard_dir} holds no .bin files")
+        print(f"\n[3/5] using existing shards in {shard_dir} ({n} files) — "
+              f"nothing packed")
+    else:
+        run(f"[3/5] pack {a.tokens/1e6:.0f}M tokens",
+            [PY, "-u", "pack_corpus.py", "--src", a.src, "--out", shard_dir,
+             "--tokenizer", tok_path, "--heldout", a.heldout,
+             "--max-tokens", str(a.tokens), "--shard-tokens", "20000000"])
 
     print(f"\n{'='*70}\n[4/5] shard integrity\n{'='*70}")
     check_shards(shard_dir, tok_path, a.heldout)
