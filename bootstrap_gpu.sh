@@ -153,6 +153,22 @@ print(f"  manifest: {m['documents']:,} docs, {m['total_tokens']:,} tokens, "
       f"{m['heldout_excluded']:,} held out")
 PY
 
+# PERSIST THE TOKEN TO DISK BEFORE HANDING OFF TO tmux. A tmux server that
+# predates your login keeps its OWN environment, and `tmux new-session`
+# inherits from the server rather than from the calling shell -- so HF_TOKEN
+# set in your terminal never reaches the training process. It authenticates as
+# nobody, cannot see a private repo, falls through to creating one, and dies
+# with "403: you don't have the rights to create a model". The write probe in
+# the same shell succeeds the whole time, which makes it look like anything but
+# an environment problem. Writing the token to ~/.cache/huggingface/token makes
+# it independent of the environment entirely.
+python - <<'PY'
+import os
+from huggingface_hub import login, HfApi
+login(token=os.environ["HF_TOKEN"], add_to_git_credential=False)
+print(f"  token persisted; whoami = {HfApi().whoami()['name']}")
+PY
+
 echo "=== 4. launch under tmux so an SSH drop does not kill 20 hours ==="
 END=$(python -c "import datetime;print((datetime.datetime.now()+datetime.timedelta(hours=$HOURS)).isoformat(timespec='minutes'))")
 echo "  will decay and stop by $END"
