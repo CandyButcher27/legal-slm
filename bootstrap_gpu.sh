@@ -39,6 +39,12 @@ LOG=${LOG:-$TEAMDIR/train.log}
 # Distinct session name so bootstrap's kill-session cannot take out a shell
 # you were working in. Override with SESSION=... for a second concurrent run.
 SESSION=${SESSION:-slm-train}
+# torch.compile measured +16.3% throughput on an H200 at this size (121,477 ->
+# 141,320 tok/s, MFU 26.4% -> 30.7%). At d_model=1024 the GEMMs are small and
+# the run is bandwidth- and launch-bound, so fusing RMSNorm and the elementwise
+# work is worth far more than a bigger batch: MICRO 48 -> 64 gained 1%.
+# Costs 2-4 min of compilation at startup. COMPILE=0 to disable.
+COMPILE=${COMPILE:-1}
 HOURS=${HOURS:-19.5}          # leave 30 min of the 20-hour block as headroom
 MICRO=${MICRO:-24}            # per-GPU micro-batch (auto-sized below unless MICRO_SET=1)
 MICRO_SET=${MICRO_SET:-}      # set to 1 to force your own MICRO/ACCUM
@@ -185,7 +191,7 @@ tmux new-session -d -s "$SESSION" "
     --out $CKPT \
     --end-by $END \
     --hf-repo $REPO_MODEL \
-    --arch modern \
+    --arch modern $( [ "$COMPILE" = 1 ] && echo --compile ) \
     --micro-batch $MICRO --grad-accum $ACCUM --seq-len 1024 \
     --ckpt-minutes 20 --val-every 500 \
     2>&1 | tee $LOG
