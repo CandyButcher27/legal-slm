@@ -74,6 +74,19 @@ import pyarrow.parquet as pq
 
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
+# TOKENISATION IS THE WHOLE COST OF THIS STAGE, and it was running on one core.
+# The Rust tokenizer parallelises encode_batch across threads, but only when
+# TOKENIZERS_PARALLELISM is set; unset, it silently stays single-threaded.
+# Measured on 4,000 High Court documents (46.7 MB) with the 32K tokenizer:
+#
+#     per-document encode()              0.138M tok/s
+#     encode_batch, parallelism unset    0.402M tok/s
+#     encode_batch, parallelism on       0.548M tok/s     4.0x
+#
+# 12B tokens is the difference between 23 hours and about 6. Output is
+# identical — the speedup was verified to produce the same ids.
+os.environ.setdefault("TOKENIZERS_PARALLELISM", "true")
+
 SRC = r"D:\SLM++\data\enriched"
 OUT = r"D:\SLM++\data\shards"
 HELDOUT = r"D:\SLM++\data\heldout_ids_v2.json"
@@ -300,6 +313,34 @@ def interleave(files, cols, skip_quarantined, buf_size, rnd):
     yield from buf
 
 
+def encoded(stream, tok, cache, eot, batch=500):
+    """Yield (source_name, row, token_ids) with the text tokenised in batches.
+
+    Wraps `interleave` so both packing phases get batched encoding without
+    restructuring their loops. Batching matters because encode_batch hands the
+    whole list to Rust, which parallelises it; calling encode() per document
+    keeps one core busy and was costing 11.6 minutes per 100M-token shard.
+
+    Batch 500 measured fastest of 500/2000/4000 — large enough to saturate the
+    threads, small enough that the held-out documents dropped inside a batch do
+    not waste much work, and small enough that a cap reached mid-batch throws
+    away at most 500 documents of encoding.
+    """
+    pend = []
+    for base, r in stream:
+        pend.append((base, r))
+        if len(pend) < batch:
+            continue
+        encs = tok.encode_batch([x[1]["text"] for x in pend])
+        for (b, row), e in zip(pend, encs):
+            yield b, row, prefix_tokens(row, tok, cache) + e.ids + [eot]
+        pend = []
+    if pend:
+        encs = tok.encode_batch([x[1]["text"] for x in pend])
+        for (b, row), e in zip(pend, encs):
+            yield b, row, prefix_tokens(row, tok, cache) + e.ids + [eot]
+
+
 def repeats(doc_id: str, w: float) -> int:
     """Deterministic integer repetition for a fractional weight.
 
@@ -450,12 +491,24 @@ def main():
 
     print(f"\n[phase 1] broad, interleaved across {len(files)} sources, "
           f"cap {phase1_cap/1e9:.2f}B tokens")
-    for base, r in interleave(files, cols, not a.include_quarantined,
-                              a.shuffle_buffer, rnd):
-        if r["uid"] in held:
-            seen_held.add(r["uid"])
-            continue
-        ids = prefix_tokens(r, tok, cache) + tok.encode(r["text"]).ids + [eot]
+    def not_held(stream):
+        """Drop held-out documents BEFORE they are tokenised.
+
+        The exclusion has to happen upstream of `encoded`, or every held-out
+        document is encoded and then thrown away. It also keeps the invariant
+        intact: a uid in `held` can never reach w.add(), because it never
+        reaches the encoder.
+        """
+        for b, row in stream:
+            if row["uid"] in held:
+                seen_held.add(row["uid"])
+                continue
+            yield b, row
+
+    for base, r, ids in encoded(
+            not_held(interleave(files, cols, not a.include_quarantined,
+                                a.shuffle_buffer, rnd)),
+            tok, cache, eot):
         k = 1 if a.no_weights else repeats(r["uid"], weight_of(r))
         reps_hist[k] += 1
         for _ in range(k):
@@ -493,11 +546,11 @@ def main():
                     break
         # remainder of phase 2 is broad data, re-drawn
         if w.total < a.max_tokens:
-            for base, r in interleave(files, cols, not a.include_quarantined,
-                                      a.shuffle_buffer, rnd):
-                if r["uid"] in held:
-                    continue
-                ids = prefix_tokens(r, tok, cache) + tok.encode(r["text"]).ids + [eot]
+            for base, r, ids in encoded(
+                    not_held(interleave(files, cols,
+                                        not a.include_quarantined,
+                                        a.shuffle_buffer, rnd)),
+                    tok, cache, eot):
                 w.add(ids)
                 per_slice[r.get("slice")] += len(ids)
                 if w.total >= a.max_tokens:

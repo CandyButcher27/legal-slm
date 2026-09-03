@@ -1,0 +1,7 @@
+tokenizer data/tokenizer_v2/bpe_32768_v2.json  vocab 32,768  eot=0
+held-out ids to exclude: 43,983
+structural tags in this corpus: 35, 35 reserved as single tokens
+
+[phase 1] broad, interleaved across 23 sources, cap 0.36B tokens
+    wrote shard_0000.bin  99,999,744 tokens
+    wrote shard_0001.bin  99,999,744 tokens

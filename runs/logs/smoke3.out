@@ -1,0 +1,34 @@
+tokenizer data/tokenizer_v2/bpe_32768_v2.json  vocab 32,768  eot=0
+held-out ids to exclude: 43,983
+structural tags in this corpus: 35, 35 reserved as single tokens
+
+[phase 1] broad, interleaved across 23 sources, cap 0.36B tokens
+    wrote shard_0000.bin  99,999,744 tokens
+    wrote shard_0001.bin  99,999,744 tokens
+    wrote shard_0002.bin  99,999,744 tokens
+  phase 1 cap reached at 0.36B
+
+[phase 2] anneal, 0.04B tokens (50% from the high-quality pool)
+  pool: 10,239 documents, 34.9M tokens -> repeated 0.6x to fill 20M
+    wrote shard_0003.bin  99,999,744 tokens
+    wrote shard_0004.bin  29,696 tokens
+    dropped 659 trailing tokens (less than one 1024-token sequence)
+
+held-out check
+  ids in heldout_ids_v2.json           43,983
+  encountered and skipped here                 643
+  already removed by decontamination        41,589
+  not reached                                1,751
+      (the pack stopped at the 0.4B token cap before reaching these; none was written)
+  no held-out document was written to a shard
+
+  slice                           tokens   share
+  indian_legal               166,497,021   41.6%
+  global_legal               152,569,418   38.1%
+  general                     59,909,448   15.0%
+  ANNEAL                      19,993,498    5.0%
+  posttrain                    1,059,946    0.3%
+
+  documents packed 159,788   repeat histogram {1: 149138, 2: 10266, 3: 222, 8: 82, 30: 80}
+  total 400,029,331 tokens = 0.40B in 5 shards, 390,653 sequences of 1024
+  manifest -> D:\SLM++\data\shard_manifest.json
