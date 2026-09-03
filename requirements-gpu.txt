@@ -1,0 +1,22 @@
+# Runtime dependencies for the H100/H200 box only — NOT the full pipeline.
+#
+# The GPU image already ships Python 3 with PyTorch 2.8+cu128, so torch is
+# deliberately NOT pinned here: installing our local 2.13.0+cu130 over it would
+# swap a CUDA 12.8 build for a 13.0 one on a box we do not control, and a
+# mismatched driver at hour zero costs the whole slot.
+#
+# requirements.txt is UTF-16 with CRLF (it was written by PowerShell), which
+# pip on Linux cannot read. Use this file there.
+#
+#   pip install -r requirements-gpu.txt
+#
+# train.py needs torch and numpy only; tokenizers is for the per-slice BPB
+# evaluation, and huggingface_hub for pulling shards and pushing checkpoints.
+
+numpy>=1.26
+tokenizers>=0.20
+# >=1.0 specifically: bootstrap_gpu.sh calls the `hf` CLI, which exists only
+# from 1.0. Hub 0.x ships the same tool as `huggingface-cli`, so a 0.x install
+# would fail at the download step with "hf: command not found".
+huggingface_hub>=1.0
+hf_xet>=1.0
