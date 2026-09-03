@@ -1,17 +1,20 @@
 #!/usr/bin/env bash
-# bootstrap_gpu.sh — set up /workspace on the H100/H200 box and start the run.
+# bootstrap_gpu.sh — set up the H100/H200 box and start the run.
 #
 #   ssh -p 21510 TEAM@global.prd.ga.run.brev.nvidia.com
-#   git clone https://github.com/CandyButcher27/legal-slm.git && cd legal-slm
 #   export HF_TOKEN=hf_...            # fine-grained, scoped to the two repos
-#   bash bootstrap_gpu.sh
+#   SHARDS=/data1/.../workspaces/team06/legal-slm-shards bash bootstrap_gpu.sh
+#
+# SHARDS defaults to /workspace/shards but is an override, because the team's
+# real directory on this cluster is not under /workspace. Everything else
+# (checkpoints, eval sets, the log) defaults to siblings of it.
 #
 # DO NOT SCP THE SHARDS. They are 24 GB and the laptop uplink measured
 # 3.9 MB/s — about 1.7 hours of the compute window spent watching a progress
 # bar. This box pulls the same 24 GB from the Hub over a datacentre link.
 # Uploading to Hugging Face first is what makes that possible.
 #
-# /workspace IS DELETED WHEN THE WINDOW CLOSES. Nothing written here survives.
+# THE WORKSPACE IS DELETED WHEN THE WINDOW CLOSES. Nothing written there survives.
 # That is why --hf-repo is not optional: checkpoints must leave the box while
 # the run is still going, not afterwards.
 set -euo pipefail
@@ -19,9 +22,20 @@ set -euo pipefail
 REPO_DATA=legalslm/legal-slm-shards
 REPO_MODEL=legalslm/legal-slm-336m
 REPO_EVAL=legalslm/legal-slm-eval
-SHARDS=/workspace/shards
-CKPT=/workspace/ckpt
-EVAL=/workspace/eval2
+
+# PATHS ARE NOT /workspace EVERYWHERE. On this cluster /workspace is a
+# convenience entry point and the team's real directory is elsewhere, e.g.
+#   /data1/users/usr1-iairo/pramana-bootcamp/nosudo/workspaces/team06
+# So SHARDS is an override, and EVAL/CKPT default to siblings of whatever it
+# points at rather than to a hardcoded /workspace. Point SHARDS at an existing
+# download and the corpus fetch is skipped entirely.
+#
+#   SHARDS=/data1/.../team06/legal-slm-shards bash bootstrap_gpu.sh
+SHARDS=${SHARDS:-/workspace/shards}
+TEAMDIR=${TEAMDIR:-$(dirname "$SHARDS")}
+CKPT=${CKPT:-$TEAMDIR/ckpt}
+EVAL=${EVAL:-$TEAMDIR/eval2}
+LOG=${LOG:-$TEAMDIR/train.log}
 HOURS=${HOURS:-19.5}          # leave 30 min of the 20-hour block as headroom
 MICRO=${MICRO:-24}            # per-GPU micro-batch (auto-sized below unless MICRO_SET=1)
 MICRO_SET=${MICRO_SET:-}      # set to 1 to force your own MICRO/ACCUM
@@ -62,9 +76,18 @@ echo "=== 1. deps (torch is already here; do not reinstall it) ==="
 pip install -q -r requirements-gpu.txt
 python -c "import tokenizers, huggingface_hub; print('tokenizers', tokenizers.__version__, '| hub', huggingface_hub.__version__)"
 
-echo "=== 2. pull the corpus (~24 GB) and the eval sets (~290 MB) ==="
+echo "=== 2. corpus (~24 GB) and eval sets (~290 MB) ==="
 mkdir -p "$SHARDS" "$CKPT" "$EVAL"
-hf download "$REPO_DATA" --repo-type dataset --local-dir "$SHARDS"
+echo "  shards -> $SHARDS"
+echo "  ckpt   -> $CKPT"
+echo "  eval   -> $EVAL"
+HAVE=$(ls "$SHARDS"/*.bin 2>/dev/null | wc -l)
+if [ "$HAVE" -ge 121 ] && [ -f "$SHARDS/bpe_32768_v2.json" ]; then
+  echo "  $HAVE shards already present — skipping the 24 GB download"
+else
+  echo "  $HAVE/121 shards present — downloading"
+  hf download "$REPO_DATA" --repo-type dataset --local-dir "$SHARDS"
+fi
 ls "$SHARDS"/*.bin | wc -l
 du -sh "$SHARDS"
 # WITHOUT THESE THE RUN IS BLIND TO FORGETTING. train.py prints "no per-slice
@@ -74,10 +97,13 @@ hf download "$REPO_EVAL" --repo-type dataset --local-dir "$EVAL"
 ls "$EVAL"/ppl_*.json | wc -l
 
 echo "=== 3. verify what arrived, before spending GPU time on it ==="
-python - <<'PY'
+# SHARDS is passed through the environment, not interpolated: the verification
+# block hardcoded /workspace/shards and would have checked the wrong directory
+# (or crashed) the moment the corpus lived anywhere else.
+SHARDS="$SHARDS" python - <<'PY'
 import glob, os, numpy as np, json
 from tokenizers import Tokenizer
-d = "/workspace/shards"
+d = os.environ["SHARDS"]
 f = sorted(glob.glob(os.path.join(d, "*.bin")))
 tok = Tokenizer.from_file(os.path.join(d, "bpe_32768_v2.json"))
 tot = 0
@@ -114,14 +140,14 @@ tmux new-session -d -s train "
     --arch modern \
     --micro-batch $MICRO --grad-accum $ACCUM --seq-len 1024 \
     --ckpt-minutes 20 --val-every 500 \
-    2>&1 | tee /workspace/train.log
+    2>&1 | tee $LOG
 "
 sleep 25
 tmux capture-pane -pt train | tail -20
 cat <<EOF
 
   attached?  tmux attach -t train      (detach with ctrl-b then d)
-  progress   tail -f /workspace/train.log
+  progress   tail -f $LOG
   gpu        watch -n5 nvidia-smi -i 0     (only our allocated card)
 
   The two gates abort within minutes if MFU or loss is wrong. Watch for them
