@@ -61,6 +61,7 @@ do; the script asserts it rather than trusting the caller.
 from __future__ import annotations
 
 import argparse
+from array import array
 import glob
 import hashlib
 import json
@@ -82,7 +83,34 @@ SEQ_LEN = 1024
 SHARD_TOKENS = 100_000_000          # ~200 MB per shard as uint16
 SEED = 20260902
 
-# Weights from the execution plan. Everything not listed is 1.0.
+# SOURCE WEIGHTS TAKE PRECEDENCE over the doc_type/slice rules below.
+#
+# The first version keyed the statute weight on `doc_type == "statute" and
+# slice == "statutes"`, which reaches India Code and nothing else. Measured
+# against the real corpus that left the demo-critical text at 1.0x:
+#
+#     indiacode__central_acts   statutes   statute      10.0M tok   3.0x
+#     ipc_bns_map__mapping      posttrain  commentary    0.2M tok   1.0x  <--
+#     bns_scenarios__raw        posttrain  instruction   1.4M tok   1.0x  <--
+#
+# `ipc_bns_map` IS the BNS bare act — 343 of the 358 sections, the only BNS
+# statute text in the corpus — classified `commentary`, so it was seen ONCE in
+# a 12B run: 0.0017% of training. Meanwhile 1.22B tokens of US, Australian and
+# EU statute sat at 1.0x, making the corpus 122x richer in foreign statute than
+# in Indian statute. That is a coverage defect, not a tuning preference.
+#
+# These slices are tiny, so the budget cost is small: 137M packed tokens, 1.14%
+# of a 12B run, against 0.25% before. 30x is the ceiling for `ipc_bns_map` —
+# it is only 549 documents, and repeating a slice that narrow much harder is
+# where repeated-data degradation starts to be a real risk rather than a
+# theoretical one.
+SOURCE_WEIGHT = {
+    "ipc_bns_map": 30.0,        # 0.2M tok ->   6M  (0.05% of a 12B run)
+    "bns_scenarios": 8.0,       # 1.4M tok ->  11M  (0.09%)
+    "indiacode": 12.0,          # 10.0M tok -> 120M  (1.00%)
+}
+
+
 def weight_of(r) -> float:
     """Upsampling weight. Court weights apply to INDIAN courts only.
 
@@ -90,6 +118,9 @@ def weight_of(r) -> float:
     US state supreme court - roughly 498,000 documents - and would have given
     them the weighting intended for the Supreme Court of India.
     """
+    src = r.get("source")
+    if src in SOURCE_WEIGHT:
+        return SOURCE_WEIGHT[src]
     dt, sl = r.get("doc_type"), r.get("slice")
     lvl, yr = r.get("court_level"), r.get("year") or 0
     jur = (r.get("jurisdiction") or "").lower()[:2]
@@ -386,7 +417,15 @@ def main():
     rnd = random.Random(SEED)
     cap_hit = False
     phase1_cap = int(a.max_tokens * (1 - a.anneal_frac))
-    anneal_ids = []          # (file, row dict) kept for the late phase
+    # THE ANNEAL POOL MUST NOT BE list[int]. Phase 2 replays every
+    # anneal-eligible document, so phase 1 has to hold them: 76,313 documents,
+    # ~163M tokens. As Python lists that is roughly 36 bytes per token — 5.87 GB
+    # — and the first 12B run died at 3.3B tokens with "memory allocation of
+    # 3407872 bytes failed" on a 15.8 GB machine. array("H") stores each id in
+    # the 2 bytes it actually needs, 0.33 GB, and ShardWriter.add already
+    # accepts any sequence of ints. Same failure and same fix as the
+    # deduplicator's hash accumulator.
+    anneal_ids = []          # list[array("H")], replayed in the late phase
 
     print(f"\n[phase 1] broad, interleaved across {len(files)} sources, "
           f"cap {phase1_cap/1e9:.2f}B tokens")
@@ -404,7 +443,7 @@ def main():
             per_source[base] += len(ids)
         n_docs += 1
         if a.anneal_frac > 0 and is_anneal(r):
-            anneal_ids.append(ids)
+            anneal_ids.append(array("H", ids))
         if w.total >= phase1_cap:
             print(f"  phase 1 cap reached at {w.total/1e9:.2f}B")
             cap_hit = True

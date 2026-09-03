@@ -35,3 +35,7 @@ data/nyaya_labels.json
 
 # third-party course material, not ours to redistribute
 Lectures/
+data/shards_v1_partial/
+data/shards_v2/
+data/sample_release/
+data/augmented2/
