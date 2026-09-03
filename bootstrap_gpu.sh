@@ -81,19 +81,35 @@ mkdir -p "$SHARDS" "$CKPT" "$EVAL"
 echo "  shards -> $SHARDS"
 echo "  ckpt   -> $CKPT"
 echo "  eval   -> $EVAL"
+# DOWNLOAD THROUGH THE PYTHON API, NOT A CLI. The `hf` command exists only in
+# huggingface_hub >= 1.0; the 0.x line ships the same tool as `huggingface-cli`,
+# and this cluster has 0.36.2. Rather than force an upgrade on a shared node, or
+# branch on which binary is present and hope it is on PATH, call
+# snapshot_download directly — it has the same name and behaviour in both lines
+# and needs nothing on PATH at all.
+hf_get () {   # hf_get <repo_id> <dest>
+  REPO="$1" DEST="$2" python - <<'PY'
+import os
+from huggingface_hub import snapshot_download
+p = snapshot_download(repo_id=os.environ["REPO"], repo_type="dataset",
+                      local_dir=os.environ["DEST"])
+print(f"    -> {p}")
+PY
+}
+
 HAVE=$(ls "$SHARDS"/*.bin 2>/dev/null | wc -l)
 if [ "$HAVE" -ge 121 ] && [ -f "$SHARDS/bpe_32768_v2.json" ]; then
   echo "  $HAVE shards already present — skipping the 24 GB download"
 else
   echo "  $HAVE/121 shards present — downloading"
-  hf download "$REPO_DATA" --repo-type dataset --local-dir "$SHARDS"
+  hf_get "$REPO_DATA" "$SHARDS"
 fi
 ls "$SHARDS"/*.bin | wc -l
 du -sh "$SHARDS"
 # WITHOUT THESE THE RUN IS BLIND TO FORGETTING. train.py prints "no per-slice
 # sets found" and trains anyway, so a missing eval directory costs the one
 # measurement the anneal phase makes most necessary — and costs it silently.
-hf download "$REPO_EVAL" --repo-type dataset --local-dir "$EVAL"
+hf_get "$REPO_EVAL" "$EVAL"
 ls "$EVAL"/ppl_*.json | wc -l
 
 echo "=== 3. verify what arrived, before spending GPU time on it ==="

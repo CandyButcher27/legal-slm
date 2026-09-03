@@ -15,8 +15,11 @@
 
 numpy>=1.26
 tokenizers>=0.20
-# >=1.0 specifically: bootstrap_gpu.sh calls the `hf` CLI, which exists only
-# from 1.0. Hub 0.x ships the same tool as `huggingface-cli`, so a 0.x install
-# would fail at the download step with "hf: command not found".
-huggingface_hub>=1.0
-hf_xet>=1.0
+# 0.30 is enough: bootstrap_gpu.sh no longer shells out to a CLI at all. The
+# `hf` command exists only from hub 1.0 while 0.x ships `huggingface-cli`, and
+# this cluster has 0.36.2, so downloads go through snapshot_download() from the
+# Python API instead — same name and behaviour in both lines, nothing on PATH.
+huggingface_hub>=0.30
+# hf_xet only accelerates Hub transfers; huggingface_hub falls back to plain
+# HTTP without it. Left unpinned so a box that cannot build it still installs.
+hf_xet; python_version >= "3.8"
