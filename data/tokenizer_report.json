@@ -1,109 +1,45 @@
 {
- "16384": {
-  "per_slice": {
-   "general": {
-    "docs": 475,
-    "tokens": 579343,
-    "words": 389200,
-    "bytes": 2410205,
-    "tok_per_word": 1.488548304213772,
-    "bytes_per_tok": 4.16023840798974
-   },
-   "global_legal": {
-    "docs": 156,
-    "tokens": 567039,
-    "words": 389132,
-    "bytes": 2360403,
-    "tok_per_word": 1.4571893342104993,
-    "bytes_per_tok": 4.162681931930608
-   },
-   "indian_legal": {
-    "docs": 286,
-    "tokens": 509148,
-    "words": 390557,
-    "bytes": 2354498,
-    "tok_per_word": 1.303645818664113,
-    "bytes_per_tok": 4.624388193609716
-   },
-   "posttrain": {
-    "docs": 54,
-    "tokens": 25433,
-    "words": 19565,
-    "bytes": 120369,
-    "tok_per_word": 1.299923332481472,
-    "bytes_per_tok": 4.73278810993591
-   },
-   "statutes": {
-    "docs": 698,
-    "tokens": 179906,
-    "words": 135672,
-    "bytes": 806049,
-    "tok_per_word": 1.3260363228963972,
-    "bytes_per_tok": 4.4803897590964175
-   }
-  },
-  "citations": {
-   "Section 302 IPC": 3,
-   "Section 103 BNS": 3,
-   "AIR 1973 SC 1461": 5,
-   "(2019) 4 SCC 1": 6,
-   "Criminal Appeal No. 1234 of 2005": 8,
-   "W.P.(C) No. 373 of 1996": 11,
-   "2021 SCC OnLine SC 456": 7
-  },
-  "phrases": {
-   "Supreme Court of India": 4,
-   "High Court of Judicature at Bombay": 8,
-   "with respect to": 3,
-   "subject to the provisions of this Act": 7,
-   "learned counsel for the petitioner": 6,
-   "beyond reasonable doubt": 4,
-   "the impugned judgment and order dated": 6,
-   "writ petition is disposed of with the aforesaid directions": 9
-  },
-  "path": "D:\\SLM++\\data\\tokenizer\\bpe_16384.json"
- },
  "32768": {
   "per_slice": {
    "general": {
     "docs": 475,
-    "tokens": 535206,
+    "tokens": 535213,
     "words": 389200,
     "bytes": 2410205,
-    "tok_per_word": 1.3751438848920863,
-    "bytes_per_tok": 4.503322085327892
+    "tok_per_word": 1.375161870503597,
+    "bytes_per_tok": 4.5032631868060005
    },
    "global_legal": {
     "docs": 156,
-    "tokens": 537840,
+    "tokens": 537852,
     "words": 389132,
     "bytes": 2360403,
-    "tok_per_word": 1.3821530997193754,
-    "bytes_per_tok": 4.388671352074967
+    "tok_per_word": 1.3821839375841616,
+    "bytes_per_tok": 4.388573436558756
    },
    "indian_legal": {
     "docs": 286,
-    "tokens": 491723,
-    "words": 390557,
-    "bytes": 2354498,
-    "tok_per_word": 1.2590300519514437,
-    "bytes_per_tok": 4.788260870449419
+    "tokens": 491739,
+    "words": 390579,
+    "bytes": 2354503,
+    "tok_per_word": 1.2590000998517585,
+    "bytes_per_tok": 4.788115239995201
    },
    "posttrain": {
     "docs": 54,
-    "tokens": 24743,
-    "words": 19565,
-    "bytes": 120369,
-    "tok_per_word": 1.2646562739585996,
-    "bytes_per_tok": 4.864769833892414
+    "tokens": 25093,
+    "words": 19891,
+    "bytes": 122241,
+    "tok_per_word": 1.261525312955608,
+    "bytes_per_tok": 4.871517953214044
    },
    "statutes": {
     "docs": 698,
-    "tokens": 175095,
-    "words": 135672,
-    "bytes": 806049,
-    "tok_per_word": 1.2905758004599328,
-    "bytes_per_tok": 4.60349524543819
+    "tokens": 170110,
+    "words": 133639,
+    "bytes": 790687,
+    "tok_per_word": 1.2729068610211092,
+    "bytes_per_tok": 4.648092410793017
    }
   },
   "citations": {
@@ -117,7 +53,7 @@
   },
   "phrases": {
    "Supreme Court of India": 4,
-   "High Court of Judicature at Bombay": 6,
+   "High Court of Judicature at Bombay": 7,
    "with respect to": 3,
    "subject to the provisions of this Act": 7,
    "learned counsel for the petitioner": 5,
@@ -125,7 +61,6 @@
    "the impugned judgment and order dated": 6,
    "writ petition is disposed of with the aforesaid directions": 9
   },
-  "path": "D:\\SLM++\\data\\tokenizer\\bpe_32768.json"
- },
- "verdict": "V=16,384 WINS: the 5.2% token saving does not cover the 5.3% parameter cost"
+  "path": "data/tokenizer_v2\\bpe_32768.json"
+ }
 }

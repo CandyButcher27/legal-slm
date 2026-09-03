@@ -251,7 +251,28 @@ def interleave(files, cols, skip_quarantined, buf_size, rnd):
             for b in pf.iter_batches(batch_size=500, columns=avail):
                 yield from b.to_pylist()
         readers.append(gen())
-        sizes.append(os.path.getsize(f))
+        # ROWS, NOT BYTES. The quota decides how many DOCUMENTS a source
+        # contributes per round, so sizing it by file bytes misallocates badly
+        # whenever document lengths differ between sources — and in this corpus
+        # they differ by three orders of magnitude:
+        #
+        #     file                        rows   q_bytes   q_rows
+        #     pile_of_law__state_code    5,555        48        1
+        #     indiacode__central_acts   35,409         1        8
+        #
+        # Byte-proportional drains a few-huge-rows source at 48x its fair
+        # document rate until it is EXHAUSTED and stops contributing at all —
+        # state_code supplied 19M of the first 60M tokens and then vanished —
+        # while starving a many-short-rows source. India Code got one document
+        # per round of 2,000 against a 1,925-row held-out prefix, so a 12B pack
+        # would have reached about 4% of it and the 12x statute weight would
+        # have applied to almost nothing.
+        #
+        # Row-proportional consumes every source at the same FRACTIONAL rate,
+        # so all of them are represented throughout training and all run out
+        # together. Token share then follows each source's token count, which
+        # is what proportional mixing is supposed to mean.
+        sizes.append(pf.metadata.num_rows)
         names.append(os.path.basename(f))
     total = sum(sizes) or 1
     quota = [max(1, int(round(ROUND * s / total))) for s in sizes]

@@ -1,62 +1,68 @@
 {
- "tokenizer": "data\\tokenizer\\bpe_32768.json",
+ "tokenizer": "data/tokenizer_v2/bpe_32768_v2.json",
  "vocab": 32768,
  "seq_len": 1024,
- "total_tokens": 60033022,
- "sequences": 58625,
- "documents": 8381,
+ "total_tokens": 400009047,
+ "sequences": 390633,
+ "documents": 54831,
  "shards": [
   {
    "file": "shard_0000.bin",
-   "tokens": 19999744
+   "tokens": 99999744
   },
   {
    "file": "shard_0001.bin",
-   "tokens": 19999744
+   "tokens": 99999744
   },
   {
    "file": "shard_0002.bin",
-   "tokens": 19999744
+   "tokens": 99999744
   },
   {
    "file": "shard_0003.bin",
-   "tokens": 32768
+   "tokens": 99999744
+  },
+  {
+   "file": "shard_0004.bin",
+   "tokens": 9216
   }
  ],
- "heldout_excluded": 3,
+ "heldout_excluded": 27,
  "weights_applied": true,
  "repeat_histogram": {
-  "1": 7568,
-  "2": 797,
-  "3": 16
+  "1": 49267,
+  "2": 5393,
+  "3": 118,
+  "8": 27,
+  "30": 26
  },
  "tokens_per_slice": {
-  "indian_legal": 9907794,
-  "global_legal": 44138729,
-  "general": 2978984,
-  "posttrain": 4390,
-  "ANNEAL": 3003125
+  "general": 18252358,
+  "indian_legal": 63176770,
+  "global_legal": 298247790,
+  "posttrain": 357938,
+  "ANNEAL": 19974191
  },
  "tokens_per_source": {
-  "highcourt__hc.parquet": 3435482,
-  "pile_of_law__courtlisteneropinions.0.parquet": 988246,
-  "fineweb_edu__sample-10BT.parquet": 2859237,
-  "hfforlegal__us.parquet": 3793047,
-  "tathyanyaya__nyayafacts.parquet": 18009,
-  "pile_of_law__courtlisteneropinions.1.parquet": 2296460,
-  "pile_of_law__echr.parquet": 41520,
-  "pile_of_law__state_code.parquet": 19166356,
-  "open_australian__corpus.parquet": 9976091,
-  "nyayaanumana__all_courts.parquet": 5416888,
-  "injudgements__kanoon.parquet": 621680,
-  "pile_of_law__us_bills.parquet": 257910,
-  "pile_of_law__cfr.parquet": 3738821,
-  "pile_of_law__eurlex.parquet": 321359,
-  "bns_scenarios__raw.parquet": 2590,
-  "pile_of_law__uscode.parquet": 872719,
-  "pile_of_law__canadian_decisions.parquet": 59207,
-  "ipc_bns_map__mapping.parquet": 1800,
-  "pile_of_law__constitutions.parquet": 113649,
-  "inlegalllama__cpt.parquet": 23942
+  "fineweb_edu__sample-10BT.parquet": 17061172,
+  "highcourt__hc.parquet": 19284312,
+  "nyayaanumana__all_courts.parquet": 37760068,
+  "pile_of_law__courtlisteneropinions.0.parquet": 6414313,
+  "pile_of_law__courtlisteneropinions.1.parquet": 15872190,
+  "open_australian__corpus.parquet": 69777247,
+  "hfforlegal__us.parquet": 24326076,
+  "pile_of_law__state_code.parquet": 121992064,
+  "pile_of_law__eurlex.parquet": 2738154,
+  "pile_of_law__cfr.parquet": 25299081,
+  "pile_of_law__us_bills.parquet": 2672844,
+  "pile_of_law__uscode.parquet": 11072632,
+  "bns_scenarios__raw.parquet": 109152,
+  "injudgements__kanoon.parquet": 3559227,
+  "pile_of_law__canadian_decisions.parquet": 522535,
+  "ipc_bns_map__mapping.parquet": 248550,
+  "tathyanyaya__nyayafacts.parquet": 124399,
+  "pile_of_law__echr.parquet": 278473,
+  "pile_of_law__constitutions.parquet": 837231,
+  "inlegalllama__cpt.parquet": 109589
  }
 }
