@@ -379,6 +379,58 @@ def save(path, model, opt, step, tokens, cfg, extra=None, bf16_only=False):
     return os.path.getsize(path)
 
 
+def runtime_state(data, progress):
+    """Everything besides weights and optimizer that a resume needs.
+
+    The lecture's checkpoint rule is "model + optimizer + scheduler + dataloader
+    position + RNG states — all of it". Only the first two were being saved, so
+    a resume drew a different data window and a different random stream than the
+    run it claimed to continue. The scheduler needs nothing stored because WSD
+    is a pure function of wall-clock and step, both of which are already here.
+    """
+    st = {"data_progress": float(progress),
+          "numpy_rng": data.rng.bit_generator.state,
+          "torch_rng": torch.get_rng_state()}
+    if torch.cuda.is_available():
+        st["cuda_rng"] = torch.cuda.get_rng_state(0)
+    return {"runtime": st}
+
+
+def overfit_one_batch(model, opt, data, dev, autocast, steps=200):
+    """Pre-flight #1: memorise two sequences, or the model is broken.
+
+    Straight from the Day 6 pre-flight checklist. A model that cannot drive the
+    loss towards zero on a single fixed batch has a bug — wiring, masking,
+    targets, an optimizer that is not stepping — and no amount of real training
+    will fix it. It takes seconds and it is the cheapest bug detector available.
+    Anything that trains fine here and badly later is a data or schedule
+    problem, which is a much smaller search space.
+    """
+    x, y = data.batch(2, dev, 0.0)
+    first = None
+    model.train()
+    for i in range(steps):
+        opt.zero_grad(set_to_none=True)
+        with autocast:
+            _, loss = model(x, y)
+        loss.backward()
+        torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
+        opt.step()
+        if first is None:
+            first = loss.item()
+        if i % 50 == 0 or i == steps - 1:
+            print(f"    overfit step {i:>4}  loss {loss.item():.4f}", flush=True)
+    last = loss.item()
+    ok = last < first * 0.2
+    print(f"  overfit-one-batch: {first:.4f} -> {last:.4f} "
+          f"({'PASS' if ok else 'FAIL'})")
+    if not ok:
+        raise SystemExit(
+            "  The model cannot memorise two sequences. That is a bug in the\n"
+            "  model, the targets or the optimizer, not a training-data problem.\n"
+            "  Fix it before spending a GPU block on it.")
+
+
 def ensure_repo(repo, private=True):
     """Prove the push target is writable BEFORE training starts.
 
@@ -455,6 +507,9 @@ def main():
     p.add_argument("--min-mfu", type=float, default=0.08)
     p.add_argument("--gate-step", type=int, default=400)
     p.add_argument("--no-gates", action="store_true")
+    p.add_argument("--overfit-batch", type=int, default=0,
+                   help="pre-flight: train on ONE batch for N steps and "
+                        "exit. Loss must collapse or the model is broken.")
     # cadence
     p.add_argument("--ckpt-minutes", type=float, default=30)
     p.add_argument("--ckpt-full-hours", type=float, default=4.0,
@@ -517,21 +572,35 @@ def main():
     print(f"model  {np_all/1e6:.1f}M params ({np_body/1e6:.1f}M non-embedding), "
           f"vocab {cfg.vocab:,}, d={cfg.d_model}, L={cfg.n_layer}, T={cfg.seq_len}")
 
-    decay_p = [q for q in model.parameters() if q.dim() >= 2]
-    nodecay_p = [q for q in model.parameters() if q.dim() < 2]
+    # DECOUPLED AND SELECTIVE, PER THE LECTURE'S SPLIT. Decay attention
+    # projections and FFN matrices; do NOT decay norm scales, biases, or the
+    # embeddings. A plain dim>=2 rule gets the first two right and the last one
+    # wrong, because nn.Embedding weights are 2-D — and here the token
+    # embedding is TIED to the LM head, so a dim-based split decays exactly the
+    # two tensors the slide singles out as exceptions.
+    no_decay_names = {"tok.weight", "pos.weight"}
+    decay_p = [q for n, q in model.named_parameters()
+               if q.dim() >= 2 and n not in no_decay_names]
+    nodecay_p = [q for n, q in model.named_parameters()
+                 if q.dim() < 2 or n in no_decay_names]
+    print(f"wd     decay {len(decay_p)} tensors "
+          f"({sum(q.numel() for q in decay_p)/1e6:.1f}M params), "
+          f"no-decay {len(nodecay_p)} ({sum(q.numel() for q in nodecay_p)/1e6:.1f}M) "
+          f"— embeddings and norms excluded")
     opt = torch.optim.AdamW(
         [{"params": decay_p, "weight_decay": a.weight_decay},
          {"params": nodecay_p, "weight_decay": 0.0}],
         lr=a.lr, betas=(0.9, 0.95), eps=1e-8,
         fused=(dev == "cuda"))
 
-    step, tokens_done = 0, 0
+    step, tokens_done, resumed_rt = 0, 0, None
     if a.resume:
         ck = torch.load(a.resume, map_location=dev, weights_only=False)
         model.load_state_dict(ck["model"])
         if "optimizer" in ck:
             opt.load_state_dict(ck["optimizer"])
         step, tokens_done = ck.get("step", 0), ck.get("tokens", 0)
+        resumed_rt = ck.get("runtime")
         print(f"resumed {a.resume}: step {step:,}, {tokens_done/1e9:.2f}B tokens seen")
 
     if a.compile and dev == "cuda":
@@ -588,6 +657,32 @@ def main():
                 "apart. Use the tokenizer shipped beside the shards.")
         print(f"tok    shard head verified: {' '.join(head[1:])}")
 
+    # RESTORE WHAT THE CHECKPOINT CARRIED. Without this a resume silently
+    # re-reads the corpus from the start with a fresh random stream, which is
+    # not "continuing" the run in any meaningful sense.
+    data_offset = 0.0
+    if resumed_rt:
+        data_offset = float(resumed_rt.get("data_progress", 0.0))
+        # RNG STATES MUST BE CPU uint8 TENSORS. torch.load(map_location=dev)
+        # moves every tensor in the checkpoint to the GPU, including these, and
+        # both set_rng_state calls then raise TypeError. The failure was
+        # swallowed as "continuing with a fresh stream", so a resume silently
+        # drew a different random stream while claiming to restore one.
+        try:
+            data.rng.bit_generator.state = resumed_rt["numpy_rng"]
+            torch.set_rng_state(
+                resumed_rt["torch_rng"].detach().to("cpu", torch.uint8))
+            if "cuda_rng" in resumed_rt and torch.cuda.is_available():
+                torch.cuda.set_rng_state(
+                    resumed_rt["cuda_rng"].detach().to("cpu", torch.uint8), 0)
+            print(f"resume state: data at {data_offset:.1%} of the corpus, "
+                  f"RNG streams restored")
+        except Exception as e:
+            print(f"  [resume] could not restore RNG "
+                  f"({type(e).__name__}: {str(e)[:100]}); "
+                  f"continuing with a fresh stream at data offset "
+                  f"{data_offset:.1%}")
+
     sv = None
     if a.tokenizer and os.path.isdir(a.eval_dir):
         from tokenizers import Tokenizer as _Tk
@@ -636,12 +731,23 @@ def main():
     autocast = (torch.autocast(device_type="cuda", dtype=torch.bfloat16)
                 if dev == "cuda" else torch.autocast(device_type="cpu",
                                                      dtype=torch.bfloat16))
+    # PRE-FLIGHT #1 FROM THE LECTURE: if the model cannot memorise two
+    # sequences, it is broken, and that is worth finding out in ten seconds
+    # rather than at hour six. Runs here because it needs the optimizer, the
+    # data and the autocast context all constructed.
+    if a.overfit_batch:
+        print(f"\n=== PRE-FLIGHT: overfit one batch, {a.overfit_batch} steps ===")
+        overfit_one_batch(model, opt, data, dev, autocast, a.overfit_batch)
+        print("pre-flight passed; exiting without training")
+        return 0
+
     losses, last_ckpt, predecay_saved = [], time.time(), False
     last_full = time.time()
+    gn_hist = []          # gradient-norm history, for the spike alert
     bpb_hist = []
     calib_t0, calib_tok = None, 0
-    print(f"\n{'step':>7}{'loss':>9}{'lr':>10}{'tok/s':>11}{'MFU':>7}"
-          f"{'tokens':>10}{'elapsed':>10}")
+    print(f"\n{'step':>7}{'loss':>9}{'lr':>10}{'gnorm':>9}{'tok/s':>11}"
+          f"{'MFU':>6}{'mem':>8}{'tokens':>9}{'elapsed':>10}")
 
     while time.time() < t_end:
         lr = wsd_lr(time.time(), t0, t_decay, t_end, step, a.warmup_steps,
@@ -656,13 +762,21 @@ def main():
             # Position in the corpus follows elapsed fraction of the planned
             # run, so the anneal shards are reached during the WSD decay even
             # if throughput falls short of the 12B plan.
-            prog = (time.time() - t0) / max(1e-9, t_end - t0)
+            # Resume continues from where the checkpoint left off in the
+            # corpus, then advances over the remaining budget.
+            prog = data_offset + (1.0 - data_offset) *                 (time.time() - t0) / max(1e-9, t_end - t0)
             x, y = data.batch(a.micro_batch, dev, prog)
             with autocast:
                 _, loss = model(x, y)
             (loss / a.grad_accum).backward()
             acc += loss.item() / a.grad_accum
-        torch.nn.utils.clip_grad_norm_(model.parameters(), a.clip)
+        # GRAD NORM LEADS, LOSS LAGS. clip_grad_norm_ returns the pre-clip
+        # global norm and this loop used to throw it away. The Day 6 lecture
+        # names it the single best early-warning signal — a spike here shows up
+        # well before the loss curve bends, which is the difference between
+        # catching a divergence at step 40k and discovering it at 3am. It costs
+        # nothing: the value is already computed.
+        gnorm = float(torch.nn.utils.clip_grad_norm_(model.parameters(), a.clip))
         opt.step()
         if dev == "cuda":
             torch.cuda.synchronize()
@@ -673,11 +787,26 @@ def main():
         losses.append(acc)
         tps = tok_per_step / max(1e-9, dt)
         mfu = tps * fl_per_tok / PEAK
+        gn_hist.append(gnorm)
 
         if step % a.log_every == 0 or step <= 3:
-            print(f"{step:>7}{acc:>9.4f}{lr:>10.2e}{tps:>11,.0f}{mfu:>6.1%}"
+            mem = (torch.cuda.max_memory_allocated(0) / 1e9
+                   if dev.startswith("cuda") else 0.0)
+            print(f"{step:>7}{acc:>9.4f}{lr:>10.2e}{gnorm:>9.2f}"
+                  f"{tps:>11,.0f}{mfu:>6.1%}{mem:>7.1f}G"
                   f"{tokens_done/1e9:>9.2f}B{human(time.time()-t0):>10}",
                   flush=True)
+
+        # A NORM SPIKE IS THE ALERT THE LECTURE ASKS FOR. Compare against the
+        # running median rather than a fixed threshold: healthy norms drift by
+        # orders of magnitude between warmup and the stable phase, so any
+        # constant is wrong somewhere in the run.
+        if len(gn_hist) > 50 and step % a.log_every == 0:
+            med = sorted(gn_hist[-200:])[len(gn_hist[-200:]) // 2]
+            if med > 0 and gnorm > 8 * med:
+                print(f"    [WARN] grad norm {gnorm:.2f} is {gnorm/med:.1f}x the "
+                      f"recent median {med:.2f} — watch for divergence",
+                      flush=True)
 
         # ---- gate 1: is the machine performing at all?
         # CUDA only. MFU is measured against an H100's peak FLOPs, so on CPU it
@@ -724,7 +853,8 @@ def main():
         # ---- the pre-decay checkpoint: slot 2 resumes from this
         if not predecay_saved and time.time() >= t_decay:
             pth = os.path.join(a.out, "predecay.pt")
-            sz = save(pth, model, opt, step, tokens_done, cfg)
+            sz = save(pth, model, opt, step, tokens_done, cfg,
+                      extra=runtime_state(data, prog))
             print(f"\n  PRE-DECAY checkpoint -> {pth} ({sz/1e9:.2f} GB). "
                   f"Slot 2 resumes from this file.\n", flush=True)
             if a.hf_repo:
@@ -733,7 +863,8 @@ def main():
 
         if (time.time() - last_ckpt) / 60 >= a.ckpt_minutes:
             pth = os.path.join(a.out, "latest.pt")
-            save(pth, model, opt, step, tokens_done, cfg)
+            save(pth, model, opt, step, tokens_done, cfg,
+                 extra=runtime_state(data, prog))
             bf = os.path.join(a.out, "model_bf16.pt")
             save(bf, model, opt, step, tokens_done, cfg, bf16_only=True)
             print(f"  checkpoint at step {step:,} ({tokens_done/1e9:.2f}B tokens)",
@@ -762,7 +893,8 @@ def main():
 
     # ---- final
     fin = os.path.join(a.out, "final.pt")
-    save(fin, model, opt, step, tokens_done, cfg)
+    save(fin, model, opt, step, tokens_done, cfg,
+         extra=runtime_state(data, 1.0))
     bf = os.path.join(a.out, "model_bf16.pt")
     save(bf, model, opt, step, tokens_done, cfg, bf16_only=True)
     if a.hf_repo:
