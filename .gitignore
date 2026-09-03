@@ -39,3 +39,8 @@ data/shards_v1_partial/
 data/shards_v2/
 data/sample_release/
 data/augmented2/
+data/rehearsal/
+data/shards_smoke/
+data/tokenizer_v2/
+*.pt
+*.bin
