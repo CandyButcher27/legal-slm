@@ -662,6 +662,14 @@ def main():
     # among devices: no DataParallel, no DistributedDataParallel, no
     # device_count() dispatch.
     dev = "cuda:0" if torch.cuda.is_available() else "cpu"
+    # NAMING THE DEVICE "cuda:0" BROKE EVERY EQUALITY TEST AGAINST "cuda".
+    # Seven of them: autocast selection, the TFLOPS lookup, fused AdamW,
+    # TF32, torch.compile, the post-step synchronize and gate 1. The worst
+    # was autocast, which fell through to device_type="cpu" and so applied
+    # no bf16 at all to CUDA tensors -- an fp32 run at roughly a third the
+    # speed and several times the memory. Compare on the prefix instead,
+    # so "cuda" and "cuda:0" both count.
+    on_cuda = dev.startswith("cuda")
     if torch.cuda.is_available():
         n_vis = torch.cuda.device_count()
         free_b, total_b = torch.cuda.mem_get_info(0)
@@ -669,7 +677,7 @@ def main():
               f"{total_b/1e9:.0f} GB total, {free_b/1e9:.0f} GB free "
               f"({n_vis} device(s) visible; this run uses cuda:0 only)")
     torch.manual_seed(1234)
-    if dev == "cuda":
+    if on_cuda:
         torch.backends.cuda.matmul.allow_tf32 = True
         torch.backends.cudnn.allow_tf32 = True
 
@@ -712,7 +720,7 @@ def main():
         [{"params": decay_p, "weight_decay": a.weight_decay},
          {"params": nodecay_p, "weight_decay": 0.0}],
         lr=a.lr, betas=(0.9, 0.95), eps=1e-8,
-        fused=(dev == "cuda"))
+        fused=(on_cuda))
 
     step, tokens_done, resumed_rt = 0, 0, None
     if a.resume:
@@ -724,7 +732,7 @@ def main():
         resumed_rt = ck.get("runtime")
         print(f"resumed {a.resume}: step {step:,}, {tokens_done/1e9:.2f}B tokens seen")
 
-    if a.compile and dev == "cuda":
+    if a.compile and on_cuda:
         print("compiling ...", flush=True)
         model = torch.compile(model)
 
@@ -847,7 +855,7 @@ def main():
                  "4090": 165, "A6000": 155, "MX450": 5, "T4": 65, "V100": 125}
     if a.peak_tflops:
         peak_t = a.peak_tflops
-    elif dev == "cuda":
+    elif on_cuda:
         nm = torch.cuda.get_device_name(0)
         peak_t = next((v for k, v in PEAK_BF16.items() if k in nm), 989.0)
         print(f"device {nm}, assuming {peak_t:.0f} TFLOPS bf16 dense peak")
@@ -856,7 +864,7 @@ def main():
     PEAK = peak_t * 1e12
 
     autocast = (torch.autocast(device_type="cuda", dtype=torch.bfloat16)
-                if dev == "cuda" else torch.autocast(device_type="cpu",
+                if on_cuda else torch.autocast(device_type="cpu",
                                                      dtype=torch.bfloat16))
     # PRE-FLIGHT #1 FROM THE LECTURE: if the model cannot memorise two
     # sequences, it is broken, and that is worth finding out in ten seconds
@@ -905,7 +913,7 @@ def main():
         # nothing: the value is already computed.
         gnorm = float(torch.nn.utils.clip_grad_norm_(model.parameters(), a.clip))
         opt.step()
-        if dev == "cuda":
+        if on_cuda:
             torch.cuda.synchronize()
         dt = time.time() - tstep
 
@@ -938,7 +946,7 @@ def main():
         # ---- gate 1: is the machine performing at all?
         # CUDA only. MFU is measured against an H100's peak FLOPs, so on CPU it
         # is meaningless and the gate would abort every local proxy run.
-        if step == a.calib_steps and not a.no_gates and dev == "cuda":
+        if step == a.calib_steps and not a.no_gates and on_cuda:
             recent = tok_per_step * a.calib_steps / (time.time() - t0)
             m = recent * fl_per_tok / PEAK
             proj = recent * (t_end - time.time())
