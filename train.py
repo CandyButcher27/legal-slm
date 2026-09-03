@@ -70,30 +70,122 @@ class Config:
     n_head: int = 16
     seq_len: int = 1024
     dropout: float = 0.0          # no dropout: single epoch over a large corpus
+    # THE FOUR UPGRADES THE DAY 6 LECTURE SAYS EVERY MODERN SLM SHIPS (p14):
+    # RMSNorm, RoPE, SwiGLU and GQA, alongside the tied embeddings we already
+    # had. `arch="legacy"` restores the original LayerNorm / learned-position /
+    # GELU-FFN / full-MHA stack so the two can be compared on the same shards
+    # rather than argued about.
+    arch: str = "modern"          # "modern" | "legacy"
+    n_kv_head: int = 4            # GQA: 16 query heads share 4 K/V heads
+    ffn_hidden: int = 3200        # SwiGLU uses three matrices, not two
+    rope_base: float = 10000.0
+
+
+class RMSNorm(nn.Module):
+    """No mean subtraction, no bias — one scale per channel.
+
+    Cheaper than LayerNorm for the same effect in a pre-norm transformer:
+    the mean-centring LayerNorm performs is redundant when the residual stream
+    is already centred by construction.
+    """
+
+    def __init__(self, d, eps=1e-6):
+        super().__init__()
+        self.weight = nn.Parameter(torch.ones(d))
+        self.eps = eps
+
+    def forward(self, x):
+        dt = x.dtype
+        x = x.float()
+        x = x * torch.rsqrt(x.pow(2).mean(-1, keepdim=True) + self.eps)
+        return (x * self.weight.float()).to(dt)
+
+
+def rope_tables(d_head, seq_len, base, device, dtype):
+    """cos/sin lookup for rotary embeddings, shaped [1, 1, T, d_head]."""
+    inv = 1.0 / (base ** (torch.arange(0, d_head, 2, device=device).float()
+                          / d_head))
+    t = torch.arange(seq_len, device=device).float()
+    f = torch.outer(t, inv)                       # [T, d_head/2]
+    emb = torch.cat((f, f), dim=-1)               # [T, d_head]
+    return emb.cos().to(dtype)[None, None], emb.sin().to(dtype)[None, None]
+
+
+def apply_rope(x, cos, sin):
+    """Rotate q or k in place of adding a learned position vector.
+
+    Position enters through a rotation of the query and key, so nothing about
+    position is learned and the relative offset between two tokens is what the
+    dot product sees. Split-half convention, as in Llama.
+    """
+    d = x.shape[-1]
+    x1, x2 = x[..., : d // 2], x[..., d // 2:]
+    rot = torch.cat((-x2, x1), dim=-1)
+    return x * cos[..., :x.shape[-2], :] + rot * sin[..., :x.shape[-2], :]
 
 
 class Block(nn.Module):
+    """Pre-norm transformer block, modern or legacy depending on cfg.arch."""
+
     def __init__(self, c: Config):
         super().__init__()
-        self.ln1 = nn.LayerNorm(c.d_model)
-        self.attn = nn.Linear(c.d_model, 3 * c.d_model, bias=False)
-        self.proj = nn.Linear(c.d_model, c.d_model, bias=False)
-        self.ln2 = nn.LayerNorm(c.d_model)
-        self.fc = nn.Linear(c.d_model, 4 * c.d_model, bias=False)
-        self.out = nn.Linear(4 * c.d_model, c.d_model, bias=False)
+        self.arch = c.arch
         self.n_head = c.n_head
         self.d_head = c.d_model // c.n_head
+        Norm = RMSNorm if c.arch == "modern" else nn.LayerNorm
+        self.ln1 = Norm(c.d_model)
+        self.ln2 = Norm(c.d_model)
 
-    def forward(self, x):
+        if c.arch == "modern":
+            # GQA: full-width queries, narrow shared K/V. Cuts the projection
+            # from 3*d^2 to d*(d + 2*kv*d_head) and shrinks the inference KV
+            # cache by n_head/n_kv_head — 4x here.
+            self.n_kv = c.n_kv_head
+            self.attn = nn.Linear(
+                c.d_model, c.d_model + 2 * self.n_kv * self.d_head, bias=False)
+            self.proj = nn.Linear(c.d_model, c.d_model, bias=False)
+            # SwiGLU: gate and up projections, multiplied, then down.
+            self.gate = nn.Linear(c.d_model, c.ffn_hidden, bias=False)
+            self.up = nn.Linear(c.d_model, c.ffn_hidden, bias=False)
+            self.down = nn.Linear(c.ffn_hidden, c.d_model, bias=False)
+        else:
+            self.attn = nn.Linear(c.d_model, 3 * c.d_model, bias=False)
+            self.proj = nn.Linear(c.d_model, c.d_model, bias=False)
+            self.fc = nn.Linear(c.d_model, 4 * c.d_model, bias=False)
+            self.out = nn.Linear(4 * c.d_model, c.d_model, bias=False)
+
+    def forward(self, x, cos=None, sin=None):
         B, T, C = x.shape
-        q, k, v = self.attn(self.ln1(x)).split(C, dim=2)
-        q = q.view(B, T, self.n_head, self.d_head).transpose(1, 2)
-        k = k.view(B, T, self.n_head, self.d_head).transpose(1, 2)
-        v = v.view(B, T, self.n_head, self.d_head).transpose(1, 2)
-        # is_causal lets SDPA pick the flash kernel; no explicit mask allocated
-        a = F.scaled_dot_product_attention(q, k, v, is_causal=True)
-        x = x + self.proj(a.transpose(1, 2).contiguous().view(B, T, C))
-        x = x + self.out(F.gelu(self.fc(self.ln2(x)), approximate="tanh"))
+        h = self.ln1(x)
+        if self.arch == "modern":
+            qs = C
+            ks = self.n_kv * self.d_head
+            q, k, v = self.attn(h).split([qs, ks, ks], dim=2)
+            q = q.view(B, T, self.n_head, self.d_head).transpose(1, 2)
+            k = k.view(B, T, self.n_kv, self.d_head).transpose(1, 2)
+            v = v.view(B, T, self.n_kv, self.d_head).transpose(1, 2)
+            q, k = apply_rope(q, cos, sin), apply_rope(k, cos, sin)
+            # enable_gqa lets SDPA broadcast the K/V heads without materialising
+            # the expanded tensors; older builds need the explicit repeat.
+            try:
+                a = F.scaled_dot_product_attention(q, k, v, is_causal=True,
+                                                   enable_gqa=True)
+            except TypeError:
+                rep = self.n_head // self.n_kv
+                a = F.scaled_dot_product_attention(
+                    q, k.repeat_interleave(rep, 1), v.repeat_interleave(rep, 1),
+                    is_causal=True)
+            x = x + self.proj(a.transpose(1, 2).contiguous().view(B, T, C))
+            g = self.ln2(x)
+            x = x + self.down(F.silu(self.gate(g)) * self.up(g))
+        else:
+            q, k, v = self.attn(h).split(C, dim=2)
+            q = q.view(B, T, self.n_head, self.d_head).transpose(1, 2)
+            k = k.view(B, T, self.n_head, self.d_head).transpose(1, 2)
+            v = v.view(B, T, self.n_head, self.d_head).transpose(1, 2)
+            a = F.scaled_dot_product_attention(q, k, v, is_causal=True)
+            x = x + self.proj(a.transpose(1, 2).contiguous().view(B, T, C))
+            x = x + self.out(F.gelu(self.fc(self.ln2(x)), approximate="tanh"))
         return x
 
 
@@ -109,14 +201,26 @@ class GPT(nn.Module):
         super().__init__()
         self.c = c
         self.tok = nn.Embedding(c.vocab, c.d_model)
-        self.pos = nn.Embedding(c.seq_len, c.d_model)
+        # RoPE carries position through a rotation, so there is no learned
+        # position table at all — 1,048,576 parameters that no longer exist,
+        # and no hard ceiling at seq_len baked into the weights.
+        self.pos = None if c.arch == "modern" else nn.Embedding(c.seq_len,
+                                                                c.d_model)
         self.blocks = nn.ModuleList(Block(c) for _ in range(c.n_layer))
-        self.lnf = nn.LayerNorm(c.d_model)
+        self.lnf = RMSNorm(c.d_model) if c.arch == "modern" else \
+            nn.LayerNorm(c.d_model)
         self.apply(self._init)
-        # scaled init on residual projections, per GPT-2
+        # scaled init on residual projections, per GPT-2. `down` is SwiGLU's
+        # residual projection, the counterpart of the legacy `out`.
         for n, p in self.named_parameters():
-            if n.endswith(("proj.weight", "out.weight")):
+            if n.endswith(("proj.weight", "out.weight", "down.weight")):
                 nn.init.normal_(p, mean=0.0, std=0.02 / math.sqrt(2 * c.n_layer))
+        if c.arch == "modern":
+            cos, sin = rope_tables(c.d_model // c.n_head, c.seq_len,
+                                   c.rope_base, "cpu", torch.float32)
+            # persistent=False: derived from config, never a checkpoint payload
+            self.register_buffer("rope_cos", cos, persistent=False)
+            self.register_buffer("rope_sin", sin, persistent=False)
 
     def _init(self, m):
         if isinstance(m, nn.Linear):
@@ -126,9 +230,14 @@ class GPT(nn.Module):
 
     def forward(self, idx, targets=None):
         B, T = idx.shape
-        x = self.tok(idx) + self.pos(torch.arange(T, device=idx.device))
+        x = self.tok(idx)
+        cos = sin = None
+        if self.c.arch == "modern":
+            cos, sin = self.rope_cos, self.rope_sin
+        else:
+            x = x + self.pos(torch.arange(T, device=idx.device))
         for b in self.blocks:
-            x = b(x)
+            x = b(x, cos, sin)
         x = self.lnf(x)
         logits = x @ self.tok.weight.T          # tied
         if targets is None:
@@ -140,7 +249,9 @@ class GPT(nn.Module):
     def n_params(self, embedding=True):
         n = sum(p.numel() for p in self.parameters())
         if not embedding:
-            n -= self.tok.weight.numel() + self.pos.weight.numel()
+            n -= self.tok.weight.numel()
+            if self.pos is not None:
+                n -= self.pos.weight.numel()
         return n
 
 
@@ -532,6 +643,11 @@ def main():
                    help="characters per slice held for the BPB report")
     p.add_argument("--tiny", action="store_true",
                    help="tiny config for a local proxy run")
+    p.add_argument("--arch", default="modern", choices=["modern", "legacy"],
+                   help="modern = RMSNorm + RoPE + SwiGLU + GQA (the four "
+                        "upgrades from the Day 6 lecture); legacy = the "
+                        "original LayerNorm / learned-pos / GELU / MHA "
+                        "stack, kept so the two can be compared.")
     p.add_argument("--compile", action="store_true")
     p.add_argument("--peak-tflops", type=float, default=None,
                    help="dense bf16 peak of this GPU; auto-detected for known "
@@ -561,8 +677,9 @@ def main():
     if a.tokenizer and os.path.exists(a.tokenizer):
         from tokenizers import Tokenizer
         vocab = Tokenizer.from_file(a.tokenizer).get_vocab_size()
-    cfg = (Config(vocab=vocab, d_model=256, n_layer=4, n_head=4, seq_len=256)
-           if a.tiny else Config(vocab=vocab, seq_len=a.seq_len))
+    cfg = (Config(vocab=vocab, d_model=256, n_layer=4, n_head=4, seq_len=256,
+                  arch=a.arch, n_kv_head=2, ffn_hidden=768)
+           if a.tiny else Config(vocab=vocab, seq_len=a.seq_len, arch=a.arch))
     if a.tiny:
         a.micro_batch, a.grad_accum, a.warmup_steps = 8, 1, 20
         a.calib_steps, a.gate_step, a.val_tokens = 5, 30, 50_000
@@ -571,6 +688,10 @@ def main():
     np_all, np_body = model.n_params(True), model.n_params(False)
     print(f"model  {np_all/1e6:.1f}M params ({np_body/1e6:.1f}M non-embedding), "
           f"vocab {cfg.vocab:,}, d={cfg.d_model}, L={cfg.n_layer}, T={cfg.seq_len}")
+    print(f"arch   {cfg.arch}: " + ("RMSNorm + RoPE + SwiGLU(h="
+          f"{cfg.ffn_hidden}) + GQA({cfg.n_head}q/{cfg.n_kv_head}kv), tied embeddings"
+          if cfg.arch == "modern" else
+          "LayerNorm + learned pos + GELU-FFN + full MHA, tied embeddings"))
 
     # DECOUPLED AND SELECTIVE, PER THE LECTURE'S SPLIT. Decay attention
     # projections and FFN matrices; do NOT decay norm scales, biases, or the
