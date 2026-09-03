@@ -41,6 +41,9 @@ data/sample_release/
 data/augmented2/
 data/rehearsal/
 data/shards_smoke/
-data/tokenizer_v2/
 *.pt
 *.bin
+
+# tokenizers are small (2.3 MB) and essential to reproduce the shards — track them
+!data/tokenizer/*.json
+!data/tokenizer_v2/*.json
