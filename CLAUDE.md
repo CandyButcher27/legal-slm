@@ -631,3 +631,133 @@ comparing, which is worth doing for any stage that destroys its input.
 - The corpus text contains ZERO U+FFFD replacement characters. A `�` appearing
   in a decode is the Windows cp1252 console, not the data — always
   `sys.stdout.reconfigure(encoding="utf-8", errors="replace")` before judging.
+
+## Stage 5.11b — the 12B pack, and four bugs the staged approach caught (2026-09-03)
+
+FINAL RESULT: `data/shards_v2`, 12,000,002,846 tokens in 121 uint16 shards
+(23 GB), packed from `data/augmented2` with `data/tokenizer_v2/bpe_32768_v2.json`
+in 177 minutes. 6,127,121 documents. `rehearse.py --shards` passes all five
+checks against it.
+
+    slice                    tokens    share
+    global_legal      5,432,280,183    45.3%
+    indian_legal      3,667,142,367    30.6%
+    general           2,211,550,268    18.4%
+    ANNEAL              600,002,435     5.0%
+    statutes             72,434,484     0.6%
+    posttrain            16,593,109     0.1%
+
+    repeat histogram {1: 6037276, 2: 63627, 3: 798, 8: 2480, 12: 22391, 30: 549}
+
+The 549 documents at 30x are the ENTIRE `ipc_bns_map` file and the 2,480 at 8x
+the entire `bns_scenarios` file; 22,391 at 12x is India Code, 68% of the 33,015
+documents left after held-out exclusion.
+
+A first attempt at this pack died after 126 minutes. A second produced 33 shards
+that had to be discarded. What worked was a 400M-token SMOKE PACK first: it runs
+BOTH phases in about seven minutes, so the phase-2 anneal replay — which in a
+12B run does not execute until hour six — is exercised before the long run
+starts. `rehearse.py --shards DIR` then validates the result without repacking.
+Four defects were found this way, none of which would have surfaced before hour
+seven of a blind run.
+
+### 1. The anneal pool was 5.87 GB of Python list[int]
+
+`anneal_ids.append(ids)` held every anneal-eligible document for the whole of
+phase 1: 76,313 documents, ~163M tokens, about 36 bytes per token on a 15.8 GB
+machine. The pack died with `memory allocation of 3407872 bytes failed` (exit
+0xC0000409). `array("H")` stores each id in 2 bytes — 0.33 GB. Measured RSS
+across the successful run sawtoothed between 6.2 and 7.9 GB and never trended
+up. SAME BUG CLASS AS THE DEDUPLICATOR'S HASH ACCUMULATOR; when a structure
+holds millions of token ids, it must not be a Python list.
+
+### 2. The BNS bare act was weighted 1x
+
+`weight_of` keyed the statute weight on `doc_type == "statute" and slice ==
+"statutes"`, which reaches India Code and nothing else.
+
+    indiacode__central_acts   statutes   statute      10.0M tok   3.0x
+    ipc_bns_map__mapping      posttrain  commentary    0.2M tok   1.0x
+    bns_scenarios__raw        posttrain  instruction   1.4M tok   1.0x
+
+`ipc_bns_map` IS the BNS bare act — 343 of 358 sections, the only BNS statute
+text in the corpus — so it was packed ONCE in 12B tokens, 0.0017% of training,
+while 1.22B tokens of US, Australian and EU statute sat at the same weight. The
+corpus was 122x richer in foreign statute than in Indian statute. `SOURCE_WEIGHT`
+now takes precedence over the doc_type/slice rules: ipc_bns_map 30x,
+bns_scenarios 8x, indiacode 12x. Statute family went 0.25% -> 0.74% of the run.
+
+WEIGHTS ARE REALISED ONLY AS REPETITION AT PACK TIME. There is no weight field
+in the shards and no sampler at train time — `repeats()` returns an integer k
+and the document's ids are written k times. So a weighting mistake cannot be
+compensated for later; it can only be re-packed.
+
+### 3. `interleave` sized its quota by FILE BYTES, not rows
+
+The quota decides how many DOCUMENTS a source contributes per round of 2,000,
+so sizing it by bytes misallocates whenever document lengths differ — and here
+they differ by three orders of magnitude:
+
+    file                        rows   q_bytes   q_rows
+    pile_of_law__state_code    5,555        48        1
+    pile_of_law__cfr           1,531        11        1
+    indiacode__central_acts   35,409         1        8
+    highcourt__hc          3,866,927       342      891
+
+Few-huge-rows sources were drained at up to 48x their fair document rate until
+EXHAUSTED, then stopped contributing at all — `state_code` supplied 19M of the
+first 60M tokens and then vanished. Many-short-rows sources were starved. This
+also badly skewed the mix: `global_legal` was 74.6% of a smoke pack, falling to
+38.1% once fixed, with `indian_legal` rising from 15.8% to 41.6%.
+
+### 4. The tokenizer ran single-threaded
+
+`TOKENIZERS_PARALLELISM` was unset, so the Rust tokenizer stayed on one core,
+and `encode()` was called once per document. Measured on 4,000 High Court
+documents (46.7 MB):
+
+    per-document encode()             0.138M tok/s
+    encode_batch, parallelism unset   0.402M tok/s
+    encode_batch, parallelism on      0.548M tok/s     4.0x
+
+In the real pack the gain was larger, because batching also removes per-document
+Python overhead: 11.6 min/shard -> 1.5 min/shard, so 12B went from 23 hours to 3.
+Output is identical, verified token for token. `pack_corpus.encoded()` wraps
+`interleave` so both phases get batching; held-out documents are filtered
+upstream of the encoder so they are never tokenised at all.
+
+### Eval carving takes a contiguous PREFIX, which starves small sources
+
+`carve_eval_v2` reads sequentially, so for three sources the held-out set is
+exactly rows 0..N-1:
+
+    fineweb_edu       17,178 ids   rows 0-17,177     contiguous prefix
+    highcourt__hc     15,080 ids   rows 0-15,079     contiguous prefix
+    hfforlegal__us     7,331 ids   rows 0-7,330      contiguous prefix
+    indiacode          2,394 ids   1,925 contiguous from 0, 469 scattered
+
+`interleave` also reads sequentially, so the first documents a packer sees from
+any source are exactly the ones the eval carve reserved. Harmless for large
+files, which clear the prefix in a few rounds. For India Code — quota 1 per
+round before fix 3 — a 12B pack would have drawn ~3,300 documents against a
+1,925-row held-out prefix and reached about 4% of the file. Combined with fix 3
+(quota 8/round) the prefix clears at round ~241 of ~4,300 and 68% of the file is
+packed. If eval is ever re-carved, sample across the file rather than from the
+front.
+
+### Known corpus limit: lost non-Latin passages
+
+Some Indian judgments quote Hindi passages that were destroyed by an upstream
+encoding conversion and survive as literal `?` characters (U+003F, not U+FFFD).
+Sampled at 600 documents each: highcourt 0.038% of characters, nyayaanumana
+0.004%, injudgements 0.006%, and ZERO documents above 2% density. Rare and
+confined to quoted passages, not whole documents — not worth filtering.
+
+### Tokenizer v1 and v2 are NOT interchangeable
+
+v2 reserves `<|era:both|>` and `<|jur:wo|>`, making 38 specials at ids 0-37
+instead of 36 at 0-35. `vocab_size` stays 32,768, so every LEARNED token shifts
+by 2 — `'!'` moved from id 36 to 38. Feeding v1 shards to the v2 tokenizer
+produces silently wrong text with no error. `data/tokenizer/bpe_32768_v1.json`
+is pinned for the v1 sample shards; v2 lives at
+`data/tokenizer_v2/bpe_32768_v2.json` and is copied into `data/shards_v2/`.

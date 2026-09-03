@@ -1,0 +1,155 @@
+watching data/shards_v2  vocab 32,768  every 300s
+  [   0.0 min]   0/120 shards  rss 6.84 GB  peak 6.84  free 1.1 GB  eta nan h
+  [   5.0 min] shard_0000.bin  ok  99,999,744 tok  max_id 32767  '<|jur:xx|><|doc:web|><|court:na|><|era:na|><|decade:unk|>Just as'
+  [   5.0 min] shard_0001.bin  ok  99,999,744 tok  max_id 32767  'the tapal section for being attended to. That however, was not d'
+  [   5.1 min]   3/120 shards  rss 7.64 GB  peak 7.64  free 0.7 GB  eta 3.3 h
+  [  10.1 min] shard_0002.bin  ok  99,999,744 tok  max_id 32767  'APPEAL CA 40663/98 DC 98/12/0142 SHELLER JA BEAZLEY JA COLE AJA '
+  [  10.1 min] shard_0003.bin  ok  99,999,744 tok  max_id 32767  'of a moveable dwelling on a lot to which this clause applies unl'
+  [  10.1 min] shard_0004.bin  ok  99,999,744 tok  max_id 32767  '-emptory reminder or to the police to its plenary power of Secti'
+  [  10.1 min] shard_0005.bin  ok  99,999,744 tok  max_id 32767  'Rs.50 were paid. The was to be on 7.6.72 and on this date (Gian '
+  [  10.1 min]   7/120 shards  rss 7.51 GB  peak 7.64  free 1.3 GB  eta 2.7 h
+  [  15.2 min] shard_0006.bin  ok  99,999,744 tok  max_id 32767  '- Once the paint is dry, glue the hand print cut-outs to the bac'
+  [  15.2 min] shard_0007.bin  ok  99,999,744 tok  max_id 32767  'no causal link between the decision and the political discussion'
+  [  15.2 min] shard_0008.bin  ok  99,999,744 tok  max_id 32767  'or place by members of the public for the purpose of loading or '
+  [  15.2 min]  10/120 shards  rss 7.5 GB  peak 7.64  free 1.0 GB  eta 2.8 h
+  [  20.2 min] shard_0009.bin  ok  99,999,744 tok  max_id 32767  ', focusing on the need to “prevent the worst sexual predators fr'
+  [  20.2 min] shard_0010.bin  ok  99,999,744 tok  max_id 32767  'shall be charged for any year at any rate or rates income-tax at'
+  [  20.2 min] shard_0011.bin  ok  99,999,744 tok  max_id 32767  'refer to defendant Stephen Landrum. -1- Reservation, but it is n'
+  [  20.3 min]  13/120 shards  rss 6.5 GB  peak 7.64  free 1.0 GB  eta 2.8 h
+  [  25.3 min] shard_0012.bin  ok  99,999,744 tok  max_id 32767  'the impugned direction shall remain as an ad interim direction, '
+  [  25.3 min] shard_0013.bin  ok  99,999,744 tok  max_id 32767  'function. So in our example, say I step into the numLessThanZero'
+  [  25.3 min] shard_0014.bin  ok  99,999,744 tok  max_id 32767  'was obtained after he had been shown the evidence which was seiz'
+  [  25.3 min] shard_0015.bin  ok  99,999,744 tok  max_id 32767  'Western Conference. Each conference is then subdivided into thre'
+  [  25.3 min]  17/120 shards  rss 6.5 GB  peak 7.64  free 1.8 GB  eta 2.6 h
+  [  30.3 min] shard_0016.bin  ok  99,999,744 tok  max_id 32767  'was deputed to Gwalior Region on While posted at Gwalior Region,'
+  [  30.3 min] shard_0017.bin  ok  99,999,744 tok  max_id 32767  'the requisite conditions as outside the scope of the judicial po'
+  [  30.4 min] shard_0018.bin  ok  99,999,744 tok  max_id 32767  'ibly be argued that the Elrod dicta, which implies that a patron'
+  [  30.4 min]  20/120 shards  rss 7.28 GB  peak 7.64  free 1.0 GB  eta 2.5 h
+  [  35.4 min] shard_0019.bin  ok  99,999,744 tok  max_id 32767  'm2Without drainage, it is impossible to achieve rational irrigat'
+  [  35.4 min] shard_0020.bin  ok  99,999,744 tok  max_id 32767  'is no recovery in this case from first accused. The crime was co'
+  [  35.4 min] shard_0021.bin  ok  99,999,744 tok  max_id 32767  'answered in favour of the workman and against the management and'
+  [  35.4 min]  23/120 shards  rss 7.32 GB  peak 7.64  free 0.9 GB  eta 2.5 h
+  [  40.4 min] shard_0022.bin  ok  99,999,744 tok  max_id 32767  'goods and merchandise while in the custody or control of the ins'
+  [  40.5 min] shard_0023.bin  ok  99,999,744 tok  max_id 32767  '60.). He and Deputy Governor Darius Sessions were also able to c'
+  [  40.5 min] shard_0024.bin  ok  99,999,744 tok  max_id 32767  'AT PATNA CWJC No.6574 of 2009 MD.ARIF ANSARI,SON OF MD. YASIN AN'
+  [  40.5 min]  26/120 shards  rss 7.3 GB  peak 7.64  free 0.9 GB  eta 2.4 h
+  [  45.5 min] shard_0025.bin  ok  99,999,744 tok  max_id 32767  '(10th Cir. 1990); Rivanna Trawlers Unlimited, 840 F.2d at 240-41'
+  [  45.5 min] shard_0026.bin  ok  99,999,744 tok  max_id 32767  '2) of this section, there shall be deducted in accordance with t'
+  [  45.5 min] shard_0027.bin  ok  99,999,744 tok  max_id 32767  'or “convicted.” 2. (Defendant) [established] [maintains] [mainta'
+  [  45.5 min] shard_0028.bin  ok  99,999,744 tok  max_id 32767  'alternatives to the death penalty, leading the district attorney'
+  [  45.6 min]  30/120 shards  rss 6.84 GB  peak 7.64  free 0.7 GB  eta 2.3 h
+  [  50.6 min] shard_0029.bin  ok  99,999,744 tok  max_id 32767  '(2002) 8 SCC 152, where the Supreme Court observed that an acade'
+  [  50.6 min] shard_0030.bin  ok  99,999,744 tok  max_id 32767  'can be fastened upon the appellant in view of the findings recor'
+  [  50.6 min] shard_0031.bin  ok  99,999,744 tok  max_id 32767  ', P.J., and DAVID H. WELLES, J., joined. Brett B. Stein, Memphis'
+  [  50.6 min]  33/120 shards  rss 7.03 GB  peak 7.64  free 1.3 GB  eta 2.2 h
+  [  55.6 min] shard_0032.bin  ok  99,999,744 tok  max_id 32767  'meet. The requirements go beyond what is described on this page '
+  [  55.6 min] shard_0033.bin  ok  99,999,744 tok  max_id 32767  'mistaken apprehension of the wrong person."). Whether Martínez a'
+  [  55.6 min] shard_0034.bin  ok  99,999,744 tok  max_id 32767  'closure rights in extradition cases are therefore narrower, \x93con'
+  [  55.6 min]  36/120 shards  rss 7.03 GB  peak 7.64  free 1.3 GB  eta 2.2 h
+  [  60.6 min] shard_0035.bin  ok  99,999,744 tok  max_id 32767  'reproducing it on the board. If it is introduced in evidence it '
+  [  60.6 min] shard_0036.bin  ok  99,999,744 tok  max_id 32767  'It proved extremely popular. Elaborately-illustrated manuscript '
+  [  60.7 min] shard_0037.bin  ok  99,999,744 tok  max_id 32767  'in whole or in part because the person holds a credential in ano'
+  [  60.7 min]  39/120 shards  rss 6.21 GB  peak 7.64  free 2.3 GB  eta 2.1 h
+  [  65.7 min] shard_0038.bin  ok  99,999,744 tok  max_id 32767  ', I am of the view that the petitioner is not entitled to get th'
+  [  65.7 min] shard_0039.bin  ok  99,999,744 tok  max_id 32767  'Government Pleader, on instructions, submits that it is true tha'
+  [  65.7 min] shard_0040.bin  ok  99,999,744 tok  max_id 32767  'ities of Bush and went on parading one after the excuse for the '
+  [  65.7 min]  42/120 shards  rss 6.53 GB  peak 7.64  free 2.1 GB  eta 2.0 h
+  [  70.7 min] shard_0041.bin  ok  99,999,744 tok  max_id 32767  'to have the matter dealt with earlier than next Tuesday morning.'
+  [  70.7 min] shard_0042.bin  ok  99,999,744 tok  max_id 32767  'discretion of the circuit court, but the court’s discretion is n'
+  [  70.7 min] shard_0043.bin  ok  99,999,744 tok  max_id 32767  'that, on the left side, in the forest, the accused, was standing'
+  [  70.7 min] shard_0044.bin  ok  99,999,744 tok  max_id 32767  'statement of the complainant Darban Singh u/s 200 Cr. P.C and wi'
+  [  70.8 min]  46/120 shards  rss 6.92 GB  peak 7.64  free 2.3 GB  eta 1.9 h
+  [  75.8 min] shard_0045.bin  ok  99,999,744 tok  max_id 32767  'ocation until the person is awake enough to voluntarily control '
+  [  75.8 min] shard_0046.bin  ok  99,999,744 tok  max_id 32767  ', it cannot be rectified, the rationale for that prohibition bei'
+  [  75.8 min] shard_0047.bin  ok  99,999,744 tok  max_id 32767  'at the time the nunc pro tunc order was entered, he was deprived'
+  [  75.8 min]  49/120 shards  rss 7.19 GB  peak 7.64  free 1.8 GB  eta 1.8 h
+  [  80.8 min] shard_0048.bin  ok  99,999,744 tok  max_id 32767  'event to be taken into account should therefore be specified for'
+  [  80.8 min] shard_0049.bin  ok  99,999,744 tok  max_id 32767  'be in this case is Whether the appellant Research is liable to p'
+  [  80.8 min] shard_0050.bin  ok  99,999,744 tok  max_id 32767  'the intervention of this Court. It was submitted that the "fresh'
+  [  80.8 min]  52/120 shards  rss 7.88 GB  peak 7.88  free 1.2 GB  eta 1.8 h
+  [  85.9 min] shard_0051.bin  ok  99,999,744 tok  max_id 32767  'as a result of damages caused from overweight or oversize loads.'
+  [  85.9 min] shard_0052.bin  ok  99,999,744 tok  max_id 32767  'nature of the was that the Company should the produce of the min'
+  [  85.9 min] shard_0053.bin  ok  99,999,744 tok  max_id 32767  'of Tamil Nadu rep. By the Commercial Tax Officer Pollachi (East)'
+  [  85.9 min]  55/120 shards  rss 7.46 GB  peak 7.88  free 1.5 GB  eta 1.7 h
+  [  90.9 min] shard_0054.bin  ok  99,999,744 tok  max_id 32767  'A are installed at each public crossing in the quiet zone (§ 222'
+  [  90.9 min] shard_0055.bin  ok  99,999,744 tok  max_id 32767  'said that Turner had the reputation of being County Commissioner'
+  [  90.9 min] shard_0056.bin  ok  99,999,744 tok  max_id 32767  'a file note of 3 February 1997 (Ex. A: 1512) relating to IDC mat'
+  [  90.9 min] shard_0057.bin  ok  99,999,744 tok  max_id 32767  'Tenancy Act, which deals with under-raiyats, also indicates that'
+  [  90.9 min]  59/120 shards  rss 7.44 GB  peak 7.88  free 1.4 GB  eta 1.6 h
+  [  96.0 min] shard_0058.bin  ok  99,999,744 tok  max_id 32767  '"`It is the purpose and intent of this act to provide for the pu'
+  [  96.0 min] shard_0059.bin  ok  99,999,744 tok  max_id 32767  ', indentation, spacing, identifier names) You are required to pr'
+  [  96.0 min] shard_0060.bin  ok  99,999,744 tok  max_id 32767  'set aside the judgment, it was developed that the same assistant'
+  [  96.0 min]  62/120 shards  rss 7.46 GB  peak 7.88  free 0.9 GB  eta 1.5 h
+  [ 101.0 min] shard_0061.bin  ok  99,999,744 tok  max_id 32767  '. Biri Singh and learned Public Prosecutor and have scanned the '
+  [ 101.0 min] shard_0062.bin  ok  99,999,744 tok  max_id 32767  'has spurred the movement towards ‘alternate-site’ medicine, that'
+  [ 101.0 min] shard_0063.bin  ok  99,999,744 tok  max_id 32767  'as under ????????????????????????????1 ??????.??.??.?.-3 ???????'
+  [ 101.1 min]  65/120 shards  rss 7.39 GB  peak 7.88  free 0.6 GB  eta 1.4 h
+  [ 106.1 min] shard_0064.bin  ok  99,999,744 tok  max_id 32767  'and such tampering was at the instance of Respondent No.1 or wit'
+  [ 106.1 min] shard_0065.bin  ok  99,999,744 tok  max_id 32767  'further details, you can get in touch with the dealers engaged i'
+  [ 106.1 min] shard_0066.bin  ok  99,999,744 tok  max_id 32767  'the time so specified”. Thus, the law unambiguously defines the '
+  [ 106.1 min]  68/120 shards  rss 7.05 GB  peak 7.88  free 0.9 GB  eta 1.4 h
+  [ 111.1 min] shard_0067.bin  ok  99,999,744 tok  max_id 32767  ', which should lead to understated BMI values. The study found t'
+  [ 111.1 min] shard_0068.bin  ok  99,999,744 tok  max_id 32767  'plaintiff that he was not provided with any such debriefing or c'
+  [ 111.1 min] shard_0069.bin  ok  99,999,744 tok  max_id 32767  'laid down in paragraph 3 is not met. Article 9 1. The competent '
+  [ 111.1 min]  71/120 shards  rss 5.59 GB  peak 7.88  free 2.9 GB  eta 1.3 h
+  [ 116.2 min] shard_0070.bin  ok  99,999,744 tok  max_id 32767  'the provisions of 5 2-9-111, MCA. Does the purchase of insurance'
+  [ 116.2 min] shard_0071.bin  ok  99,999,744 tok  max_id 32767  'respondents to grant the petitioner revised pension from the dat'
+  [ 116.2 min] shard_0072.bin  ok  99,999,744 tok  max_id 32767  '. Learned counsel for the petitioner submitted that the Tribunal'
+  [ 116.2 min] shard_0073.bin  ok  99,999,744 tok  max_id 32767  '39 Rules 1 and 2.Learned District Judge has failed to keep in mi'
+  [ 116.2 min]  75/120 shards  rss 5.96 GB  peak 7.88  free 2.5 GB  eta 1.2 h
+  [ 121.2 min] shard_0074.bin  ok  99,999,744 tok  max_id 32767  'see what happens. Can the children identify any of the animals t'
+  [ 121.2 min] shard_0075.bin  ok  99,999,744 tok  max_id 32767  'wife and in this background, he submits that a is called for. On'
+  [ 121.2 min] shard_0076.bin  ok  99,999,744 tok  max_id 32767  'oon AJ, Zaghi S, Ha S, Law CS, Guilleminault C, Liu SY. Ankylogl'
+  [ 121.2 min]  78/120 shards  rss 6.16 GB  peak 7.88  free 2.3 GB  eta 1.1 h
+  [ 126.2 min] shard_0077.bin  ok  99,999,744 tok  max_id 32767  '. June 27, 1991. *594 Harry F. Connick, Dist. Atty., Val M. Soli'
+  [ 126.2 min] shard_0078.bin  ok  99,999,744 tok  max_id 32767  'ERCLA) (42 USC § 9601 et seq.), the principal federal environmen'
+  [ 126.2 min] shard_0079.bin  ok  99,999,744 tok  max_id 32767  'to be circulated to the civil judge ? =========================='
+  [ 126.3 min]  81/120 shards  rss 6.43 GB  peak 7.88  free 2.0 GB  eta 1.0 h
+  [ 131.3 min] shard_0080.bin  ok  99,999,744 tok  max_id 32767  '89-90, 381 A.2d 877, 881 (1977). On the contrary, we examine cou'
+  [ 131.3 min] shard_0081.bin  ok  99,999,744 tok  max_id 32767  'decide the question whether or not defendants could claim the be'
+  [ 131.3 min] shard_0082.bin  ok  99,999,744 tok  max_id 32767  'fanatically inspired with the love for the Fatherland and traine'
+  [ 131.3 min]  84/120 shards  rss 6.64 GB  peak 7.88  free 1.6 GB  eta 0.9 h
+  [ 136.3 min] shard_0083.bin  ok  99,999,744 tok  max_id 32767  'N.I.Act. In defence, the Revision Petitioner contended that Ext.'
+  [ 136.3 min] shard_0084.bin  ok  99,999,744 tok  max_id 32767  'ugitive from justice. This affidavit then particularized the whe'
+  [ 136.3 min] shard_0085.bin  ok  99,999,744 tok  max_id 32767  '(0.20736 ML a day), the water would eventually have to be extrac'
+  [ 136.3 min] shard_0086.bin  ok  99,999,744 tok  max_id 32767  '. ELECTION BALLOT. The ballot shall be printed to provide for vo'
+  [ 136.4 min]  88/120 shards  rss 6.96 GB  peak 7.88  free 1.2 GB  eta 0.8 h
+  [ 141.4 min] shard_0087.bin  ok  99,999,744 tok  max_id 32767  'Twenty-Second Appellant: KEVIN EDWARD CROSLAND Twenty-Third Appe'
+  [ 141.4 min] shard_0088.bin  ok  99,999,744 tok  max_id 32767  'sides in support of their I find that at this stage, it is not n'
+  [ 141.4 min] shard_0089.bin  ok  99,999,744 tok  max_id 32767  'natural justice. If the decision conveyed in the 17 November let'
+  [ 141.4 min]  91/120 shards  rss 7.25 GB  peak 7.88  free 1.1 GB  eta 0.8 h
+  [ 146.4 min] shard_0090.bin  ok  99,999,744 tok  max_id 32767  "falsus in uno falsus in omnibus' has not received general accept"
+  [ 146.4 min] shard_0091.bin  ok  99,999,744 tok  max_id 32767  '. The Current (or Recent Past) “Standard” View of the Economy Mo'
+  [ 146.4 min] shard_0092.bin  ok  99,999,744 tok  max_id 32767  'L.P.A. No. 292 of 2013 was dismissed on 14.3.2013 as contained i'
+  [ 146.5 min]  94/120 shards  rss 7.11 GB  peak 7.88  free 1.1 GB  eta 0.7 h
+  [ 151.5 min] shard_0093.bin  ok  99,999,744 tok  max_id 32767  '27 of the Act, 1955 for the return of her articles which was num'
+  [ 151.5 min] shard_0094.bin  ok  99,999,744 tok  max_id 32767  'Lines, 810 F.2d 898, 902 (9th Cir. 1987)). "The burden then shif'
+  [ 151.5 min] shard_0095.bin  ok  99,999,744 tok  max_id 32767  ', brought this action against Boy Scouts of America, a corporati'
+  [ 151.5 min] shard_0096.bin  ok  99,999,744 tok  max_id 32767  "Tex., for debtor/movant. Jack O'Boyle, Jordan, Dunlap & Prather,"
+  [ 151.5 min]  98/120 shards  rss 6.99 GB  peak 7.88  free 1.2 GB  eta 0.6 h
+  [ 156.6 min] shard_0097.bin  ok  99,999,744 tok  max_id 32767  ', 2) limited purpose public figures, or 3) private individuals. '
+  [ 156.6 min] shard_0098.bin  ok  99,999,744 tok  max_id 32767  'guilty plea once the required safeguards have been employed.[2] '
+  [ 156.6 min] shard_0099.bin  ok  99,999,744 tok  max_id 32767  'if the security interest becomes enforceable under Section 9.203'
+  [ 156.6 min] 101/120 shards  rss 7.19 GB  peak 7.88  free 0.9 GB  eta 0.5 h
+  [ 161.6 min] shard_0100.bin  ok  99,999,744 tok  max_id 32767  'ILIP,SC, BSNL SR. GOVERNMENT PLEADER SRI. P.I DAVIS THIS WRIT AP'
+  [ 161.6 min] shard_0101.bin  ok  99,999,744 tok  max_id 32767  'issue of the passport on 25.09.2013 and while the case was under'
+  [ 161.6 min] shard_0102.bin  ok  99,999,744 tok  max_id 32767  '- The public charge rule does not apply to asylum seekers or ref'
+  [ 161.6 min] 104/120 shards  rss 7.02 GB  peak 7.88  free 1.1 GB  eta 0.4 h
+  [ 166.7 min] shard_0103.bin  ok  99,999,744 tok  max_id 32767  '14, 1957. He was arrested and taken before the United States Com'
+  [ 166.7 min] shard_0104.bin  ok  99,999,744 tok  max_id 32767  "Deputy President); Molloy GB - Judicial Member; O'Neill A - Non "
+  [ 166.7 min] shard_0105.bin  ok  99,999,744 tok  max_id 32767  'The All-India Institute of Medical Science Act, 1956 Control by '
+  [ 166.7 min] shard_0106.bin  ok  99,999,744 tok  max_id 32767  'Doctrine is that both were designed to limit the spread of commu'
+  [ 166.7 min] shard_0107.bin  ok  99,999,744 tok  max_id 32767  'out of separate transactions or episodes. We are unable to agree'
+  [ 166.7 min] shard_0108.bin  ok  99,999,744 tok  max_id 32767  'Prabhat Kumar Jha, J) U Position under the Bharatiya Nyaya Sanhi'
+  [ 166.7 min] shard_0109.bin  ok  99,999,744 tok  max_id 32767  'sell to the Enforcement Officer, and it cannot be said that the '
+  [ 166.7 min] shard_0110.bin  ok  99,999,744 tok  max_id 32767  'kind view towards of overriding property rights. Plea of adverse'
+  [ 166.7 min] shard_0111.bin  ok  99,999,744 tok  max_id 32767  'of the valuation of the of the beneficial interest in the remain'
+  [ 166.7 min] shard_0112.bin  ok  99,999,744 tok  max_id 32767  'has to be in the affirmative.<|endoftext|><|jur:in|><|doc:statut'
+  [ 166.7 min] 114/120 shards  rss 2.56 GB  peak 7.88  free 4.4 GB  eta 0.1 h
+  [ 171.7 min] shard_0113.bin  ok  99,999,744 tok  max_id 32767  'for short the Code).The City Judge granted ad-interim bail order'
+  [ 171.7 min] shard_0114.bin  ok  99,999,744 tok  max_id 32767  'The Commissioner by his order dated Febraury 19, 1977 negatived '
+  [ 171.7 min] shard_0115.bin  ok  99,999,744 tok  max_id 32767  'ed time: 7.5 hours of sleep 9 hours of sleep |4 a.m.||8:15 p.m.|'
+  [ 171.7 min] 117/120 shards  rss 7.98 GB  peak 7.98  free 0.8 GB  eta 0.1 h
+  [ 176.7 min] shard_0116.bin  ok  99,999,744 tok  max_id 32767  'themselves bound. In New Delhi, Mr. Rajiv Gandhi had been succee'
+  [ 176.8 min] shard_0117.bin  ok  99,999,744 tok  max_id 32767  'Tax Court in ratifying the agreement, omitted the award of inter'
+  [ 176.8 min] 119/120 shards  rss 8.18 GB  peak 8.18  free 1.0 GB  eta 0.0 h

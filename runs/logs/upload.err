@@ -1,0 +1,13 @@
+Warning: 
+================================================================================
+`hf upload-large-folder` is DEPRECATED and will be removed in a future release.
+
+Use `hf upload` instead:
+
+    hf upload legalslm/legal-slm-shards 'data/shards_v2' --repo-type dataset
+================================================================================
+Repo created: https://huggingface.co/datasets/legalslm/legal-slm-shards
+Found 123 candidate files to upload
+Running validation checks on files to upload...
+Validation checks complete.
+Starting upload...

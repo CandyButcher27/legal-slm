@@ -1,0 +1,157 @@
+[5.11b] D:\SLM++\.venv\Scripts\python.exe -u D:\SLM++\pack_corpus.py --src data/augmented2 --out data/shards_v2 --tokenizer data/tokenizer_v2/bpe_32768_v2.json --heldout data/heldout_ids_v2.json --max-tokens 12000000000
+
+tokenizer data/tokenizer_v2/bpe_32768_v2.json  vocab 32,768  eot=0
+held-out ids to exclude: 43,983
+structural tags in this corpus: 35, 35 reserved as single tokens
+
+[phase 1] broad, interleaved across 23 sources, cap 10.80B tokens
+    wrote shard_0000.bin  99,999,744 tokens
+    wrote shard_0001.bin  99,999,744 tokens
+    wrote shard_0002.bin  99,999,744 tokens
+    wrote shard_0003.bin  99,999,744 tokens
+    wrote shard_0004.bin  99,999,744 tokens
+    wrote shard_0005.bin  99,999,744 tokens
+    wrote shard_0006.bin  99,999,744 tokens
+    wrote shard_0007.bin  99,999,744 tokens
+    wrote shard_0008.bin  99,999,744 tokens
+    wrote shard_0009.bin  99,999,744 tokens
+    wrote shard_0010.bin  99,999,744 tokens
+    wrote shard_0011.bin  99,999,744 tokens
+    wrote shard_0012.bin  99,999,744 tokens
+    wrote shard_0013.bin  99,999,744 tokens
+    wrote shard_0014.bin  99,999,744 tokens
+    wrote shard_0015.bin  99,999,744 tokens
+    wrote shard_0016.bin  99,999,744 tokens
+    wrote shard_0017.bin  99,999,744 tokens
+    wrote shard_0018.bin  99,999,744 tokens
+    wrote shard_0019.bin  99,999,744 tokens
+    wrote shard_0020.bin  99,999,744 tokens
+    wrote shard_0021.bin  99,999,744 tokens
+    wrote shard_0022.bin  99,999,744 tokens
+    wrote shard_0023.bin  99,999,744 tokens
+    wrote shard_0024.bin  99,999,744 tokens
+    wrote shard_0025.bin  99,999,744 tokens
+    wrote shard_0026.bin  99,999,744 tokens
+    wrote shard_0027.bin  99,999,744 tokens
+    wrote shard_0028.bin  99,999,744 tokens
+    wrote shard_0029.bin  99,999,744 tokens
+    wrote shard_0030.bin  99,999,744 tokens
+    wrote shard_0031.bin  99,999,744 tokens
+    wrote shard_0032.bin  99,999,744 tokens
+    wrote shard_0033.bin  99,999,744 tokens
+    wrote shard_0034.bin  99,999,744 tokens
+    wrote shard_0035.bin  99,999,744 tokens
+    wrote shard_0036.bin  99,999,744 tokens
+    wrote shard_0037.bin  99,999,744 tokens
+    wrote shard_0038.bin  99,999,744 tokens
+    wrote shard_0039.bin  99,999,744 tokens
+    wrote shard_0040.bin  99,999,744 tokens
+    wrote shard_0041.bin  99,999,744 tokens
+    wrote shard_0042.bin  99,999,744 tokens
+    wrote shard_0043.bin  99,999,744 tokens
+    wrote shard_0044.bin  99,999,744 tokens
+    wrote shard_0045.bin  99,999,744 tokens
+    wrote shard_0046.bin  99,999,744 tokens
+    wrote shard_0047.bin  99,999,744 tokens
+    wrote shard_0048.bin  99,999,744 tokens
+    wrote shard_0049.bin  99,999,744 tokens
+    wrote shard_0050.bin  99,999,744 tokens
+    wrote shard_0051.bin  99,999,744 tokens
+    wrote shard_0052.bin  99,999,744 tokens
+    wrote shard_0053.bin  99,999,744 tokens
+    wrote shard_0054.bin  99,999,744 tokens
+    wrote shard_0055.bin  99,999,744 tokens
+    wrote shard_0056.bin  99,999,744 tokens
+    wrote shard_0057.bin  99,999,744 tokens
+    wrote shard_0058.bin  99,999,744 tokens
+    wrote shard_0059.bin  99,999,744 tokens
+    wrote shard_0060.bin  99,999,744 tokens
+    wrote shard_0061.bin  99,999,744 tokens
+    wrote shard_0062.bin  99,999,744 tokens
+    wrote shard_0063.bin  99,999,744 tokens
+    wrote shard_0064.bin  99,999,744 tokens
+    wrote shard_0065.bin  99,999,744 tokens
+    wrote shard_0066.bin  99,999,744 tokens
+    wrote shard_0067.bin  99,999,744 tokens
+    wrote shard_0068.bin  99,999,744 tokens
+    wrote shard_0069.bin  99,999,744 tokens
+    wrote shard_0070.bin  99,999,744 tokens
+    wrote shard_0071.bin  99,999,744 tokens
+    wrote shard_0072.bin  99,999,744 tokens
+    wrote shard_0073.bin  99,999,744 tokens
+    wrote shard_0074.bin  99,999,744 tokens
+    wrote shard_0075.bin  99,999,744 tokens
+    wrote shard_0076.bin  99,999,744 tokens
+    wrote shard_0077.bin  99,999,744 tokens
+    wrote shard_0078.bin  99,999,744 tokens
+    wrote shard_0079.bin  99,999,744 tokens
+    wrote shard_0080.bin  99,999,744 tokens
+    wrote shard_0081.bin  99,999,744 tokens
+    wrote shard_0082.bin  99,999,744 tokens
+    wrote shard_0083.bin  99,999,744 tokens
+    wrote shard_0084.bin  99,999,744 tokens
+    wrote shard_0085.bin  99,999,744 tokens
+    wrote shard_0086.bin  99,999,744 tokens
+    wrote shard_0087.bin  99,999,744 tokens
+    wrote shard_0088.bin  99,999,744 tokens
+    wrote shard_0089.bin  99,999,744 tokens
+    wrote shard_0090.bin  99,999,744 tokens
+    wrote shard_0091.bin  99,999,744 tokens
+    wrote shard_0092.bin  99,999,744 tokens
+    wrote shard_0093.bin  99,999,744 tokens
+    wrote shard_0094.bin  99,999,744 tokens
+    wrote shard_0095.bin  99,999,744 tokens
+    wrote shard_0096.bin  99,999,744 tokens
+    wrote shard_0097.bin  99,999,744 tokens
+    wrote shard_0098.bin  99,999,744 tokens
+    wrote shard_0099.bin  99,999,744 tokens
+    wrote shard_0100.bin  99,999,744 tokens
+    wrote shard_0101.bin  99,999,744 tokens
+    wrote shard_0102.bin  99,999,744 tokens
+    wrote shard_0103.bin  99,999,744 tokens
+    wrote shard_0104.bin  99,999,744 tokens
+    wrote shard_0105.bin  99,999,744 tokens
+    wrote shard_0106.bin  99,999,744 tokens
+    wrote shard_0107.bin  99,999,744 tokens
+  phase 1 cap reached at 10.80B
+
+[phase 2] anneal, 1.20B tokens (50% from the high-quality pool)
+  pool: 59,558 documents, 132.4M tokens -> repeated 4.5x to fill 600M
+  WARNING: 4.5x repetition is high. Lower --anneal-frac or --anneal-ratio, or widen the pool.
+    wrote shard_0108.bin  99,999,744 tokens
+    wrote shard_0109.bin  99,999,744 tokens
+    wrote shard_0110.bin  99,999,744 tokens
+    wrote shard_0111.bin  99,999,744 tokens
+    wrote shard_0112.bin  99,999,744 tokens
+    wrote shard_0113.bin  99,999,744 tokens
+    wrote shard_0114.bin  99,999,744 tokens
+    wrote shard_0115.bin  99,999,744 tokens
+    wrote shard_0116.bin  99,999,744 tokens
+    wrote shard_0117.bin  99,999,744 tokens
+    wrote shard_0118.bin  99,999,744 tokens
+    wrote shard_0119.bin  99,999,744 tokens
+    wrote shard_0120.bin  32,768 tokens
+    dropped 798 trailing tokens (less than one 1024-token sequence)
+
+held-out check
+  ids in heldout_ids_v2.json           43,983
+  encountered and skipped here               2,233
+  already removed by decontamination        41,589
+  not reached                                  161
+      (the pack stopped at the 12.0B token cap before reaching these; none was written)
+  no held-out document was written to a shard
+
+  slice                           tokens   share
+  global_legal             5,432,280,183   45.3%
+  indian_legal             3,667,142,367   30.6%
+  general                  2,211,550,268   18.4%
+  ANNEAL                     600,002,435    5.0%
+  statutes                    72,434,484    0.6%
+  posttrain                   16,593,109    0.1%
+
+  documents packed 6,127,121   repeat histogram {1: 6037276, 2: 63627, 3: 798, 8: 2480, 12: 22391, 30: 549}
+  total 12,000,002,846 tokens = 12.00B in 121 shards, 11,718,752 sequences of 1024
+  manifest -> D:\SLM++\data\shard_manifest.json
+
+[5.11b] exit 0 in 177.4 min
+[5.11b] run record -> D:\SLM++\runs\5.11b__20260903-145543.json
