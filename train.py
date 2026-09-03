@@ -826,6 +826,12 @@ def main():
         t_end = datetime.fromisoformat(a.end_by).timestamp()
     elif a.max_minutes:
         t_end = t0 + a.max_minutes * 60
+    elif a.overfit_batch:
+        # The pre-flight exits before the training loop, so it has no use for a
+        # schedule. Demanding one made the cheapest sanity check in the file
+        # fail on a missing flag, which is the opposite of what a pre-flight is
+        # for. Any value works; nothing reads it on this path.
+        t_end = t0 + 3600
     else:
         raise SystemExit("give --end-by or --max-minutes")
     t_decay = t_end - (t_end - t0) * a.decay_frac
