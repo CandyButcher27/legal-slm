@@ -230,6 +230,12 @@ regenerable from `data/decontaminated` with `augment_bns.py`, which is committed
 
 ## 6. Training on the result
 
+**[`TRAINING.md`](TRAINING.md) is the companion to this file** — it documents the
+contract between the corpus and the trainer: the tokenizer coupling, the
+curriculum order the loader must preserve, why weights are irreversible after
+packing, how structural tags are consumed, and the failure modes where nothing
+errors. Read it before changing anything in `train.py`.
+
 ```bash
 hf download legalslm/legal-slm-shards --repo-type dataset --local-dir shards
 python train.py --shards shards --tokenizer shards/bpe_32768_v2.json \
