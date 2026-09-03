@@ -147,15 +147,43 @@ class GPT(nn.Module):
 # ------------------------------------------------------------------ data
 
 class Shards:
-    """Memory-mapped uint16 shards, sampled at random offsets.
+    """Memory-mapped uint16 shards, read in CURRICULUM ORDER.
 
-    The shards are one contiguous token stream written in curriculum order by
-    pack_corpus.py. Random offsets within a shard preserve that ordering at the
-    macro level — the anneal material is in the last shards — while avoiding
-    the model seeing the exact same sequence boundaries every epoch.
+    THE ORDER IS THE POINT, AND AN EARLIER VERSION THREW IT AWAY. pack_corpus
+    writes one contiguous stream in deliberate order: broad interleaved data for
+    the first 90% of the budget, then an anneal phase drawn from statutes,
+    Supreme Court judgments and instruction-style data. In this corpus that is
+    shards 0-107 and 108-120 respectively. The previous `batch()` chose a shard
+    uniformly at random, weighted by size, on every sample from the first step
+    to the last — so anneal material appeared uniformly from step 1 and the
+    two-phase curriculum was nullified in full. Its own docstring claimed the
+    opposite. Nothing downstream would have reported it: loss still falls.
+
+    READING POSITION FOLLOWS WALL-CLOCK PROGRESS, NOT TOKENS CONSUMED. The run
+    is time-bounded (`--max-minutes`), so it may not reach 12B tokens. A strict
+    sequential cursor would then simply never arrive at the anneal shards, and
+    the WSD decay — which is scheduled on the clock — would spend its whole
+    decay phase on broad data. Mapping position to elapsed fraction instead
+    means the anneal is reached during the decay regardless of throughput. If
+    throughput is below plan the cost is skipped tokens, which is much cheaper
+    than losing the curriculum.
+
+    Within that position a window of `--data-window` of the corpus is sampled
+    at random, so the model does not see identical sequence boundaries and
+    consecutive batches are not verbatim consecutive text. The stream is already
+    locally shuffled — pack_corpus interleaves 23 sources through a
+    20,000-document buffer — so ordering only needs preserving at the macro
+    level, which is exactly what a sliding window does.
+
+    VALIDATION IS TAKEN FROM THE TAIL OF EVERY SHARD, not from the last one.
+    The final shard here holds 32,768 tokens, so `--val-tokens 2000000` used to
+    yield 16,384 tokens — sixteen sequences — drawn entirely from phase-2 anneal
+    data. That is too small to be stable and not representative of anything the
+    model trains on for 90% of the run. Spreading the holdout across all shards
+    costs the same tokens and measures the whole distribution.
     """
 
-    def __init__(self, path, seq_len, val_tokens=0, seed=0):
+    def __init__(self, path, seq_len, val_tokens=0, seed=0, window_frac=0.02):
         self.files = sorted(glob.glob(os.path.join(path, "*.bin")))
         if not self.files:
             raise SystemExit(f"no .bin shards in {path}")
@@ -164,36 +192,70 @@ class Shards:
         self.total = sum(self.sizes)
         self.seq_len = seq_len
         self.rng = np.random.default_rng(seed)
-        # validation comes from the tail of the last shard and is never trained on
-        self.val_tokens = min(val_tokens, self.sizes[-1] // 2)
-        self.train_limit = [s for s in self.sizes]
-        if self.val_tokens:
-            self.train_limit[-1] -= self.val_tokens
 
-    def batch(self, bs, device):
+        # Hold out the tail of each shard. Shards smaller than one sequence plus
+        # the holdout contribute nothing to validation rather than going
+        # negative.
+        need = seq_len + 1
+        per = val_tokens // max(1, len(self.arrays))
+        per = max(0, (per // seq_len) * seq_len)
+        self.val_spans = []
+        self.train_limit = []
+        for s in self.sizes:
+            take = per if s - per > need * 2 else 0
+            self.train_limit.append(s - take)
+            self.val_spans.append(take)
+        self.val_tokens = sum(self.val_spans)
+
+        self.cum = np.cumsum([0] + self.train_limit)
+        self.usable = int(self.cum[-1])
+        self.window = max(need * 8, int(self.usable * window_frac))
+
+    def _locate(self, g):
+        """Global token index -> (shard, offset), landing clear of the tail."""
+        s = int(np.searchsorted(self.cum, g, side="right") - 1)
+        s = min(max(s, 0), len(self.arrays) - 1)
+        o = int(g - self.cum[s])
+        hi = self.train_limit[s] - self.seq_len - 1
+        if hi <= 0:                       # shard too small; fall back to a big one
+            s = int(np.argmax(self.train_limit))
+            hi = self.train_limit[s] - self.seq_len - 1
+            o = 0
+        return s, min(max(o, 0), max(0, hi))
+
+    def batch(self, bs, device, progress=0.0):
+        """`progress` in [0,1] is the fraction of the planned run elapsed."""
         L = self.seq_len
         x = np.empty((bs, L), dtype=np.int64)
         y = np.empty((bs, L), dtype=np.int64)
-        w = np.array(self.train_limit, dtype=np.float64)
-        w /= w.sum()
+        span = max(1, self.usable - self.window - L - 1)
+        base = int(min(max(progress, 0.0), 1.0) * span)
         for i in range(bs):
-            s = self.rng.choice(len(self.arrays), p=w)
-            hi = self.train_limit[s] - L - 1
-            o = int(self.rng.integers(0, max(1, hi)))
+            g = base + int(self.rng.integers(0, self.window))
+            s, o = self._locate(min(g, self.usable - 1))
             chunk = np.asarray(self.arrays[s][o:o + L + 1], dtype=np.int64)
+            if len(chunk) < L + 1:        # ragged tail: retry from the front
+                chunk = np.asarray(self.arrays[s][:L + 1], dtype=np.int64)
             x[i], y[i] = chunk[:-1], chunk[1:]
         return (torch.from_numpy(x).to(device, non_blocking=True),
                 torch.from_numpy(y).to(device, non_blocking=True))
 
     def val_batch(self, bs, device, k):
+        """Sequences drawn round-robin from every shard's held-out tail."""
         L = self.seq_len
-        a = self.arrays[-1]
-        base = self.train_limit[-1]
         x = np.empty((bs, L), dtype=np.int64)
         y = np.empty((bs, L), dtype=np.int64)
+        live = [i for i, v in enumerate(self.val_spans) if v >= L + 1]
+        if not live:                      # nothing held out: fall back to shard 0
+            live = [0]
         for i in range(bs):
-            o = base + ((k * bs + i) * L) % max(1, self.val_tokens - L - 1)
-            chunk = np.asarray(a[o:o + L + 1], dtype=np.int64)
+            s = live[(k * bs + i) % len(live)]
+            span = self.val_spans[s] if s in live and self.val_spans[s] else L + 1
+            base = self.train_limit[s]
+            o = base + (((k * bs + i) // len(live)) * L) % max(1, span - L - 1)
+            chunk = np.asarray(self.arrays[s][o:o + L + 1], dtype=np.int64)
+            if len(chunk) < L + 1:
+                chunk = np.asarray(self.arrays[s][:L + 1], dtype=np.int64)
             x[i], y[i] = chunk[:-1], chunk[1:]
         return (torch.from_numpy(x).to(device), torch.from_numpy(y).to(device))
 
@@ -215,6 +277,17 @@ class SliceVal:
     what makes the figure quotable against SaulLM, Llama or anything else.
 
         BPB = (sum NLL in nats / ln 2) / bytes of the same text
+
+    THE EVAL TEXT CARRIES NO STRUCTURAL PREFIX, DELIBERATELY. Every training
+    document is <|endoftext|> then five tags then the text, but the held-out
+    documents are concatenated as text plus <|endoftext|> alone. That is a real
+    distribution difference and it costs a little at each document boundary,
+    where the model expects a tag and finds prose. It is left that way on
+    purpose: the whole reason for quoting bits-per-byte rather than perplexity
+    is comparability against models that have no such tags, and conditioning
+    our own evaluation on private control tokens would forfeit exactly that.
+    The effect is bounded — roughly one surprised token per document, against
+    documents averaging about 2,000 tokens.
     """
 
     def __init__(self, evald, tok, seq_len, device, max_chars=500_000):
@@ -351,7 +424,13 @@ def main():
     p.add_argument("--ckpt-minutes", type=float, default=30)
     p.add_argument("--log-every", type=int, default=20)
     p.add_argument("--val-every", type=int, default=500)
-    p.add_argument("--val-tokens", type=int, default=2_000_000)
+    p.add_argument("--val-tokens", type=int, default=2_000_000,
+                   help="split evenly across shards, taken from each tail")
+    p.add_argument("--data-window", type=float, default=0.02,
+                   help="fraction of the corpus sampled at any moment. "
+                        "Position follows elapsed time so the anneal "
+                        "shards arrive during the LR decay; this is how "
+                        "wide the local shuffle is around that position.")
     p.add_argument("--eval-dir", default="data/eval2",
                    help="per-slice ppl_*.json for bits-per-byte")
     p.add_argument("--bpb-chars", type=int, default=500_000,
@@ -406,9 +485,11 @@ def main():
         print("compiling ...", flush=True)
         model = torch.compile(model)
 
-    data = Shards(a.shards, cfg.seq_len, a.val_tokens)
+    data = Shards(a.shards, cfg.seq_len, a.val_tokens,
+                  window_frac=a.data_window)
     print(f"data   {len(data.files)} shards, {data.total/1e9:.2f}B tokens, "
-          f"{data.val_tokens/1e6:.1f}M held for validation")
+          f"{data.val_tokens:,} held for validation across "
+          f"{sum(1 for v in data.val_spans if v)} shards")
     # Shards and tokenizer must belong together. A stale shard from an earlier
     # pack carries token ids from a different vocabulary; training on it teaches
     # the model a scrambled mapping and nothing downstream would report it.
@@ -419,6 +500,37 @@ def main():
                 f"{os.path.basename(name)} holds token id {hi}, beyond vocab "
                 f"{cfg.vocab}. These shards were packed with a different "
                 f"tokenizer — re-pack, or point --tokenizer at the right one.")
+
+    # A MATCHING VOCAB SIZE DOES NOT MEAN A MATCHING TOKENIZER. bpe_32768_v1 and
+    # bpe_32768_v2 are both 32,768 wide, so the max-id check above passes for
+    # either. They differ in the reserved block: v1 has 36 specials at ids 0-35,
+    # v2 has 38 at 0-37 because <|era:both|> and <|jur:wo|> were added, which
+    # shifts every learned token by 2. Reading v2 shards with v1 yields fluent
+    # nonsense and no error anywhere.
+    #
+    # pack_corpus writes each document as <|endoftext|> then exactly five tags,
+    # jur/doc/court/era/decade in that order. Decoding the head of a shard and
+    # checking that shape catches a mismatched tokenizer immediately, because
+    # under the wrong one those ids land in the wrong tag families.
+    if a.tokenizer:
+        from tokenizers import Tokenizer as _Tk2
+        _t = _Tk2.from_file(a.tokenizer)
+        head = [_t.id_to_token(int(i)) for i in data.arrays[0][:6]]
+        # The very first document in the stream has no preceding <|endoftext|>,
+        # so accept the tag run with or without one in front of it.
+        want = ("<|jur:", "<|doc:", "<|court:", "<|era:", "<|decade:")
+        tags = head[1:] if (head and head[0] == "<|endoftext|>") else head
+        ok = len(tags) >= 5 and all(
+            (h or "").startswith(w) for h, w in zip(tags, want))
+        if not ok:
+            raise SystemExit(
+                "TOKENIZER DOES NOT MATCH THESE SHARDS.\n"
+                f"  shard head decodes to: {head}\n"
+                f"  expected: <|endoftext|> then jur/doc/court/era/decade tags\n"
+                f"  --tokenizer {a.tokenizer}\n"
+                "Both v1 and v2 are 32,768 wide, so vocab size cannot tell them "
+                "apart. Use the tokenizer shipped beside the shards.")
+        print(f"tok    shard head verified: {' '.join(head[1:])}")
 
     sv = None
     if a.tokenizer and os.path.isdir(a.eval_dir):
@@ -484,7 +596,11 @@ def main():
         tstep = time.time()
         acc = 0.0
         for _ in range(a.grad_accum):
-            x, y = data.batch(a.micro_batch, dev)
+            # Position in the corpus follows elapsed fraction of the planned
+            # run, so the anneal shards are reached during the WSD decay even
+            # if throughput falls short of the 12B plan.
+            prog = (time.time() - t0) / max(1e-9, t_end - t0)
+            x, y = data.batch(a.micro_batch, dev, prog)
             with autocast:
                 _, loss = model(x, y)
             (loss / a.grad_accum).backward()
