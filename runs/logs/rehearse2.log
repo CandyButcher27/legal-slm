@@ -1,0 +1,65 @@
+======================================================================
+[1/5] schema and uid
+======================================================================
+  23 files, all required columns present
+  uid: 2,573,513 sampled, 0 duplicate(s)
+
+[2/5] using the real tokenizer data\tokenizer\bpe_32768.json
+
+======================================================================
+[3/5] pack 60M tokens
+======================================================================
+tokenizer data\tokenizer\bpe_32768.json  vocab 32,768  eot=0
+held-out ids to exclude: 43,983
+
+[phase 1] broad, interleaved across 23 sources, cap 0.05B tokens
+    wrote shard_0000.bin  19,999,744 tokens
+    wrote shard_0001.bin  19,999,744 tokens
+  phase 1 cap reached at 0.05B
+
+[phase 2] anneal, 0.01B tokens (50% from the high-quality pool)
+  pool: 802 documents, 2.7M tokens -> repeated 1.1x to fill 3M
+    wrote shard_0002.bin  19,999,744 tokens
+    wrote shard_0003.bin  32,768 tokens
+    dropped 1,022 trailing tokens (less than one 1024-token sequence)
+
+held-out check
+  ids in heldout_ids_v2.json           43,983
+  encountered and skipped here                   3
+  already removed by decontamination        41,589
+  not reached                                2,391
+      (the pack stopped at the 0.1B token cap before reaching these; none was written)
+  no held-out document was written to a shard
+
+  slice                           tokens   share
+  global_legal                44,138,729   73.5%
+  indian_legal                 9,907,794   16.5%
+  ANNEAL                       3,003,125    5.0%
+  general                      2,978,984    5.0%
+  posttrain                        4,390    0.0%
+
+  documents packed 8,381   repeat histogram {1: 7568, 2: 797, 3: 16}
+  total 60,033,022 tokens = 0.06B in 4 shards, 58,625 sequences of 1024
+  manifest -> D:\SLM++\data\shard_manifest.json
+  ok in 2.3 min
+
+======================================================================
+[4/5] shard integrity
+======================================================================
+  4 shards, 60,032,000 tokens, all sequence-aligned
+  decodes: 'IN THE HIGH COURT OF GUJARAT AT AHMEDABAD FIRST APPEAL No 2043 of 1999 TO FIRST APPEAL No 2069 of 1999 For App'
+  manifest: 8,381 documents, 3 held-out excluded, weights=True
+
+======================================================================
+[5/5] train 8 min on the real shards
+======================================================================
+model  336.7M params (302.1M non-embedding), vocab 32,768, d=1024, L=24, T=1024
+data   4 shards, 0.06B tokens, 0.0M held for validation
+bpb    per-slice held-out: general 110seq, global_legal 132seq, indian_legal 122seq, statutes 110seq
+batch  4 x 2 x 1024 = 8,192 tokens/step
+clock  now 00:00:00 | decay starts at +00:07:12 | end at +00:08:00
+device NVIDIA GeForce MX450, assuming 5 TFLOPS bf16 dense peak
+
+   step     loss        lr      tok/s    MFU    tokens   elapsed
+
+FAILED: [5/5] train 8 min on the real shards (exit 1) after 0.4 min

@@ -76,3 +76,87 @@ source                                  docs  annotated      %   chars added
 ==========================================================================
 [5.10] train_tokenizer.py   (estimated ~5 min)
 ==========================================================================
+[5.10] D:\SLM++\.venv\Scripts\python.exe -u D:\SLM++\train_tokenizer.py --src data\augmented
+
+[1/4] sampling up to 120 MB per slice from data\augmented
+    general                  22,183 docs    117.6 MB  held 475
+    global_legal              8,095 docs    117.6 MB  held 156
+    indian_legal             14,677 docs    117.7 MB  held 286
+    posttrain                 2,975 docs      6.9 MB  held 54
+    statutes                 34,711 docs     42.4 MB  held 698
+    total 82,641 documents, 402 MB
+
+[2/4] training byte-level BPE, vocab 16,384 (36 reserved structural tokens)
+    saved -> D:\SLM++\data\tokenizer\bpe_16384.json
+[3/4] measuring vocab 16,384 on held-out text
+
+[2/4] training byte-level BPE, vocab 32,768 (36 reserved structural tokens)
+    saved -> D:\SLM++\data\tokenizer\bpe_32768.json
+[3/4] measuring vocab 32,768 on held-out text
+
+[4/4] comparison
+
+  slice                                V=16384               V=32768
+                           tok/word      B/tok   tok/word      B/tok
+  general                     1.489       4.16      1.375       4.50
+  global_legal                1.457       4.16      1.382       4.39
+  indian_legal                1.304       4.62      1.259       4.79
+  posttrain                   1.300       4.73      1.265       4.86
+  statutes                    1.326       4.48      1.291       4.60
+
+  parameters   V=16,384: 319M      V=32,768: 336M
+  V=32,768 costs +5.3% compute per token
+  V=32,768 emits +5.2% fewer tokens on the same text
+
+  ==> V=16,384 WINS: the 5.2% token saving does not cover the 5.3% parameter cost
+  relative total compute   V=16,384: 1.000   V=32,768: 0.998
+
+  citation efficiency (tokens per citation)
+    Section 302 IPC                                    3       3
+    Section 103 BNS                                    3       3
+    AIR 1973 SC 1461                                   5       5
+    (2019) 4 SCC 1                                     6       6
+    Criminal Appeal No. 1234 of 2005                   8       8
+    W.P.(C) No. 373 of 1996                           11      11
+    2021 SCC OnLine SC 456                             7       6
+
+  legal phrase efficiency (tokens per phrase)
+    Supreme Court of India                             4       4
+    High Court of Judicature at Bombay                 8       6
+    with respect to                                    3       3
+    subject to the provisions of this Act              7       7
+    learned counsel for the petitioner                 6       5
+    beyond reasonable doubt                            4       3
+    the impugned judgment and order dated              6       6
+    writ petition is disposed of with the afores       9       9
+
+  report -> D:\SLM++\data\tokenizer_report.json
+  Freeze the winner before packing: after packing the tokenizer cannot change without retraining.
+
+[5.10] exit 0 in 4.8 min
+[5.10] run record -> D:\SLM++\runs\5.10__20260903-001202.json
+
+[5.10] done in 5 min, 51 GB free
+  committed: Stage 5.10 (train_tokenizer.py) results
+
+==========================================================================
+chain complete. Packing is NOT run automatically.
+==========================================================================
+
+Next, by hand:
+
+  1. Read data/tokenizer_report.json. 32K wins only if it emits >5.0% fewer
+     tokens than 16K; the report states the verdict and the margin.
+  2. Pack with the winner:
+
+       python run_stage.py 5.11 pack_corpus.py -- \
+           --src data/augmented \
+           --tokenizer data/tokenizer/bpe_<winner>.json \
+           --heldout data/heldout_ids_v2.json \
+           --max-tokens 12000000000
+
+  3. Upload the first shard as soon as it lands, to test the path early:
+
+       hf upload legalslm/legal-slm-shards data/shards/shard_0000.bin \
+           shard_0000.bin --repo-type dataset
+

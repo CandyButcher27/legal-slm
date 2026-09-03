@@ -1,0 +1,39 @@
+======================================================================
+[1/5] schema and uid
+======================================================================
+  23 files, all required columns present
+  uid: 2,573,513 sampled, 0 duplicate(s)
+
+[2/5] using the real tokenizer data\tokenizer\bpe_32768.json
+
+======================================================================
+[3/5] pack 60M tokens
+======================================================================
+tokenizer data\tokenizer\bpe_32768.json  vocab 32,768  eot=0
+held-out ids to exclude: 43,983
+
+[phase 1] broad, interleaved across 23 sources, cap 0.05B tokens
+    wrote shard_0000.bin  19,999,744 tokens
+    wrote shard_0001.bin  19,999,744 tokens
+  phase 1 cap reached at 0.05B
+
+[phase 2] anneal, 0.01B tokens (50% from the high-quality pool)
+  pool: 802 documents, 2.7M tokens -> repeated 1.1x to fill 3M
+    wrote shard_0002.bin  19,999,744 tokens
+    wrote shard_0003.bin  32,768 tokens
+    dropped 1,022 trailing tokens (less than one 1024-token sequence)
+
+held-out check
+  ids in heldout_ids_v2.json           43,983
+  encountered and skipped here                   3
+  already removed by decontamination        41,589
+  UNEXPLAINED                                2,391
+      indiacode__central_acts#00000000
+      indiacode__central_acts#00000003
+      indiacode__central_acts#00000005
+      indiacode__central_acts#00000006
+      indiacode__central_acts#00000007
+
+  ABORTING: held-out ids that neither appear in the corpus nor were removed upstream mean the exclusion list does not match the data. Fix the list, do not pack around it.
+
+FAILED: [3/5] pack 60M tokens (exit 2) after 2.5 min
