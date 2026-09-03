@@ -87,6 +87,19 @@ echo "  eval   -> $EVAL"
 # branch on which binary is present and hope it is on PATH, call
 # snapshot_download directly — it has the same name and behaviour in both lines
 # and needs nothing on PATH at all.
+# HF_HUB_ENABLE_HF_TRANSFER=1 IS SET ON THIS CLUSTER BUT hf_transfer IS NOT
+# INSTALLED, which makes every download raise ValueError before it starts.
+# The variable only selects a faster Rust downloader; without it the hub uses
+# plain HTTP, which is entirely adequate for 290 MB. Turn it off unless the
+# package is actually importable, so the run does not depend on the caller
+# having noticed.
+if ! python -c "import hf_transfer" 2>/dev/null; then
+  if [ "${HF_HUB_ENABLE_HF_TRANSFER:-0}" != "0" ]; then
+    echo "  hf_transfer requested but not installed — falling back to HTTP"
+  fi
+  export HF_HUB_ENABLE_HF_TRANSFER=0
+fi
+
 hf_get () {   # hf_get <repo_id> <dest>
   REPO="$1" DEST="$2" python - <<'PY'
 import os
