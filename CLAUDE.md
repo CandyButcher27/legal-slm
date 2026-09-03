@@ -578,3 +578,56 @@ as a parallel array. Anything needing the mapping should use the source table.
 
 LESSON: two list columns of the same length are not thereby aligned. This was
 found by building the augmentation, not by any pipeline stage.
+
+## Structural tag vocabulary must be closed — defect found 2026-09-03
+
+`sample_packing.py` dumps 100 corpus documents beside the exact token ids stage
+5.11 emits for them, by importing `pack_corpus`'s own `prefix_tokens`,
+`weight_of`, `is_anneal` and `repeats` rather than reimplementing them. Diffing
+that dump against the tokenizer's reserved ids found a defect nothing else
+would have surfaced.
+
+`prefix_tokens` formats `<|jur:X|><|doc:X|><|court:X|><|era:X|><|decade:X|>`
+from whatever strings the row carries, with NO check that the result was
+reserved. `enrich_court` can write `law_era="both"` and `jurisdiction="wo"`,
+neither of which was in `train_tokenizer.SPECIAL`, so BPE split each into seven
+ordinary text tokens:
+
+    <|era:both|>  ->  '<' '|' 'era' ':' 'both' '|' '>'   ids 63,127,12404,61,11924,127,65
+
+Blast radius is 693 of 8,676,610 documents (0.008%): 549 `era:both` in
+`ipc_bns_map__mapping.parquet` and 144 `jur:wo` in
+`pile_of_law__constitutions.parquet`. Prefix token count over the sample was
+{5: 90, 11: 10}. The cost in tokens is negligible and the fragmentation is
+deterministic, so the 12B pack running on 2026-09-03 was NOT restarted for it —
+but a control token that silently degrades into prose is invisible in the
+shards and cannot be emitted cleanly at inference.
+
+Fixes: `train_tokenizer.SPECIAL` now reserves `<|era:both|>` and `<|jur:wo|>`
+(38 tokens, not 36), and `pack_corpus.validate_tags()` scans the four tag
+columns at startup and EXITS 2 if any tag the corpus would produce is not a
+single reserved id. `--allow-split-tags` accepts the fragmented form
+deliberately. The scan costs about a minute against a multi-hour pack.
+
+NOTE: the current `bpe_32768.json` predates the fix, so `validate_tags` will
+refuse a re-pack against it until the tokenizer is rebuilt. That is intended —
+it forces the decision rather than repeating the defect.
+
+LESSON: a closed tag vocabulary needs a guard at the point of emission, not
+just a well-written list. This was found by dumping inputs beside outputs and
+comparing, which is worth doing for any stage that destroys its input.
+
+### Other observations from the packing sample
+
+- 64.1% of documents get `<|decade:unk|>` — `hfforlegal` and most pile-of-law
+  subsets carry no `year` at all. Decade conditioning is only meaningful on the
+  Indian judgment slice and India Code. The tag is not harmful but do not
+  expect it to do much.
+- Round-trip is exact on 100/100 documents: `decode(prefix_ids + text_ids +
+  [eot])` reproduces `prefix_string + text + "<|endoftext|>"` character for
+  character. The tokenizer is lossless on this corpus.
+- Prefix overhead is 6 tokens per document (5 tags + eot), since each tag is a
+  single reserved id.
+- The corpus text contains ZERO U+FFFD replacement characters. A `�` appearing
+  in a decode is the Windows cp1252 console, not the data — always
+  `sys.stdout.reconfigure(encoding="utf-8", errors="replace")` before judging.

@@ -4,3 +4,8 @@ tokenizer data/tokenizer/bpe_32768.json  vocab 32,768  eot=0
 held-out ids to exclude: 43,983
 
 [phase 1] broad, interleaved across 23 sources, cap 10.80B tokens
+    wrote shard_0000.bin  99,999,744 tokens
+    wrote shard_0001.bin  99,999,744 tokens
+    wrote shard_0002.bin  99,999,744 tokens
+    wrote shard_0003.bin  99,999,744 tokens
+    wrote shard_0004.bin  99,999,744 tokens

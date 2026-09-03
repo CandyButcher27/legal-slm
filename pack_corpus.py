@@ -129,6 +129,64 @@ def prefix_tokens(r, tok, cache):
     return cache[key]
 
 
+def validate_tags(files, tok, allow_split=False):
+    """Refuse to pack if any structural tag is not a single reserved token.
+
+    The tag vocabulary is CLOSED — 36 ids reserved at the head of the
+    tokenizer — but `prefix_tokens` formats whatever string the row happens to
+    carry, with no check that the result was reserved. The first pack emitted
+    `<|era:both|>` and `<|jur:wo|>`, which no one had added to the tokenizer's
+    special list, and BPE quietly split each into seven ordinary text tokens:
+
+        <|era:both|>  ->  '<' '|' 'era' ':' 'both' '|' '>'
+
+    Only 693 documents were affected, so the cost was trivial. The failure mode
+    is not: a control token that silently degrades into prose is invisible in
+    the shards, cannot be emitted cleanly at inference, and would have gone
+    unnoticed if a sample dump had not been diffed against the vocabulary.
+    Scanning the four tag columns costs about a minute against a multi-hour
+    pack, so check it up front and stop rather than warn.
+    """
+    from collections import defaultdict
+    seen = defaultdict(set)
+    cols = ["jurisdiction", "doc_type", "court_level", "law_era", "year"]
+    for f in files:
+        pf = pq.ParquetFile(f)
+        have = [c for c in cols if c in set(pf.schema_arrow.names)]
+        for b in pf.iter_batches(batch_size=50_000, columns=have):
+            d = b.to_pydict()
+            for c in have:
+                seen[c].update(d[c])
+    tags = set()
+    for j in seen["jurisdiction"] or {None}:
+        tags.add(f"<|jur:{(j or 'xx').lower()[:2]}|>")
+    for d in seen["doc_type"] or {None}:
+        tags.add(f"<|doc:{d or 'web'}|>")
+    for c in seen["court_level"] or {None}:
+        c = c or "unknown"
+        tags.add(f"<|court:{'na' if c == 'not_applicable' else c}|>")
+    for e in seen["law_era"] or {None}:
+        tags.add(f"<|era:{e or 'na'}|>")
+    for y in seen["year"] or {None}:
+        tags.add(f"<|decade:{decade_tag(y)}|>")
+
+    split = sorted(t for t in tags if len(tok.encode(t).ids) != 1)
+    print(f"structural tags in this corpus: {len(tags)}, "
+          f"{len(tags) - len(split)} reserved as single tokens")
+    if not split:
+        return
+    for t in split:
+        print(f"  NOT RESERVED: {t} -> {len(tok.encode(t).ids)} tokens "
+              f"{tok.encode(t).tokens}")
+    if allow_split:
+        print("  --allow-split-tags given: packing anyway.")
+        return
+    print("\nREFUSING TO PACK. Add these to SPECIAL in train_tokenizer.py and\n"
+          "rebuild the tokenizer, or pass --allow-split-tags to accept the\n"
+          "fragmented form deliberately.")
+    sys.exit(2)
+
+
 SKIP_SLICE_SUFFIX = ("_QUARANTINE", "_MASKED")
 
 
@@ -266,6 +324,9 @@ def main():
     ap.add_argument("--heldout", default=HELDOUT)
     ap.add_argument("--max-tokens", type=int, default=7_000_000_000)
     ap.add_argument("--shard-tokens", type=int, default=SHARD_TOKENS)
+    ap.add_argument("--allow-split-tags", action="store_true",
+                    help="pack even if a structural tag is not a reserved "
+                         "single token; it will fragment into text")
     ap.add_argument("--seq-prefix", action="store_true",
                     help="re-emit structural tags at every sequence start")
     ap.add_argument("--no-weights", action="store_true",
@@ -308,6 +369,8 @@ def main():
     if not files:
         print(f"no parquet in {a.src}")
         return 1
+
+    validate_tags(files, tok, a.allow_split_tags)
 
     w = ShardWriter(a.out, a.shard_tokens, a.force)
     cache = {}

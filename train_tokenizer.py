@@ -58,12 +58,16 @@ BODY_PARAMS = 12 * 24 * D_MODEL * D_MODEL      # 302M, d=1024 L=24
 
 SPECIAL = (
     ["<|endoftext|>", "<|pad|>"]
-    + [f"<|jur:{j}|>" for j in ("in", "us", "au", "ca", "eu", "uk", "xx")]
+    + [f"<|jur:{j}|>" for j in ("in", "us", "au", "ca", "eu", "uk", "wo", "xx")]
     + [f"<|doc:{d}|>" for d in ("judgment", "statute", "bill", "contract",
                                 "commentary", "instruction", "web")]
     + [f"<|court:{c}|>" for c in ("supreme", "high", "district",
                                 "tribunal", "foreign", "unknown", "na")]
-    + [f"<|era:{e}|>" for e in ("ipc", "bns", "na")]
+    # `both` and `wo` were missing from the first build and the packer emitted
+    # them anyway, fragmenting 693 documents' prefixes into seven text tokens
+    # each. The tag vocabulary is closed, so anything enrich_court can write
+    # must be reserved here; pack_corpus now refuses to start otherwise.
+    + [f"<|era:{e}|>" for e in ("ipc", "bns", "both", "na")]
     + [f"<|decade:{d}|>" for d in ("pre1950", "1950", "1960", "1970", "1980",
                                    "1990", "2000", "2010", "2020", "unk")]
 )
