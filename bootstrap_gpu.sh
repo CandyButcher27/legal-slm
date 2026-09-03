@@ -36,6 +36,9 @@ TEAMDIR=${TEAMDIR:-$(dirname "$SHARDS")}
 CKPT=${CKPT:-$TEAMDIR/ckpt}
 EVAL=${EVAL:-$TEAMDIR/eval2}
 LOG=${LOG:-$TEAMDIR/train.log}
+# Distinct session name so bootstrap's kill-session cannot take out a shell
+# you were working in. Override with SESSION=... for a second concurrent run.
+SESSION=${SESSION:-slm-train}
 HOURS=${HOURS:-19.5}          # leave 30 min of the 20-hour block as headroom
 MICRO=${MICRO:-24}            # per-GPU micro-batch (auto-sized below unless MICRO_SET=1)
 MICRO_SET=${MICRO_SET:-}      # set to 1 to force your own MICRO/ACCUM
@@ -156,8 +159,8 @@ echo "  will decay and stop by $END"
 echo "  batch: $MICRO x $ACCUM x 1024 = $((MICRO*ACCUM*1024)) tokens/step"
 # THE TOKEN GOES THROUGH THE ENVIRONMENT, NOT THE COMMAND LINE. tmux keeps the
 # command string, and `ps` shows it to every other user on a shared box.
-tmux kill-session -t train 2>/dev/null || true
-tmux new-session -d -s train "
+tmux kill-session -t "$SESSION" 2>/dev/null || true
+tmux new-session -d -s "$SESSION" "
   cd $PWD &&
   python -u train.py \
     --shards $SHARDS \
@@ -172,10 +175,10 @@ tmux new-session -d -s train "
     2>&1 | tee $LOG
 "
 sleep 25
-tmux capture-pane -pt train | tail -20
+tmux capture-pane -pt "$SESSION" | tail -20
 cat <<EOF
 
-  attached?  tmux attach -t train      (detach with ctrl-b then d)
+  attach     tmux attach -t $SESSION    (detach with ctrl-b then d)
   progress   tail -f $LOG
   gpu        watch -n5 nvidia-smi -i 0     (only our allocated card)
 
