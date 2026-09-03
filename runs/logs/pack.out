@@ -1,0 +1,6 @@
+[5.11] D:\SLM++\.venv\Scripts\python.exe -u D:\SLM++\pack_corpus.py --src data/augmented --tokenizer data/tokenizer/bpe_32768.json --heldout data/heldout_ids_v2.json --max-tokens 12000000000
+
+tokenizer data/tokenizer/bpe_32768.json  vocab 32,768  eot=0
+held-out ids to exclude: 43,983
+
+[phase 1] broad, interleaved across 23 sources, cap 10.80B tokens
