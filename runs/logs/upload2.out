@@ -1,0 +1,128 @@
+legalslm/legal-slm-shards is private, 3 file(s) already present
+123 local files, 121 to upload, 23.6 GB
+
+  [  1/121] shard_0001.bin          200.0 MB in   4.0s  (49.49 MB/s)  eta 0.13 h
+  [  2/121] shard_0002.bin          200.0 MB in   3.1s  (64.64 MB/s)  eta 0.12 h
+  [  3/121] shard_0003.bin          200.0 MB in   3.2s  (63.15 MB/s)  eta 0.11 h
+  [  4/121] shard_0004.bin          200.0 MB in   3.7s  (53.67 MB/s)  eta 0.11 h
+  [  5/121] shard_0005.bin          200.0 MB in   4.3s  (46.63 MB/s)  eta 0.12 h
+  [  6/121] shard_0006.bin          200.0 MB in   2.9s  (69.69 MB/s)  eta 0.11 h
+  [  7/121] shard_0007.bin          200.0 MB in   3.5s  (56.35 MB/s)  eta 0.11 h
+  [  8/121] shard_0008.bin          200.0 MB in   3.5s  (57.36 MB/s)  eta 0.11 h
+  [  9/121] shard_0009.bin          200.0 MB in   3.5s  (57.75 MB/s)  eta 0.11 h
+  [ 10/121] shard_0010.bin          200.0 MB in   3.0s  (66.34 MB/s)  eta 0.10 h
+  [ 11/121] shard_0011.bin          200.0 MB in   4.3s  (46.33 MB/s)  eta 0.11 h
+  [ 12/121] shard_0012.bin          200.0 MB in   4.6s  (43.22 MB/s)  eta 0.11 h
+  [ 13/121] shard_0013.bin          200.0 MB in   3.2s  (62.75 MB/s)  eta 0.11 h
+  [ 14/121] shard_0014.bin          200.0 MB in   3.6s  (55.60 MB/s)  eta 0.10 h
+  [ 15/121] shard_0015.bin          200.0 MB in   3.2s  (61.57 MB/s)  eta 0.10 h
+  [ 16/121] shard_0016.bin          200.0 MB in   3.5s  (56.56 MB/s)  eta 0.10 h
+  [ 17/121] shard_0017.bin          200.0 MB in   4.0s  (50.15 MB/s)  eta 0.10 h
+  [ 18/121] shard_0018.bin          200.0 MB in   4.0s  (50.22 MB/s)  eta 0.10 h
+  [ 19/121] shard_0019.bin          200.0 MB in   3.1s  (64.36 MB/s)  eta 0.10 h
+  [ 20/121] shard_0020.bin          200.0 MB in   3.4s  (58.37 MB/s)  eta 0.10 h
+  [ 21/121] shard_0021.bin          200.0 MB in   3.6s  (55.11 MB/s)  eta 0.10 h
+  [ 22/121] shard_0022.bin          200.0 MB in   2.9s  (68.64 MB/s)  eta 0.09 h
+  [ 23/121] shard_0023.bin          200.0 MB in   3.4s  (58.22 MB/s)  eta 0.09 h
+  [ 24/121] shard_0024.bin          200.0 MB in   3.3s  (60.49 MB/s)  eta 0.09 h
+  [ 25/121] shard_0025.bin          200.0 MB in   3.3s  (60.08 MB/s)  eta 0.09 h
+  [ 26/121] shard_0026.bin          200.0 MB in  20.9s  ( 9.58 MB/s)  eta 0.11 h
+  [ 27/121] shard_0027.bin          200.0 MB in   3.3s  (59.79 MB/s)  eta 0.11 h
+  [ 28/121] shard_0028.bin          200.0 MB in   2.9s  (69.41 MB/s)  eta 0.10 h
+  [ 29/121] shard_0029.bin          200.0 MB in  23.3s  ( 8.57 MB/s)  eta 0.12 h
+  [ 30/121] shard_0030.bin          200.0 MB in  36.0s  ( 5.56 MB/s)  eta 0.14 h
+  [ 31/121] shard_0031.bin          200.0 MB in  37.2s  ( 5.37 MB/s)  eta 0.17 h
+  [ 32/121] shard_0032.bin          200.0 MB in  36.5s  ( 5.48 MB/s)  eta 0.19 h
+  [ 33/121] shard_0033.bin          200.0 MB in  35.2s  ( 5.69 MB/s)  eta 0.20 h
+  [ 34/121] shard_0034.bin          200.0 MB in  34.6s  ( 5.78 MB/s)  eta 0.22 h
+  [ 35/121] shard_0035.bin          200.0 MB in  34.4s  ( 5.82 MB/s)  eta 0.23 h
+  [ 36/121] shard_0036.bin          200.0 MB in  51.4s  ( 3.89 MB/s)  eta 0.26 h
+  [ 37/121] shard_0037.bin          200.0 MB in  51.4s  ( 3.89 MB/s)  eta 0.28 h
+  [ 38/121] shard_0038.bin          200.0 MB in  56.1s  ( 3.56 MB/s)  eta 0.30 h
+  [ 39/121] shard_0039.bin          200.0 MB in  51.7s  ( 3.87 MB/s)  eta 0.32 h
+  [ 40/121] shard_0040.bin          200.0 MB in  53.7s  ( 3.73 MB/s)  eta 0.33 h
+  [ 41/121] shard_0041.bin          200.0 MB in  50.9s  ( 3.93 MB/s)  eta 0.35 h
+  [ 42/121] shard_0042.bin          200.0 MB in  51.8s  ( 3.86 MB/s)  eta 0.36 h
+  [ 43/121] shard_0043.bin          200.0 MB in  51.3s  ( 3.90 MB/s)  eta 0.37 h
+  [ 44/121] shard_0044.bin          200.0 MB in  51.7s  ( 3.87 MB/s)  eta 0.38 h
+  [ 45/121] shard_0045.bin          200.0 MB in  50.1s  ( 3.99 MB/s)  eta 0.39 h
+  [ 46/121] shard_0046.bin          200.0 MB in  47.6s  ( 4.20 MB/s)  eta 0.40 h
+  [ 47/121] shard_0047.bin          200.0 MB in  50.1s  ( 3.99 MB/s)  eta 0.41 h
+  [ 48/121] shard_0048.bin          200.0 MB in  58.0s  ( 3.45 MB/s)  eta 0.42 h
+  [ 49/121] shard_0049.bin          200.0 MB in  53.8s  ( 3.72 MB/s)  eta 0.42 h
+  [ 50/121] shard_0050.bin          200.0 MB in  54.5s  ( 3.67 MB/s)  eta 0.43 h
+  [ 51/121] shard_0051.bin          200.0 MB in  51.8s  ( 3.86 MB/s)  eta 0.43 h
+  [ 52/121] shard_0052.bin          200.0 MB in  48.4s  ( 4.13 MB/s)  eta 0.44 h
+  [ 53/121] shard_0053.bin          200.0 MB in  59.3s  ( 3.37 MB/s)  eta 0.44 h
+  [ 54/121] shard_0054.bin          200.0 MB in  48.4s  ( 4.13 MB/s)  eta 0.44 h
+  [ 55/121] shard_0055.bin          200.0 MB in  49.3s  ( 4.05 MB/s)  eta 0.44 h
+  [ 56/121] shard_0056.bin          200.0 MB in  54.9s  ( 3.64 MB/s)  eta 0.45 h
+  [ 57/121] shard_0057.bin          200.0 MB in  54.0s  ( 3.70 MB/s)  eta 0.45 h
+  [ 58/121] shard_0058.bin          200.0 MB in  56.5s  ( 3.54 MB/s)  eta 0.45 h
+  [ 59/121] shard_0059.bin          200.0 MB in  51.5s  ( 3.88 MB/s)  eta 0.45 h
+  [ 60/121] shard_0061.bin          200.0 MB in  48.7s  ( 4.11 MB/s)  eta 0.45 h
+  [ 61/121] shard_0062.bin          200.0 MB in  46.8s  ( 4.27 MB/s)  eta 0.44 h
+  [ 62/121] shard_0063.bin          200.0 MB in  51.9s  ( 3.85 MB/s)  eta 0.44 h
+  [ 63/121] shard_0064.bin          200.0 MB in  51.2s  ( 3.91 MB/s)  eta 0.44 h
+  [ 64/121] shard_0065.bin          200.0 MB in  55.7s  ( 3.59 MB/s)  eta 0.44 h
+  [ 65/121] shard_0066.bin          200.0 MB in  46.7s  ( 4.28 MB/s)  eta 0.43 h
+  [ 66/121] shard_0067.bin          200.0 MB in  56.7s  ( 3.53 MB/s)  eta 0.43 h
+  [ 67/121] shard_0068.bin          200.0 MB in  54.5s  ( 3.67 MB/s)  eta 0.43 h
+  [ 68/121] shard_0069.bin          200.0 MB in  50.7s  ( 3.95 MB/s)  eta 0.42 h
+  [ 69/121] shard_0070.bin          200.0 MB in  46.2s  ( 4.32 MB/s)  eta 0.42 h
+  [ 70/121] shard_0071.bin          200.0 MB in  51.6s  ( 3.88 MB/s)  eta 0.41 h
+  [ 71/121] shard_0072.bin          200.0 MB in  52.9s  ( 3.78 MB/s)  eta 0.41 h
+  [ 72/121] shard_0073.bin          200.0 MB in  56.5s  ( 3.54 MB/s)  eta 0.40 h
+  [ 73/121] shard_0074.bin          200.0 MB in  54.8s  ( 3.65 MB/s)  eta 0.40 h
+  [ 74/121] shard_0075.bin          200.0 MB in  50.7s  ( 3.94 MB/s)  eta 0.39 h
+  [ 75/121] shard_0076.bin          200.0 MB in  51.0s  ( 3.92 MB/s)  eta 0.39 h
+  [ 76/121] shard_0077.bin          200.0 MB in  54.8s  ( 3.65 MB/s)  eta 0.38 h
+  [ 77/121] shard_0078.bin          200.0 MB in  47.1s  ( 4.25 MB/s)  eta 0.38 h
+  [ 78/121] shard_0079.bin          200.0 MB in  57.3s  ( 3.49 MB/s)  eta 0.37 h
+  [ 79/121] shard_0080.bin          200.0 MB in  46.8s  ( 4.28 MB/s)  eta 0.36 h
+  [ 80/121] shard_0081.bin          200.0 MB in  51.4s  ( 3.89 MB/s)  eta 0.36 h
+  [ 81/121] shard_0082.bin          200.0 MB in  54.2s  ( 3.69 MB/s)  eta 0.35 h
+  [ 82/121] shard_0083.bin          200.0 MB in  54.5s  ( 3.67 MB/s)  eta 0.34 h
+  [ 83/121] shard_0084.bin          200.0 MB in  65.7s  ( 3.04 MB/s)  eta 0.34 h
+  [ 84/121] shard_0085.bin          200.0 MB in  82.1s  ( 2.44 MB/s)  eta 0.33 h
+  [ 85/121] shard_0086.bin          200.0 MB in  54.0s  ( 3.70 MB/s)  eta 0.32 h
+  [ 86/121] shard_0087.bin          200.0 MB in  53.6s  ( 3.73 MB/s)  eta 0.32 h
+  [ 87/121] shard_0088.bin          200.0 MB in  78.5s  ( 2.55 MB/s)  eta 0.31 h
+  [ 88/121] shard_0089.bin          200.0 MB in 212.2s  ( 0.94 MB/s)  eta 0.32 h
+  [ 89/121] shard_0090.bin          200.0 MB in 118.5s  ( 1.69 MB/s)  eta 0.31 h
+  [ 90/121] shard_0091.bin          200.0 MB in 134.2s  ( 1.49 MB/s)  eta 0.31 h
+  [ 91/121] shard_0092.bin          200.0 MB in  47.9s  ( 4.18 MB/s)  eta 0.30 h
+  [ 92/121] shard_0093.bin          200.0 MB in  66.1s  ( 3.02 MB/s)  eta 0.29 h
+  [ 93/121] shard_0094.bin          200.0 MB in  59.2s  ( 3.38 MB/s)  eta 0.28 h
+  [ 94/121] shard_0095.bin          200.0 MB in  51.3s  ( 3.90 MB/s)  eta 0.27 h
+  [ 95/121] shard_0096.bin          200.0 MB in  50.6s  ( 3.95 MB/s)  eta 0.26 h
+  [ 96/121] shard_0097.bin          200.0 MB in  53.1s  ( 3.77 MB/s)  eta 0.25 h
+  [ 97/121] shard_0098.bin          200.0 MB in  50.7s  ( 3.94 MB/s)  eta 0.24 h
+  [ 98/121] shard_0099.bin          200.0 MB in  47.5s  ( 4.21 MB/s)  eta 0.23 h
+  [ 99/121] shard_0100.bin          200.0 MB in  54.8s  ( 3.65 MB/s)  eta 0.22 h
+  [100/121] shard_0101.bin          200.0 MB in  54.9s  ( 3.64 MB/s)  eta 0.21 h
+  [101/121] shard_0102.bin          200.0 MB in  53.9s  ( 3.71 MB/s)  eta 0.20 h
+  [102/121] shard_0103.bin          200.0 MB in  50.6s  ( 3.95 MB/s)  eta 0.19 h
+  [103/121] shard_0104.bin          200.0 MB in  50.0s  ( 4.00 MB/s)  eta 0.17 h
+  [104/121] shard_0105.bin          200.0 MB in  56.0s  ( 3.57 MB/s)  eta 0.16 h
+  [105/121] shard_0106.bin          200.0 MB in  48.6s  ( 4.12 MB/s)  eta 0.15 h
+  [106/121] shard_0107.bin          200.0 MB in  53.8s  ( 3.72 MB/s)  eta 0.14 h
+  [107/121] shard_0108.bin          200.0 MB in  52.6s  ( 3.81 MB/s)  eta 0.13 h
+  [108/121] shard_0109.bin attempt 1 failed: ConnectError: [Errno 11001] getaddrinfo failed
+  [108/121] shard_0109.bin          200.0 MB in   3.4s  (59.21 MB/s)  eta 0.12 h
+  [109/121] shard_0110.bin          200.0 MB in  50.7s  ( 3.95 MB/s)  eta 0.11 h
+  [110/121] shard_0111.bin          200.0 MB in  46.9s  ( 4.27 MB/s)  eta 0.09 h
+  [111/121] shard_0112.bin          200.0 MB in  51.3s  ( 3.90 MB/s)  eta 0.08 h
+  [112/121] shard_0113.bin          200.0 MB in  52.3s  ( 3.82 MB/s)  eta 0.07 h
+  [113/121] shard_0114.bin          200.0 MB in  52.6s  ( 3.80 MB/s)  eta 0.06 h
+  [114/121] shard_0115.bin          200.0 MB in  49.3s  ( 4.06 MB/s)  eta 0.05 h
+  [115/121] shard_0116.bin          200.0 MB in  49.0s  ( 4.08 MB/s)  eta 0.04 h
+  [116/121] shard_0117.bin          200.0 MB in  12.4s  (16.13 MB/s)  eta 0.02 h
+  [117/121] shard_0118.bin          200.0 MB in   4.1s  (48.54 MB/s)  eta 0.01 h
+  [118/121] shard_0119.bin          200.0 MB in   3.4s  (58.07 MB/s)  eta 0.00 h
+  [119/121] shard_0120.bin            0.1 MB in   3.4s  ( 0.02 MB/s)  eta 0.00 h
+  [120/121] manifest.json             0.0 MB in   1.4s  ( 0.01 MB/s)  eta 0.00 h
+  [121/121] bpe_32768_v2.json         2.3 MB in   2.9s  ( 0.80 MB/s)  eta 0.00 h
+
+done in 82.6 min
+legalslm/legal-slm-shards: 121 shards present, private=True
