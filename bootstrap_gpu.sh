@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# bootstrap_gpu.sh — set up /workspace on the H100 box and start the run.
+# bootstrap_gpu.sh — set up /workspace on the H100/H200 box and start the run.
 #
 #   ssh -p 21510 TEAM@global.prd.ga.run.brev.nvidia.com
 #   git clone https://github.com/CandyButcher27/legal-slm.git && cd legal-slm
@@ -18,10 +18,13 @@ set -euo pipefail
 
 REPO_DATA=legalslm/legal-slm-shards
 REPO_MODEL=legalslm/legal-slm-336m
+REPO_EVAL=legalslm/legal-slm-eval
 SHARDS=/workspace/shards
 CKPT=/workspace/ckpt
+EVAL=/workspace/eval2
 HOURS=${HOURS:-19.5}          # leave 30 min of the 20-hour block as headroom
-MICRO=${MICRO:-24}            # per-GPU micro-batch
+MICRO=${MICRO:-24}            # per-GPU micro-batch (auto-sized below unless MICRO_SET=1)
+MICRO_SET=${MICRO_SET:-}      # set to 1 to force your own MICRO/ACCUM
 ACCUM=${ACCUM:-8}             # MICRO * ACCUM * 1024 tokens per optimizer step
 
 # MEMORY, ESTIMATED RATHER THAN GUESSED. 336.7M params, seq 1024, bf16 autocast
@@ -34,19 +37,41 @@ ACCUM=${ACCUM:-8}             # MICRO * ACCUM * 1024 tokens per optimizer step
 # If it OOMs regardless, MICRO=16 ACCUM=12 keeps tokens-per-step identical.
 
 echo "=== 0. sanity ==="
-nvidia-smi --query-gpu=name,memory.total,driver_version --format=csv,noheader
-python -c "import torch;print('torch',torch.__version__,'cuda',torch.cuda.is_available(),torch.cuda.get_device_name(0))"
+# -i 0 ONLY. On a Node B allocation the host shows all eight cards but exactly
+# one is ours, and the environment is already locked to it. CUDA_VISIBLE_DEVICES
+# is deliberately never set or unset anywhere in this script: the allocation is
+# handled upstream, and overriding it is a violation of the lease.
+nvidia-smi -i 0 --query-gpu=name,memory.total,driver_version --format=csv,noheader
+python -c "import torch;print('torch',torch.__version__,'| cuda',torch.cuda.is_available(),'|',torch.cuda.get_device_name(0))"
+
+# Size the micro-batch to the card actually allocated. Fixed cost is ~5.4 GB
+# (fp32 params, grads and Adam moments) and each sample adds ~1.04 GB of
+# activations plus logits. All three settings below emit the SAME 196,608
+# tokens per optimizer step, so changing it does not change the training maths.
+VRAM_GB=$(nvidia-smi -i 0 --query-gpu=memory.total --format=csv,noheader,nounits | awk '{printf "%d", $1/1024}')
+if [ -z "${MICRO_SET:-}" ]; then
+  if   [ "$VRAM_GB" -ge 100 ]; then MICRO=48; ACCUM=4    # H200, 141 GB
+  elif [ "$VRAM_GB" -ge 70  ]; then MICRO=24; ACCUM=8    # H100, 80 GB
+  else                              MICRO=16; ACCUM=12
+  fi
+fi
+echo "  ${VRAM_GB} GB card -> MICRO=$MICRO ACCUM=$ACCUM ($((MICRO*ACCUM*1024)) tokens/step)"
 : "${HF_TOKEN:?set HF_TOKEN before running (fine-grained, read on shards, write on model)}"
 
 echo "=== 1. deps (torch is already here; do not reinstall it) ==="
 pip install -q -r requirements-gpu.txt
 python -c "import tokenizers, huggingface_hub; print('tokenizers', tokenizers.__version__, '| hub', huggingface_hub.__version__)"
 
-echo "=== 2. pull the corpus (~24 GB) ==="
-mkdir -p "$SHARDS" "$CKPT"
+echo "=== 2. pull the corpus (~24 GB) and the eval sets (~290 MB) ==="
+mkdir -p "$SHARDS" "$CKPT" "$EVAL"
 hf download "$REPO_DATA" --repo-type dataset --local-dir "$SHARDS"
 ls "$SHARDS"/*.bin | wc -l
 du -sh "$SHARDS"
+# WITHOUT THESE THE RUN IS BLIND TO FORGETTING. train.py prints "no per-slice
+# sets found" and trains anyway, so a missing eval directory costs the one
+# measurement the anneal phase makes most necessary — and costs it silently.
+hf download "$REPO_EVAL" --repo-type dataset --local-dir "$EVAL"
+ls "$EVAL"/ppl_*.json | wc -l
 
 echo "=== 3. verify what arrived, before spending GPU time on it ==="
 python - <<'PY'
@@ -82,7 +107,7 @@ tmux new-session -d -s train "
   python -u train.py \
     --shards $SHARDS \
     --tokenizer $SHARDS/bpe_32768_v2.json \
-    --eval-dir /workspace/eval2 \
+    --eval-dir $EVAL \
     --out $CKPT \
     --end-by $END \
     --hf-repo $REPO_MODEL \
@@ -96,7 +121,7 @@ cat <<EOF
 
   attached?  tmux attach -t train      (detach with ctrl-b then d)
   progress   tail -f /workspace/train.log
-  gpu        watch -n5 nvidia-smi
+  gpu        watch -n5 nvidia-smi -i 0     (only our allocated card)
 
   The two gates abort within minutes if MFU or loss is wrong. Watch for them
   before walking away: a failed gate now is cheap, at hour six it is not.

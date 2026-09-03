@@ -379,6 +379,41 @@ def save(path, model, opt, step, tokens, cfg, extra=None, bf16_only=False):
     return os.path.getsize(path)
 
 
+def ensure_repo(repo, private=True):
+    """Prove the push target is writable BEFORE training starts.
+
+    `push` below deliberately swallows failures, because a network blip at hour
+    ten must not end a twenty-hour run. That rule is wrong for a misconfigured
+    target, which is knowable at second zero: with a non-existent repo, every
+    push prints RepositoryNotFoundError and continues, the run completes, and
+    then /workspace is deleted at the end of the window with nothing saved
+    anywhere. The failure is silent precisely because the retry policy is right.
+
+    So: create the repo if missing, then actually write a byte to it. Creation
+    alone does not prove write access on a repo that already exists under an
+    organisation. Any failure here aborts before a single GPU-second is spent.
+    """
+    from huggingface_hub import HfApi
+    api = HfApi()
+    try:
+        api.create_repo(repo, repo_type="model", private=private, exist_ok=True)
+        info = api.model_info(repo)
+        api.upload_file(
+            path_or_fileobj=io.BytesIO(
+                f"training started {datetime.now().isoformat(timespec='seconds')}\n"
+                .encode()),
+            path_in_repo="RUN_STARTED.txt", repo_id=repo, repo_type="model")
+    except Exception as e:
+        raise SystemExit(
+            f"CANNOT WRITE TO --hf-repo {repo}: {type(e).__name__}: {str(e)[:160]}\n"
+            "  Checkpoints would be written only to local disk. On a leased GPU\n"
+            "  box that directory is deleted when the window closes, so the run\n"
+            "  would finish with nothing saved. Fix the repo or the token\n"
+            "  (needs write scope) before starting, or drop --hf-repo to accept\n"
+            "  local-only checkpoints deliberately.")
+    print(f"hub    {repo} is writable (private={info.private})")
+
+
 def push(repo, path, token_env="HF_TOKEN"):
     """Push a checkpoint to the Hub. Never fatal: a failed push must not end a run."""
     try:
@@ -422,6 +457,11 @@ def main():
     p.add_argument("--no-gates", action="store_true")
     # cadence
     p.add_argument("--ckpt-minutes", type=float, default=30)
+    p.add_argument("--ckpt-full-hours", type=float, default=4.0,
+                   help="how often to push a RESUMABLE checkpoint (with "
+                        "optimizer state) to --hf-repo. 0 disables. Hours, "
+                        "not minutes: the Hub keeps every version and these "
+                        "are ~4 GB each.")
     p.add_argument("--log-every", type=int, default=20)
     p.add_argument("--val-every", type=int, default=500)
     p.add_argument("--val-tokens", type=int, default=2_000_000,
@@ -443,7 +483,20 @@ def main():
                         "parts, needed for MFU to mean anything")
     a = p.parse_args()
 
-    dev = "cuda" if torch.cuda.is_available() else "cpu"
+    # SINGLE GPU, EXPLICITLY cuda:0. The leased Node B environment allocates
+    # exactly one card and locks the process to it, while nvidia-smi still shows
+    # all eight on the host. Modifying CUDA_VISIBLE_DEVICES or spreading work
+    # across devices is a violation of that allocation, so the device is named
+    # rather than left to a default, and nothing here enumerates or selects
+    # among devices: no DataParallel, no DistributedDataParallel, no
+    # device_count() dispatch.
+    dev = "cuda:0" if torch.cuda.is_available() else "cpu"
+    if torch.cuda.is_available():
+        n_vis = torch.cuda.device_count()
+        free_b, total_b = torch.cuda.mem_get_info(0)
+        print(f"gpu    cuda:0 = {torch.cuda.get_device_name(0)}, "
+              f"{total_b/1e9:.0f} GB total, {free_b/1e9:.0f} GB free "
+              f"({n_vis} device(s) visible; this run uses cuda:0 only)")
     torch.manual_seed(1234)
     if dev == "cuda":
         torch.backends.cuda.matmul.allow_tf32 = True
@@ -484,6 +537,9 @@ def main():
     if a.compile and dev == "cuda":
         print("compiling ...", flush=True)
         model = torch.compile(model)
+
+    if a.hf_repo:
+        ensure_repo(a.hf_repo)
 
     data = Shards(a.shards, cfg.seq_len, a.val_tokens,
                   window_frac=a.data_window)
@@ -581,6 +637,7 @@ def main():
                 if dev == "cuda" else torch.autocast(device_type="cpu",
                                                      dtype=torch.bfloat16))
     losses, last_ckpt, predecay_saved = [], time.time(), False
+    last_full = time.time()
     bpb_hist = []
     calib_t0, calib_tok = None, 0
     print(f"\n{'step':>7}{'loss':>9}{'lr':>10}{'tok/s':>11}{'MFU':>7}"
@@ -684,6 +741,24 @@ def main():
             if a.hf_repo:
                 push(a.hf_repo, bf)
             last_ckpt = time.time()
+
+        # A RESUMABLE CHECKPOINT MUST ALSO LEAVE THE BOX, JUST LESS OFTEN.
+        # `model_bf16.pt` above is weights only: recovering from it means
+        # restarting with fresh Adam moments and eating a loss spike. Only
+        # `latest.pt` carries optimizer state, and `predecay.pt` does not exist
+        # until 90% of the run. So a node fault at hour ten would otherwise
+        # leave nothing resumable, /workspace being deleted at window close.
+        # The cadence is hours rather than minutes because the Hub keeps every
+        # version: a 4 GB file pushed every 20 minutes would be ~230 GB of
+        # history against a 100 GB private quota.
+        if a.hf_repo and a.ckpt_full_hours > 0 and \
+                (time.time() - last_full) / 3600 >= a.ckpt_full_hours:
+            pth = os.path.join(a.out, "latest.pt")
+            if not os.path.exists(pth):
+                save(pth, model, opt, step, tokens_done, cfg)
+            print(f"  full resumable checkpoint -> {a.hf_repo}", flush=True)
+            push(a.hf_repo, pth)
+            last_full = time.time()
 
     # ---- final
     fin = os.path.join(a.out, "final.pt")
