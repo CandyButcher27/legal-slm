@@ -321,6 +321,7 @@ def main():
 
     import random
     rnd = random.Random(SEED)
+    cap_hit = False
     phase1_cap = int(a.max_tokens * (1 - a.anneal_frac))
     anneal_ids = []          # (file, row dict) kept for the late phase
 
@@ -343,6 +344,7 @@ def main():
             anneal_ids.append(ids)
         if w.total >= phase1_cap:
             print(f"  phase 1 cap reached at {w.total/1e9:.2f}B")
+            cap_hit = True
             break
 
     if a.anneal_frac > 0 and anneal_ids:
@@ -376,6 +378,7 @@ def main():
                 w.add(ids)
                 per_slice[r.get("slice")] += len(ids)
                 if w.total >= a.max_tokens:
+                    cap_hit = True
                     break
     w.close()
 
@@ -396,16 +399,35 @@ def main():
     print(f"  ids in {os.path.basename(a.heldout):<26s}{len(held):>10,}")
     print(f"  encountered and skipped here          {len(seen_held):>10,}")
     print(f"  already removed by decontamination    {len(removed_upstream):>10,}")
-    print(f"  UNEXPLAINED                           {len(unexplained):>10,}")
-    if unexplained:
+    print(f"  not reached                           {len(unexplained):>10,}")
+
+    # A pack that stops at --max-tokens never visits the whole corpus, so
+    # held-out documents beyond the cut-off are legitimately "not reached".
+    # The first version aborted on those, which would have killed the real 12B
+    # pack too — 12B of a 12.27B corpus also stops at the cap.
+    #
+    # The invariant that actually matters is "no eval document was written",
+    # and that holds by construction: every uid in `held` hits `continue`
+    # before it can be tokenised. What is worth aborting on is an exclusion
+    # list that matches NOTHING, because then eval text flows through unnoticed
+    # — which is exactly how the original statute benchmark was ruined.
+    if held and not seen_held and not removed_upstream:
+        print("\n  ABORTING: not one held-out id was found in the corpus or in "
+              "the decontamination record. The exclusion list does not match "
+              "the data — it is probably keyed on the wrong field. Fix the "
+              "list, do not pack around it.")
+        return 2
+    if unexplained and not cap_hit:
         for u in sorted(unexplained)[:5]:
             print(f"      {u}")
-        print("\n  ABORTING: held-out ids that neither appear in the corpus nor "
-              "were removed upstream mean the exclusion list does not match the "
-              "data. Fix the list, do not pack around it.")
+        print("\n  ABORTING: the corpus was walked in full, so a held-out id "
+              "that was neither seen nor removed upstream means the exclusion "
+              "list does not match the data.")
         return 2
-    print("  every held-out document is accounted for: skipped here or removed "
-          "upstream")
+    if unexplained:
+        print(f"      (the pack stopped at the {a.max_tokens/1e9:.1f}B token cap "
+              f"before reaching these; none was written)")
+    print("  no held-out document was written to a shard")
 
     manifest = {
         "tokenizer": a.tokenizer, "vocab": V, "seq_len": SEQ_LEN,
