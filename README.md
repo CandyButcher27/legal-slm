@@ -8,27 +8,51 @@ shards.
 This repository holds **code, measurements and plans**. It deliberately does
 not hold the corpus — see [What is not here](#what-is-not-here).
 
-## Current state
+## Current state — corpus COMPLETE
+
+The corpus is packed, verified and published:
+**[`legalslm/legal-slm-shards`](https://huggingface.co/datasets/legalslm/legal-slm-shards)**
+(private) — 12,000,002,846 tokens, 6,127,121 documents, 121 uint16 shards, 24 GB.
 
 | stage | script | status |
 |---|---|---|
 | 5.0 download | `download_corpus.py` | done — 73 GB, 19 dataset repos |
-| 5.1 convert to schema v1 | `build_corpus.py`, `build_corpus_v2.py` | done — 11.05M documents |
+| 5.1/b/c convert | `build_corpus.py`, `build_corpus_v2.py` | done — 11.05M documents |
 | 5.2 eval blocklist | `build_blocklist.py` | done, **result unverified** (see below) |
 | 5.3 carve eval sets | `carve_eval.py` | superseded — its ids were wrong |
-| 5.5 quality filter v1 | `filter_corpus.py` | superseded |
-| 5.5b quality filter v2 | `filter_corpus_v2.py` | running |
-| 5.6a exact dedup | `dedup_corpus.py` | written, tested |
+| 5.5 quality filter | `filter_corpus.py` | superseded |
+| 5.5b quality filter v2 | `filter_corpus_v2.py` | done — 11.05M -> 9.70M documents |
+| 5.6a exact dedup | `dedup_corpus.py` | done — 9.70M -> 9.09M |
 | 5.6b near-duplicate | — | not written, deferred |
-| 5.7 court + case key | `enrich_court.py` | written, tested |
-| 5.3b re-carve eval | `carve_eval_v2.py` | written, tested |
-| 5.8 decontamination | `decontaminate.py` | written, tested |
-| 5.10 tokenizer A/B | `train_tokenizer.py` | written, tested |
-| 5.11 pack to shards | `pack_corpus.py` | written, tested |
-| training | `train.py` | written, proxy-tested on GPU |
+| 5.7 court + case key | `enrich_court.py` | done — adds `uid`, `court_level`, `case_key` |
+| 5.3b re-carve eval | `carve_eval_v2.py` | done — `data/eval2`, 43,983 held-out ids |
+| 5.8 decontamination | `decontaminate.py` | done — 9.09M -> 8.68M |
+| 5.9b BNS augmentation | `augment_bns_v2.py` | done — 801,714 documents annotated |
+| 5.10b tokenizer | `train_tokenizer.py` | done — `bpe_32768_v2.json`, 38 reserved tags |
+| 5.11b pack to shards | `pack_corpus.py` | done — 121 shards, 12.00B tokens |
+| upload | `upload_shards.py` | done — private Hub dataset, verified byte-for-byte |
+| training | `train.py` | written, rehearsed end-to-end; not yet run at full scale |
+| evaluation | `evaluate.py` | written, exercised on a rehearsal checkpoint only |
 
-`PIPELINE.md` is the authoritative stage map, with exact invocations and the
-places where reproducibility is imperfect.
+**[`PIPELINE.md`](PIPELINE.md) is the sequence to follow** — exact invocations,
+which script version is final, and where reproducibility is imperfect.
+
+## Quick start for collaborators
+
+```bash
+git clone https://github.com/CandyButcher27/legal-slm.git && cd legal-slm
+python -m venv .venv && .venv/Scripts/pip install -r requirements.txt
+
+# the corpus is not in git. Pull it from the Hub (needs access to the org):
+hf auth login
+hf download legalslm/legal-slm-shards --repo-type dataset --local-dir shards
+
+python train.py --shards shards --tokenizer shards/bpe_32768_v2.json     --out ckpt --max-minutes 60 --tiny        # --tiny fits a laptop GPU
+```
+
+Read `PIPELINE.md` first, then `CLAUDE.md` for the findings behind the design
+decisions. Most of the non-obvious choices in the code exist because something
+measurably went wrong; `CLAUDE.md` records what.
 
 ## Layout
 

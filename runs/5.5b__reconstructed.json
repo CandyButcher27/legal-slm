@@ -1,0 +1,22 @@
+{
+ "stage": "5.5b",
+ "script": "filter_corpus_v2.py",
+ "argv": [
+  "--src",
+  "data/clean",
+  "--out",
+  "data/filtered2",
+  "--skip-existing"
+ ],
+ "reconstructed": true,
+ "reconstructed_on": "2026-09-03",
+ "note": "This stage was run directly rather than through run_stage.py, so no record was written at the time. Reconstructed from file mtimes and git history, which agree precisely. 21 of 23 outputs were written 2026-09-02 01:07-06:15 by commit 2cf9243 (or its parent 9c2296a). The remaining two - bns_scenarios__raw.parquet and ipc_bns_map__mapping.parquet - were rewritten at 2026-09-02 15:07:59 after the MIN_WORDS_SRC fix that became commit 38628a2, which added a 15-word floor for those two sources. The 150-word default had deleted 126 of 557 IPC-to-BNS mapping rows including IPC 302. The fix touched only those two entries, so regenerating only those two files was complete and correct. data/filtered2 is therefore a deliberate mixture of two code versions.",
+ "git_commit_bulk": "2cf9243",
+ "git_commit_posttrain_rerun": "38628a2",
+ "finished": "2026-09-02 15:07:59",
+ "outputs": {
+  "data/filtered2": 23,
+  "data/filter_report_v2.json": true,
+  "data/rejected": 21
+ }
+}
