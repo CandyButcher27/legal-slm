@@ -131,8 +131,19 @@ def main():
 
     dev = a.device or ("cuda:0" if torch.cuda.is_available() else "cpu")
     slices = load_slices(a.eval_dir, a.max_chars)
+    # REFUSE TO RUN ON NOTHING. An unset $TEAM turned --eval-dir into "/eval2",
+    # which matched no files, and the script then loaded five models and scored
+    # zero bytes with each before failing on the output path. Silence for the
+    # whole of that is worse than an error on the first line.
+    if not slices or not any(slices.values()):
+        sys.exit(f"no ppl_*.json found under {a.eval_dir!r} — check the path "
+                 f"(an unset shell variable is the usual cause)")
     print(f"device {dev}  context {a.seq_len}  slices: "
           + ", ".join(f"{k} ({len(v)} docs)" for k, v in slices.items()))
+    # Fail on the output path now, not after an hour of GPU work.
+    os.makedirs(os.path.dirname(os.path.abspath(a.out)) or ".", exist_ok=True)
+    with io.open(a.out, "w", encoding="utf-8") as fh:
+        fh.write("{}")
 
     from transformers import AutoModelForCausalLM, AutoTokenizer
     results = {}
