@@ -761,3 +761,91 @@ by 2 — `'!'` moved from id 36 to 38. Feeding v1 shards to the v2 tokenizer
 produces silently wrong text with no error. `data/tokenizer/bpe_32768_v1.json`
 is pinned for the v1 sample shards; v2 lives at
 `data/tokenizer_v2/bpe_32768_v2.json` and is copied into `data/shards_v2/`.
+
+## Round 1 training run — complete 2026-09-04
+
+`legalslm/legal-slm-336m` (private). Trained on `legalslm/legal-slm-shards`,
+12.198B tokens over 17h43m on one H200.
+
+    332.4M params (298.9M non-embedding)
+    RMSNorm + RoPE + SwiGLU(h=3200) + GQA(16q/4kv), tied embeddings
+    62,043 steps, 36.7 tokens/param, final loss 1.9966
+    205,000 tok/s, MFU 44.5%, 62.2 GB of 143 GB
+
+Checkpoints on the Hub: `final.pt`, `predecay.pt`, `latest.pt` (3.99 GB each,
+weights + optimizer + RNG + corpus position), `model_bf16.pt` (0.66 GB, weights
+only), plus `train.log` and `eval_report.json`.
+
+### THROUGHPUT: torch.compile was worth 69%, batch size worth nothing
+
+Measured on the H200 before committing the block. At d_model=1024 the GEMMs are
+small enough that the run is bandwidth- and launch-bound, not compute-bound:
+
+    MICRO=48              121,477 tok/s   MFU 26.4%   91.8 GB
+    MICRO=64              121,348 tok/s   MFU 26.3%   120.4 GB
+    MICRO=48 --compile    205,000 tok/s   MFU 44.5%   62.2 GB
+
+Raising the micro-batch gained 1% and cost 29 GB. Fusing the normalisation and
+elementwise work gained 69% AND saved 30 GB. A short --compile test reports a
+much smaller gain (141k tok/s) because compilation time is inside the average;
+steady state is what matters.
+
+### THE ANNEAL IMPROVED EVERY SLICE, INCLUDING THE GENERAL ONE
+
+    BPB              predecay    final     delta
+    general            1.0449   1.0332   -0.0116
+    global_legal       1.3613   1.3249   -0.0364
+    indian_legal       0.7434   0.6444   -0.0990
+    statutes           0.5885   0.5029   -0.0856
+
+No catastrophic forgetting. The design assumed `general` would degrade slightly
+as the price of specialism; it improved. Domain slices improved 2-8x more.
+
+The per-slice trace during the decay shows the transition rather than just the
+endpoints, and it is the evidence that the curriculum reached the model:
+
+    general 1.176 -> 1.226 -> 1.274   anneal data arrives, everything worsens
+            1.106 -> 1.072 -> 1.047   decaying LR consolidates, past the start
+
+A loader sampling shards uniformly would show smooth improvement with no
+transient and no divergence between slices. That spike is the receipt.
+
+### BUT A DOWNSTREAM TASK REGRESSED WHILE BPB IMPROVED
+
+    statute identification (4-way, random 25%)
+      sum   66.6% -> 73.2%     mean  61.0% -> 54.0%    byte  57.0% -> 53.2%
+
+    outcome prediction (binary, majority 50%)
+      predecay  76.0%  (accept 75.7 / reject 76.3, predicts accept 49.7%)
+      final     68.1%  (accept 54.5 / reject 81.7, predicts accept 36.4%)
+
+`predecay.pt` is 8 points BETTER at outcome prediction and almost perfectly
+calibrated (49.7% accept on a 50/50 set). The final model became reject-biased
+and its per-class recalls split apart. The MCQ tells the same story: the
+unnormalised `sum` score improved while both length-normalised measures fell,
+which is a shift in output-length prior rather than better discrimination.
+
+LESSON: BPB improved on all four slices while a downstream task lost 8 points.
+Compression and usefulness are different measurements. Keep both checkpoints:
+`final.pt` for statute knowledge and language modelling, `predecay.pt` for
+classification. For Round 2, dilute the anneal (`--anneal-ratio 0.3`) rather
+than shortening it.
+
+### Operational findings from the run
+
+- `torch.compile` wraps the model in an OptimizedModule whose state_dict keys
+  are prefixed `_orig_mod.`. Saving that verbatim produced checkpoints that
+  `evaluate.py` could not load. `save()` now unwraps; loaders strip the prefix
+  if present. The rehearsal never used `--compile`, so nothing caught it.
+- A tmux server predating the login hands new sessions ITS environment, not the
+  caller's. `HF_TOKEN` set in the shell never reached the training process,
+  which then authenticated as nobody, could not see the private repo, fell
+  through to creating one, and died on 403. The write probe in the same shell
+  succeeded throughout. bootstrap now persists the token to
+  `~/.cache/huggingface/token` instead of relying on the environment.
+- `create_repo(exist_ok=True)` still requires create rights on the namespace, so
+  a token correctly scoped to write one existing repo fails. Call `model_info`
+  first and create only if genuinely absent.
+- The GPU allocation is a systemd cgroup `DeviceAllow`, not file permissions:
+  `/dev/nvidia*` was `crw-rw-rw-` while access was denied. Diagnosing that from
+  `/proc/self/cgroup` is what made the escalation actionable.
