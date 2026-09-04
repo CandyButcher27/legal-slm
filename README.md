@@ -36,6 +36,8 @@ The corpus is packed, verified and published:
 
 **[`PIPELINE.md`](PIPELINE.md) is the sequence to follow** — exact invocations,
 which script version is final, and where reproducibility is imperfect.
+**[`STORAGE.md`](STORAGE.md) is the disk layout** — what is safe to delete,
+what is irreplaceable, and the delete order when space runs short.
 **[`TRAINING.md`](TRAINING.md) is the data-training contract** — what the corpus
 promises the trainer, what the trainer assumes, and which assumptions cannot be
 checked automatically.

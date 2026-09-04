@@ -1,49 +1,56 @@
-# corpora and caches — regenerable, hundreds of GB
-hf_cache/
-data/clean/
-data/filtered/
-data/filtered2/
-data/rejected/
-data/eval/
-data/dedup/
-data/shards/
-*.parquet
-*.npy
-lid.176.bin
+# Corpora are never committed. They are hundreds of gigabytes and every one of
+# them is a cache of a computation whose code IS committed. The layout below is
+# documented in STORAGE.md; the short version is that data/scratch is
+# disposable, data/base and the current round are not, and anything already on
+# the Hub is a copy rather than an original.
 
-# large intermediates that ARE kept as reports
+hf_cache/
+Lectures/
+
+# --- everything under data/ is excluded by default -------------------------
+# A deny-all rule with narrow exceptions, rather than naming each stage. The
+# previous list named directories individually and went stale the moment they
+# were reorganised, at which point `git add -A` would have tried to ingest 90 GB.
+data/*
+!data/.gitkeep
+
+# --- the exceptions: small artifacts that ARE the record --------------------
+# Reports and id lists carry no document text and are what makes a run
+# reproducible, so they are tracked deliberately.
 !data/*.json
+!data/base/
+data/base/*
+!data/base/tokenizer/
+!data/base/tokenizer/*.json
+!data/base/tokenizer_v2/
+!data/base/tokenizer_v2/*.json
+
+# Source text from gated datasets must never be published, whatever its size.
+data/base/eval2/
+data/*/eval2/
 data/nyaya_labels.json
 data/ref_vocab.json
 data/drop_samples.json
+data/packing_samples.json
 
+# --- large binaries, wherever they appear -----------------------------------
+# 1,380 MB of .pt checkpoints and .bin shards were once committed by a careless
+# `git add -A`, and GitHub rejects anything over 100 MB. These patterns are
+# path-independent on purpose.
+*.parquet
+*.npy
+*.pt
+*.bin
+!lid.176.bin
+lid.176.bin
+
+# --- code hygiene -----------------------------------------------------------
 __pycache__/
 *.pyc
 .venv/
-
-# run records and their logs ARE tracked
-!runs/
-!runs/**
-
-# source text from gated datasets — must never be published
 samples.json
 samples.csv
-data/eval2/
-data/eval/
-data/drop_samples.json
-data/nyaya_labels.json
 
-# third-party course material, not ours to redistribute
-Lectures/
-data/shards_v1_partial/
-data/shards_v2/
-data/sample_release/
-data/augmented2/
-data/rehearsal/
-data/shards_smoke/
-*.pt
-*.bin
-
-# tokenizers are small (2.3 MB) and essential to reproduce the shards — track them
-!data/tokenizer/*.json
-!data/tokenizer_v2/*.json
+# Run records are the provenance trail and are always tracked.
+!runs/
+!runs/**

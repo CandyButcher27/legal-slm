@@ -10,6 +10,16 @@ the logs and this file. Given `hf_cache/`, every later stage rebuilds.
 
 Status as of 2026-09-03: **complete through packing and upload.**
 
+> **Paths changed after Round 1.** `data/` was reorganised into
+> `base/`, `r1/`, `r2/` and `scratch/` on 2026-09-04 — see
+> [`STORAGE.md`](STORAGE.md). The invocations below record what was
+> actually run and are kept verbatim to match `runs/*.json`, so their
+> paths are historical. Translate them before rerunning: `data/clean`
+> is now `data/base/clean`, `data/decontaminated` is
+> `data/r1/decontaminated`, `data/augmented2` is `data/r1/augmented`,
+> `data/shards_v2` is `data/r1/shards`, and `data/eval2` is
+> `data/base/eval2`.
+
 ---
 
 ## 0. Before you start
