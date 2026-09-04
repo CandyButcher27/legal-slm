@@ -71,9 +71,20 @@ from train import GPT, Config, SliceVal  # noqa: E402
 
 def load_model(path, device):
     obj = torch.load(path, map_location="cpu", weights_only=False)
-    cfg = Config(**obj["config"])
+    # Config may gain fields between runs (arch, n_kv_head, ffn_hidden were
+    # added after the first checkpoints existed); ignore anything this build
+    # does not know rather than failing to load an otherwise valid model.
+    known = {f for f in Config.__dataclass_fields__}
+    cfg = Config(**{k: v for k, v in obj["config"].items() if k in known})
     model = GPT(cfg)
-    sd = {k: v.float() for k, v in obj["model"].items()}
+    # STRIP THE torch.compile PREFIX. compile() returns an OptimizedModule that
+    # wraps the real module, and its state_dict keys are all prefixed with
+    # "_orig_mod.". A checkpoint saved from a compiled model therefore cannot be
+    # loaded into a plain GPT, which is what every consumer builds. Strip it on
+    # the way in so a checkpoint is loadable regardless of whether the run that
+    # produced it used --compile.
+    sd = {(k[len("_orig_mod."):] if k.startswith("_orig_mod.") else k): v.float()
+          for k, v in obj["model"].items()}
     model.load_state_dict(sd, strict=True)
     model.to(device).eval()
     return model, cfg, obj.get("step", 0), obj.get("tokens", 0)

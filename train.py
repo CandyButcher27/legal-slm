@@ -476,8 +476,17 @@ def human(t):
 
 
 def save(path, model, opt, step, tokens, cfg, extra=None, bf16_only=False):
+    """Write a checkpoint that a PLAIN GPT can load.
+
+    torch.compile returns an OptimizedModule wrapping the real module, and its
+    state_dict keys are all prefixed "_orig_mod.". Saving that verbatim produces
+    a checkpoint no ordinary consumer can load -- evaluate.py builds a plain GPT
+    and fails with 170 missing keys and 170 unexpected ones. Unwrap before
+    saving so the artifact does not carry a detail of how it happened to be
+    trained.
+    """
     os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
-    sd = model.state_dict()
+    sd = getattr(model, "_orig_mod", model).state_dict()
     if bf16_only:
         sd = {k: v.to(torch.bfloat16) for k, v in sd.items()}
         obj = {"model": sd, "config": asdict(cfg), "step": step, "tokens": tokens}
@@ -735,7 +744,11 @@ def main():
     step, tokens_done, resumed_rt = 0, 0, None
     if a.resume:
         ck = torch.load(a.resume, map_location=dev, weights_only=False)
-        model.load_state_dict(ck["model"])
+        # Tolerate both shapes: checkpoints written before this fix carry the
+        # compile prefix, later ones do not.
+        _sd = {(k[len("_orig_mod."):] if k.startswith("_orig_mod.") else k): v
+               for k, v in ck["model"].items()}
+        model.load_state_dict(_sd)
         if "optimizer" in ck:
             opt.load_state_dict(ck["optimizer"])
         step, tokens_done = ck.get("step", 0), ck.get("tokens", 0)
