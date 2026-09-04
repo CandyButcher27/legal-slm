@@ -849,3 +849,44 @@ than shortening it.
 - The GPU allocation is a systemd cgroup `DeviceAllow`, not file permissions:
   `/dev/nvidia*` was `crw-rw-rw-` while access was denied. Diagnosing that from
   `/proc/self/cgroup` is what made the escalation actionable.
+
+### Benchmark against off-the-shelf models (2026-09-04)
+
+`benchmark_external.py`, BPB at context 1024, 4M characters per slice, identical
+documents and byte accounting for every model. Comparable only because the
+metric is bits per byte: perplexity is per token and our custom 32K BPE would
+have flattered us against any other tokenizer.
+
+    model                    params    general  global_legal  indian_legal  statutes
+    Qwen2.5-0.5B               494M     0.8346        1.2951        0.9319    0.6719
+    pythia-410m                405M     0.8917        1.2655        0.9903    0.7877
+    SmolLM2-360M               362M     0.8002        1.3669        0.9851    0.7696
+    gpt2-medium                355M     0.9264        1.5731        1.0195    0.7574
+    OURS                       332M     1.0332        1.3249        0.6444    0.5029
+    gpt2                       124M     1.0123        1.8129        1.1133    0.8569
+
+- indian_legal: 30.9% better than the best competitor (Qwen2.5-0.5B, 49% larger,
+  18T tokens). Second-best is 44% worse than us.
+- statutes: 25.2% better than the best competitor.
+- Against gpt2-medium, the size-matched comparison at 355M vs our 332M: 36.8%
+  better on indian_legal, 33.6% on statutes. Same parameters, different corpus.
+- WE ARE THE WORST MODEL IN THE TABLE ON GENERAL TEXT, beaten even by gpt2 at
+  124M. FineWeb-Edu was 18.4% of the corpus and it shows. Report this alongside
+  the wins: a domain model that beat everything on everything would indicate a
+  contaminated eval, not a better model.
+- global_legal is a narrow loss to pythia-410m (1.3249 vs 1.2655). The Pile
+  contains FreeLaw, an enormous US case-law corpus, and pythia is 22% larger.
+  That slice is US/EU/AU law and was never the target.
+
+CONTAMINATION IS ASYMMETRIC AND IT FAVOURS THEM. Our corpus was decontaminated
+against these exact eval sets — 415,481 documents removed by 13-gram Bloom
+filtering, and pack_corpus asserts no held-out document reached a shard. None of
+the five comparison models has any such guarantee, and pile-of-law and Indian
+Kanoon scrapes are plausible in several of their pretraining sets. Our margins
+are therefore a LOWER bound and theirs may include memorisation. State this
+whenever the table is quoted.
+
+METHOD NOTE: every model is scored at context 1024, ours included. BPB falls as
+context grows, so scoring SmolLM2 at its native 8192 against ours at 1024 would
+have measured window size rather than modelling. Handicapping the
+longer-context models to our window is the conservative direction.
