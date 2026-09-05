@@ -1,0 +1,34 @@
+{
+  "probe": "eval_code_mapping.py",
+  "n_per_task": 60,
+  "seed": 20260905,
+  "random_baseline": 0.25,
+  "device": "cuda:0",
+  "tasks": {
+    "mapping:ipc_bns": 60,
+    "recall:bns": 60,
+    "recall:bnss": 60,
+    "recall:bsa": 60
+  },
+  "note": "recall gives the section number and asks which text is the provision, choosing among four sections of the SAME code so distractors stay in-register. mapping gives the IPC section and asks for the BNS number. A Round 1 checkpoint must score at chance on recall:bnss and recall:bsa -- that corpus contains neither code.",
+  "results": {
+    "ours:model_bf16.pt": {
+      "mapping:ipc_bns": {
+        "accuracy": 0.6833,
+        "n": 60
+      },
+      "recall:bns": {
+        "accuracy": 0.35,
+        "n": 60
+      },
+      "recall:bnss": {
+        "accuracy": 0.2167,
+        "n": 60
+      },
+      "recall:bsa": {
+        "accuracy": 0.3167,
+        "n": 60
+      }
+    }
+  }
+}
