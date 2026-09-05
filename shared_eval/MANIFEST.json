@@ -1,0 +1,53 @@
+{
+  "generated": "2026-09-05T23:27:26",
+  "seed": 20260905,
+  "why_frozen": "distractors are sampled; if each person regenerated items the scores would not be comparable and nobody would notice. Load these, never re-derive them.",
+  "contains_gated_text": false,
+  "excluded_and_why": {
+    "ppl_*.json": "held-out NyayaAnumana / IL-TUR text, gated",
+    "outcome_prediction.json": "NyayaAnumana judgments, gated",
+    "eval_detail.json": "quotes gated judgments",
+    "note": "bits-per-byte therefore cannot be run outside this machine: it needs those exact documents. BPB on the large models stays in the GPU window."
+  },
+  "files": {
+    "code_probe.json": {
+      "items": 600,
+      "tasks": {
+        "recall:bns": 150,
+        "recall:bnss": 150,
+        "recall:bsa": 150,
+        "mapping:ipc_bns": 150
+      },
+      "sha256_16": "fecfdce284acb449"
+    },
+    "generation.json": {
+      "house": 40,
+      "generic": 40,
+      "sha256_16": "f195f5c1f05a8a06"
+    },
+    "citation_index.json": {
+      "ipc": 556,
+      "bns": 324,
+      "acts": 876,
+      "sha256_16": "3e6c2d465dc5125f"
+    }
+  },
+  "scoring": {
+    "code_probe": "4-way multiple choice, mean per-token log-likelihood of each option given the prompt; highest wins. Random baseline 25%.",
+    "generation": "sample 180 tokens at temperature 0.8, seed 20260905, then check every cited section against citation_index.json. Report emitted / real / invented -- a model that cites nothing scores a perfect 0% hallucination, so the rate alone is not the result."
+  },
+  "reference_scores_legal_slm_336m": {
+    "code_probe": {
+      "recall:bns": 0.35,
+      "recall:bnss": 0.217,
+      "recall:bsa": 0.317,
+      "mapping:ipc_bns": 0.683,
+      "note": "n=60 run; recall:bnss at chance is expected, that corpus has no BNSS"
+    },
+    "generation_generic": {
+      "emitted": 30,
+      "real": 30,
+      "invented": 0
+    }
+  }
+}

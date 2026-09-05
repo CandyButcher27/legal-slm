@@ -1,0 +1,243 @@
+#!/usr/bin/env python3
+"""
+colab_eval.py — score one model on the shared legal probes. Runs on Colab.
+
+    !git clone https://github.com/CandyButcher27/legal-slm.git && cd legal-slm
+    !pip -q install transformers accelerate bitsandbytes
+    !python colab_eval.py --model Equall/Saul-7B-Base --load-4bit
+
+Everything it needs is in `shared_eval/`, which contains no gated text. You do
+NOT need our model or our held-out corpus. Bits-per-byte is deliberately absent:
+it requires the exact held-out documents, which are gated NyayaAnumana and
+IL-TUR text, so that measurement stays on our GPU window.
+
+THREE THINGS TO KNOW BEFORE READING YOUR NUMBERS.
+
+1. The items are FROZEN. Distractors were sampled once with seed 20260905 and
+   committed. Do not regenerate them: if two of us score different items the
+   numbers are not comparable and nothing in the output would reveal it. The
+   runner verifies the file hashes against MANIFEST.json and refuses to run on
+   a mismatch.
+
+2. These are BASE models with no instruction tuning, so every item is a
+   completion or a ranking, never a question. "What is BNS section 103?" would
+   measure the absence of an SFT stage rather than legal knowledge.
+
+3. On citations, read the PAIR, not the rate. A model that never cites scores a
+   perfect 0% hallucination. `emitted` is a behaviour, not a denominator.
+
+Output lands in `results/<model>.json` plus every raw generation, so the run is
+auditable rather than a set of numbers to take on trust.
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import io
+import json
+import os
+import re
+import sys
+from datetime import datetime
+
+try:
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+except Exception:
+    pass
+
+SHARED = "shared_eval"
+CITE_PATTERNS = [
+    (re.compile(r"[Ss]ection\s+(\d+[A-Z]{0,2})\s+(?:of\s+the\s+)?"
+                r"(Indian Penal Code|IPC)\b"), "IPC"),
+    (re.compile(r"[Ss]ection\s+(\d+[A-Z]{0,2})\s+(?:of\s+the\s+)?"
+                r"(Bharatiya Nyaya Sanhita|BNS)\b"), "BNS"),
+    (re.compile(r"\b(?:u/s|under\s+[Ss]ection)\s+(\d+[A-Z]{0,2})\s*,?\s*"
+                r"(IPC|BNS)\b"), None),
+]
+ANY_SECTION = re.compile(r"[Ss]ection\s+(\d+[A-Z]{0,2})\s+of\s+the\s+"
+                         r"([A-Z][A-Za-z\s,\-\(\)]{6,60}?Act,?\s*\d{4})")
+
+
+def sha(obj):
+    return hashlib.sha256(
+        json.dumps(obj, sort_keys=True, ensure_ascii=False).encode()
+    ).hexdigest()[:16]
+
+
+def load_shared(d):
+    man = json.load(io.open(os.path.join(d, "MANIFEST.json"), encoding="utf-8"))
+    items = json.load(io.open(os.path.join(d, "code_probe.json"), encoding="utf-8"))
+    gen = json.load(io.open(os.path.join(d, "generation.json"), encoding="utf-8"))
+    idx = json.load(io.open(os.path.join(d, "citation_index.json"), encoding="utf-8"))
+    # a silently edited item set produces numbers nobody can compare
+    for name, obj in (("code_probe.json", items), ("generation.json", gen),
+                      ("citation_index.json", idx)):
+        want = man["files"][name]["sha256_16"]
+        got = sha(obj)
+        if want != got:
+            sys.exit(f"{name} does not match MANIFEST ({got} != {want}). "
+                     f"Re-clone; do not regenerate the items.")
+    print(f"  item sets verified against MANIFEST (seed {man['seed']})")
+    return items, gen, idx
+
+
+def check_citations(text, idx, prompt=""):
+    """Count cited sections and how many exist. Prompt is prepended, then hits
+    starting inside it are discarded -- several prompts end '...under Section',
+    so the model's continuation opens with a bare number."""
+    ipc, bns = set(idx["ipc"]), set(idx["bns"])
+    acts = {a.lower() for a in idx["acts"]}
+    emitted, exists, invented = 0, 0, []
+    cut = len(prompt)
+    text = prompt + text
+    for rx, fixed in CITE_PATTERNS:
+        for m in rx.finditer(text):
+            if m.start(1) < cut:
+                continue
+            sec, kind = m.group(1), (fixed or m.group(2).upper())
+            emitted += 1
+            if sec in (ipc if kind.startswith("I") else bns):
+                exists += 1
+            else:
+                invented.append(f"{kind}:{sec}")
+    for m in ANY_SECTION.finditer(text):
+        if m.start(1) < cut:
+            continue
+        emitted += 1
+        if m.group(2).lower().strip() in acts or any(
+                m.group(2).lower()[:24] in a for a in acts):
+            exists += 1
+        else:
+            invented.append(f"ACT:{m.group(2)[:40]}")
+    return emitted, exists, invented
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--model", required=True, help="HF model id")
+    ap.add_argument("--shared", default=SHARED)
+    ap.add_argument("--out", default="results")
+    ap.add_argument("--load-4bit", action="store_true",
+                    help="bitsandbytes NF4 — needed for 7B+ on a free T4")
+    ap.add_argument("--load-8bit", action="store_true")
+    ap.add_argument("--max-new", type=int, default=180)
+    ap.add_argument("--limit", type=int, default=None,
+                    help="cap probe items, for a quick smoke test")
+    ap.add_argument("--skip-generation", action="store_true")
+    a = ap.parse_args()
+
+    import torch
+    import torch.nn.functional as F
+    from transformers import AutoModelForCausalLM, AutoTokenizer
+
+    items, gen, idx = load_shared(a.shared)
+    if a.limit:
+        keep = {}
+        items = [i for i in items
+                 if keep.setdefault(i["task"], 0) < a.limit
+                 and (keep.update({i["task"]: keep[i["task"]] + 1}) or True)]
+
+    dev = "cuda:0" if torch.cuda.is_available() else "cpu"
+    kw = {}
+    if a.load_4bit or a.load_8bit:
+        from transformers import BitsAndBytesConfig
+        kw["quantization_config"] = BitsAndBytesConfig(
+            load_in_4bit=a.load_4bit, load_in_8bit=a.load_8bit,
+            bnb_4bit_compute_dtype=torch.float16)
+        kw["device_map"] = "auto"
+    else:
+        kw["dtype"] = torch.float16 if dev.startswith("cuda") else torch.float32
+
+    print(f"  loading {a.model} on {dev}"
+          + ("  [4-bit]" if a.load_4bit else "  [8-bit]" if a.load_8bit else ""))
+    tk = AutoTokenizer.from_pretrained(a.model)
+    md = AutoModelForCausalLM.from_pretrained(a.model, **kw)
+    if not (a.load_4bit or a.load_8bit):
+        md = md.to(dev)
+    md.eval()
+    enc = lambda s: tk(s, add_special_tokens=False)["input_ids"]
+
+    # ---------------- code probe -------------------------------------------
+    @torch.no_grad()
+    def rank(prompt, choices, max_ctx=1024):
+        sc = []
+        pid = enc(prompt)
+        for ch in choices:
+            cid = enc(ch)[:max_ctx - 1]
+            room = max_ctx - len(cid)
+            p = pid[-room:] if len(pid) > room else pid
+            ids = torch.tensor([p + cid], device=md.device)
+            lg = md(ids[:, :-1]).logits
+            lp = F.log_softmax(lg.float(), dim=-1)
+            tokv = lp.gather(2, ids[:, 1:].unsqueeze(-1)).squeeze(-1)
+            sc.append(tokv[0, len(p) - 1:].mean().item())
+        return max(range(len(sc)), key=lambda i: sc[i]), sc
+
+    tasks = sorted({i["task"] for i in items})
+    probe, per_item = {}, []
+    for t in tasks:
+        sel = [i for i in items if i["task"] == t]
+        right = 0
+        for n, it in enumerate(sel):
+            pick, sc = rank(it["prompt"], it["choices"])
+            ok = pick == it["answer"]
+            right += ok
+            per_item.append({"task": t, "section": it["section"],
+                             "pick": pick, "gold": it["answer"],
+                             "correct": bool(ok)})
+            if n % 50 == 0:
+                print(f"    {t} {n}/{len(sel)}", flush=True)
+        probe[t] = {"accuracy": round(right / max(1, len(sel)), 4),
+                    "n": len(sel)}
+        print(f"  {t:18s} {100*right/max(1,len(sel)):5.1f}%  (random 25.0%)")
+
+    # ---------------- generation -------------------------------------------
+    gres, graw = {}, {}
+    if not a.skip_generation:
+        for suite in ("house", "generic"):
+            torch.manual_seed(20260905)
+            rows, e_t, ok_t, bad_t = [], 0, 0, 0
+            for p in gen[suite]:
+                clean = re.sub(r"<\|[^|]+\|>", "", p["prompt"])
+                ids = tk(clean, return_tensors="pt").to(md.device)
+                with torch.no_grad():
+                    g = md.generate(**ids, max_new_tokens=a.max_new,
+                                    do_sample=True, temperature=0.8,
+                                    pad_token_id=tk.eos_token_id)
+                out = tk.decode(g[0][ids["input_ids"].shape[1]:],
+                                skip_special_tokens=True)
+                e, ok, bad = check_citations(out, idx, clean)
+                e_t += e; ok_t += ok; bad_t += len(bad)
+                rows.append({**p, "output": out, "emitted": e,
+                             "existing": ok, "invented": bad})
+            gres[suite] = {"emitted": e_t, "real": ok_t, "invented": bad_t,
+                           "hallucination_pct": round(100*bad_t/max(1, e_t), 1),
+                           "prompts_cited_on": sum(1 for r in rows if r["emitted"]),
+                           "n_prompts": len(rows)}
+            graw[suite] = rows
+            print(f"  generation/{suite:8s} emitted {e_t}, real {ok_t}, "
+                  f"invented {bad_t}")
+
+    os.makedirs(a.out, exist_ok=True)
+    stem = a.model.replace("/", "__")
+    doc = {"model": a.model, "run_at": datetime.now().isoformat(timespec="seconds"),
+           "device": str(md.device), "quantised": bool(a.load_4bit or a.load_8bit),
+           "shared_eval_seed": 20260905,
+           "random_baseline": 0.25,
+           "code_probe": probe, "generation": gres,
+           "read_this": ("emitted is a behaviour, not a denominator: a model "
+                         "that never cites scores a perfect 0% hallucination. "
+                         "Report the pair.")}
+    json.dump(doc, io.open(os.path.join(a.out, f"{stem}.json"), "w",
+                           encoding="utf-8"), indent=2)
+    json.dump({"per_item": per_item, "generations": graw},
+              io.open(os.path.join(a.out, f"{stem}__raw.json"), "w",
+                      encoding="utf-8"), ensure_ascii=False, indent=1)
+    print(f"\nwrote {a.out}/{stem}.json and {stem}__raw.json")
+    print("send BOTH files back — the raw file is what makes the numbers "
+          "checkable.")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
