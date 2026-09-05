@@ -890,3 +890,30 @@ METHOD NOTE: every model is scored at context 1024, ours included. BPB falls as
 context grows, so scoring SmolLM2 at its native 8192 against ours at 1024 would
 have measured window size rather than modelling. Handicapping the
 longer-context models to our window is the conservative direction.
+
+## The build machine's GPU driver bugchecks under load (2026-09-06)
+
+There IS a GPU: an NVIDIA GeForce MX450, 2.1 GB, cc7.5 (Turing, so fp16 but
+NOT bf16 -- `benchmark_external.py` hard-codes bfloat16 and cannot use it).
+`torch.cuda.is_available()` returns True, so any script defaulting to
+`"cuda:0" if torch.cuda.is_available()` will silently take it.
+
+DO NOT RUN SUSTAINED CUDA WORK ON IT. The machine hard-reset twice on
+2026-09-05, at 10:56 and 23:37, both while a GPU eval was running:
+
+    Event 41, BugcheckCode 281 = 0x119  VIDEO_SCHEDULER_INTERNAL_ERROR
+    Event 41, BugcheckCode  59 = 0x3B   SYSTEM_SERVICE_EXCEPTION
+    no BSOD recorded, no thermal event, PowerButton=0
+
+It is NOT out-of-memory: Windows kills a process on OOM, it does not reset the
+machine. It is a TDR-class driver fault. Pass `--device cpu` to long runs.
+
+The cost is small and was measured, not assumed: 2.38 s vs 5.18 s per
+1024-token forward on gpt2-medium, so the GPU is only 2.2x faster. Losing 2.2x
+is far cheaper than losing a night's work.
+
+KILLING THE RUN IS NOT ENOUGH. `taskkill /F /IM python.exe` matches the venv
+shim AND the base interpreter it re-execs, but a surviving `bash` driving a
+chain script simply starts the NEXT step -- which is how a GPU run reappeared
+90 seconds after being killed. Kill the bash too, then verify with
+`nvidia-smi --query-compute-apps` that nothing holds GPU memory.

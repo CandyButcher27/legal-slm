@@ -4,28 +4,34 @@
 #   bash run_overnight.sh            # start, or resume after a restart
 #   tail -f data/r1/logs/overnight.log
 #
-# RESUMABLE BECAUSE THIS MACHINE RESTARTS. It restarted once mid-run already and
-# cost three of six models. Every step writes one file and every runner exits
-# immediately if that file exists, so re-running this script after a reboot
-# picks up exactly where it stopped. Nothing is idempotent by accident -- the
-# skip is checked in eval_kit_v2.py itself, not here.
+# CPU ONLY, DELIBERATELY. This machine hard-reset twice on 2026-09-05, at 10:56
+# and 23:37. Both were GPU driver bugchecks under sustained CUDA load on the
+# MX450 -- Event 41 with BugcheckCode 0x119 VIDEO_SCHEDULER_INTERNAL_ERROR and
+# 0x3B SYSTEM_SERVICE_EXCEPTION, no BSOD, no thermal event, PowerButton=0. Not
+# memory: Windows kills a process on OOM, it does not reset the machine. The
+# 23:37 reset landed while a GPU eval was running.
+#
+# The GPU was measured at only 2.2x CPU here (2.38s vs 5.18s per 1024-token
+# forward on gpt2-medium), so forcing CPU trades a small factor for not losing
+# the night. Override with DEVICE="" if the driver is ever fixed.
+#
+# RESUMABLE. Every runner exits immediately if its output file exists, so a
+# reset costs one step rather than the whole run. The skip lives in
+# eval_kit_v2.py, not here, so it holds however this is invoked.
 #
 # ORDERED BY VALUE, because it will not all finish. The gate comes first: kit
 # v2 is unproven, and if it cannot separate our model from gpt2-medium then the
-# rest of the night is wasted on a broken instrument. Few-shot second, since it
-# answers two capability questions. The remaining models last -- they are
-# comparison breadth, not the thing being decided.
+# rest of the night is spent on a broken instrument.
 #
-# Budget at ~2s/item, 717 items: k=0 about 24 min per model, k=1 about 30, k=5
-# about 60 because the prompts carry five exemplars. Two models through all
-# three k values is roughly 4 hours; the other four at k=0 adds about 1.6.
+# k=1 is dropped. On CPU the full k=0/1/5 sweep no longer fits, and the
+# few-shot question needs the two ends of the range, not the middle.
 
 set -u
 cd /d/SLM++
 PY=./.venv/Scripts/python.exe
+DEVICE="--device cpu"
 ITEMS=shared_eval_v2/kit_v2_items.json
 OUT=data/r1/reports/kit
-LOG=data/r1/logs/overnight.log
 mkdir -p "$OUT" data/r1/logs
 
 step () {   # step <label> <outfile> <args...>
@@ -34,8 +40,10 @@ step () {   # step <label> <outfile> <args...>
     echo "[skip] $label  ($out exists)"; return 0
   fi
   echo "[run ] $label  -> $out  $(date '+%H:%M')"
-  $PY eval_kit_v2.py --items "$ITEMS" --out "$out" "$@" 2>&1 \
-    | grep -viE "warning|symlink|Developer Mode|To support|Loading weights"
+  # --line-buffered or grep holds every progress line until the step ends,
+  # which makes an overnight run opaque exactly when it needs watching
+  $PY eval_kit_v2.py --items "$ITEMS" --out "$out" $DEVICE "$@" 2>&1 \
+    | grep -v --line-buffered -iE "warning|symlink|Developer Mode|To support|Loading weights"
   if [ -f "$out" ]; then echo "[done] $label  $(date '+%H:%M')"
   else echo "[FAIL] $label -- continuing"; fi
 }
@@ -43,14 +51,13 @@ step () {   # step <label> <outfile> <args...>
 OURS="--ckpt data/r1/ckpt/model_bf16.pt"
 
 echo "===== overnight chain started $(date) ====="
+echo "      device: CPU (GPU driver bugchecks -- see header)"
 
 # --- 1. THE GATE: can kit v2 separate our model from a control? -------------
 step "ours k=0"        "$OUT/ours_k0.json"        $OURS --k 0
 step "gpt2-medium k=0" "$OUT/gpt2-medium_k0.json" --hf openai-community/gpt2-medium --k 0
 
-# --- 2. few-shot / zero-shot delta on both -----------------------------------
-step "ours k=1"        "$OUT/ours_k1.json"        $OURS --k 1
-step "gpt2-medium k=1" "$OUT/gpt2-medium_k1.json" --hf openai-community/gpt2-medium --k 1
+# --- 2. few-shot: the delta against k=0 is the measurement -------------------
 step "ours k=5"        "$OUT/ours_k5.json"        $OURS --k 5
 step "gpt2-medium k=5" "$OUT/gpt2-medium_k5.json" --hf openai-community/gpt2-medium --k 5
 
@@ -60,9 +67,6 @@ for M in Qwen/Qwen2.5-0.5B HuggingFaceTB/SmolLM2-360M EleutherAI/pythia-410m \
   N=$(echo "$M" | sed 's|.*/||')
   step "$N k=0" "$OUT/${N}_k0.json" --hf "$M" --k 0
 done
-
-# --- 4. only if the night is long ------------------------------------------
-step "Qwen2.5-0.5B k=5" "$OUT/Qwen2.5-0.5B_k5.json" --hf Qwen/Qwen2.5-0.5B --k 5
 
 echo "===== overnight chain finished $(date) ====="
 ls -1 "$OUT"
