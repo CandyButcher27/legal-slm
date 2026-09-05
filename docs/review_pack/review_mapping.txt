@@ -1,0 +1,55 @@
+You are checking claimed correspondences between the Indian
+Penal Code, 1860 and the Bharatiya Nyaya Sanhita, 2023, which replaced it.
+
+For EACH numbered pair below, reply on one line in exactly this format:
+
+  <number>. <OK or WRONG> | <the correct BNS section if WRONG, else blank>
+
+Mark WRONG if the BNS section given is not the provision that now covers the
+IPC section named, or if the IPC section has no BNS successor. Be strict about
+sub-section numbering: 318(4) and 318 are different answers, and if only the
+bare section is given where a sub-section is required, say so.
+
+---
+
+
+1. IPC Section 153A  ->  BNS Section 196
+2. IPC Section 147  ->  BNS Section 191(2)
+3. IPC Section 271  ->  BNS Section 273
+4. IPC Section 101  ->  BNS Section 39
+5. IPC Section 350  ->  BNS Section 129
+6. IPC Section 397  ->  BNS Section 311
+7. IPC Section 380  ->  BNS Section 305
+8. IPC Section 455  ->  BNS Section 331(3)
+9. IPC Section 352  ->  BNS Section 131
+10. IPC Section 87  ->  BNS Section 25
+11. IPC Section 341  ->  BNS Section 127
+12. IPC Section 10  ->  BNS Section 2(19)
+13. IPC Section 73  ->  BNS Section 11
+14. IPC Section 166  ->  BNS Section 198
+15. IPC Section 383  ->  BNS Section 308
+16. IPC Section 5  ->  BNS Section 1(6)
+17. IPC Section 173  ->  BNS Section 207
+18. IPC Section 299  ->  BNS Section 100
+19. IPC Section 509  ->  BNS Section 79
+20. IPC Section 343  ->  BNS Section 127
+21. IPC Section 451  ->  BNS Section 332(c)
+22. IPC Section 249  ->  BNS Section 178(5)
+23. IPC Section 366B  ->  BNS Section 141
+24. IPC Section 186  ->  BNS Section 221
+25. IPC Section 306  ->  BNS Section 108
+26. IPC Section 389  ->  BNS Section 308(7)
+27. IPC Section 325  ->  BNS Section 117(2)
+28. IPC Section 102  ->  BNS Section 40
+29. IPC Section 272  ->  BNS Section 274
+30. IPC Section 326B  ->  BNS Section 124(2)
+31. IPC Section 275  ->  BNS Section 277
+32. IPC Section 174  ->  BNS Section 208
+33. IPC Section 43  ->  BNS Section 2(15)
+34. IPC Section 446  ->  BNS Section 331
+35. IPC Section 237  ->  BNS Section 179
+36. IPC Section 376B  ->  BNS Section 67
+37. IPC Section 52  ->  BNS Section 2(11)
+38. IPC Section 388  ->  BNS Section 308(6)
+39. IPC Section 90  ->  BNS Section 28
+40. IPC Section 228A  ->  BNS Section 72

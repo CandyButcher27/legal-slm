@@ -1,0 +1,252 @@
+You are checking multiple-choice questions that ask which Act
+a quoted section belongs to.
+
+For EACH question, reply on one line in exactly this format:
+
+  <number>. <A/B/C/D> | <OK or FLAG> | <one short reason if FLAG>
+
+FLAG if more than one option is defensible, none is correct, or the question
+cannot be answered from the text given.
+
+---
+
+
+1. Which Act does this section belong to? (1) From the date of appointment of the interim resolution professional,— (a) the management of the affairs of the corporate debtor shall vest in the interim resolution professional; (b) the powers of the board of directors or the partners of the corporate debtor, as the case may be, shall stand suspended and be exercised by the interim resolution professional; (c) the officers and managers of the corporate debtor shall report to the interim resolution professional and provide access to such documents and records of the corporate debtor as may be required by the interim resolution professional; (d) the financial institutions maintaining accounts of the corporate debtor shall act on the instructions of the interim resolution professional in relation to such accounts and furnish all information relating to the corporate debtor available with them to the interim resolution professional. (2) The interim resolution professional vested with the management of the corporate debtor shall— (a) act and execute in the name and on behalf of the corporate debtor all deeds, receipts, and other documents, if any; (b) take such actions, in the manner and subject to such restrictions, as may be specified by the Board; (c) have the authority to access the electronic records of corporate debtor from information utility having financial information of the corporate debtor; (d) have the authority to access the books of account, records and other relevant documents of corporate debtor available wit
+   A. The Equal Remuneration Act, 1976
+   B. The Repealing and Amending (Second) Act, 2015
+   C. The Insolvency and Bankruptcy Code, 2016.
+   D. The Majority Act, 1875
+
+2. Which Act does this section belong to? (1) The quorum necessary for the transaction of business at a meeting of the Council shall be prescribed by the Central Government. (2) If at any time during a meeting of the Council, there is no quorum, it shall be the duty of the Chairperson or the person presiding over such meeting either to adjourn the meeting or to suspend the meeting until there is a quorum. (3) Where a meeting has been adjourned under sub-section (2), the business which would have been brought before the original meeting if there had been a quorum present there at, shall be brought before, and may be transacted at an adjourned meeting, whether there is a quorum present or not.
+   A. The Dock Workers (Safety, Health and Welfare) Act, 1986
+   B. The New Delhi Municipal Council Act, 1994
+   C. The Admiralty (Jurisdiction and Settlement of Maritime Claims) Act, 2017
+   D. The Diplomatic and Consular Officers (Oaths and Fees) (Extension to Jammu and Kashmir) Act, 1973
+
+3. Which Act does this section belong to? In this Act, unless the context otherwise requires,-- (a) "commodity" means-- (i) any essential commodity; (ii) any article manufactured or produced by any scheduled industry; (b) "essential commodity" shall have the same meaning as in the Essential Commodities Act, 1955 (10 of 1955); (c) "jute packaging material" means jute, jute yarn, jute twine, jute sacking cloth, hessian cloth, jute bags or any other packaging material containing not less than seventy-five per cent., by weight, of jute; (d) "scheduled industry" shall have the same meaning as in the Industries (Development and Regulation) Act, 1951 (65 of 1951); (e) "Standing Advisory Committee" means the Standing Advisory Committee constituted under section 4.
+   A. The Bihar and Uttar Pradesh (Alteration of Boundaries) Act, 1968
+   B. The Gram Nyayalayas Act, 2008
+   C. The Charitable and Religious Trusts Act, 1920
+   D. The Jute Packaging Materials (Compulsory Use in Packing Commodities) Act, 1987
+
+4. Which Act does this section belong to? (1) The Central Government may, by notification in the Official Gazette, make rules for the purpose of giving effect to the objects of this Act. (2) In particular and without prejudice to the generality of the foregoing power, such rules may provide-- (a) for the manner in which and the authority by which compensation shall be paid under section 3; and (b) for the determination of persons to whom compensation is so payable. 1[(3) Every rule made by the Central Government under this Act shall be laid, as soon as may be after it is made, before each House of Parliament, while it is in session, for a total period of thirty days which may be comprised in one session or in two or more successive sessions, and if, before the expiry of the session immediately following the session or the successive sessions aforesaid, both Houses agree in making any modification in the rule or both houses agree that the rule should not be made, the rule shall thereafter have effect only in such modified form or be of no effect, as the case may be; so, however, that any such modification or annulment shall be without prejudice to the validity of anything previously done under that rule.]1 Added by Act 4 of 2005, s. 2 and the Schedule (w.e.f. 11-1-2005).
+   A. The Police (Incitement to Disaffection) Act,1922
+   B. The Reserve Bank (Transfer to Public Ownership) Act, 1948
+   C. The Diplomatic and Consular Officers (Oaths and Fees) Act, 1948
+   D. The Customs Act,1962
+
+5. Which Act does this section belong to? 1[22. Professional or other misconduct defined.-- For the purposes of this Act, the expression "professional or other misconduct" shall be deemed to include any act or omission provided in any of the Schedules, but nothing in this section shall be construed to limit or abridge in any way the power conferred or duty cast on the Director (Discipline) under sub-section (1) of section 21 to inquire into the conduct of any member of the Institute under any other circumstances.]1. Subs. by Act 8 of 2006, s. 21, for section 22 (w.e.f. 17-11-2006)
+   A. The Scheduled Securities (Hyderabad) Act,1949
+   B. The Jawaharlal Nehru University Act, 1966
+   C. The National Sports University Act, 2018
+   D. The Company Secretaries Act, 1980
+
+6. Which Act does this section belong to? No witness who is not a party to a suit shall be compelled to produce his title-deeds to any property, or any document in virtue of which he holds any property as pledge or mortgagee or any document the production of which might tend to criminate him, unless he has agreed in writing to produce them with the person seeking the production of such deeds or some person through whom he claims.
+   A. The Supreme Court (Enlargement of Criminal Appellate Jurisdiction) Act, 1970
+   B. The Madras, Bengal and Bombay Children (Supplementary) Act, 1925
+   C. The Securities Contracts (Regulation) Act, 1956
+   D. The Indian Evidence Act, 1872
+
+7. Which Act does this section belong to? (1) The State Government may, by notification in the Official Gazette,-- (a) establish a State Water Laboratory; or (b) specify any laboratory or institute as a State Water Laboratory, to carry out the functions entrusted to the State Water Laboratory under this Act. (2) The State Government may, after consultation with the State Board, make rules prescribing-- (a) the functions of the State Water Laboratory; (b) the procedure for the submission to the said laboratory of samples of water or of sewage or trade effluent for analysis or tests, the form of the laboratorys report thereon and the fees payable in respect of such report; (c) such other matters as may be necessary or expedient to enable that laboratory to carry out its functions.
+   A. The Water (Prevention and Control of Pollution) Act, 1974
+   B. The Payment and Settlement Systems Act, 2007
+   C. The Provident Funds Act, 1925
+   D. The Companies (Donations to National Funds) Act, 1951
+
+8. Which Act does this section belong to? (1) If the law to which the minor is subject admits of his having two or more joint guardians of his person or property, or both, the Court may, if it thinks fit, appoint or declare them. 1* * * * * (4) Separate guardians may be appointed or declared of the person and of the property of a minor. (5) If a minor has several properties, the Court may, if it thinks fit, appoint or declare a separate guardian for any one or more of the properties.1. Sub-sections (2) and (3) omitted by Act 3 of 1951, s. 3 and the Schedule.
+   A. The Andhra Scientific Company Limited (Acquisition and Transfer of Undertakings) Act, 1982
+   B. The Tezpur University Act, 1993
+   C. The Guardians and Wards Act, 1890
+   D. The Judges (Inquiry) Act, 1968
+
+9. Which Act does this section belong to? 1[38S. Annual report of Tiger Conservation Authority.-- The Tiger Conservation Authority shall prepare in such form and at such time, for each financial year, as may be prescribed, its annual report, giving a full account of its activities during the previous financial year and forward a copy thereof to the Central Government.]1. Ins. by Act 39 of 2006, s. 2 (w.e.f. 4-9-2006).
+   A. The Police (Incitement to Disaffection) Act,1922
+   B. The Land Ports Authority of India Act, 2010
+   C. The Wild Life (Protection) Act, 1972
+   D. The National Security Act, 1980
+
+10. Which Act does this section belong to? (1) This Act applies,-- (a) to any person who is a Hindu by religion in any of its forms or developments, including a Virashaiva, a Lingayat or a follower of the Brahmo, Prarthana or AryaSamaj; (b) to any person who is a Buddhist, Jain or Sikh by religion, and (c) to any other person domiciled in the territories to which this Act extends who is not a Muslim, Christian, Parsi or Jew by religion unless it is proved that any such person would not have been governed by the Hindu law or by any custom or usage as part of that law in respect of any of the matters dealt with herein if this Act had not been passed. Explanation.--The following persons are Hindus, Buddhists, Jains, or Sikhs by religion, as the case may be:-- (i) any child, legitimate or illegitimate, both of whose parents are Hindus, Buddhists, Jains or Sikhs by religion; (ii) any child, legitimate or illegitimate, one of whose parents is a Hindu, Buddhist, Jain or Sikh by religion and who is brought up as a member of the tribe, community, group or family to which such parent belongs or belonged; and (iii) any person who is convert or re-convert to the Hindu, Buddhist, Jain or Sikh religion. (2) Notwithstanding anything contained in sub-section (1) nothing contained in this Act shall apply to the members of any scheduled Tribe within the meaning of clause (25) of article 366 of the Constitution unless the Central Government, by notification in the Official Gazette, otherwise directs. 1[(2A) Notwithstanding anything cont
+   A. The Prevention and Control of Infectious and Contagious Diseases in Animals Act, 2009
+   B. The Mangrol and Manavadar (Administration of Property) Act, 1949
+   C. The Seamens Provident Fund Act, 1966
+   D. The Hindu Minority and Guardianship Act, 1956
+
+11. Which Act does this section belong to? 1[3A. Designation of Commercial Appellate Courts.-- Except the territories over which the High Courts have ordinary original civil jurisdiction, the State Government may, after consultation with the concerned High Court, by notification, designate such number of Commercial Appellate Courts at District Judge level, as it may deem necessary, for the purposes of exercising the jurisdiction and powers conferred on those Courts under this Act.]1. Ins. by s. 7, ibid., (w.e.f. 3-5-2018).
+   A. The Commercial Courts Act, 2015
+   B. The Textiles Committee Act, 1963
+   C. The Legal Practitioners Act, 1879
+   D. The Protection of Women from Domestic Violence Act, 2005
+
+12. Which Act does this section belong to? (1) If any person refuses or without lawful excuse (the burden of proving which shall lie upon such person) neglects to comply fully with the requirements of sub-section (1) of section 11 or of any order made under sub-section (2) of that section or with the requirements of section 14, he shall be punishable with fine which may extend to five hundred rupees. (2) If any person wilfully fails to comply with any notice issued under section 13 or section 16, he shall be punishable with imprisonment which may extend to six months, or with fine which may extend to one thousand rupees, or with both.
+   A. The National Security Guard Act, 1986
+   B. The Advocates Fund Act, 2001
+   C. The Reserve and Auxiliary Air Forces Act, 1952
+   D. The Credit Information Companies (Regulation) Act, 2005.
+
+13. Which Act does this section belong to? 1[(1)] Every suit shall be instituted by the presentation of a plaint or in such other manner as may be prescribed. 2[(2) In every plaint, facts shall be proved by affidavit.] *[Provided that such an affidavit shall be in the form and manner as prescribed under Order VI of Rule 15A.]1. S. 26 renumbered as sub-section (1) by Act 46 of 1999, s. 2 (w.e.f. 1-7-2002). 2. Ins by s. 3, ibid., (w.e.f. 1-7-2002). * Shall be applicable to commercial disputes of a specified value by Act 4 of 2016, s. 16 and the Schedule (w.e.f. 23-10-2015).
+   A. The Code of Civil Procedure, 1908
+   B. The Indian Ports Act, 1908
+   C. The Narcotic Drugs and Psychotropic Substances Act, 1985
+   D. The International Financial Services Centres Authority Act, 2019
+
+14. Which Act does this section belong to? (1) No person employed in a public utility service shall go on strike in breach of contract-- (a) without giving to the employer notice of strike, as hereinafter provided, within six weeks before striking; or (b) within fourteen days of giving such notice; or (c) before the expiry of the date of strike specified in any such notice as aforesaid; or (d) during the pendency of any conciliation proceedings before a conciliation officer and seven days after the conclusion of such proceedings. (2) No employer carrying on any public utility service shall lock-out any of his workmen-- (a) without giving them notice of lock-out as hereinafter provided, within six weeks before locking out; or (b) within fourteen days of giving such notice; or (c) before the expiry the date of lock-out specified in any such notice as aforesaid; or (d) during the pendency of any conciliation proceedings before a conciliation officer and seven days after the conclusion of such proceedings. (3) The notice of lock-out or strike under this section shall not be necessary where there is already in existence a strike or, as the case may be, lock-out in the public utility service, but the employer shall send intimation of such lock-out or strike on the day on which it is declared, to such authority as may be specified by the appropriate Government either generally or for a particular area or for a particular class of public utility services. (4) The notice of strike referred to in sub-section (1) shall be given
+   A. The High Denomination Bank Notes (Demonetisation) Act, 1978
+   B. The Mangrol and Manavadar (Administration of Property) Act, 1949
+   C. The Industrial Disputes Act, 1947
+   D. The Foreign Exchange Management Act, 1999
+
+15. Which Act does this section belong to? (1) The award made by the Fourteenth Finance Commission to the existing State of Jammu and Kashmir shall be apportioned between the successor Union territory of Jammu and Kashmir; and Union territory of Ladakh by the Central Government on the basis of population ratio and other parameters: Provided that on the appointed day, the President shall make a reference to the Union territories Finance Commission to take into account the resources available to the successor Union territories of Ladakh and make separate award for the successor Union territory of Ladakh: Provided further that on the appointed day, the President shall make a reference to the Fifteenth Finance Commission to include Union territory of Jammu and Kashmir in its Terms of Reference and make award for the successor Union territory of Jammu and Kashmir. (2) Notwithstanding anything in sub-section (1), the Central Government may, having regard to the resources available to the successor Union territory of Ladakh make appropriate grants and also ensure that adequate benefits and incentives in the form of special development package are given to the backward areas of this region.
+   A. The Jammu and Kashmir Reorganisation Act, 2019
+   B. The Regional Rural Banks Act, 1976
+   C. The Orissa (Alteration of Name) Act, 2011
+   D. The South Asian University Act, 2008
+
+16. Which Act does this section belong to? 1[9. Recovery in India of land revenues, etc., accruing in Burma.--(1) The Central Government may direct2 that an arrear of land-revenue accruing in Burma or a sum recoverable in Burma as an arrear of land-revenue and payable to a Collector or other public officer or to a local authority in Burma may be recovered under this Act in 3*** India and thereupon such arrear or sum shall be so recoverable: Provided that the Central Government shall not give any such direction unless it is satisfied that the remedy available under section 4 of this Act in 3*** India to a person paying under protest in 3*** India an arrear accruing in 3*** India is available under Burma law in Burma to a person paying under protest in 3*** India an arrear accruing in Burma. (2) For recovering by virtue of this section any arrears of tax, penalty due under the enactments relating to income-tax or super-tax in force in Burma, the Collector shall have such additional powers as he has in the case of Indian income-tax and super-tax under the proviso to section 46(2) of the Income-tax Act, 1922 (11 of 1922). 4[(3) Sub-sections (1) and (2) shall apply in relation to Pakistan as they apply in relation to Burma.]1. Ins. by the A. O. 1937. 2. For a direction under this section, see Gazette of India, 1937, Pt. I, p. 1941. 3. The word "British" omitted by the India (Adaptation of Income-tax, Profits Tax and Revenue Recovery Acts) Order, 1947 (G.G.O.31, dated the 10th December, 1947) (Gazette of India, 1947, Extrao
+   A. The Punjab Reorganisation Act, 1966
+   B. The Revenue Recovery Act, 1890
+   C. The Jallianwala Bagh National Memorial Act, 1951
+   D. The Election Commission (Conditions of Service of Election Commissioners and Transaction of Business) Act, 1991
+
+17. Which Act does this section belong to? 1[20E. Shares to be securities under the Indian Trusts Act, 1882.--Notwithstanding anything contained in the Indian Trusts Act, 1882 (2 of 1882), the shares of the Small Industries Bank shall be deemed to be included among the securities enumerated in section 20 of the said Act.]1. Ins. by s. 12, ibid. (w.e.f. 27-3-2000).
+   A. The National Highways Authority of India Act, 1988
+   B. The Small Industries Development Bank of India Act, 1989
+   C. The Railway Protection Force Act, 1957
+   D. The General Clauses Act, 1897
+
+18. Which Act does this section belong to? 1[88A. Notice of certain dangerous occurrences.--Where in a factory any dangerous occurrence of such nature as may be prescribed occurs, whether causing any bodily injury or disability or not, the manager of the factory shall send notice thereof to such authorities, and in such form and within such time, as may be prescribed.]1. Ins. by s. 38, ibid. (w.e.f. 26-10-1976).
+   A. The Factories Act, 1948
+   B. The North-Eastern Hill University Act, 1973
+   C. The Passport (Entry into India) Act, 1920
+   D. The Forest (Conservation) Act, 1980
+
+19. Which Act does this section belong to? 48. Annual report of Commission.—The Commission shall prepare every year, in such form and within such time as may be prescribed by the Central Government an annual report giving a true and full account of its activities during the previous year and copies thereof shall be forwarded to the Central Government and that Government shall cause the same to be laid before each House of Parliament.
+   A. The National Commission for Allied and Healthcare Professions Act, 2021
+   B. The Government Securities Act, 2006
+   C. The Major Port Authorities Act, 2021
+   D. The Uttaranchal (Alteration of Name) Act, 2006
+
+20. Which Act does this section belong to? (1) Every owner shall, on demand by the export agency, deliver to it from time to time sugar produced in his factory in such quantities (not exceeding in the aggregate his export quota fixed for the factory or group of factories, as the case may be), of such grade, in such manner, within such time and at such place, as may be specified by the export agency in this behalf. (2) When sugar has been delivered by an owner in accordance with the provision of sub-section (1), the owner shall retain no rights in respect of such sugar except his right to receive payment therefore under section 9.
+   A. The National Institutes of Technology, Science Education and Research Act, 2007
+   B. The Academy of Scientific and Innovative Research Act, 2011
+   C. The Police (Incitement to Disaffection) Act,1922
+   D. The Sugar Export Promotion Act, 1958
+
+21. Which Act does this section belong to? Whoever commits mischief, having made preparation for causing to any person death, or hurt, or wrongful restraint, or fear of death, or of hurt, or of wrongful restraint, shall be punished with imprisonment of either description for a term which may extend to five years, and shall also be liable to fine.
+   A. The Indian Penal Code, 1860
+   B. The Interest-tax Act, 1974
+   C. The Transplantation of Human Organs and Tissues Act, 1994
+   D. The Unlawful Activities (Prevention) Act, 1967
+
+22. Which Act does this section belong to? Subject to the provisions of this Act, every advocate whose name is entered in the 1[State roll] shall be entitled as of right to practise throughout the territories to which this Act extends,-- (i) in all courts including the Supreme Court; (ii) before any tribunal or person legally authorised to take evidence; and (iii) before any other authority or person before whom such advocate is by or under any law for the time being in force entitled to practise.1. Subs. by s. 22, ibid., for "common roll" (w.e.f. 31-1- 1974).
+   A. The Works of Defence Act, 1903
+   B. The Andhra Pradesh and Madras (Alteration of Boundaries) Act, 1959
+   C. The Advocates Act, 1961
+   D. The Armed Forces (Punjab and Chandigarh) Special Powers Act, 1983
+
+23. Which Act does this section belong to? If any charge due under the provisions of this Part in respect of any vessel is not paid on demand to the person authorised to collect the same, the Divisional Canal-officer may seize and detain such vessels and the furniture thereof, until the charge so due, together with all expenses and additional charges arising from such seizure and detention, is paid in full.
+   A. The Northern India Canal and Drainage Act, 1873
+   B. The Oil and Natural Gas Commission (Transfer of Undertaking and Repeal) Act, 1993
+   C. The Agriculturists' Loans Act, 1884
+   D. The Industrial Finance Corporation (Transfer of Undertaking and Repeal) Act, 1993
+
+24. Which Act does this section belong to? When an application has been accepted, the Registrar shall, as soon as may be thereafter, cause the application as accepted to be advertised in the prescribed manner, and the provisions of section 21 shall apply in relation to the registration of the mark as they apply in relation to an application under section 18.
+   A. The Trade Marks Act, 1999
+   B. The Stage-Carriages Act, 1861
+   C. The North-Eastern Hill University Act, 1973
+   D. The Punjab District Boards Act, 1883
+
+25. Which Act does this section belong to? The Central Government may, by notification in the Official Gazette, certify as to which are the Convention States or Protocol States and to what extent such States have availed themselves of the provisions of the Convention or Protocol, as the case may be, and any such notification shall be conclusive evidence of the matters certified therein.
+   A. The Indian Forest Act, 1927
+   B. The Suppression of Unlawful Acts Against Safety of Maritime Navigation and Fixed Platforms on Continental Shelf Act, 2002
+   C. The Goa, Daman and Diu (Extension of the Code of Civil Procedure and the Arbitration Act) Act, 1965
+   D. The Manoeuvres, Field Firing and Artillery Practice Act, 1938
+
+26. Which Act does this section belong to? (1) This Act may be called the Prevention of Cruelty to Animals Act, 1960. (2) It extends to the whole of India 1***. (3) It shall come into force on such date as the Central Government may, by notification in the Official Gazette, appoint, and different dates 1 may be appointed for different States and for the different provisions contained in this Act.1. The words "except the State of Jammu and Kashmir" omitted by Act 34 of 2019, s. 95 and the Fifth Schedule (w.e.f. 31-10-2019). 2 1st April, 1961, vide Notification No. S.O.823, dated the 1st April, 1961, in respect of the State of Punjab and the Union territory of Andaman and Nicobar Island, see Gazette of India 1961, Part II, sec. 3(ii). 1st September, 1961, vide Notification No. S.O. 2061, dated the 25th August, 1961, for Chapters I and II in respect of the States of Assam, Andhra Pradesh, Bihar, Gujarat, Kerala, Madras, Maharashtra, Madhya Pradesh, Mysore, Orissa, Uttar Pradesh and West Bengal and the Union territories of Delhi, Manipur and Tripura, see Gazette of India, 1961, Part II, sec. 3(ii). 2nd October, 1961, vide Notification No. S.O. 2286, dated 15th September 1961, Chapters I and II in respect of the Union territory of Himachal Pradesh, Gazette of India, Part II, sec. 3(ii). 26th January, 1962, vide Notification No. S.O. 21, dated 28th December, 1961, provisions of Chapters I and II in respect of the State of Rajasthan, see Gazette of India, Part II, sec. 3(ii). 15th July, 1963, vide Notification No. S.O. 2000,
+   A. The Wealth-tax Act, 1957
+   B. The Commission for Air Quality Management in National Capital Region and Adjoining Areas Act, 2021
+   C. The Departmentalisation of Union Accounts (Transfer of Personnel) Act, 1976
+   D. The Prevention of Cruelty to Animals Act, 1960
+
+27. Which Act does this section belong to? It shall be lawful for any Police Officer without a warrant to enter and inspect all drinking shops gaming houses and other resorts of loose and disorderly characters all premises of persons suspected of receiving stolen property any locality vessel boat or conveyance in any part of which places he shall have just cause to believe that crime has been or is about to be committed or which he reasonably suspects to contain stolen property; and then and there to take all necessary measures for the effectual prevention and detection of crime and to take charge of all property reasonably suspected to have been stolen and of all articles or things which may serve as evidence of the crime supposed to have been committed.
+   A. The Madras District Police Act, 1859
+   B. The Registration of Foreigners Act, 1939
+   C. The Intelligence Organisations (Restriction of Rights) Act, 1985
+   D. The Bengal Ghatwali Land Act, 1859
+
+28. Which Act does this section belong to? 10. Power to prohibit layoff in any industrial establishment or unit engaged in essential defence services.—(1) If the Central Government is satisfied that in the— (a) public interest; or (b) interest of the sovereignty and integrity of India; or (c) security of any State; or (d) public order; or (e) decency; or (f) morality, it is necessary or expedient so to do, it may, by general or special order, prohibit lay-off, on any ground other than shortage of power or natural calamity, of any workman (other than a badli workman or a casual workman) whose name is borne on the muster rolls of any industrial establishment or unit engaged in the essential defence services. (2) An order made under sub-section (1) shall be published in such manner as the Central Government may deem fit to bring it to the notice of the persons affected by the order. (3) An order made under sub-section (1) shall be in force for six months, but the Central Government may, by a like order, extend it for any period not exceeding six months, if it is satisfied that in the public interest it is necessary or expedient so to do. (4) Upon the issue of an order under sub-section (1),— (a) no employer in relation to an establishment to which such order applies shall lay-off or continue the lay-off any workman (other than a badli workman or a casual workman) whose name is borne on the muster rolls of any industrial establishment or unit engaged in the essential defence services, unless such lay-off is due to shortag
+   A. The Indian Partnership Act, 1932
+   B. The Suits Valuation Act, 1887
+   C. The National Forensic Sciences University Act, 2020
+   D. The Essential Defence Services Act, 2021
+
+29. Which Act does this section belong to? Whoever commits house-trespass in order to the committing of any offence punishable with imprisonment, shall be punished with imprisonment of either description for a term which may extend to two years, and shall also be liable to fine; and if the offence intended to be committed is theft, the term of the imprisonment may be extended to seven years.
+   A. The Advocates Act, 1961
+   B. The Cable Television Networks (Regulation) Act, 1995
+   C. The Bihar Reorganisation Act, 2000
+   D. The Indian Penal Code, 1860
+
+30. Which Act does this section belong to? 1The person responsible for paying to any person any amount referred to in clause (a) of sub-section (2) of section 80CCA shall, at the time of payment thereof, deduct income-tax thereon at the rate of2 ten per cent.: Provided that no deduction shall be made under this section where the amount of such payment or, as the case may be, the aggregate amount of such payments to the payee during the financial year is less than two thousand five hundred rupees : Provided further that nothing contained in this section shall apply to the payment of the said amount to the heirs of the assessee.1. Ins. by Act 49 of 1991, s. 54 (w.e.f. 1-10-1991). 2. Subs. by Act 28 of 2016, s. 77, for “twenty per cent.” (w.e.f. 1-6-2016).
+   A. The Income-tax Act, 1961
+   B. The Contingency Fund of India Act, 1950
+   C. The Registration of Foreigners Act, 1939
+   D. The State of Mizoram Act, 1986
+
+31. Which Act does this section belong to? Every person, having ceased to be an enrolled police-officer under this Act, who shall not forthwith deliver up his certificate, and the clothing, accoutrements, appointments and other necessaries which shall have been supplied to him for the execution of his duty, shall be liable, on conviction before a Magistrate, to a penalty not exceeding two hundred rupees, or to imprisonment with or without hard labour, for a period not exceeding six months, or to both.
+   A. The Public Premises (Eviction of Unauthorised Occupants) Act, 1971
+   B. The National Commission for Safai Karamcharis Act, 1993
+   C. The Police Act, 1861
+   D. The Religious endowments act, 1863
+
+32. Which Act does this section belong to? (1) The Election Commission may, from time to time, by notification in the Official Gazette,— (a) correct any printing mistakes in any order made under section 21 or any error arising therein from inadvertent slip or omission; (b) where the boundaries or name of any territorial division mentioned in any such order or orders is or are altered, make such amendments as appear to it to be necessary or expedient for bringing such order up-to-date. (2) Every notification under this section relating to an assembly constituency shall be laid, as soon as may be after it is issued, before the concerned Legislative Assembly.
+   A. The Antiquities and Art Treasures Act, 1972
+   B. The Gift-tax Act, 1958
+   C. The Bihar Reorganisation Act, 2000
+   D. The Assam Rifles Act, 2006
+
+33. Which Act does this section belong to? (1) The maritime boundaries between India and any State whose coast is opposite or adjacent to that of India in regard to their respective territorial waters, contiguous zones, continental shelves, exclusive economic zones and other maritime zones shall be as determined by agreement (whether entered into before or after the commencement of this section) between India and such State and pending such agreement between India and any such State, and unless any other provisional arrangements are agreed to between them, the maritime boundaries between India and such State shall not extend beyond the line every point of which is equidistant from the nearest point from which the breadth of the territorial waters of India and of such State are measured. (2) Every agreement referred to in sub-section (1) shall, as soon as may be after it is entered into, be published in the Official Gazette. (3) The provisions of sub-section (1) shall have effect notwithstanding anything contained in any other provision of this Act.
+   A. The Uttar Pradesh Reorganisation Act, 2000
+   B. The Indecent Representation of Women (Prohibition) Act, 1986
+   C. The Territorial Waters, Continental Shelf, Exclusive Economic Zone and Other Maritime Zones Act, 1976
+   D. The National Commission for Women Act, 1990
+
+34. Which Act does this section belong to? (1) Where an application is made that any person shall be arrested or that any property shall be attached under any provision of this Code not relating to the execution of decrees, and such person resides or such property is situate outside the local limits of the jurisdiction of the Court to which the application is made, the Court may, in its discretion, issue, a warrant of arrest of make an order of attachment, and send to the District Court within the local limits of whose jurisdiction such person or property resides or is situate a copy of the warrant or order, together with the probable amount of the costs of the arrest or attachment. (2) The District Court shall, on receipt of such copy and amount, cause the arrest or attachment to be made by its own officers, or by a Court subordinate to itself, and shall inform the Court which issued or made such warrant or order of the arrest or attachment. (3) The Court making an arrest under this section shall send the person arrested to the Court by which the warrant of arrest was issued, unless he shows cause to the satisfaction of the former Court why he should not be sent to the later Court, or unless he furnishes sufficient security for his appearance before the later Court or for satisfying any decree that may be passed against him by that Court, in either of which cases the Court making the arrest shall release him. (4) Where a person to be arrested or movable property to be attached under this section is within the local l
+   A. The Code of Civil Procedure, 1908
+   B. The Geographical Indications of Goods (Registration and Protection) Act, 1999
+   C. The Jawaharlal Nehru University Act, 1966
+   D. The Railways Act, 1989
+
+35. Which Act does this section belong to? A copy of any receipt, application, notice, order, proceeding, resolution of any authority or committee of the University, or other documents in possession of the University, or any entry in any register duly maintained by the University, if certified by the Registrar, shall be received as prima facie evidence of such receipt, application, notice, order, proceeding or resolution, documents or the existence of entry in the register and shall be admitted as evidence of the matters and transactions therein where the original thereof would, if produced, have been admissible in evidence, notwithstanding anything contained in the Indian Evidence Act, 1872 (1 of 1872) or in any other law for the time being in force.
+   A. The Shillong (Rifle Range and Umlong) Cantonments Assimilation of Laws Act, 1954
+   B. The Partition of Revenue-Paying Estates Act, 1863
+   C. The Delhi and Ajmer Rent Control Act, 1952
+   D. The Pondicherry University Act, 1985
+
+36. Which Act does this section belong to? 1[45NB. Disclosure of information.--(1) Any information relating to a non-banking financial company,-- (i) contained in any statement or return submitted by such company under the provisions of this chapter; or (ii) obtained through audit or inspection or otherwise by the Bank, shall be treated as confidential and shall not, except otherwise provided in this section, be disclosed. (2) Nothing in this section shall apply to-- (a) the disclosure by any non-banking financial company, with the previous permission of the Bank, of any information furnished to the Bank under sub-section (1); (b) the publication by the Bank, if it considers necessary in the public interest so to do, of any information collected by it under sub-section (1) in such consolidated form as it may think fit without disclosing the name of any non-banking financial company or its borrowers; (c) the disclosure or publication by the non-banking financial company or by the Bank of any such information to any other non-banking financial company or in accordance with the practice and usage customary amongst such companies or as permitted or required under any other law: Provided that any such information received by a non-banking financial company under this clause shall not be published except in accordance with the practice and usage customary amongst companies or as permitted or required under any other law. (3) Notwithstanding anything contained in this Act or in any other law for the time being in force, the
+   A. The Parsi Marriage and Divorce Act, 1936.
+   B. The Britannia Engineering Company Limited (Mokameh Unit) and the Arthur Butler and Company (Muzaffarpore) Limited (Acquisition and Transfer of Undertakings) Act, 1978
+   C. The Foreigners Act, 1946
+   D. The Reserve Bank of India Act, 1934
+
+37. Which Act does this section belong to? 1(1) If the Central Government is of opinion that it is necessary or expedient in the public interest to publish the names of any assessees and any other particulars relating to any proceedings 2 or prosecutions under this Act in respect of such assessees, it may cause to be published such names and particulars in such manner as it thinks fit. 3 (2) No publication under this section shall be made in relation to any penalty imposed under this Act until the time for presenting an appeal to the 4 Deputy Commissioner (Appeals) 5 or, as the case may be, the Commissioner (Appeals) has expired without an appeal having been presented or the appeal, if presented, has been disposed of. 6 Explanation.—In the case of a company, the names of the directors, secretaries and treasurers, or managers of the company, may also be published if, in the opinion of the Central Government, the circumstances of the case justify it.1. Subs. by Act 5 of 1964, s. 50, for sections 42A and 42B (w.e.f. 1-4-1964). Earlier these sections were inserted by Act 28 of 1960, s. 11 (w.e.f. 1-4-1960). 2. Ins. by Act 41 of 1975, s. 103 (w.e.f. 1-10-1975). 3. Subs. by s. 103, ibid., for sub-section (2) (w.e.f. 1-10-1975). 4. Subs. by Act 4 of 1988, s. 127, for “Appellate Assistant Commissioner” (w.e.f. 1-4-1988). 5. Ins. by Act 29 of 1977, s. 39 and the Fifth Schedule (w.e.f. 10-7-1978). 6. Ins. by Act 3 of 1989, s. 77 (w.e.f. 1-4-1989).
+   A. The Live-stock Importation Act, 1898
+   B. The Wealth-tax Act, 1957
+   C. The Assam University Act, 1989
+   D. The Hotel-Receipts Tax Act, 1980
+
+38. Which Act does this section belong to? (1) If the Controller is satisfied, on a claim made in the prescribed manner at any time before a patent has been granted, that by virtue of any assignment or agreement in writing made by the applicant or one of the applicants for the patent or by operation of law, the claimant would, if the patent were then granted be entitled thereto or to the interest of the applicant therein, or to an undivided share of the patent or of that interest, the Controller may, subject to the provisions of this section, direct that the application shall proceed in the name of the claimant or in the names of the claimants and the applicant or the other joint applicant or applicants, accordingly as the case may require. (2) No such direction as aforesaid shall be given by virtue of any assignment or agreement made by one of two or more joint applicants for a patent except with the consent of the other joint applicant or applicants. (3) No such direction as aforesaid shall be given by virtue of any assignment or agreement for the assignment of the benefit of an invention unless-- (a) the invention is identified therein by reference to the number of the application for the patent; or (b) there is produced to the Controller an acknowledgment by the person by whom the assignment or agreement was made that the assignment or agreement relates to the invention in respect of which that application is made; or (c) the rights of the claimant in respect of the invention have been finally established by the d
+   A. The Patents Act, 1970
+   B. The Prisoners Act, 1900
+   C. The Electricity Act, 2003
+   D. The Union Territories (Stamp and Court-fees Laws) Act, 1961
+
+39. Which Act does this section belong to? The appropriate Government and the local authorities shall, by notification, make schemes in favour of persons with benchmark disabilities, to provide,— (a) five per cent. reservation in allotment of agricultural land and housing in all relevant schemes and development programmes, with appropriate priority to women with benchmark disabilities; (b) five per cent. reservation in all poverty alleviation and various developmental schemes with priority to women with benchmark disabilities; (c) five per cent. reservation in allotment of land on concessional rate, where such land is to be used for the purpose of promoting housing, shelter, setting up of occupation, business, enterprise, recreation centres and production centres.
+   A. The Prevention of Illicit Traffic in Narcotic Drugs and Psychotropic Substances Act, 1988
+   B. The Arms Act, 1959
+   C. The Indian Easements Act, 1882
+   D. The Rights of Persons with Disabilities Act, 2016.
+
+40. Which Act does this section belong to? (1) If any person enters upon or into any part of a railway without lawful authority, or having lawfully entered upon or into such part misuses such property or refuses to leave, he shall be punishable with imprisonment for a term which may extend to six months, or with fine which may extend to one thousand rupees, or with both: Provided that in the absence of special and adequate reasons to the contrary to be mentioned in the judgment of the court, such punishment shall not be less than a fine of five hundred rupees. (2) Any person referred to in sub-section (1) may be removed from the railway by any railway servant or by any other person whom such railway servant may call to his aid.
+   A. The Railways Act, 1989
+   B. The Authoritative Texts (Central Laws) Act, 1973
+   C. The Surrogacy (Regulation) Act, 2021
+   D. The Air Force Act, 1950

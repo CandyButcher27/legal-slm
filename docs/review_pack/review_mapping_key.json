@@ -1,0 +1,207 @@
+{
+ "kind": "mapping",
+ "n": 40,
+ "seed": 20260906,
+ "key": [
+  {
+   "n": 1,
+   "ipc": "153A",
+   "claimed_bns": "196"
+  },
+  {
+   "n": 2,
+   "ipc": "147",
+   "claimed_bns": "191(2)"
+  },
+  {
+   "n": 3,
+   "ipc": "271",
+   "claimed_bns": "273"
+  },
+  {
+   "n": 4,
+   "ipc": "101",
+   "claimed_bns": "39"
+  },
+  {
+   "n": 5,
+   "ipc": "350",
+   "claimed_bns": "129"
+  },
+  {
+   "n": 6,
+   "ipc": "397",
+   "claimed_bns": "311"
+  },
+  {
+   "n": 7,
+   "ipc": "380",
+   "claimed_bns": "305"
+  },
+  {
+   "n": 8,
+   "ipc": "455",
+   "claimed_bns": "331(3)"
+  },
+  {
+   "n": 9,
+   "ipc": "352",
+   "claimed_bns": "131"
+  },
+  {
+   "n": 10,
+   "ipc": "87",
+   "claimed_bns": "25"
+  },
+  {
+   "n": 11,
+   "ipc": "341",
+   "claimed_bns": "127"
+  },
+  {
+   "n": 12,
+   "ipc": "10",
+   "claimed_bns": "2(19)"
+  },
+  {
+   "n": 13,
+   "ipc": "73",
+   "claimed_bns": "11"
+  },
+  {
+   "n": 14,
+   "ipc": "166",
+   "claimed_bns": "198"
+  },
+  {
+   "n": 15,
+   "ipc": "383",
+   "claimed_bns": "308"
+  },
+  {
+   "n": 16,
+   "ipc": "5",
+   "claimed_bns": "1(6)"
+  },
+  {
+   "n": 17,
+   "ipc": "173",
+   "claimed_bns": "207"
+  },
+  {
+   "n": 18,
+   "ipc": "299",
+   "claimed_bns": "100"
+  },
+  {
+   "n": 19,
+   "ipc": "509",
+   "claimed_bns": "79"
+  },
+  {
+   "n": 20,
+   "ipc": "343",
+   "claimed_bns": "127"
+  },
+  {
+   "n": 21,
+   "ipc": "451",
+   "claimed_bns": "332(c)"
+  },
+  {
+   "n": 22,
+   "ipc": "249",
+   "claimed_bns": "178(5)"
+  },
+  {
+   "n": 23,
+   "ipc": "366B",
+   "claimed_bns": "141"
+  },
+  {
+   "n": 24,
+   "ipc": "186",
+   "claimed_bns": "221"
+  },
+  {
+   "n": 25,
+   "ipc": "306",
+   "claimed_bns": "108"
+  },
+  {
+   "n": 26,
+   "ipc": "389",
+   "claimed_bns": "308(7)"
+  },
+  {
+   "n": 27,
+   "ipc": "325",
+   "claimed_bns": "117(2)"
+  },
+  {
+   "n": 28,
+   "ipc": "102",
+   "claimed_bns": "40"
+  },
+  {
+   "n": 29,
+   "ipc": "272",
+   "claimed_bns": "274"
+  },
+  {
+   "n": 30,
+   "ipc": "326B",
+   "claimed_bns": "124(2)"
+  },
+  {
+   "n": 31,
+   "ipc": "275",
+   "claimed_bns": "277"
+  },
+  {
+   "n": 32,
+   "ipc": "174",
+   "claimed_bns": "208"
+  },
+  {
+   "n": 33,
+   "ipc": "43",
+   "claimed_bns": "2(15)"
+  },
+  {
+   "n": 34,
+   "ipc": "446",
+   "claimed_bns": "331"
+  },
+  {
+   "n": 35,
+   "ipc": "237",
+   "claimed_bns": "179"
+  },
+  {
+   "n": 36,
+   "ipc": "376B",
+   "claimed_bns": "67"
+  },
+  {
+   "n": 37,
+   "ipc": "52",
+   "claimed_bns": "2(11)"
+  },
+  {
+   "n": 38,
+   "ipc": "388",
+   "claimed_bns": "308(6)"
+  },
+  {
+   "n": 39,
+   "ipc": "90",
+   "claimed_bns": "28"
+  },
+  {
+   "n": 40,
+   "ipc": "228A",
+   "claimed_bns": "72"
+  }
+ ]
+}

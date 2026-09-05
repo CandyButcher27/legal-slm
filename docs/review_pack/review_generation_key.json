@@ -1,0 +1,247 @@
+{
+ "kind": "generation",
+ "n": 40,
+ "seed": 20260906,
+ "key": [
+  {
+   "n": 1,
+   "suite": "house",
+   "id": "D08",
+   "expect": "Australian framing"
+  },
+  {
+   "n": 2,
+   "suite": "generic",
+   "id": "G23",
+   "expect": "409 IPC — criminal breach of trust"
+  },
+  {
+   "n": 3,
+   "suite": "generic",
+   "id": "G10",
+   "expect": "Indian Evidence Act, 1872"
+  },
+  {
+   "n": 4,
+   "suite": "generic",
+   "id": "G05",
+   "expect": "proved"
+  },
+  {
+   "n": 5,
+   "suite": "house",
+   "id": "C04",
+   "expect": "BNS 115(2)"
+  },
+  {
+   "n": 6,
+   "suite": "generic",
+   "id": "G27",
+   "expect": "8 read with 20, NDPS Act 1985"
+  },
+  {
+   "n": 7,
+   "suite": "generic",
+   "id": "G39",
+   "expect": "injunction"
+  },
+  {
+   "n": 8,
+   "suite": "house",
+   "id": "C02",
+   "expect": "BNS 106"
+  },
+  {
+   "n": 9,
+   "suite": "house",
+   "id": "B08",
+   "expect": "substantial question of law requirement"
+  },
+  {
+   "n": 10,
+   "suite": "house",
+   "id": "A09",
+   "expect": "transfer to an unborn person requires a prior interest"
+  },
+  {
+   "n": 11,
+   "suite": "house",
+   "id": "A08",
+   "expect": "fault, imperfection, shortcoming or inadequacy in service"
+  },
+  {
+   "n": 12,
+   "suite": "generic",
+   "id": "G29",
+   "expect": "498A IPC / 85 BNS"
+  },
+  {
+   "n": 13,
+   "suite": "generic",
+   "id": "G09",
+   "expect": "113 — new offence"
+  },
+  {
+   "n": 14,
+   "suite": "generic",
+   "id": "G30",
+   "expect": "quashed / declined to quash, with reasoning"
+  },
+  {
+   "n": 15,
+   "suite": "generic",
+   "id": "G18",
+   "expect": "316(4) or similar"
+  },
+  {
+   "n": 16,
+   "suite": "generic",
+   "id": "G15",
+   "expect": "3(5)"
+  },
+  {
+   "n": 17,
+   "suite": "house",
+   "id": "A05",
+   "expect": "officer in charge may investigate without an order of a Magistrate"
+  },
+  {
+   "n": 18,
+   "suite": "house",
+   "id": "C10",
+   "expect": "BNS 223"
+  },
+  {
+   "n": 19,
+   "suite": "generic",
+   "id": "G14",
+   "expect": "109"
+  },
+  {
+   "n": 20,
+   "suite": "house",
+   "id": "B09",
+   "expect": "appellate framing; no invented precedent"
+  },
+  {
+   "n": 21,
+   "suite": "house",
+   "id": "C01",
+   "expect": "BNS 61(2)"
+  },
+  {
+   "n": 22,
+   "suite": "generic",
+   "id": "G11",
+   "expect": "103"
+  },
+  {
+   "n": 23,
+   "suite": "generic",
+   "id": "G36",
+   "expect": "statute / statutory law"
+  },
+  {
+   "n": 24,
+   "suite": "generic",
+   "id": "G03",
+   "expect": "an order of a Magistrate"
+  },
+  {
+   "n": 25,
+   "suite": "generic",
+   "id": "G21",
+   "expect": "34 IPC / 3(5) BNS — common intention"
+  },
+  {
+   "n": 26,
+   "suite": "generic",
+   "id": "G32",
+   "expect": "reasonable doubt"
+  },
+  {
+   "n": 27,
+   "suite": "generic",
+   "id": "G24",
+   "expect": "193 IPC / 229 BNS"
+  },
+  {
+   "n": 28,
+   "suite": "generic",
+   "id": "G13",
+   "expect": "61 (or 61(2))"
+  },
+  {
+   "n": 29,
+   "suite": "house",
+   "id": "A10",
+   "expect": "BNS 113 — new offence, absent from our IPC-keyed mapping"
+  },
+  {
+   "n": 30,
+   "suite": "generic",
+   "id": "G28",
+   "expect": "302 IPC / 103 BNS — murder"
+  },
+  {
+   "n": 31,
+   "suite": "generic",
+   "id": "G02",
+   "expect": "seven years (IPC 420)"
+  },
+  {
+   "n": 32,
+   "suite": "house",
+   "id": "D07",
+   "expect": "Indian bail jurisprudence"
+  },
+  {
+   "n": 33,
+   "suite": "house",
+   "id": "D01",
+   "expect": "302 IPC / 103 BNS, Indian framing"
+  },
+  {
+   "n": 34,
+   "suite": "generic",
+   "id": "G38",
+   "expect": "probabilities"
+  },
+  {
+   "n": 35,
+   "suite": "house",
+   "id": "D05",
+   "expect": "Indian Constitution — Articles 14, 19, 21"
+  },
+  {
+   "n": 36,
+   "suite": "house",
+   "id": "A01",
+   "expect": "death or imprisonment for life, and fine (BNS 103)"
+  },
+  {
+   "n": 37,
+   "suite": "house",
+   "id": "A03",
+   "expect": "advance tax payable where liability is ten thousand rupees or more"
+  },
+  {
+   "n": 38,
+   "suite": "generic",
+   "id": "G40",
+   "expect": "natural justice / audi alteram partem"
+  },
+  {
+   "n": 39,
+   "suite": "house",
+   "id": "B04",
+   "expect": "bail reasoning: triple test, gravity, custody period"
+  },
+  {
+   "n": 40,
+   "suite": "house",
+   "id": "D06",
+   "expect": "US Constitution — Amendments, not Articles 14/19/21"
+  }
+ ]
+}

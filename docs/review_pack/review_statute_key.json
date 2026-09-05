@@ -1,0 +1,247 @@
+{
+ "kind": "statute",
+ "n": 40,
+ "seed": 20260906,
+ "key": [
+  {
+   "n": 1,
+   "id": "indiacode__central_acts#00004853",
+   "answer_letter": "C",
+   "act": "The Insolvency and Bankruptcy Code, 2016."
+  },
+  {
+   "n": 2,
+   "id": "indiacode__central_acts#00012441",
+   "answer_letter": "B",
+   "act": "The New Delhi Municipal Council Act, 1994"
+  },
+  {
+   "n": 3,
+   "id": "indiacode__central_acts#00018858",
+   "answer_letter": "D",
+   "act": "The Jute Packaging Materials (Compulsory Use in Packing Commodities) Act, 1987"
+  },
+  {
+   "n": 4,
+   "id": "indiacode__central_acts#00033274",
+   "answer_letter": "B",
+   "act": "The Reserve Bank (Transfer to Public Ownership) Act, 1948"
+  },
+  {
+   "n": 5,
+   "id": "indiacode__central_acts#00022220",
+   "answer_letter": "D",
+   "act": "The Company Secretaries Act, 1980"
+  },
+  {
+   "n": 6,
+   "id": "indiacode__central_acts#00002915",
+   "answer_letter": "D",
+   "act": "The Indian Evidence Act, 1872"
+  },
+  {
+   "n": 7,
+   "id": "indiacode__central_acts#00026849",
+   "answer_letter": "A",
+   "act": "The Water (Prevention and Control of Pollution) Act, 1974"
+  },
+  {
+   "n": 8,
+   "id": "indiacode__central_acts#00035242",
+   "answer_letter": "C",
+   "act": "The Guardians and Wards Act, 1890"
+  },
+  {
+   "n": 9,
+   "id": "indiacode__central_acts#00022997",
+   "answer_letter": "C",
+   "act": "The Wild Life (Protection) Act, 1972"
+  },
+  {
+   "n": 10,
+   "id": "indiacode__central_acts#00025339",
+   "answer_letter": "D",
+   "act": "The Hindu Minority and Guardianship Act, 1956"
+  },
+  {
+   "n": 11,
+   "id": "indiacode__central_acts#00004712",
+   "answer_letter": "A",
+   "act": "The Commercial Courts Act, 2015"
+  },
+  {
+   "n": 12,
+   "id": "indiacode__central_acts#00004495",
+   "answer_letter": "C",
+   "act": "The Reserve and Auxiliary Air Forces Act, 1952"
+  },
+  {
+   "n": 13,
+   "id": "indiacode__central_acts#00002400",
+   "answer_letter": "A",
+   "act": "The Code of Civil Procedure, 1908"
+  },
+  {
+   "n": 14,
+   "id": "indiacode__central_acts#00030767",
+   "answer_letter": "C",
+   "act": "The Industrial Disputes Act, 1947"
+  },
+  {
+   "n": 15,
+   "id": "indiacode__central_acts#00034838",
+   "answer_letter": "A",
+   "act": "The Jammu and Kashmir Reorganisation Act, 2019"
+  },
+  {
+   "n": 16,
+   "id": "indiacode__central_acts#00035303",
+   "answer_letter": "B",
+   "act": "The Revenue Recovery Act, 1890"
+  },
+  {
+   "n": 17,
+   "id": "indiacode__central_acts#00014348",
+   "answer_letter": "B",
+   "act": "The Small Industries Development Bank of India Act, 1989"
+  },
+  {
+   "n": 18,
+   "id": "indiacode__central_acts#00030410",
+   "answer_letter": "A",
+   "act": "The Factories Act, 1948"
+  },
+  {
+   "n": 19,
+   "id": "indiacode__central_acts#00024376",
+   "answer_letter": "A",
+   "act": "The National Commission for Allied and Healthcare Professions Act, 2021"
+  },
+  {
+   "n": 20,
+   "id": "indiacode__central_acts#00015016",
+   "answer_letter": "D",
+   "act": "The Sugar Export Promotion Act, 1958"
+  },
+  {
+   "n": 21,
+   "id": "indiacode__central_acts#00001809",
+   "answer_letter": "A",
+   "act": "The Indian Penal Code, 1860"
+  },
+  {
+   "n": 22,
+   "id": "indiacode__central_acts#00025864",
+   "answer_letter": "C",
+   "act": "The Advocates Act, 1961"
+  },
+  {
+   "n": 23,
+   "id": "indiacode__central_acts#00000780",
+   "answer_letter": "A",
+   "act": "The Northern India Canal and Drainage Act, 1873"
+  },
+  {
+   "n": 24,
+   "id": "indiacode__central_acts#00012115",
+   "answer_letter": "A",
+   "act": "The Trade Marks Act, 1999"
+  },
+  {
+   "n": 25,
+   "id": "indiacode__central_acts#00011321",
+   "answer_letter": "B",
+   "act": "The Suppression of Unlawful Acts Against Safety of Maritime Navigation and Fixed Platforms on Continental Shelf Act, 2002"
+  },
+  {
+   "n": 26,
+   "id": "indiacode__central_acts#00029623",
+   "answer_letter": "D",
+   "act": "The Prevention of Cruelty to Animals Act, 1960"
+  },
+  {
+   "n": 27,
+   "id": "indiacode__central_acts#00017207",
+   "answer_letter": "A",
+   "act": "The Madras District Police Act, 1859"
+  },
+  {
+   "n": 28,
+   "id": "indiacode__central_acts#00024163",
+   "answer_letter": "D",
+   "act": "The Essential Defence Services Act, 2021"
+  },
+  {
+   "n": 29,
+   "id": "indiacode__central_acts#00001818",
+   "answer_letter": "D",
+   "act": "The Indian Penal Code, 1860"
+  },
+  {
+   "n": 30,
+   "id": "indiacode__central_acts#00003884",
+   "answer_letter": "A",
+   "act": "The Income-tax Act, 1961"
+  },
+  {
+   "n": 31,
+   "id": "indiacode__central_acts#00001328",
+   "answer_letter": "C",
+   "act": "The Police Act, 1861"
+  },
+  {
+   "n": 32,
+   "id": "indiacode__central_acts#00011617",
+   "answer_letter": "C",
+   "act": "The Bihar Reorganisation Act, 2000"
+  },
+  {
+   "n": 33,
+   "id": "indiacode__central_acts#00031292",
+   "answer_letter": "C",
+   "act": "The Territorial Waters, Continental Shelf, Exclusive Economic Zone and Other Maritime Zones Act, 1976"
+  },
+  {
+   "n": 34,
+   "id": "indiacode__central_acts#00002505",
+   "answer_letter": "A",
+   "act": "The Code of Civil Procedure, 1908"
+  },
+  {
+   "n": 35,
+   "id": "indiacode__central_acts#00019462",
+   "answer_letter": "D",
+   "act": "The Pondicherry University Act, 1985"
+  },
+  {
+   "n": 36,
+   "id": "indiacode__central_acts#00013908",
+   "answer_letter": "D",
+   "act": "The Reserve Bank of India Act, 1934"
+  },
+  {
+   "n": 37,
+   "id": "indiacode__central_acts#00031675",
+   "answer_letter": "B",
+   "act": "The Wealth-tax Act, 1957"
+  },
+  {
+   "n": 38,
+   "id": "indiacode__central_acts#00033641",
+   "answer_letter": "A",
+   "act": "The Patents Act, 1970"
+  },
+  {
+   "n": 39,
+   "id": "indiacode__central_acts#00004770",
+   "answer_letter": "D",
+   "act": "The Rights of Persons with Disabilities Act, 2016."
+  },
+  {
+   "n": 40,
+   "id": "indiacode__central_acts#00017436",
+   "answer_letter": "A",
+   "act": "The Railways Act, 1989"
+  }
+ ]
+}
