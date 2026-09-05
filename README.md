@@ -36,6 +36,8 @@ The corpus is packed, verified and published:
 
 **[`PIPELINE.md`](PIPELINE.md) is the sequence to follow** — exact invocations,
 which script version is final, and where reproducibility is imperfect.
+**[`ROUND2.md`](ROUND2.md) is what happens next** — the corpus gap that matters,
+the legal-LLM benchmark queue, and the three training changes Round 1 earned.
 **[`STORAGE.md`](STORAGE.md) is the disk layout** — what is safe to delete,
 what is irreplaceable, and the delete order when space runs short.
 **[`TRAINING.md`](TRAINING.md) is the data-training contract** — what the corpus
