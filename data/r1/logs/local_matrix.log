@@ -1,0 +1,37 @@
+===== code probe: ours-final =====
+  bns    356 sections -> 150 recall items
+  bnss   530 sections -> 150 recall items
+  bsa    165 sections -> 150 recall items
+device cuda:0 · 600 items across 4 tasks
+
+  ours:model_bf16.pt                 mapping:ipc_bns     67.3%
+  ours:model_bf16.pt                 recall:bns          28.7%
+  ours:model_bf16.pt                 recall:bnss         29.3%
+  ours:model_bf16.pt                 recall:bsa          31.3%
+
+wrote data/r1/reports/local/code_probe_ours-final.json
+===== code probe: gpt2 =====
+  bns    356 sections -> 150 recall items
+  bnss   530 sections -> 150 recall items
+  bsa    165 sections -> 150 recall items
+device cuda:0 · 600 items across 4 tasks
+
+  openai-community/gpt2              mapping:ipc_bns     24.7%
+  openai-community/gpt2              recall:bns          22.7%
+  openai-community/gpt2              recall:bnss         29.3%
+  openai-community/gpt2              recall:bsa          26.0%
+
+wrote data/r1/reports/local/code_probe_gpt2.json
+===== code probe: gpt2-medium =====
+  bns    356 sections -> 150 recall items
+  bnss   530 sections -> 150 recall items
+  bsa    165 sections -> 150 recall items
+device cuda:0 · 600 items across 4 tasks
+
+  openai-community/gpt2-medium       mapping:ipc_bns     20.7%
+  openai-community/gpt2-medium       recall:bns          26.0%
+  openai-community/gpt2-medium       recall:bnss         21.3%
+  openai-community/gpt2-medium       recall:bsa          22.7%
+
+wrote data/r1/reports/local/code_probe_gpt2-medium.json
+===== code probe: SmolLM2-360M =====
