@@ -77,7 +77,8 @@ SEED = 20260906
 INDIA_CODE = os.path.join("data", "base", "clean",
                           "indiacode__central_acts.parquet")
 OLD_ACTS = {"crpc": "The Code of Criminal Procedure, 1973",
-            "evid": "The Indian Evidence Act, 1872"}
+            "evid": "The Indian Evidence Act, 1872",
+            "ipc": "The Indian Penal Code, 1860"}
 
 CODE_NAME = {
     "bns": "Bharatiya Nyaya Sanhita, 2023",
@@ -266,7 +267,19 @@ def load_codes():
                 ipc.append({"num": str(r.get("IPC Section", "")).strip(),
                             "title": str(r.get("IPC Heading", "")).strip(),
                             "body": body})
-    out["ipc"] = ipc
+    # The mapping table's IPC Heading and IPC Descriptions columns are NOT row
+    # aligned: 42 of 462 rows pair one section's heading with another's text.
+    # IPC 347 carried the text of IPC 316; IPC 85 carried IPC 86's. Any task
+    # whose answer is the heading would then be scored against the wrong
+    # provision -- confidently stated false law, which for a legal eval is the
+    # worst available failure. Same class as the bns_equivalent defect: two
+    # columns of equal length are not thereby aligned.
+    #
+    # India Code is used instead wherever a title must match its body, because
+    # there the two come from the same record (line 0 Act, line 1 heading, rest
+    # body). The mapping table is still authoritative for IPC->BNS
+    # correspondence, which is what it was built for.
+    out["ipc_map"] = ipc
 
     # CrPC and the Evidence Act from India Code. That file is denormalised --
     # one row per sub-clause, each carrying the WHOLE section -- so dedup by
