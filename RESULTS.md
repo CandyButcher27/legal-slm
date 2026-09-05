@@ -35,6 +35,17 @@ RMSNorm + RoPE + SwiGLU + GQA(16q/4kv), tied embeddings
 | indian_legal | 0.7434 | 0.6444 | -0.0990 |
 | statutes | 0.5885 | 0.5029 | -0.0856 |
 
+## Citation hallucination (free-form generation, 40 prompts)
+
+| model | emitted | real | invented | rate | 95% CI |
+|---|---|---|---|---|---|
+| legal-slm-336m | 18 | 17 | 1 | 5.6% | 1.0–25.8% |
+| gpt2-medium | 9 | 4 | 5 | 55.6% | 26.7–81.1% |
+| Qwen2.5-0.5B | 4 | 4 | 0 | 0.0% | 0.0–49.0% |
+
+`emitted` is a behaviour, not a denominator — all three saw the same 40 prompts. A model that never cites scores a perfect 0%, so read the pair, not the rate.
+
+
 ## Caveats
 
 - Contamination is asymmetric and favours the external models. This corpus was decontaminated against these exact eval sets (415,481 documents removed, and the packer asserts none reached a shard). The comparison models have no such guarantee, and pile-of-law and Indian Kanoon scrapes are plausible in several of their pretraining sets. Our margins are a LOWER bound; theirs may include memorisation.

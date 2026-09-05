@@ -1,6 +1,6 @@
 {
   "model": "legalslm/legal-slm-336m",
-  "generated": "2026-09-05T14:35:47",
+  "generated": "2026-09-05T21:58:03",
   "run": {
     "params_m": 332.4,
     "params_non_embedding_m": 298.9,
@@ -238,6 +238,55 @@
         "params": 494032768
       }
     }
+  },
+  "generation_citations": {
+    "what": "free-form generation from 40 prompts, temperature 0.8, seed 20260905. Every cited section is checked against an index of real IPC and BNS sections and India Code Act titles, so hallucination is scored without a rater.",
+    "why": "every other measurement here is a RANKING eval: the model scores candidate continuations we supply and the best one wins. That measures what it prefers among our options, never what it emits unprompted. This is the only generation measurement in the suite.",
+    "read_the_pair_not_the_rate": "`emitted` is a behaviour, not a fixed denominator -- all three models saw the identical 40 prompts. A model that never cites scores a perfect 0%, so the rate alone rewards silence. Qwen2.5-0.5B's 0.0% rests on 4 citations and its 95% Wilson interval runs to 49%: that is not evidence of accuracy.",
+    "by_model": {
+      "legal-slm-336m": {
+        "emitted": 18,
+        "existing": 17,
+        "invented": 1,
+        "hallucination_pct": 5.6
+      },
+      "gpt2-medium": {
+        "emitted": 9,
+        "existing": 4,
+        "invented": 5,
+        "hallucination_pct": 55.6
+      },
+      "Qwen2.5-0.5B": {
+        "emitted": 4,
+        "existing": 4,
+        "invented": 0,
+        "hallucination_pct": 0.0
+      }
+    },
+    "confidence": {
+      "legal-slm-336m": {
+        "invented_of_emitted": "1/18",
+        "wilson_95_pct": [
+          1.0,
+          25.8
+        ]
+      },
+      "gpt2-medium": {
+        "invented_of_emitted": "5/9",
+        "wilson_95_pct": [
+          26.7,
+          81.1
+        ]
+      },
+      "Qwen2.5-0.5B": {
+        "invented_of_emitted": "0/4",
+        "wilson_95_pct": [
+          0.0,
+          49.0
+        ]
+      }
+    },
+    "limitation": "Denominators of 4-18 events are too small to separate these rates with confidence. The defensible claim is the ordering and direction, not the percentages. A forced-citation prompt format -- every prompt ending mid-citation so any coherent continuation must emit a section number -- would give ~40 events per model and equal denominators by construction."
   },
   "caveats": [
     "Contamination is asymmetric and favours the external models. This corpus was decontaminated against these exact eval sets (415,481 documents removed, and the packer asserts none reached a shard). The comparison models have no such guarantee, and pile-of-law and Indian Kanoon scrapes are plausible in several of their pretraining sets. Our margins are a LOWER bound; theirs may include memorisation.",

@@ -41,6 +41,19 @@ def load(p):
     return None
 
 
+def _wilson(k, n, z=1.96):
+    """95% interval on a proportion. Small-n rates need this stated, not
+    implied: 0 invented out of 4 is compatible with a true rate near 50%."""
+    if not n:
+        return [0.0, 100.0]
+    import math
+    p = k / n
+    d = 1 + z * z / n
+    c = (p + z * z / (2 * n)) / d
+    h = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / d
+    return [round(100 * max(0.0, c - h), 1), round(100 * min(1.0, c + h), 1)]
+
+
 def r4(x):
     return round(float(x), 4) if x is not None else None
 
@@ -57,12 +70,15 @@ def main():
                                                        "benchmark.json"))
     a.add_argument("--bns-probe", default=os.path.join("data", "r1", "reports",
                                                        "bns_probe.json"))
+    a.add_argument("--generation", default=os.path.join(
+        "data", "r1", "reports", "generation_citations.json"))
     a.add_argument("--out", default=os.path.join("data", "r1", "reports",
                                                  "results.json"))
     a.add_argument("--md", default="RESULTS.md")
     a = a.parse_args()
 
     ev, bm, probe = load(a.eval), load(a.benchmark), load(a.bns_probe)
+    gen = load(a.generation)
     if not ev:
         sys.exit(f"no eval report at {a.eval}")
 
@@ -165,6 +181,35 @@ def main():
         "anneal_effect": anneal,
         "downstream": {ck: task_block(row) for ck, row in ours.items()},
         "bns_mapping_probe": probe,
+        "generation_citations": ({
+            "what": ("free-form generation from 40 prompts, temperature 0.8, "
+                     "seed 20260905. Every cited section is checked against an "
+                     "index of real IPC and BNS sections and India Code Act "
+                     "titles, so hallucination is scored without a rater."),
+            "why": ("every other measurement here is a RANKING eval: the model "
+                    "scores candidate continuations we supply and the best one "
+                    "wins. That measures what it prefers among our options, "
+                    "never what it emits unprompted. This is the only "
+                    "generation measurement in the suite."),
+            "read_the_pair_not_the_rate": (
+                "`emitted` is a behaviour, not a fixed denominator -- all three "
+                "models saw the identical 40 prompts. A model that never cites "
+                "scores a perfect 0%, so the rate alone rewards silence. "
+                "Qwen2.5-0.5B's 0.0% rests on 4 citations and its 95% Wilson "
+                "interval runs to 49%: that is not evidence of accuracy."),
+            "by_model": gen,
+            "confidence": {k: {
+                "invented_of_emitted": f"{v['invented']}/{v['emitted']}",
+                "wilson_95_pct": _wilson(v["invented"], v["emitted"]),
+            } for k, v in gen.items()},
+            "limitation": (
+                "Denominators of 4-18 events are too small to separate these "
+                "rates with confidence. The defensible claim is the ordering "
+                "and direction, not the percentages. A forced-citation prompt "
+                "format -- every prompt ending mid-citation so any coherent "
+                "continuation must emit a section number -- would give ~40 "
+                "events per model and equal denominators by construction."),
+        } if gen else {"status": "NOT RUN — see eval_generation.py"}),
         "caveats": [
             "Contamination is asymmetric and favours the external models. This "
             "corpus was decontaminated against these exact eval sets (415,481 "
@@ -237,6 +282,19 @@ def main():
             d = anneal["bpb"][s]
             L.append(f"| {s} | {d['predecay']:.4f} | {d['final']:.4f} | "
                      f"{d['delta']:+.4f} |")
+    if gen:
+        L.append("\n## Citation hallucination "
+                 "(free-form generation, 40 prompts)\n")
+        L.append("| model | emitted | real | invented | rate | 95% CI |")
+        L.append("|---|---|---|---|---|---|")
+        for k, v in gen.items():
+            lo, hi = _wilson(v["invented"], v["emitted"])
+            L.append(f"| {k} | {v['emitted']} | {v['existing']} | "
+                     f"{v['invented']} | {v['hallucination_pct']}% | "
+                     f"{lo}–{hi}% |")
+        L.append("\n`emitted` is a behaviour, not a denominator — all three saw "
+                 "the same 40 prompts. A model that never cites scores a "
+                 "perfect 0%, so read the pair, not the rate.\n")
     L.append("\n## Caveats\n")
     for c in doc["caveats"]:
         L.append(f"- {c}")
