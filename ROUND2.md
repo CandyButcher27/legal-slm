@@ -84,11 +84,20 @@ the H200 only because the models are too large for a 15.8 GB laptop.
 | `AdaptLLM/law-LLM` | 13B | 53 GB | a different approach — domain-adaptive pretraining |
 | `Tizzzzy/LawLLM` | 7B | 13.5 GB | Llama-based legal |
 | `Pravincoder/pythia-legal-llm-v4` | ~1.4B | 2.9 GB | small enough to be a fair-ish size comparison |
+| `Ain20/gpt2-legal-finetuned` | 124M | 0.5 GB | legal-finetuned at GPT-2 size; started on CPU and abandoned |
+
+**Why none of these ran on the laptop.** BPB scores 1024-token windows, and a
+124M model on four CPU threads takes roughly 25 seconds per forward pass — about
+three hours for one model across four slices. `Ain20/gpt2-legal-finetuned` was
+started and killed after 90 minutes on that basis. The BNS probe finished
+quickly on the same hardware only because its prompts are ~30 tokens rather than
+1024: **window length, not model size, is what makes BPB expensive.** On the
+H200 the whole queue is minutes.
 
 ```bash
 python benchmark_external.py \
   --models Equall/Saul-7B-Base AdaptLLM/law-LLM Tizzzzy/LawLLM \
-           Pravincoder/pythia-legal-llm-v4 \
+           Pravincoder/pythia-legal-llm-v4 Ain20/gpt2-legal-finetuned \
   --eval-dir $EVAL --max-chars 4000000 --seq-len 1024 --out $TEAM/benchmark_legal.json
 ```
 
