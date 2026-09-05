@@ -142,7 +142,16 @@ def mapping_items(n, seed):
     items = []
     for k in keys[:n]:
         gold = pairs[k]
-        wrong = rnd.sample([t for t in targets if t != gold], 3)
+        # A distractor sharing the gold's BASE section is not an alternative,
+        # it is the same provision at different granularity -- "331" against
+        # "331(2, 4)" has two defensible answers. Found by external review of
+        # the mapping pack: 13 of 534 items offered such a sibling.
+        base = gold.split("(")[0].strip()
+        pool = [t for t in targets
+                if t != gold and t.split("(")[0].strip() != base]
+        if len(pool) < 3:
+            continue
+        wrong = rnd.sample(pool, 3)
         opts = [gold] + wrong
         order = list(range(4))
         rnd.shuffle(order)
