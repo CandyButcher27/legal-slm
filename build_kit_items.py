@@ -59,12 +59,36 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, ROOT)
 
 SEED = 20260906
+# Old law is kept alongside the 2023 codes, and not as an afterthought. The
+# corpus is overwhelmingly IPC/CrPC/Evidence-era text -- CrPC alone appears in
+# 10.9% of its Indian judgments -- so old law is where the model's real
+# knowledge sits. It is also the CONTROL: adding BNSS at 30x could pull the
+# model away from CrPC, and without a matched old-law probe an improvement on
+# new law would be indistinguishable from a trade. The design is a 2x2:
+#
+#                  old law (IPC/CrPC/Evidence)   new law (BNS/BNSS/BSA)
+#   Round 1        strong, it trained on this    at chance by construction
+#   Round 2        must NOT degrade              should improve
+#
+# CAVEAT to state wherever old-law numbers are quoted: India Code is IN the
+# training corpus at 12x weight, so these measure knowledge of training data,
+# not held-out generalisation. That is the right question for "does it know the
+# law it was taught", but it is not evidence of generalisation.
+INDIA_CODE = os.path.join("data", "base", "clean",
+                          "indiacode__central_acts.parquet")
+OLD_ACTS = {"crpc": "The Code of Criminal Procedure, 1973",
+            "evid": "The Indian Evidence Act, 1872"}
+
 CODE_NAME = {
     "bns": "Bharatiya Nyaya Sanhita, 2023",
     "bnss": "Bharatiya Nagarik Suraksha Sanhita, 2023",
     "bsa": "Bharatiya Sakshya Adhiniyam, 2023",
     "ipc": "Indian Penal Code, 1860",
+    "crpc": "Code of Criminal Procedure, 1973",
+    "evid": "Indian Evidence Act, 1872",
 }
+NEW_CODES = ("bns", "bnss", "bsa")
+OLD_CODES = ("ipc", "crpc", "evid")
 # Act names would give code_id away for free.
 SCRUB = re.compile(
     r"(Bharatiya Nyaya Sanhita|Bharatiya Nagarik Suraksha Sanhita|"
@@ -137,6 +161,28 @@ def load_codes():
                             "title": str(r.get("IPC Heading", "")).strip(),
                             "body": body})
     out["ipc"] = ipc
+
+    # CrPC and the Evidence Act from India Code. That file is denormalised --
+    # one row per sub-clause, each carrying the WHOLE section -- so dedup by
+    # (act, heading) or a long section appears hundreds of times.
+    if os.path.exists(INDIA_CODE):
+        import pyarrow.parquet as pq
+        seen = {}
+        for b in pq.ParquetFile(INDIA_CODE).iter_batches(
+                batch_size=4000, columns=["text"]):
+            for t in b.column("text").to_pylist():
+                L = t.split("\n")
+                if len(L) < 3:
+                    continue
+                act, head = L[0].strip(), L[1].strip()
+                for code, title in OLD_ACTS.items():
+                    if act == title and (code, head) not in seen:
+                        body = "\n".join(L[2:]).strip()
+                        if len(body) > 200:
+                            seen[(code, head)] = body
+        for code in OLD_ACTS:
+            out[code] = [{"num": h, "title": h, "body": b}
+                         for (c, h), b in seen.items() if c == code]
     return out
 
 
@@ -191,24 +237,43 @@ def cloze_items(code, rows, n, rnd):
 
 
 def code_id_items(codes, n, rnd):
+    """A passage -> which enactment it is from.
+
+    Distractors are SAMPLED from the other five codes rather than fixed, which
+    lets the item set include the pairs that actually matter: BNS against IPC,
+    BNSS against CrPC, BSA against the Evidence Act. Each 2023 code re-enacts
+    its predecessor with renumbering, so telling them apart is a real test of
+    whether the model has the current law rather than only the old.
+    """
     items, pool = [], []
     for c, rows in codes.items():
+        if c not in CODE_NAME:
+            continue
         for r in rows:
             pool.append((c, r))
     rnd.shuffle(pool)
-    names = [CODE_NAME[c] for c in ("bns", "bnss", "bsa", "ipc")]
+    # the successor of each old code, so the hardest distractor is always offered
+    PAIR = {"bns": "ipc", "ipc": "bns", "bnss": "crpc", "crpc": "bnss",
+            "bsa": "evid", "evid": "bsa"}
     for c, r in pool:
         body = clean_passage(SCRUB.sub("this Act", r["body"]))[:700]
         if len(body) < 300 or not usable_passage(body):
             continue
         gold = CODE_NAME[c]
+        # always include the counterpart code; fill the rest at random
+        must = [CODE_NAME[PAIR[c]]] if PAIR.get(c) in CODE_NAME else []
+        rest = [v for k, v in CODE_NAME.items()
+                if v != gold and v not in must]
+        opts = [gold] + must + rnd.sample(rest, 3 - len(must))
         order = list(range(4))
         rnd.shuffle(order)
-        ch = [f" {names[k]}" for k in order]
-        prompt = (body.strip() + "\n\nThe provision set out above is from the")
+        ch = [f" {opts[k]}" for k in order]
+        prompt = body.strip() + "\n\nThe provision set out above is from the"
+        if not no_leak(prompt, ch, n=4):
+            continue
         items.append({"task": "code_id", "key": f"{c}:{r['num']}",
                       "prompt": prompt, "choices": ch,
-                      "answer": order.index(names.index(gold))})
+                      "answer": order.index(0)})
         if len(items) >= n:
             break
     return items
@@ -299,6 +364,55 @@ def form_leak(items, head_words=4, thresh=0.60):
     return bad
 
 
+ILL = re.compile(r"\bIllustrations?\b\s*[.\-–—:]*\s*(.+)", re.S | re.I)
+ILL_ONE = re.compile(r"\(([a-z])\)\s*(.+?)(?=\([a-z]\)\s|$)", re.S)
+
+
+def illustration_items(code, rows, n, rnd):
+    """Facts -> the provision they illustrate.
+
+    The codes carry worked examples: "A instigates B to cause grievous hurt to
+    Z. B, in consequence of the instigation, causes grievous hurt to Z." Each
+    is a fact pattern whose correct section is known by construction, so this
+    is a genuine facts-to-law task with no hand-written items and no gated
+    source. IPC and BNS both carry them, which gives the old/new contrast free.
+
+    Only the illustration is shown -- never the section body, which would give
+    the answer away.
+    """
+    pool = []
+    for r in rows:
+        m = ILL.search(r["body"])
+        if not m:
+            continue
+        tail = m.group(1).strip()
+        parts = [t.strip() for _, t in ILL_ONE.findall(tail)] or [tail]
+        for t in parts:
+            t = " ".join(t.split())
+            if 90 < len(t) < 700:
+                pool.append((r, t))
+    rnd.shuffle(pool)
+    items = []
+    heads = sorted({r["title"] for r in rows if r["title"]})
+    for r, text in pool:
+        if not r["title"] or len(heads) < 5:
+            continue
+        wrong = rnd.sample([h for h in heads if h != r["title"]], 3)
+        opts = [r["title"]] + wrong
+        order = list(range(4))
+        rnd.shuffle(order)
+        prompt = (f"{text}\n\nThese facts illustrate the provision headed")
+        ch = [f" {opts[k]}" for k in order]
+        if not no_leak(prompt, ch, n=4):
+            continue
+        items.append({"task": f"illustration:{code}", "key": str(r["num"]),
+                      "prompt": prompt, "choices": ch,
+                      "answer": order.index(0)})
+        if len(items) >= n:
+            break
+    return items
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default="shared_eval_v2")
@@ -311,20 +425,37 @@ def main():
     print("  loaded: " + ", ".join(f"{k} {len(v)}" for k, v in codes.items()))
 
     items = []
-    for c in ("bns", "bnss", "bsa"):
+    print("  -- new law (BNS/BNSS/BSA): does Round 2's corpus land? --")
+    for c in NEW_CODES:
         got = cloze_items(c, codes[c], a.n, rnd)
         items += got
-        print(f"  cloze:{c:5s} {len(got):>4}")
+        print(f"  cloze:{c:5s}        {len(got):>4}")
+    print("  -- old law (IPC/CrPC/Evidence): the regression control --")
+    for c in OLD_CODES:
+        if not codes.get(c):
+            continue
+        got = cloze_items(c, codes[c], a.n, rnd)
+        items += got
+        print(f"  cloze:{c:5s}        {len(got):>4}")
+    print("  -- shared --")
     got = code_id_items(codes, a.n, rnd)
     items += got
-    print(f"  code_id      {len(got):>4}")
-    for c in ("bns", "bnss"):
+    print(f"  code_id            {len(got):>4}")
+    for c in ("bns", "bnss", "ipc", "crpc"):
+        if not codes.get(c):
+            continue
         got = heading_items(c, codes[c], a.n // 2, rnd)
         items += got
-        print(f"  heading:{c:4s} {len(got):>4}")
+        print(f"  heading:{c:5s}      {len(got):>4}")
     got = punishment_items(codes["bns"], a.n, rnd)
     items += got
-    print(f"  punishment   {len(got):>4}")
+    print(f"  punishment         {len(got):>4}")
+    for c in ("bns", "ipc", "bsa"):
+        if not codes.get(c):
+            continue
+        got = illustration_items(c, codes[c], a.n, rnd)
+        items += got
+        print(f"  illustration:{c:4s} {len(got):>4}   <- facts to law")
 
     # every item, re-checked: nothing may be solvable by copying
     leaky = [i for i in items if not no_leak(i["prompt"], i["choices"])]
