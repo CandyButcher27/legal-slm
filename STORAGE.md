@@ -102,25 +102,43 @@ git gc --prune=now --aggressive
 That took it to 20 MB with all 93 commits intact. Run it after any history
 rewrite, and check `git count-objects -vH` rather than trusting `gc` alone.
 
-## data/eval is superseded and should go
+## data/eval was deleted on 2026-09-05
 
-`data/eval` (369 MB) is the FIRST held-out set, carved by `carve_eval.py`.
-CLAUDE.md records why it was replaced: its statute ids were synthesised from
-source-repo section numbers rather than taken from the converted corpus, and
-scored **0 of 140** against the documents they were meant to identify. All 500
-statute eval documents stayed in the training stream while 140 unrelated ones
-were wrongly excluded.
+The FIRST held-out set, carved by `carve_eval.py` before deduplication. 369 MB,
+removed after measuring it against `data/base/eval2` rather than trusting the
+note that superseded it:
 
-`data/base/eval2` (288 MB), carved by `carve_eval_v2.py` after deduplication,
-replaced it and is what every Round 1 number was measured against. Nothing in
-the current pipeline reads `data/eval` — only `carve_eval.py` itself and two
-historical run records reference it.
+| | data/eval (v1) | data/base/eval2 (v2) |
+|---|---|---|
+| carved | before dedup | after dedup, by `carve_eval_v2.py` |
+| `statute_id` ids | **absent — all null, 1 distinct value across 500 items** | real corpus uids |
+| `ppl_statutes` | 5,374 docs / 88.1M chars / **37.6% duplicate** | 1,894 / 2.2M / 0% |
+| `ppl_indian_legal` | 10,298 docs / **24.3% duplicate** | 15,080 / 0% |
+| held-out list | `heldout_ids.json` — **zero overlap with v2** | `heldout_ids_v2.json` |
 
-It is kept only because deleting an eval set is irreversible and the decision
-is the user's. The risk of keeping it is that a future `--eval-dir data/eval`
-would silently produce numbers from a known-broken set. **Recommended: delete
-it**, and rely on `carve_eval.py` still being in git if it must ever be
-re-derived.
+The statutes slice is the clearest reason. v1 carries the India Code
+denormalisation intact: the Income-tax Act "Definitions" section appears **579
+times**, "Incomes not included in total income" 149 times. Scoring bits per byte
+on it would largely measure compression of a few massively repeated documents
+rather than statutory language — 41x the characters for 1.8x the unique content.
+And v1's `statute_id` items carry no id at all, so held-out exclusion against
+them is not merely wrong but impossible.
+
+Nothing read it. Every published Round 1 number used eval2, recorded in
+`eval_report.json`, `benchmark.json` and `eval_detail.json`, and
+`pack_corpus.py` excludes on `heldout_ids_v2.json` — verified: **43,983 of
+43,983 eval2 documents appear in that list, 100% across all six files.** The
+`data/eval` strings in `runs/*.json` are `run_stage.py`'s hard-coded `WATCH`
+list of directories to snapshot, not an input to any stage.
+
+`carve_eval.py` remains in git if the v1 carve ever has to be re-derived.
+
+TRAP WORTH KNOWING: eval2 items carry TWO id fields — `uid`
+(`indiacode__central_acts#00000000`) and `id` (`indiacode:central_acts:0`).
+`heldout_ids_v2.json` uses the `uid` form, and `statute_id.json` stores that
+form under the key `id`. Matching on the wrong field returns 0% and looks
+exactly like contamination. This is the same two-id-schemes confusion that
+produced the original stage 5.3 defect.
 
 ## Report files, and which may leave the machine
 
