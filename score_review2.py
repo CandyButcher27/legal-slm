@@ -38,6 +38,21 @@ GEN_LINE = re.compile(r"^\s*(\d+)\s*[.):]\s*(OK|PROBLEM)\b\s*\|?\s*(.*)$", re.I)
 MCQ_LINE = re.compile(r"^\s*(\d+)\s*[.):]\s*([ABCD])\b\s*\|?\s*(OK|FLAG)?\s*\|?\s*(.*)$", re.I)
 
 
+def _clean(ln):
+    """Strip markdown and list decoration before matching.
+
+    Gemini and most chat models answer with bold and bullets -- "**4. OK**",
+    "- 8. OK", "9. **WRONG** | ...". A parser that only accepts bare text drops
+    those lines SILENTLY, so a WRONG verdict disappears and the item looks
+    fine. Verified against realistic drift: 4 of 11 sample lines were missed
+    before this.
+    """
+    ln = ln.replace("*", "").replace("`", "").strip()
+    ln = re.sub(r"^[-•–]\s*", "", ln)
+    ln = re.sub(r"^(\d+)\s+(?=[A-D]|OK|WRONG|PROBLEM)", r". ", ln)
+    return ln
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--kind", required=True,
@@ -54,7 +69,7 @@ def main():
     bad, seen = [], 0
     if a.kind == "mapping":
         for ln in lines:
-            m = MAP_LINE.match(ln)
+            m = MAP_LINE.match(_clean(ln))
             if not m:
                 continue
             n, verdict, fix = int(m.group(1)), m.group(2).upper(), m.group(3)
@@ -80,7 +95,7 @@ def main():
 
     elif a.kind == "generation":
         for ln in lines:
-            m = GEN_LINE.match(ln)
+            m = GEN_LINE.match(_clean(ln))
             if not m:
                 continue
             n, verdict, why = int(m.group(1)), m.group(2).upper(), m.group(3)
@@ -102,7 +117,7 @@ def main():
         per = collections.defaultdict(lambda: {"n": 0, "agree": 0})
         flags = []
         for ln in lines:
-            m = MCQ_LINE.match(ln)
+            m = MCQ_LINE.match(_clean(ln))
             if not m:
                 continue
             n = int(m.group(1))

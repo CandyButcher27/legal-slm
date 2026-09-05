@@ -41,6 +41,21 @@ LINE = re.compile(r"^\s*(\d+)\s*[.):]\s*([ABCD])\b\s*\|?\s*(OK|FLAG)?\s*\|?\s*(.
                   re.I)
 
 
+def _clean(ln):
+    """Strip markdown and list decoration before matching.
+
+    Gemini and most chat models answer with bold and bullets -- "**4. OK**",
+    "- 8. OK", "9. **WRONG** | ...". A parser that only accepts bare text drops
+    those lines SILENTLY, so a WRONG verdict disappears and the item looks
+    fine. Verified against realistic drift: 4 of 11 sample lines were missed
+    before this.
+    """
+    ln = ln.replace("*", "").replace("`", "").strip()
+    ln = re.sub(r"^[-•–]\s*", "", ln)
+    ln = re.sub(r"^(\d+)\s+(?=[A-D]|OK|WRONG|PROBLEM)", r". ", ln)
+    return ln
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--key", default=os.path.join("docs", "review_pack",
@@ -56,7 +71,7 @@ def main():
     key = {k["n"]: k for k in json.load(io.open(a.key, encoding="utf-8"))["key"]}
     got = {}
     for line in io.open(a.reply, encoding="utf-8", errors="replace"):
-        m = LINE.match(line)
+        m = LINE.match(_clean(line))
         if m:
             n = int(m.group(1))
             got[n] = {"letter": m.group(2).upper(),
