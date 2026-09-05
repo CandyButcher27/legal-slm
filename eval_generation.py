@@ -224,6 +224,40 @@ ANY_SECTION = re.compile(r"[Ss]ection\s+(\d+[A-Z]{0,2})\s+of\s+the\s+"
                          r"([A-Z][A-Za-z\s,\-\(\)]{6,60}?Act,?\s*\d{4})")
 
 
+def _find(name):
+    """Locate a corpus parquet wherever the current layout puts it.
+
+    The original hard-coded `data/enriched/...`, which the 2026-09-04 storage
+    reorganisation moved to `data/scratch/enriched`. `build_index` guarded that
+    path with os.path.exists and skipped silently when it was gone, so a stale
+    partial index survived unnoticed and scored real sections as invented.
+    """
+    for d in ("data/base/clean", "data/scratch/enriched", "data/enriched",
+              "data/r1/augmented", "data/r1/decontaminated"):
+        q = os.path.join(ROOT, d, name)
+        if os.path.exists(q):
+            return q
+    return None
+
+
+# Sections no usable index can lack: 302 murder, 34 common intention, 420
+# cheating, 376 rape, 120B conspiracy. If these are missing the index is
+# partial, and a correct citation of them is counted as a hallucination -- the
+# exact failure that produced a spurious 36.4% rate on the first run.
+SEED = 20260905
+
+CANARY_IPC = ("302", "34", "420", "376", "120B")
+
+
+def _assert_sane(idx, minimum=500):
+    miss = [x for x in CANARY_IPC if x not in set(idx["ipc"])]
+    if miss or len(idx["ipc"]) < minimum:
+        sys.exit(f"citation index unusable: {len(idx['ipc'])} IPC sections "
+                 f"(expected >={minimum}), missing {miss or 'none'}. Scoring "
+                 f"against it would report correct law as invented. Delete "
+                 f"{INDEX} and check the corpus paths.")
+
+
 def build_index():
     """Valid IPC and BNS section numbers, and India Code Act titles.
 
@@ -232,21 +266,21 @@ def build_index():
     """
     import pyarrow.parquet as pq
     ipc, bns, acts = set(), set(), Counter()
-    p = os.path.join(ROOT, "data", "enriched", "ipc_bns_map__mapping.parquet")
-    if os.path.exists(p):
+    p = _find("ipc_bns_map__mapping.parquet")
+    if p:
         for b in pq.ParquetFile(p).iter_batches(batch_size=500, columns=["text"]):
             for t in b.column("text").to_pylist():
-                m = re.search(r"IPC Section\s+(\d+[A-Z]{0,2})\s*:", t)
-                if m:
+                for m in re.finditer(r"IPC Section\s+(\d+[A-Z]{0,2})\s*:", t):
                     ipc.add(m.group(1))
                 for m2 in re.finditer(r"BNS Section\s+(\d+[A-Z]{0,2})\s*:", t):
                     bns.add(m2.group(1))
-    p = os.path.join(ROOT, "data", "enriched", "indiacode__central_acts.parquet")
-    if os.path.exists(p):
+    p = _find("indiacode__central_acts.parquet")
+    if p:
         for b in pq.ParquetFile(p).iter_batches(batch_size=2000, columns=["text"]):
             for t in b.column("text").to_pylist():
                 acts[t.split("\n", 1)[0].strip()] += 1
     idx = {"ipc": sorted(ipc), "bns": sorted(bns), "acts": sorted(acts)}
+    _assert_sane(idx)
     os.makedirs(OUT, exist_ok=True)
     json.dump(idx, io.open(INDEX, "w", encoding="utf-8"))
     print(f"  citation index: {len(ipc):,} IPC sections, {len(bns):,} BNS "
@@ -254,13 +288,28 @@ def build_index():
     return idx
 
 
-def check_citations(text, idx):
-    """Return (emitted, existing, invented list). Objective, no rater needed."""
+def check_citations(text, idx, prompt=""):
+    """Return (emitted, existing, invented list). Objective, no rater needed.
+
+    `prompt` is prepended before matching, then any hit whose section NUMBER
+    begins inside the prompt is discarded. Without this the scorer misses every
+    citation the prompt sets up: several prompts end "...punishable under
+    Section", so the model's continuation opens with a bare number and the
+    patterns, which all require the word Section, never fire. Qwen2.5-0.5B
+    scored 1 citation and an apparent 0.0% hallucination rate that way while
+    visibly emitting "377 of the Indian Penal Code, 1860". Scanning the
+    concatenation and filtering by offset counts what the model generated,
+    without crediting it for words the prompt supplied.
+    """
     ipc, bns = set(idx["ipc"]), set(idx["bns"])
     acts = {a.lower() for a in idx["acts"]}
     emitted, exists, invented = 0, 0, []
+    cut = len(prompt)
+    text = prompt + text
     for rx, fixed in CITE_PATTERNS:
         for m in rx.finditer(text):
+            if m.start(1) < cut:
+                continue
             sec = m.group(1)
             kind = fixed or m.group(2).upper()
             emitted += 1
@@ -270,6 +319,8 @@ def check_citations(text, idx):
             else:
                 invented.append(f"{kind}:{sec}")
     for m in ANY_SECTION.finditer(text):
+        if m.start(1) < cut:
+            continue
         emitted += 1
         if m.group(2).lower().strip() in acts or any(
                 m.group(2).lower()[:24] in a for a in acts):
@@ -302,6 +353,7 @@ def generate_ours(ckpt, tok_path, prompts, max_new=180):
                            for k, v in ck["model"].items()}, strict=True)
     dev = "cuda" if torch.cuda.is_available() else "cpu"
     model.to(dev).eval()
+    torch.manual_seed(SEED)
     out = []
     for p in prompts:
         ids = tok.encode(p["prompt"]).ids[-cfg.seq_len + max_new:]
@@ -320,9 +372,11 @@ def generate_hf(model_id, prompts, max_new=180):
     import torch
     from transformers import AutoTokenizer, AutoModelForCausalLM
     tk = AutoTokenizer.from_pretrained(model_id)
-    md = AutoModelForCausalLM.from_pretrained(model_id, dtype=torch.bfloat16)
     dev = "cuda" if torch.cuda.is_available() else "cpu"
+    md = AutoModelForCausalLM.from_pretrained(
+        model_id, dtype=torch.bfloat16 if dev == "cuda" else torch.float32)
     md.to(dev).eval()
+    torch.manual_seed(SEED)
     out = []
     for p in prompts:
         # baselines have no structural tokens; strip them so the comparison is
@@ -389,8 +443,16 @@ def main():
     if not a.name:
         sys.exit("--name is required so outputs can be told apart")
 
-    idx = build_index() if not os.path.exists(INDEX) else \
-        json.load(io.open(INDEX, encoding="utf-8"))
+    idx = None
+    if os.path.exists(INDEX):
+        idx = json.load(io.open(INDEX, encoding="utf-8"))
+        try:
+            _assert_sane(idx)
+        except SystemExit as e:
+            print(f"  cached index failed validation, rebuilding: {e}")
+            idx = None
+    if idx is None:
+        idx = build_index()
 
     if a.ckpt:
         outs = generate_ours(a.ckpt, a.tokenizer, PROMPTS)
@@ -401,7 +463,7 @@ def main():
 
     recs, tot_e, tot_ok, tot_bad = [], 0, 0, 0
     for p, o in zip(PROMPTS, outs):
-        e, ok, bad = check_citations(o, idx)
+        e, ok, bad = check_citations(o, idx, p["prompt"])
         tot_e += e; tot_ok += ok; tot_bad += len(bad)
         recs.append({**p, "output": o, "emitted": e, "existing": ok,
                      "invented": bad})

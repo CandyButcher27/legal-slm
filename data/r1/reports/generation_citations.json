@@ -1,0 +1,20 @@
+{
+  "legal-slm-336m": {
+    "emitted": 18,
+    "existing": 17,
+    "invented": 1,
+    "hallucination_pct": 5.6
+  },
+  "gpt2-medium": {
+    "emitted": 9,
+    "existing": 4,
+    "invented": 5,
+    "hallucination_pct": 55.6
+  },
+  "Qwen2.5-0.5B": {
+    "emitted": 4,
+    "existing": 4,
+    "invented": 0,
+    "hallucination_pct": 0.0
+  }
+}
