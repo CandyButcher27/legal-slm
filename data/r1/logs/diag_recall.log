@@ -1,0 +1,6 @@
+recall:bns, 40 items, our model.  random = 25.0%
+
+  number kept, mean all tokens :  35.0%   <- as shipped
+  number kept, mean FIRST 6    :  72.5%   <- signal not diluted
+  number STRIPPED, mean all    :  30.0%   <- true knowledge task
+DIAG DONE
