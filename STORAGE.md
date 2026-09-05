@@ -98,3 +98,22 @@ git gc --prune=now --aggressive
 
 That took it to 20 MB with all 93 commits intact. Run it after any history
 rewrite, and check `git count-objects -vH` rather than trusting `gc` alone.
+
+## Report files, and which may leave the machine
+
+`data/r1/reports/` holds the evaluation outputs. They differ in what they may
+carry:
+
+| file | contains | shareable |
+|---|---|---|
+| `results.json`, `RESULTS.md` | aggregate scores only | yes |
+| `benchmark.json` | aggregate BPB only | yes |
+| `eval_report.json` | aggregate scores only | yes |
+| `bns_probe.json` | scores plus IPC/BNS section numbers | yes |
+| `eval_detail.json` | **evaluation TEXT plus per-item model answers** | **no** |
+
+`eval_detail.json` is the exception and the reason it carries a `WARNING` field
+as its first key. Its `outcome` task quotes NyayaAnumana judgments, which is
+gated-source text — the same reason `data/base/eval2` and
+`legalslm/legal-slm-eval` are private. Generate it with `--tasks statute` alone
+if the output needs to be shared: India Code is public.
