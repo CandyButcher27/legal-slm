@@ -72,6 +72,36 @@ SCRUB = re.compile(
     r"Indian Evidence Act|this Sanhita|this Adhiniyam|this Code|IPC|BNS|BNSS|BSA)"
     r"(,?\s*(18|19|20)\d\d)?", re.I)
 LEAD = re.compile(r"^\s*\d+[A-Z]?\.\s*[^\n]{0,120}?\.\s*[—\-–]\s*")
+# After SCRUB, IPC bodies opened "this enactment 223 Escape from confinement..."
+# while the 2023 codes opened with the provision itself. Strip any residue of a
+# section number or scrub artifact from the head of a passage so no source is
+# identifiable by its opening.
+OPENER = re.compile(
+    r"^\s*(?:this (?:enactment|Act)\s*)?[\[\(]?\d+[A-Z]{0,2}[\]\)]?"
+    r"\s*[:.\-–—]?\s*")
+DOUBLED = re.compile(r"\bof the this (?:enactment|Act)\b", re.I)
+
+
+def usable_passage(t):
+    """Reject passages the scrub damaged, and short-title sections.
+
+    Section 1 of every code reads "This Act may be called the ...", which
+    after substitution says nothing -- and says the SAME nothing in all
+    four codes, so it is an item with no signal dressed as one. A passage
+    naming the Act more than twice is scarred for the same reason.
+    """
+    low = t.lower()
+    if "may be called" in low or "short title" in low:
+        return False
+    if "the this " in low:
+        return False
+    return low.count("this act") <= 2
+
+
+def clean_passage(t):
+    t = DOUBLED.sub("of this Act", t)
+    t = OPENER.sub("", t.strip())
+    return t.strip()
 PUNISH = re.compile(
     r"(shall be punished with[^.]{10,200}\.|"
     r"punishable with[^.]{10,200}\.)", re.I)
@@ -129,7 +159,7 @@ def cloze_items(code, rows, n, rnd):
     pool = [r for r in rows if len(sentences(r["body"])) >= 3]
     rnd.shuffle(pool)
     for r in pool:
-        s = sentences(r["body"])
+        s = sentences(clean_passage(r["body"]))
         cut = len(s) // 2
         head, tail = " ".join(s[:cut]), " ".join(s[cut:])
         if len(head) < 70 or len(tail) < 70:
@@ -168,8 +198,8 @@ def code_id_items(codes, n, rnd):
     rnd.shuffle(pool)
     names = [CODE_NAME[c] for c in ("bns", "bnss", "bsa", "ipc")]
     for c, r in pool:
-        body = SCRUB.sub("this enactment", r["body"])[:700]
-        if len(body) < 300:
+        body = clean_passage(SCRUB.sub("this Act", r["body"]))[:700]
+        if len(body) < 300 or not usable_passage(body):
             continue
         gold = CODE_NAME[c]
         order = list(range(4))
@@ -194,7 +224,9 @@ def heading_items(code, rows, n, rnd):
         opts = [r["title"]] + wrong
         order = list(range(4))
         rnd.shuffle(order)
-        body = SCRUB.sub("this enactment", r["body"])[:700]
+        body = clean_passage(SCRUB.sub("this Act", r["body"]))[:700]
+        if not usable_passage(body):
+            continue
         prompt = body.strip() + "\n\nThe marginal heading of this provision is"
         ch = [f" {opts[k]}" for k in order]
         if not no_leak(prompt, ch, n=4):
@@ -237,6 +269,36 @@ def punishment_items(rows, n, rnd):
     return items
 
 
+def form_leak(items, head_words=4, thresh=0.60):
+    """Return opening n-grams that predict the answer far above base rate.
+
+    no_leak() asks 'can one option be copied from this prompt'. This asks the
+    other question: 'does the SHAPE of the prompt give the answer away'. The
+    code_id task failed exactly here -- 40 of 42 IPC passages opened
+    'this enactment 223' after scrubbing while no other source did.
+    """
+    from collections import Counter, defaultdict
+    by_task = defaultdict(list)
+    for i in items:
+        by_task[i["task"]].append(i)
+    bad = []
+    for task, sel in by_task.items():
+        base = Counter(i["answer"] for i in sel)
+        opener = defaultdict(Counter)
+        for i in sel:
+            head = " ".join(i["prompt"].split()[:head_words]).lower()
+            opener[head][i["answer"]] += 1
+        for head, c in opener.items():
+            tot = sum(c.values())
+            if tot < 8:
+                continue
+            top, cnt = c.most_common(1)[0]
+            expect = base[top] / max(1, len(sel))
+            if cnt / tot > thresh and cnt / tot > expect + 0.25:
+                bad.append((task, head, tot, round(cnt / tot, 2)))
+    return bad
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default="shared_eval_v2")
@@ -269,6 +331,12 @@ def main():
     if leaky:
         sys.exit(f"{len(leaky)} items are solvable by copying from the prompt — "
                  f"this is the kit v1 defect, refusing to write")
+    forms = form_leak(items)
+    if forms:
+        for t, h, tot, frac in forms:
+            print(f"  FORM LEAK {t}: {h!r} appears {tot}x, "
+                  f"{100*frac:.0f}% share one answer")
+        sys.exit("a prompt's shape predicts its answer — refusing to write")
     p = os.path.join(a.out, "kit_v2_items.json")
     json.dump(items, io.open(p, "w", encoding="utf-8"),
               ensure_ascii=False, indent=1)
