@@ -1,0 +1,142 @@
+[
+ {
+  "task": "heading:bns",
+  "key": "65",
+  "query": "BNS 2023 Bharatiya Nyaya Sanhita section 65",
+  "gold": "Punishment for rape in certain cases",
+  "expect_terms": [
+   "punishment",
+   "rape",
+   "certain",
+   "cases"
+  ],
+  "numeric_key": true
+ },
+ {
+  "task": "cloze:ipc",
+  "key": "Giving or fabricating false evidence with intent to procure conviction of capital offence",
+  "query": "Indian Penal Code section Giving or fabricating false evidence with intent to",
+  "gold": "by Act 3 of 1951, s. 3 and the Sch., for \"the States\". 3. Subs. by Act 26 of 1955, s. 117 and the Sch., \"for transportation for life\" (w.e.f. 1-1-1956).",
+  "expect_terms": [
+   "states",
+   "subs",
+   "transportation",
+   "life"
+  ],
+  "numeric_key": false
+ },
+ {
+  "task": "heading:ipc",
+  "key": "Liablility of agent of owner or occupier for whose benefit riot is committed",
+  "query": "Indian Penal Code section Liablility of agent of owner or occupier for",
+  "gold": "Liablility of agent of owner or occupier for whose benefit riot is committed",
+  "expect_terms": [
+   "liablility",
+   "agent",
+   "owner",
+   "occupier",
+   "whose",
+   "benefit"
+  ],
+  "numeric_key": false
+ },
+ {
+  "task": "illustration:ipc",
+  "key": "Liability of abettor for an effect caused by the act abetted different from that intended by the abettor",
+  "query": "Indian Penal Code section Liability of abettor for an effect caused by",
+  "gold": "Liability of abettor for an effect caused by the act abetted different from that intended by the abettor",
+  "expect_terms": [
+   "liability",
+   "abettor",
+   "effect",
+   "caused",
+   "abetted",
+   "different"
+  ],
+  "numeric_key": false
+ },
+ {
+  "task": "cloze:bns",
+  "key": "196",
+  "query": "BNS 2023 Bharatiya Nyaya Sanhita section 196",
+  "gold": "or\n(c) organises any exercise, movement, drill or other similar activity intending that the participants\nin such activity shall use or be trained to use criminal force or violence ",
+  "expect_terms": [
+   "organises",
+   "exercise",
+   "movement",
+   "drill",
+   "other",
+   "similar"
+  ],
+  "numeric_key": true
+ },
+ {
+  "task": "cloze:crpc",
+  "key": "Procedure",
+  "query": "Code of Criminal Procedure 1973 section Procedure",
+  "gold": "(3) The Court in dealing with applications under section 125 shall have power to make such order as to costs as may be just. STATE AMENDMENT\nAndhra Pradesh and Telangana.--\nAmendme",
+  "expect_terms": [
+   "court",
+   "dealing",
+   "applications",
+   "under",
+   "section",
+   "have"
+  ],
+  "numeric_key": false
+ },
+ {
+  "task": "heading:bnss",
+  "key": "49",
+  "query": "BNSS 2023 Bharatiya Nagarik Suraksha Sanhita section 49",
+  "gold": "Search of arrested person",
+  "expect_terms": [
+   "search",
+   "arrested"
+  ],
+  "numeric_key": true
+ },
+ {
+  "task": "cloze:bnss",
+  "key": "161",
+  "query": "BNSS 2023 Bharatiya Nagarik Suraksha Sanhita section 161",
+  "gold": "(2) In default of such person forthwith obeying such injunction, the Magistrate may himself use, or\ncause to be used, such means as he thinks fit to obviate such danger or to preve",
+  "expect_terms": [
+   "default",
+   "forthwith",
+   "obeying",
+   "injunction",
+   "magistrate",
+   "himself"
+  ],
+  "numeric_key": true
+ },
+ {
+  "task": "heading:crpc",
+  "key": "Procedure by Magistrate before whom such person arrested is brought",
+  "query": "Code of Criminal Procedure 1973 section Procedure by Magistrate before whom such person arrested",
+  "gold": "Procedure by Magistrate before whom such person arrested is brought",
+  "expect_terms": [
+   "procedure",
+   "magistrate",
+   "before",
+   "whom",
+   "arrested",
+   "brought"
+  ],
+  "numeric_key": false
+ },
+ {
+  "task": "illustration:bsa",
+  "key": "141",
+  "query": "BSA 2023 Bharatiya Sakshya Adhiniyam section 141",
+  "gold": "Judge to decide as to admissibility of evidence",
+  "expect_terms": [
+   "judge",
+   "decide",
+   "admissibility",
+   "evidence"
+  ],
+  "numeric_key": true
+ }
+]
