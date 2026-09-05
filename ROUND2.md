@@ -84,7 +84,15 @@ the H200 only because the models are too large for a 15.8 GB laptop.
 | `AdaptLLM/law-LLM` | 13B | 53 GB | a different approach — domain-adaptive pretraining |
 | `Tizzzzy/LawLLM` | 7B | 13.5 GB | Llama-based legal |
 | `Pravincoder/pythia-legal-llm-v4` | ~1.4B | 2.9 GB | small enough to be a fair-ish size comparison |
-| `Ain20/gpt2-legal-finetuned` | 124M | 0.5 GB | legal-finetuned at GPT-2 size; started on CPU and abandoned |
+
+**Dropped from the queue: `Ain20/gpt2-legal-finetuned`.** It was added because
+it was the only legal-finetuned model near our size, on the strength of its
+name. Its model card is the untouched auto-generated template — base model,
+datasets and description all "[More Information Needed]" — with 9 downloads
+and no updates since June 2025. There is no way to know what legal text it
+saw or in which jurisdiction, so neither outcome would be interpretable: a
+win over it might mean a broken training run, and a loss could not be
+attributed. An uninterpretable comparison is worse than no comparison.
 
 **Why none of these ran on the laptop.** BPB scores 1024-token windows, and a
 124M model on four CPU threads takes roughly 25 seconds per forward pass — about
@@ -97,7 +105,7 @@ H200 the whole queue is minutes.
 ```bash
 python benchmark_external.py \
   --models Equall/Saul-7B-Base AdaptLLM/law-LLM Tizzzzy/LawLLM \
-           Pravincoder/pythia-legal-llm-v4 Ain20/gpt2-legal-finetuned \
+           Pravincoder/pythia-legal-llm-v4 \
   --eval-dir $EVAL --max-chars 4000000 --seq-len 1024 --out $TEAM/benchmark_legal.json
 ```
 
