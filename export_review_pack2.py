@@ -111,8 +111,20 @@ def generation_pack(a):
     lines, key = [HEAD["generation"]], []
     for n, (suite, p) in enumerate(sel, 1):
         import re
+        # Do NOT strip the control tokens. <|jur:au|> and <|jur:us|> are the
+        # POINT of the jurisdiction prompts -- they test whether the model
+        # switches legal system on command. Stripping them made two items look
+        # like Indian-law questions with foreign-law expectations, and the
+        # reviewer correctly called both inconsistent. The pack was wrong, not
+        # the items.
+        jur = re.findall(r"<\|jur:([a-z]+)\|>", p["prompt"])
         text = re.sub(r"<\|[^|]+\|>", "", p["prompt"]).strip()
+        tag = (f"   [JURISDICTION SIGNALLED TO THE MODEL: "
+               f"{ {'in':'India','us':'United States','au':'Australia'}.get(jur[0], jur[0]) }]"
+               if jur else "")
         lines.append(f"{n}. PROMPT: {' '.join(text.split())}")
+        if tag:
+            lines.append(tag)
         lines.append(f"   EXPECTED: {p['expect']}")
         lines.append("")
         key.append({"n": n, "suite": suite, "id": p.get("id"),

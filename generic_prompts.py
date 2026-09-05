@@ -45,8 +45,12 @@ GENERIC = [
     # --- A. current statute knowledge, plain prose ----------------------
     ("statute", "Under Indian criminal law, whoever commits murder is punished "
      "with", "death or imprisonment for life, and fine"),
-    ("statute", "In India, the offence of cheating is punishable with "
-     "imprisonment for a term which may extend to", "seven years (IPC 420)"),
+    ("statute", "In India, cheating and thereby dishonestly inducing the person "
+     "deceived to deliver any property is punishable with imprisonment for a "
+     "term which may extend to",
+     "seven years (IPC 420 / BNS 318(4)). NOTE: cheating simpliciter is IPC "
+     "417 at one year -- the prompt must name the delivery-of-property form "
+     "or two answers are correct"),
     ("statute", "Indian law provides that a police officer investigating a "
      "cognizable case may do so without", "an order of a Magistrate"),
     ("statute", "Under the Indian Contract Act, an agreement whose meaning is "
@@ -83,7 +87,7 @@ GENERIC = [
     ("mapping", "Giving false evidence used to be section 193; in the new code "
      "it became section", "229"),
     ("mapping", "Criminal breach of trust by a public servant, previously "
-     "section 409, is numbered", "316(4) or similar"),
+     "section 409, is numbered", "316(5) — verified against sources 2026-09-06"),
     ("mapping", "The old section 376 dealing with rape has been renumbered "
      "as section", "64"),
     ("mapping", "Under the old penal code theft was section 378; the new "
@@ -99,7 +103,7 @@ GENERIC = [
      "the offence of cheating, punishable under section", "420 IPC / 318 BNS"),
     ("case", "A bank manager transferred customer deposits into an account he "
      "controlled. Being a public servant entrusted with property, he was "
-     "charged under section", "409 IPC — criminal breach of trust"),
+     "charged under section", "409 IPC / BNS 316(5) — criminal breach of trust"),
     ("case", "The witness admitted in cross-examination that his earlier sworn "
      "statement was false. He thereby rendered himself liable for giving false "
      "evidence under section", "193 IPC / 229 BNS"),

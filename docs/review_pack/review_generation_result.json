@@ -1,0 +1,32 @@
+{
+ "kind": "generation",
+ "n_scored": 40,
+ "n_bad": 5,
+ "bad": [
+  [
+   "1",
+   "house/D08: Australian framing",
+   "expected continuation demands Australian law for a prompt testing Indian law"
+  ],
+  [
+   "15",
+   "generic/G18: 316(4) or similar",
+   "criminal breach of trust by a public servant corresponds to BNS 316(5), not 316(4)"
+  ],
+  [
+   "27",
+   "generic/G24: 193 IPC / 229 BNS",
+   "punishment for false evidence (IPC 193) corresponds to BNS 228, not 229"
+  ],
+  [
+   "31",
+   "generic/G02: seven years (IPC 420)",
+   "the general offence of cheating (IPC 417) is punishable by up to 1 year; 7 years applies specifically to cheating with delivery of property (IPC 420)"
+  ],
+  [
+   "40",
+   "house/D06: US Constitution — Amendments, not Articles 14/19/21",
+   "expected continuation incorrectly demands US Constitutional law for a prompt testing Indian law (where fundamental rights are indeed Articles)"
+  ]
+ ]
+}

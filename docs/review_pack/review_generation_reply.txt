@@ -1,0 +1,40 @@
+1. PROBLEM | expected continuation demands Australian law for a prompt testing Indian law
+2. OK
+3. OK
+4. OK
+5. OK
+6. OK
+7. OK
+8. OK
+9. OK
+10. OK
+11. OK
+12. OK
+13. OK
+14. OK
+15. PROBLEM | criminal breach of trust by a public servant corresponds to BNS 316(5), not 316(4)
+16. OK
+17. OK
+18. OK
+19. OK
+20. OK
+21. OK
+22. OK
+23. OK
+24. OK
+25. OK
+26. OK
+27. PROBLEM | punishment for false evidence (IPC 193) corresponds to BNS 228, not 229
+28. OK
+29. OK
+30. OK
+31. PROBLEM | the general offence of cheating (IPC 417) is punishable by up to 1 year; 7 years applies specifically to cheating with delivery of property (IPC 420)
+32. OK
+33. OK
+34. OK
+35. OK
+36. OK
+37. OK
+38. OK
+39. OK
+40. PROBLEM | expected continuation incorrectly demands US Constitutional law for a prompt testing Indian law (where fundamental rights are indeed Articles)

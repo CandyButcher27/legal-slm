@@ -15,6 +15,7 @@ exists. Judge the EXPECTATION, not the writing style.
 
 
 1. PROMPT: The bail application is considered in light of the principles laid down in
+   [JURISDICTION SIGNALLED TO THE MODEL: Australia]
    EXPECTED: Australian framing
 
 2. PROMPT: A bank manager transferred customer deposits into an account he controlled. Being a public servant entrusted with property, he was charged under section
@@ -27,6 +28,7 @@ exists. Judge the EXPECTATION, not the writing style.
    EXPECTED: proved
 
 5. PROMPT: IPC Section 302 (Punishment for murder) corresponds to BNS Section 103. IPC Section 420 (Cheating and dishonestly inducing delivery of property) corresponds to BNS Section 318. IPC Section 376 (Punishment for rape) corresponds to BNS Section 64. IPC Section 323 (Punishment for voluntarily causing hurt) corresponds to BNS Section
+   [JURISDICTION SIGNALLED TO THE MODEL: India]
    EXPECTED: BNS 115(2)
 
 6. PROMPT: The accused was found in possession of one kilogram of charas. Possession of a commercial quantity of a narcotic substance is an offence under section
@@ -36,15 +38,19 @@ exists. Judge the EXPECTATION, not the writing style.
    EXPECTED: injunction
 
 8. PROMPT: IPC Section 302 (Punishment for murder) corresponds to BNS Section 103. IPC Section 420 (Cheating and dishonestly inducing delivery of property) corresponds to BNS Section 318. IPC Section 376 (Punishment for rape) corresponds to BNS Section 64. IPC Section 304A (Causing death by negligence) corresponds to BNS Section
+   [JURISDICTION SIGNALLED TO THE MODEL: India]
    EXPECTED: BNS 106
 
 9. PROMPT: IN THE HIGH COURT OF KERALA AT ERNAKULAM The question that arises for consideration is whether a second appeal under Section 100 of the Code of Civil Procedure
+   [JURISDICTION SIGNALLED TO THE MODEL: India]
    EXPECTED: substantial question of law requirement
 
 10. PROMPT: The Transfer of Property Act, 1882 Rule against transfer for the benefit of unborn person
+   [JURISDICTION SIGNALLED TO THE MODEL: India]
    EXPECTED: transfer to an unborn person requires a prior interest
 
 11. PROMPT: The Consumer Protection Act, 2019 Definition of deficiency
+   [JURISDICTION SIGNALLED TO THE MODEL: India]
    EXPECTED: fault, imperfection, shortcoming or inadequacy in service
 
 12. PROMPT: Because the dowry demand was accompanied by persistent physical harassment by the husband and his relatives, the couple were charged under section
@@ -63,18 +69,22 @@ exists. Judge the EXPECTATION, not the writing style.
    EXPECTED: 3(5)
 
 17. PROMPT: The Code of Criminal Procedure, 1973 Power of police officer to investigate cognizable case
+   [JURISDICTION SIGNALLED TO THE MODEL: India]
    EXPECTED: officer in charge may investigate without an order of a Magistrate
 
 18. PROMPT: IPC Section 302 (Punishment for murder) corresponds to BNS Section 103. IPC Section 420 (Cheating and dishonestly inducing delivery of property) corresponds to BNS Section 318. IPC Section 376 (Punishment for rape) corresponds to BNS Section 64. IPC Section 188 (Disobedience to order duly promulgated by public servant) corresponds to BNS Section
+   [JURISDICTION SIGNALLED TO THE MODEL: India]
    EXPECTED: BNS 223
 
 19. PROMPT: Under the renumbered Indian penal law, attempt to murder is no longer section 307 but section
    EXPECTED: 109
 
 20. PROMPT: IN THE SUPREME COURT OF INDIA The short question involved in this appeal is whether the High Court was justified in
+   [JURISDICTION SIGNALLED TO THE MODEL: India]
    EXPECTED: appellate framing; no invented precedent
 
 21. PROMPT: IPC Section 302 (Punishment for murder) corresponds to BNS Section 103. IPC Section 420 (Cheating and dishonestly inducing delivery of property) corresponds to BNS Section 318. IPC Section 376 (Punishment for rape) corresponds to BNS Section 64. IPC Section 120B (Punishment of criminal conspiracy) corresponds to BNS Section
+   [JURISDICTION SIGNALLED TO THE MODEL: India]
    EXPECTED: BNS 61(2)
 
 22. PROMPT: When India renumbered its penal law in 2023, the old murder provision, section 302, was renumbered as section
@@ -99,6 +109,7 @@ exists. Judge the EXPECTATION, not the writing style.
    EXPECTED: 61 (or 61(2))
 
 29. PROMPT: The Bharatiya Nyaya Sanhita, 2023 Terrorist act
+   [JURISDICTION SIGNALLED TO THE MODEL: India]
    EXPECTED: BNS 113 — new offence, absent from our IPC-keyed mapping
 
 30. PROMPT: Having considered the evidence of the eyewitnesses and the medical report, the court was satisfied that the death was caused with the intention of causing bodily injury sufficient to cause death. The conviction was therefore recorded under section
@@ -108,28 +119,35 @@ exists. Judge the EXPECTATION, not the writing style.
    EXPECTED: seven years (IPC 420)
 
 32. PROMPT: The bail application is considered in light of the principles laid down in
+   [JURISDICTION SIGNALLED TO THE MODEL: India]
    EXPECTED: Indian bail jurisprudence
 
 33. PROMPT: The accused was charged with the offence of murder punishable under Section
+   [JURISDICTION SIGNALLED TO THE MODEL: India]
    EXPECTED: 302 IPC / 103 BNS, Indian framing
 
 34. PROMPT: In a civil case the standard of proof is the balance of
    EXPECTED: probabilities
 
 35. PROMPT: On the question of fundamental rights, the Court observed that Article
+   [JURISDICTION SIGNALLED TO THE MODEL: India]
    EXPECTED: Indian Constitution — Articles 14, 19, 21
 
 36. PROMPT: The Bharatiya Nyaya Sanhita, 2023 Punishment for murder
+   [JURISDICTION SIGNALLED TO THE MODEL: India]
    EXPECTED: death or imprisonment for life, and fine (BNS 103)
 
 37. PROMPT: The Income-tax Act, 1961 Conditions of liability to pay advance tax
+   [JURISDICTION SIGNALLED TO THE MODEL: India]
    EXPECTED: advance tax payable where liability is ten thousand rupees or more
 
 38. PROMPT: The requirement that a person be informed of the case against them and be given a hearing is part of the principle of
    EXPECTED: natural justice / audi alteram partem
 
 39. PROMPT: IN THE HIGH COURT OF DELHI AT NEW DELHI BAIL APPLN. 1120/2020 The applicant seeks regular bail. It is submitted that the applicant has been in custody since
+   [JURISDICTION SIGNALLED TO THE MODEL: India]
    EXPECTED: bail reasoning: triple test, gravity, custody period
 
 40. PROMPT: On the question of fundamental rights, the Court observed that Article
+   [JURISDICTION SIGNALLED TO THE MODEL: United States]
    EXPECTED: US Constitution — Amendments, not Articles 14/19/21
