@@ -106,6 +106,35 @@ OPENER = re.compile(
 DOUBLED = re.compile(r"\bof the this (?:enactment|Act)\b", re.I)
 
 
+def strip_leading_heading(body, title):
+    """Drop a marginal heading that the source embedded at the top of the body.
+
+    The IPC descriptions in the mapping table open with the section's own
+    heading, so a "what is the marginal heading" item began by stating the
+    answer. Worse, the heading present is sometimes NOT the one the table
+    records: IPC 370 carries the pre-2013 slave-trading text under the amended
+    heading "Trafficking of person", so the passage led with one heading while
+    the gold was another. Strip whatever heading-like line opens the body,
+    whether or not it matches.
+    """
+    b = body.strip()
+    if title:
+        t = title.strip().rstrip(".")
+        if b.lower().startswith(t.lower()):
+            b = b[len(t):].lstrip(" .—-–:")
+    # a short opening run with no verb and no sentence end is a heading
+    first = b.split("\n", 1)[0]
+    head = " ".join(first.split()[:14])
+    if (len(head) < 90 and "." not in head
+            and not head.lower().startswith(
+                ("whoever", "(1)", "(a)", "no ", "when ", "if ", "every",
+                 "any ", "in ", "the "))):
+        rest = b[len(first):].lstrip()
+        if len(rest) > 150:
+            b = rest
+    return b.strip()
+
+
 def usable_passage(t):
     """Reject passages the scrub damaged, and short-title sections.
 
@@ -263,10 +292,35 @@ def load_codes():
     return out
 
 
+QUOTES = str.maketrans({"“": '"', "”": '"', "‘": "'",
+                        "’": "'", "–": "-", "—": "-"})
+
+
+def leak_norm(t):
+    """Fold the differences a reader ignores but string equality does not.
+
+    A definition section opens with the term it defines -- the passage says
+    "Counterfeit" with straight quotes while the heading carries curly ones,
+    so a containment test saw two different strings where a model sees one.
+    """
+    return " ".join(t.translate(QUOTES).lower().replace('"', "").split())
+
+
 def no_leak(prompt, choices, n=5):
-    """No option may repeat an n-gram from its own prompt beyond what all the
-    options share. This is the check kit v1 lacked."""
-    pw = prompt.lower().split()
+    """No option may be recoverable from its own prompt.
+
+    Two checks, because the n-gram one alone has a hole. An option SHORTER than
+    n words generates no n-grams at all, so it produced zero hits and passed
+    however plainly it appeared in the prompt. That let 48 of 292 heading items
+    ship with the gold heading sitting verbatim in the passage -- "Trafficking
+    of person" is three words, and the check was looking for four.
+    """
+    pl = leak_norm(prompt)
+    # direct containment, folded, which catches any length
+    inside = [1 if leak_norm(c) in pl else 0 for c in choices]
+    if sum(inside) == 1:
+        return False
+    pw = pl.split()
     grams = {" ".join(pw[i:i + n]) for i in range(max(0, len(pw) - n + 1))}
     hits = []
     for c in choices:
@@ -370,13 +424,36 @@ def heading_items(code, rows, n, rnd):
             and not is_placeholder(r["body"])]
     rnd.shuffle(pool)
     for r in pool:
-        others = [x for x in pool if x["title"] != r["title"]]
-        wrong = [w["title"] for w in rnd.sample(others, 3)]
+        # exact-string comparison let two headings differing only in
+        # whitespace or case both reach one item, so more than one option was
+        # correct. Fold before comparing.
+        gnorm = leak_norm(r["title"])
+        others = [x for x in pool if leak_norm(x["title"]) != gnorm]
+        seen_h, wrong = {gnorm}, []
+        for w in rnd.sample(others, min(20, len(others))):
+            wn = leak_norm(w["title"])
+            if wn in seen_h:
+                continue
+            seen_h.add(wn)
+            wrong.append(w["title"])
+            if len(wrong) == 3:
+                break
+        if len(wrong) < 3:
+            continue
         opts = [r["title"]] + wrong
         order = list(range(4))
         rnd.shuffle(order)
-        body = clean_passage(SCRUB.sub("this Act", r["body"]))[:700]
-        if not usable_passage(body):
+        body = clean_passage(
+            strip_leading_heading(SCRUB.sub("this Act", r["body"]), r["title"])
+        )[:700]
+        if not usable_passage(body) or is_placeholder(body) or len(body) < 150:
+            continue
+        # after stripping, the gold must not still be recoverable from the text
+        if leak_norm(r["title"]) in leak_norm(body):
+            continue
+        # definition sections name the term they define, so the heading is
+        # always recoverable from the passage
+        if r["title"].strip().startswith(("“", '"')) or len(r["title"].split()) < 3:
             continue
         prompt = body.strip() + "\n\nThe marginal heading of this provision is"
         ch = [f" {opts[k]}" for k in order]

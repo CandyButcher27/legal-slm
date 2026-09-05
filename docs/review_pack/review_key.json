@@ -1,0 +1,377 @@
+{
+ "items_file": "shared_eval_v2/kit_v2_items.json",
+ "seed": 20260906,
+ "n": 41,
+ "how_to_score": "paste review_questions.txt into a strong model, save its reply as review_reply.txt, then run score_review.py",
+ "key": [
+  {
+   "n": 1,
+   "task": "heading:ipc",
+   "key": "347",
+   "answer_letter": "D",
+   "answer_index": 3,
+   "novel": null,
+   "gold_text": " Wrongful confinement to extort property, or constrain to illegal act"
+  },
+  {
+   "n": 2,
+   "task": "heading:ipc",
+   "key": "376C",
+   "answer_letter": "D",
+   "answer_index": 3,
+   "novel": null,
+   "gold_text": " Sexual intercourse by a person in authority"
+  },
+  {
+   "n": 3,
+   "task": "heading:ipc",
+   "key": "376A",
+   "answer_letter": "A",
+   "answer_index": 0,
+   "novel": null,
+   "gold_text": " Punishment for causing death or resulting in persistent vegetative state of victim"
+  },
+  {
+   "n": 4,
+   "task": "code_id",
+   "key": "evid:Proof as to electronic signature",
+   "answer_letter": "B",
+   "answer_index": 1,
+   "novel": null,
+   "gold_text": " Indian Evidence Act, 1872"
+  },
+  {
+   "n": 5,
+   "task": "code_id",
+   "key": "bnss:223",
+   "answer_letter": "B",
+   "answer_index": 1,
+   "novel": null,
+   "gold_text": " Bharatiya Nagarik Suraksha Sanhita, 2023"
+  },
+  {
+   "n": 6,
+   "task": "heading:bnss",
+   "key": "318",
+   "answer_letter": "C",
+   "answer_index": 2,
+   "novel": null,
+   "gold_text": " Record in High Court"
+  },
+  {
+   "n": 7,
+   "task": "heading:bnss",
+   "key": "351",
+   "answer_letter": "D",
+   "answer_index": 3,
+   "novel": null,
+   "gold_text": " Power to examine accused"
+  },
+  {
+   "n": 8,
+   "task": "punishment",
+   "key": "277",
+   "answer_letter": "C",
+   "answer_index": 2,
+   "novel": null,
+   "gold_text": " shall be punished with imprisonment of either description for a term which may extend to\nsix months, or with fine which may extend to five thousand rupees, or with both."
+  },
+  {
+   "n": 9,
+   "task": "heading:bnss",
+   "key": "176",
+   "answer_letter": "B",
+   "answer_index": 1,
+   "novel": null,
+   "gold_text": " Procedure for investigation"
+  },
+  {
+   "n": 10,
+   "task": "illustration:bsa",
+   "key": "12",
+   "answer_letter": "B",
+   "answer_index": 1,
+   "novel": null,
+   "gold_text": " Facts showing existence of state of mind, or of body or bodily feeling"
+  },
+  {
+   "n": 11,
+   "task": "cloze:bsa",
+   "key": "45",
+   "answer_letter": "B",
+   "answer_index": 1,
+   "novel": false,
+   "gold_text": "An expert may give an account of experiments performed by him for the purpose of forming his\nopinion. Character when relevant"
+  },
+  {
+   "n": 12,
+   "task": "illustration:bns",
+   "key": "46",
+   "answer_letter": "B",
+   "answer_index": 1,
+   "novel": null,
+   "gold_text": " Abettor"
+  },
+  {
+   "n": 13,
+   "task": "cloze:evid",
+   "key": "Order of examinations",
+   "answer_letter": "B",
+   "answer_index": 1,
+   "novel": true,
+   "gold_text": "Direction of re-examination. -- The re-examination shall be directed to the explanation of matters referred to in cross-examination; and, if new matter is, by permission of the Court, introduced in re"
+  },
+  {
+   "n": 14,
+   "task": "heading:bns",
+   "key": "251",
+   "answer_letter": "C",
+   "answer_index": 2,
+   "novel": null,
+   "gold_text": " Offering gift or restoration of property in consideration of screening offender"
+  },
+  {
+   "n": 15,
+   "task": "illustration:bsa",
+   "key": "121",
+   "answer_letter": "A",
+   "answer_index": 0,
+   "novel": null,
+   "gold_text": " Estoppel"
+  },
+  {
+   "n": 16,
+   "task": "heading:bns",
+   "key": "207",
+   "answer_letter": "A",
+   "answer_index": 0,
+   "novel": null,
+   "gold_text": " Preventing service of summons or other proceeding, or preventing publication thereof"
+  },
+  {
+   "n": 17,
+   "task": "heading:bns",
+   "key": "195",
+   "answer_letter": "C",
+   "answer_index": 2,
+   "novel": null,
+   "gold_text": " Assaulting or obstructing public servant when suppressing riot, etc"
+  },
+  {
+   "n": 18,
+   "task": "code_id",
+   "key": "crpc:Making over or withdrawal of cases by Executive Magistrates",
+   "answer_letter": "B",
+   "answer_index": 1,
+   "novel": null,
+   "gold_text": " Code of Criminal Procedure, 1973"
+  },
+  {
+   "n": 19,
+   "task": "illustration:bns",
+   "key": "29",
+   "answer_letter": "C",
+   "answer_index": 2,
+   "novel": null,
+   "gold_text": " Exclusion of acts which are offences independently of harm caused"
+  },
+  {
+   "n": 20,
+   "task": "illustration:ipc",
+   "key": "109",
+   "answer_letter": "A",
+   "answer_index": 0,
+   "novel": null,
+   "gold_text": " Punishment of abetment if the act abetted is committed in consequence and where no express provision is made for its punishment"
+  },
+  {
+   "n": 21,
+   "task": "illustration:bns",
+   "key": "318",
+   "answer_letter": "B",
+   "answer_index": 1,
+   "novel": null,
+   "gold_text": " Cheating"
+  },
+  {
+   "n": 22,
+   "task": "heading:crpc",
+   "key": "Police officer\u2018s power to investigate cognizable case",
+   "answer_letter": "B",
+   "answer_index": 1,
+   "novel": null,
+   "gold_text": " Police officer\u2018s power to investigate cognizable case"
+  },
+  {
+   "n": 23,
+   "task": "illustration:ipc",
+   "key": "117",
+   "answer_letter": "B",
+   "answer_index": 1,
+   "novel": null,
+   "gold_text": " Abetting commission of offence by the public or by more than ten persons"
+  },
+  {
+   "n": 24,
+   "task": "code_id",
+   "key": "crpc:Payment to innocent purchaser of money found on accused",
+   "answer_letter": "A",
+   "answer_index": 0,
+   "novel": null,
+   "gold_text": " Code of Criminal Procedure, 1973"
+  },
+  {
+   "n": 25,
+   "task": "heading:crpc",
+   "key": "Security for good behaviour from habitual offenders",
+   "answer_letter": "B",
+   "answer_index": 1,
+   "novel": null,
+   "gold_text": " Security for good behaviour from habitual offenders"
+  },
+  {
+   "n": 26,
+   "task": "punishment",
+   "key": "241",
+   "answer_letter": "B",
+   "answer_index": 1,
+   "novel": null,
+   "gold_text": " shall be punished with imprisonment of either description for a term which may extend to\nthree years, or with fine which may extend to five thousand rupees, or with both."
+  },
+  {
+   "n": 27,
+   "task": "punishment",
+   "key": "164",
+   "answer_letter": "D",
+   "answer_index": 3,
+   "novel": null,
+   "gold_text": " shall be punished with imprisonment\nof either description for a term which may extend to two years, or with fine or with both."
+  },
+  {
+   "n": 28,
+   "task": "cloze:evid",
+   "key": "Proof of facts by oral evidence",
+   "answer_letter": "D",
+   "answer_index": 3,
+   "novel": true,
+   "gold_text": "by Act 21 of 2000, s. 92 and the Second Schedule, \"for Contents of documents\" (w.e.f. 17-10-2000)."
+  },
+  {
+   "n": 29,
+   "task": "heading:crpc",
+   "key": "Appeal by the State Government against sentence",
+   "answer_letter": "B",
+   "answer_index": 1,
+   "novel": null,
+   "gold_text": " Appeal by the State Government against sentence"
+  },
+  {
+   "n": 30,
+   "task": "illustration:bsa",
+   "key": "5",
+   "answer_letter": "B",
+   "answer_index": 1,
+   "novel": null,
+   "gold_text": " Facts which are occasion, cause or effect of facts in issue or relevant facts"
+  },
+  {
+   "n": 31,
+   "task": "heading:bns",
+   "key": "106",
+   "answer_letter": "D",
+   "answer_index": 3,
+   "novel": null,
+   "gold_text": " Causing death by negligence"
+  },
+  {
+   "n": 32,
+   "task": "illustration:ipc",
+   "key": "107",
+   "answer_letter": "A",
+   "answer_index": 0,
+   "novel": null,
+   "gold_text": " Abetment of a thing"
+  },
+  {
+   "n": 33,
+   "task": "heading:ipc",
+   "key": "171C",
+   "answer_letter": "C",
+   "answer_index": 2,
+   "novel": null,
+   "gold_text": " Under influence at elections"
+  },
+  {
+   "n": 34,
+   "task": "cloze:evid",
+   "key": "Admissions by persons expressly referred to by party to suit",
+   "answer_letter": "A",
+   "answer_index": 0,
+   "novel": true,
+   "gold_text": "Illustration\nThe question is, whether a horse sold by A to B is sound. A says to B -- \"Go and ask C, C knows all about it.\" C's statement is an admission."
+  },
+  {
+   "n": 35,
+   "task": "punishment",
+   "key": "307",
+   "answer_letter": "A",
+   "answer_index": 0,
+   "novel": null,
+   "gold_text": " shall be punished with rigorous imprisonment for a term which may extend to ten\nyears, and shall also be liable to fine."
+  },
+  {
+   "n": 36,
+   "task": "illustration:bns",
+   "key": "335",
+   "answer_letter": "D",
+   "answer_index": 3,
+   "novel": null,
+   "gold_text": " Making a false document"
+  },
+  {
+   "n": 37,
+   "task": "heading:crpc",
+   "key": "Power to seize offensive weapons",
+   "answer_letter": "D",
+   "answer_index": 3,
+   "novel": null,
+   "gold_text": " Power to seize offensive weapons"
+  },
+  {
+   "n": 38,
+   "task": "heading:bnss",
+   "key": "353",
+   "answer_letter": "B",
+   "answer_index": 1,
+   "novel": null,
+   "gold_text": " Accused person to be competent witness"
+  },
+  {
+   "n": 39,
+   "task": "illustration:bsa",
+   "key": "12",
+   "answer_letter": "D",
+   "answer_index": 3,
+   "novel": null,
+   "gold_text": " Facts showing existence of state of mind, or of body or bodily feeling"
+  },
+  {
+   "n": 40,
+   "task": "cloze:evid",
+   "key": "Examination-in-chief",
+   "answer_letter": "A",
+   "answer_index": 0,
+   "novel": true,
+   "gold_text": "-- The examination of a witness by the adverse party shall be called his cross-examination. Re-examination. -- The examination of a witness, subsequent to the cross-examination by the party who called"
+  },
+  {
+   "n": 41,
+   "task": "illustration:ipc",
+   "key": "87",
+   "answer_letter": "D",
+   "answer_index": 3,
+   "novel": null,
+   "gold_text": " Act not intended and not known to be likely to cause death or grievous hurt, done by consent"
+  }
+ ]
+}
