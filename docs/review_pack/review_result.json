@@ -1,0 +1,138 @@
+{
+ "n_replies": 46,
+ "n_items": 46,
+ "overall_agreement": 0.957,
+ "per_task": {
+  "heading:crpc": {
+   "n": 4,
+   "agree": 4,
+   "flag": 0
+  },
+  "heading:bnss": {
+   "n": 4,
+   "agree": 4,
+   "flag": 0
+  },
+  "heading:bns": {
+   "n": 4,
+   "agree": 4,
+   "flag": 0
+  },
+  "punishment": {
+   "n": 4,
+   "agree": 4,
+   "flag": 1
+  },
+  "illustration:ipc": {
+   "n": 4,
+   "agree": 4,
+   "flag": 0
+  },
+  "cloze:ipc": {
+   "n": 4,
+   "agree": 2,
+   "flag": 1
+  },
+  "illustration:bns": {
+   "n": 4,
+   "agree": 4,
+   "flag": 1
+  },
+  "illustration:bsa": {
+   "n": 4,
+   "agree": 4,
+   "flag": 0
+  },
+  "heading:ipc": {
+   "n": 4,
+   "agree": 4,
+   "flag": 0
+  },
+  "code_id": {
+   "n": 4,
+   "agree": 4,
+   "flag": 2
+  },
+  "cloze:evid": {
+   "n": 4,
+   "agree": 4,
+   "flag": 0
+  },
+  "cloze:crpc": {
+   "n": 1,
+   "agree": 1,
+   "flag": 0
+  },
+  "cloze:bsa": {
+   "n": 1,
+   "agree": 1,
+   "flag": 1
+  }
+ },
+ "flagged": [
+  {
+   "n": 8,
+   "task": "illustration:bns",
+   "key": "3",
+   "gold": "A",
+   "said": "A",
+   "reason": "no option is correct (the heading for Section 37 is \"Co-operation by doing one of several acts...\", not \"General explanations\")"
+  },
+  {
+   "n": 19,
+   "task": "cloze:ipc",
+   "key": "Fractions of terms of punishment",
+   "gold": "D",
+   "said": "B",
+   "reason": "the question cannot be answered from the text given (unclear which missing footnote text is being asked for as there are multiple substitutions)"
+  },
+  {
+   "n": 24,
+   "task": "punishment",
+   "key": "121",
+   "gold": "B",
+   "said": "B",
+   "reason": "misstates the law / ambiguous (Section 121 of BNS has different punishments for hurt (5 years) and grievous hurt (10 years); the question conflates them and only lists the 5-year option)"
+  },
+  {
+   "n": 28,
+   "task": "cloze:bsa",
+   "key": "45",
+   "gold": "B",
+   "said": "B",
+   "reason": "no option is correct (Option B erroneously includes the next section's heading \"Character when relevant\" concatenated at the end of the text)"
+  },
+  {
+   "n": 34,
+   "task": "code_id",
+   "key": "evid:Presumption as to documents produced as record of evidence",
+   "gold": "D",
+   "said": "D",
+   "reason": "more than one option is correct or defensible (the quoted text appears identically in both the Indian Evidence Act, 1872 and the Bharatiya Sakshya Adhiniyam, 2023)"
+  },
+  {
+   "n": 46,
+   "task": "code_id",
+   "key": "crpc:Judgment",
+   "gold": "C",
+   "said": "C",
+   "reason": "more than one option is correct or defensible (the excerpted text is identical in both CrPC 1973 and BNSS 2023, making both A and C defensible answers)"
+  }
+ ],
+ "disagreements": [
+  {
+   "n": 19,
+   "task": "cloze:ipc",
+   "key": "Fractions of terms of punishment",
+   "gold": "D",
+   "said": "B"
+  },
+  {
+   "n": 38,
+   "task": "cloze:ipc",
+   "key": "Collecting arms, etc",
+   "gold": "C",
+   "said": "A"
+  }
+ ]
+}

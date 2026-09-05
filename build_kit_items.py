@@ -165,6 +165,28 @@ PLACEHOLDER = re.compile(r"\[?\s*(omitted|repealed|rep\.\s*by|\*\*\*)\s*\]?",
                          re.I)
 
 
+NEXT_SECTION = re.compile(r"(?:^|\n)\s*\d+[A-Z]?\.\s+[A-Z]")
+FOOTNOTE = re.compile(r"(\d+\[|\*\*\*|\d+\*)")
+
+
+def runs_into_next_section(t):
+    """The extraction sometimes carries on past the section it belongs to.
+
+    Review found a BSA cloze option ending with the NEXT section's heading,
+    "Character when relevant", concatenated to the text. An option that
+    contains two provisions has no clean answer."""
+    return bool(NEXT_SECTION.search(t[80:]))
+
+
+def footnote_soup(t, limit=3):
+    """India Code keeps amendment history inline as 1[...], *** and 2[...].
+
+    Review flagged a cloze item as unanswerable because several substitutions
+    had been elided and it was unclear which the question meant. A passage
+    carrying more than a couple of these is not a fair completion task."""
+    return len(FOOTNOTE.findall(t)) > limit
+
+
 def is_placeholder(t):
     """Omitted and repealed provisions carry no content to reason about.
 
@@ -231,10 +253,19 @@ def mark_novelty(codes, thresh=0.5):
             overlap = len(sh & anc) / max(1, len(sh))
             r["novel"] = overlap < thresh
             r["ancestor_overlap"] = round(overlap, 3)
-    for c in ("ipc", "crpc", "evid"):
-        for r in codes.get(c, []):
-            r["novel"] = True          # old law has no ancestor here
-            r["ancestor_overlap"] = 0.0
+    # And the other direction: an old provision re-enacted verbatim in its
+    # successor cannot be attributed to one code either.
+    for old, new in (("crpc", "bnss"), ("ipc", "bns"), ("evid", "bsa")):
+        if not codes.get(old) or not codes.get(new):
+            continue
+        succ = set()
+        for r in codes[new]:
+            succ |= _shingles(r["body"])
+        for r in codes[old]:
+            sh = _shingles(r["body"])
+            overlap = len(sh & succ) / max(1, len(sh))
+            r["novel"] = overlap < thresh
+            r["ancestor_overlap"] = round(overlap, 3)
     return codes
 
 
@@ -355,12 +386,14 @@ def cloze_items(code, rows, n, rnd):
         head, tail = " ".join(s[:cut]), " ".join(s[cut:])
         if len(head) < 70 or len(tail) < 70:
             continue
+        if runs_into_next_section(tail) or footnote_soup(head + " " + tail):
+            continue
         others = [x for x in pool if x is not r]
         wrong = []
         for w in rnd.sample(others, min(12, len(others))):
             ws = sentences(w["body"])
             t = " ".join(ws[len(ws) // 2:])
-            if len(t) > 70:
+            if len(t) > 70 and not runs_into_next_section(t):
                 wrong.append(t[:400])
             if len(wrong) == 3:
                 break
@@ -408,8 +441,11 @@ def code_id_items(codes, n, rnd):
         body = clean_passage(SCRUB.sub("this Act", r["body"]))[:700]
         if len(body) < 300 or not usable_passage(body) or is_placeholder(body):
             continue
-        # identical text under two codes: the label would be arbitrary
-        if not r.get("novel", True):
+        # identical text under two codes: the label would be arbitrary.
+        # code_id needs a stricter bar than the 0.5 used elsewhere -- review
+        # found passages at 0.4 overlap that were still verbatim in the parts
+        # that matter.
+        if not r.get("novel", True) or r.get("ancestor_overlap", 0.0) > 0.25:
             continue
         gold = CODE_NAME[c]
         # always include the counterpart code; fill the rest at random
@@ -485,6 +521,11 @@ def punishment_items(rows, n, rnd):
     withp = []
     for r in rows:
         if is_placeholder(r["body"]):
+            continue
+        found = PUNISH.findall(r["body"])
+        # a section prescribing several different sentences cannot be asked
+        # about generically -- more than one option would be correct
+        if len({" ".join(f.lower().split()) for f in found}) > 1:
             continue
         m = PUNISH.search(r["body"])
         if m and len(m.group(1)) > 40:

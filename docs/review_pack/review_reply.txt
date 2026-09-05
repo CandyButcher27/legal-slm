@@ -1,0 +1,46 @@
+1. B | OK
+2. A | OK
+3. D | OK
+4. D | OK
+5. C | OK
+6. A | OK
+7. D | OK
+8. A | FLAG | no option is correct (the heading for Section 37 is "Co-operation by doing one of several acts...", not "General explanations")
+9. A | OK
+10. D | OK
+11. D | OK
+12. D | OK
+13. B | OK
+14. C | OK
+15. D | OK
+16. B | OK
+17. D | OK
+18. C | OK
+19. B | FLAG | the question cannot be answered from the text given (unclear which missing footnote text is being asked for as there are multiple substitutions)
+20. B | OK
+21. B | OK
+22. D | OK
+23. C | OK
+24. B | FLAG | misstates the law / ambiguous (Section 121 of BNS has different punishments for hurt (5 years) and grievous hurt (10 years); the question conflates them and only lists the 5-year option)
+25. C | OK
+26. A | OK
+27. A | OK
+28. B | FLAG | no option is correct (Option B erroneously includes the next section's heading "Character when relevant" concatenated at the end of the text)
+29. A | OK
+30. D | OK
+31. B | OK
+32. D | OK
+33. C | OK
+34. D | FLAG | more than one option is correct or defensible (the quoted text appears identically in both the Indian Evidence Act, 1872 and the Bharatiya Sakshya Adhiniyam, 2023)
+35. B | OK
+36. A | OK
+37. C | OK
+38. A | OK
+39. C | OK
+40. B | OK
+41. C | OK
+42. B | OK
+43. B | OK
+44. D | OK
+45. B | OK
+46. C | FLAG | more than one option is correct or defensible (the excerpted text is identical in both CrPC 1973 and BNSS 2023, making both A and C defensible answers)
