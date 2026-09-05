@@ -48,7 +48,7 @@ from collections import Counter
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 ROOT = r"D:\SLM++"
-OUT = os.path.join(ROOT, "data", "eval_gen")
+OUT = os.path.join(ROOT, "data", "r1", "eval_gen")
 INDEX = os.path.join(OUT, "citation_index.json")
 
 # Structural prefix, matching what pack_corpus.py emits per document.
@@ -427,14 +427,27 @@ def main():
     ap.add_argument("--hf")
     ap.add_argument("--name")
     ap.add_argument("--sheet", action="store_true")
+    ap.add_argument("--prompt-set", default="house",
+                    choices=["house", "generic"],
+                    help="house = PROMPTS above, written for our model and "
+                         "mirroring our corpus layouts; generic = "
+                         "generic_prompts.GENERIC, neutral prose for "
+                         "cross-model comparison")
     ap.add_argument("--prompts-only", action="store_true")
     a = ap.parse_args()
 
     os.makedirs(OUT, exist_ok=True)
-    json.dump(PROMPTS, io.open(os.path.join(OUT, "prompts.json"), "w",
+    if a.prompt_set == "generic":
+        from generic_prompts import build
+        prompts = build()
+        tag = "generic_"
+    else:
+        prompts = PROMPTS
+        tag = ""
+    json.dump(prompts, io.open(os.path.join(OUT, f"{tag}prompts.json"), "w",
                                encoding="utf-8"), ensure_ascii=False, indent=1)
-    by = Counter(p["fmt"] for p in PROMPTS)
-    print(f"{len(PROMPTS)} prompts: {dict(by)}")
+    by = Counter(p["fmt"] for p in prompts)
+    print(f"{len(prompts)} {a.prompt_set} prompts: {dict(by)}")
     if a.prompts_only:
         return 0
     if a.sheet:
@@ -455,19 +468,19 @@ def main():
         idx = build_index()
 
     if a.ckpt:
-        outs = generate_ours(a.ckpt, a.tokenizer, PROMPTS)
+        outs = generate_ours(a.ckpt, a.tokenizer, prompts)
     elif a.hf:
-        outs = generate_hf(a.hf, PROMPTS)
+        outs = generate_hf(a.hf, prompts)
     else:
         sys.exit("give --ckpt or --hf")
 
     recs, tot_e, tot_ok, tot_bad = [], 0, 0, 0
-    for p, o in zip(PROMPTS, outs):
+    for p, o in zip(prompts, outs):
         e, ok, bad = check_citations(o, idx, p["prompt"])
         tot_e += e; tot_ok += ok; tot_bad += len(bad)
         recs.append({**p, "output": o, "emitted": e, "existing": ok,
                      "invented": bad})
-    json.dump(recs, io.open(os.path.join(OUT, f"gen_{a.name}.json"), "w",
+    json.dump(recs, io.open(os.path.join(OUT, f"{tag}gen_{a.name}.json"), "w",
                             encoding="utf-8"), ensure_ascii=False, indent=1)
 
     print(f"\n  {a.name}: citations emitted {tot_e}, exist {tot_ok}, "

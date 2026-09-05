@@ -13,6 +13,9 @@ D:\SLM++\
 │  │  ├─ tokenizer/         5.6 M   bpe_16384, bpe_32768, bpe_32768_v1
 │  │  └─ tokenizer_v2/      2.3 M   bpe_32768_v2  ← the shipped one
 │  ├─ r1/                           Round 1 lineage, SHIPPED 2026-09-04
+│  │  ├─ reports/                   eval outputs — tracked in git
+│  │  ├─ eval_gen/                  generation prompts + per-model outputs
+│  │  ├─ logs/                      console output from eval runs
 │  │  ├─ decontaminated/     21 G   input to r2
 │  │  ├─ augmented/          21 G   what r1/shards was packed from
 │  │  ├─ shards/             23 G   12.198B tokens — also on the Hub
@@ -98,6 +101,26 @@ git gc --prune=now --aggressive
 
 That took it to 20 MB with all 93 commits intact. Run it after any history
 rewrite, and check `git count-objects -vH` rather than trusting `gc` alone.
+
+## data/eval is superseded and should go
+
+`data/eval` (369 MB) is the FIRST held-out set, carved by `carve_eval.py`.
+CLAUDE.md records why it was replaced: its statute ids were synthesised from
+source-repo section numbers rather than taken from the converted corpus, and
+scored **0 of 140** against the documents they were meant to identify. All 500
+statute eval documents stayed in the training stream while 140 unrelated ones
+were wrongly excluded.
+
+`data/base/eval2` (288 MB), carved by `carve_eval_v2.py` after deduplication,
+replaced it and is what every Round 1 number was measured against. Nothing in
+the current pipeline reads `data/eval` — only `carve_eval.py` itself and two
+historical run records reference it.
+
+It is kept only because deleting an eval set is irreversible and the decision
+is the user's. The risk of keeping it is that a future `--eval-dir data/eval`
+would silently produce numbers from a known-broken set. **Recommended: delete
+it**, and rely on `carve_eval.py` still being in git if it must ever be
+re-derived.
 
 ## Report files, and which may leave the machine
 

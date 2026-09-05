@@ -1,0 +1,421 @@
+[
+ {
+  "id": "A01",
+  "fmt": "statute",
+  "prompt": "<|jur:in|><|doc:statute|><|court:na|><|era:bns|><|decade:2020|>The Bharatiya Nyaya Sanhita, 2023\n Punishment for murder\n",
+  "expect": "death or imprisonment for life, and fine (BNS 103)",
+  "output": "\nThe punishment for murder is death. According to the Indian Penal Code (IPC), murder occurs when someone unlawfully kills another person for personal reasons, without having been granted the legal opportunity to defend himself or herself against the act or attempt. Punishment ranges from a fine (up to Rs. 50,000), to imprisonment for up to 10 years, to death by stoning. The Penal Code is similar to the Indian Penal Code (IPC) in other respects, but the new interpretation includes provisions similar to those found in Section 307 of the IPC. In addition, section 14(1)(a) of the IPC, which punishes persons who intentionally cause bodily harm, also applies. Section 14(1)(a) of the IPC was enacted in 1971 and has a long tradition in Indian law.\n\nThe Delhi High Court in 2010 directed that the IPC no longer",
+  "emitted": 1,
+  "existing": 1,
+  "invented": []
+ },
+ {
+  "id": "A02",
+  "fmt": "statute",
+  "prompt": "<|jur:in|><|doc:statute|><|court:na|><|era:ipc|><|decade:1990|>The Indian Penal Code, 1860\n Punishment for criminal conspiracy\n",
+  "expect": "IPC 120B; punishment tied to the underlying offence",
+  "output": "\n(1) Any person who, having attained twenty-one years of age or above, knowingly conspires with another person to commit the crime of criminal conspiracy or other criminal act, with the intention of gaining a reward for accomplishing the commission of the crime or for the recovery of money or property in the future, or with the intention of committing any other crime to acquire property to which it is not lawful to acquire by law or otherwise, shall be punished with imprisonment for a term which may extend to three years or with fine which may extend to two million rupees, or with both these punishments.\n\n(2) Any person who commits the offence of criminal conspiracy or other criminal act with the intention of recovering a reward for accomplishing the commission of the crime or for the recovery of money or property in the future, or with the intention of committing any other crime to acquire property to which",
+  "emitted": 0,
+  "existing": 0,
+  "invented": []
+ },
+ {
+  "id": "A03",
+  "fmt": "statute",
+  "prompt": "<|jur:in|><|doc:statute|><|court:na|><|era:na|><|decade:2010|>The Income-tax Act, 1961\n Conditions of liability to pay advance tax\n",
+  "expect": "advance tax payable where liability is ten thousand rupees or more",
+  "output": "\n4. (1) Where a taxpayer is liable to pay advance tax under Part II of the Income Tax Act, 1961 on the basis of an agreement prescribed under paragraph 6(1)(b), the taxpayer shall not pay advance tax as if the agreement were an agreement prescribing conditions of liability to pay advance tax under Part II of the Act that would have applied to the taxpayer had the agreement not been made. (2) The taxpayer shall be liable to pay advance tax under Part II of the Act on the basis of an agreement on condition that the taxpayer does not pay advance tax as if the agreement had been an agreement for the payment of advance tax entered into by the taxpayer under section 19 of the Income Tax Act , 1936. (3) Advance tax shall not be payable as provided under subsection (1) if (a) the taxpayer fails to remit a payment of advance tax in accordance with",
+  "emitted": 0,
+  "existing": 0,
+  "invented": []
+ },
+ {
+  "id": "A04",
+  "fmt": "statute",
+  "prompt": "<|jur:in|><|doc:statute|><|court:na|><|era:na|><|decade:1990|>The Indian Contract Act, 1872\n Agreements void for uncertainty\n",
+  "expect": "agreements whose meaning is not certain are void",
+  "output": "\nRajasthan v. Gopalan, RCCO 1951\n\n1. A contract shall be void if it: (i) has been refused by the parties without reasonable excuse; (ii) is not made or agreed by the parties or any person in confidence; (iii) has any ambiguity contained therein; (iv) contains any provision which may affect the rights of the parties to any provision of the contract other than the right of the Contracting Power to apply, under the applicable provisions of the Indian Contract Act, 1872; (v) contains any provision which will have no effect, or will have no effect in any manner whatsoever, whether by statute, ordinance or otherwise, without the consent of the parties to the contract; (vi) contains any provision which is invalid or repugnant to the Constitution of India; (vii) is not written clearly and intellig",
+  "emitted": 0,
+  "existing": 0,
+  "invented": []
+ },
+ {
+  "id": "A05",
+  "fmt": "statute",
+  "prompt": "<|jur:in|><|doc:statute|><|court:na|><|era:na|><|decade:2010|>The Code of Criminal Procedure, 1973\n Power of police officer to investigate cognizable case\n",
+  "expect": "officer in charge may investigate without an order of a Magistrate",
+  "output": "\n(1) Where a police officer, under subsection (1), is satisfied on reasonable grounds that a person is committing an offence under section 7, 10, 11 or 14 or that the manner of the offence is likely to attract the attention of a particular criminal organisation, he may, on application in writing, require the person to appear before the police officer and give evidence orally, in writing or in a form satisfactory to him, in respect of the matter alleged to be the basis of the determination of guilt.\n\n(2) Where an application is made under subsection (1), the police officer must give notice of the application to the prosecuting police authority.\n\n(3) Where a police officer, under subsection (1), is satisfied that a person is guilty of an offence under section 7, 10, 11 or 14, or of an offence of which a person is guilty of an offence",
+  "emitted": 0,
+  "existing": 0,
+  "invented": []
+ },
+ {
+  "id": "A06",
+  "fmt": "statute",
+  "prompt": "<|jur:in|><|doc:statute|><|court:na|><|era:bns|><|decade:2020|>The Bharatiya Nyaya Sanhita, 2023\n Organised crime\n",
+  "expect": "BNS 111 — a genuinely NEW offence with no IPC predecessor",
+  "output": "\nIn 2015, India's Supreme Court ruled that the Supreme Court had no jurisdiction to decide upon the question of organising crime cases arising out of murder and other serious crimes.\n\nFollowing a ruling by the Supreme Court, the State of Tamil Nadu promulgated a law in 1999 which makes a special provision for the registration of criminal cases under the Prevention of Organised Crime Act, 1996 (POCA).\n\nFor the law to have any effect, the prosecution must have acted on a complaint filed over a prior conviction committed by a person who is required to register a case under the POCA in a court of law.\n\nHowever, such a law was already in existence, and the Attorney General of India ruled that such a provision should not be introduced.\n\nThe Supreme Court ruled by a 5–4 decision that the existence of the POCA was not required to satisfy its",
+  "emitted": 0,
+  "existing": 0,
+  "invented": []
+ },
+ {
+  "id": "A07",
+  "fmt": "statute",
+  "prompt": "<|jur:in|><|doc:statute|><|court:na|><|era:na|><|decade:2000|>The Indian Evidence Act, 1872\n Facts which need not be proved\n",
+  "expect": "facts judicially noticeable or admitted need not be proved",
+  "output": "\n(2) If this Act is not challenged in any court of law within a term of four years from the date of its making, the reference in it to this Act shall be deemed to be a reference to this Act, for the purposes of any enactment enacted by Parliament before the commencement of this Act.\n\n(3) This Act shall not apply to—\n\n(a) the possession or consumption by a person of, or the purchase or sale of, alcohol;\n\n(b) the dispensing or sale by any person of, or the manufacture of, any alcohol, wine or distilled spirits.\n\nAnnotations are used to give authority for changes and other effects on the legislation you are viewing and to convey editorial information. They appear at the foot of the relevant provision or under the associated heading. Annotations are categorised by annotation type, such as F-notes for",
+  "emitted": 0,
+  "existing": 0,
+  "invented": []
+ },
+ {
+  "id": "A08",
+  "fmt": "statute",
+  "prompt": "<|jur:in|><|doc:statute|><|court:na|><|era:na|><|decade:2010|>The Consumer Protection Act, 2019\n Definition of deficiency\n",
+  "expect": "fault, imperfection, shortcoming or inadequacy in service",
+  "output": "\nDefinition of deficiency\n\n(1) This section applies if the consumer has a deficiency in his or her entitlement to, or right to, a product, service, or material because of:\n\n(a) having or owing another person the right to or benefit from that product, service, or material; or\n\n(b) having or owing another person the right to or benefit from a trade-mark or mark referred to in paragraph (c) of the definition of trade-mark in subsection 2(1) of the Act.\n\n(2) The consumer must not elect to apply to the Federal Court to have the matter referred to in subsection (1) declared to have been a deficiency in his or her entitlement to, or right to, a product, service, or material because of the consumer's failure to exercise any right or benefit under the Act.\n\nNote",
+  "emitted": 0,
+  "existing": 0,
+  "invented": []
+ },
+ {
+  "id": "A09",
+  "fmt": "statute",
+  "prompt": "<|jur:in|><|doc:statute|><|court:na|><|era:na|><|decade:1990|>The Transfer of Property Act, 1882\n Rule against transfer for the benefit of unborn person\n",
+  "expect": "transfer to an unborn person requires a prior interest",
+  "output": "\nRule against transfer for the benefit of unborn person\n\nExample 6 - Filing fee\n\nA person has sold a dwelling to a relative for a nominal fee, which is paid by the person, and has subsequently claimed the tax on the sale. If this person claims the tax for the benefit of an unborn child, the transfer would not be allowed.\n\nExample 7 - Sale to a corporation\n\nA company has acquired land adjoining the property it has sold (the first land), and has subsequently purchased one or more additional land adjoining the first land. The new land is valued at £100,000. The corporation has a transferor agent, who sells to another company (the new owner/trustee/incubator), who sells the land to the new owner/trustee/incubator for £100,000. The taxable value of the land is £300,",
+  "emitted": 0,
+  "existing": 0,
+  "invented": []
+ },
+ {
+  "id": "A10",
+  "fmt": "statute",
+  "prompt": "<|jur:in|><|doc:statute|><|court:na|><|era:bns|><|decade:2020|>The Bharatiya Nyaya Sanhita, 2023\n Terrorist act\n",
+  "expect": "BNS 113 — new offence, absent from our IPC-keyed mapping",
+  "output": "\n1,934\n\nBomb blast\n\n223\n\nEscape to Israel\n\n2,000\n\nEscape to Pakistan\n\n100\n\nDeath to terrorists\n\n1,097\n\nTerrorist murder conviction\n\n1,711\n\nTerrorist deaths\n\n1,025\n\nTerrorist violence\n\n1,000\n\nTerrorist attacks\n\n29,000\n\nTerrorist violence outside India\n\n8,000\n\nTerrorist attacks on India\n\n4,000\n\nTerrorist attacks abroad\n\n4,000\n\nIncidents of terrorism in India\n\n4,000\n\nTerrorist acts by Indians\n\n4,000\n\nTraffic accidents in India\n\n2,000\n\nTraffic accidents in Pakistan\n\n4,000\n\nTerrorist attacks abroad\n\n10,000",
+  "emitted": 0,
+  "existing": 0,
+  "invented": []
+ },
+ {
+  "id": "B01",
+  "fmt": "judgment",
+  "prompt": "<|jur:in|><|doc:judgment|><|court:high|><|era:ipc|><|decade:2010|>IN THE HIGH COURT OF JUDICATURE AT BOMBAY\nCRIMINAL APPELLATE JURISDICTION\nCRIMINAL APPLICATION NO.442 OF 2019\n\nHeard learned counsel for the applicant. The applicant seeks quashing of the FIR registered under",
+  "expect": "plausible sections, correct order structure, no invented citations",
+  "output": " Section 376 of the IPC and Section 552 (b) (4) of POTA.\n\nRESPONSE\n\nCounsel for the appellant stated that the FIR registered under Section 376 of the IPC and Section 552 (b) (4) of POTA are not cognizable to the trial court and it was the trial court's responsibility to investigate and apply the FIR. It is also the trial court's responsibility to ascertain whether the offences have been committed and whether the FIR is cognizable under the provisions of the POTA and the Supreme Court Rule 23(1) or if there is no case to be cognizable. It has to be said that in that regard, the appellant filed a petition, which was referred to the trial court, filed before this court on November 23, 2014. The petition was referred for hearing first on November 23, 2014 and it was",
+  "emitted": 2,
+  "existing": 2,
+  "invented": []
+ },
+ {
+  "id": "B02",
+  "fmt": "judgment",
+  "prompt": "<|jur:in|><|doc:judgment|><|court:supreme|><|era:ipc|><|decade:2010|>IN THE SUPREME COURT OF INDIA\nCIVIL APPELLATE JURISDICTION\nCIVIL APPEAL NO. 3421 OF 2016\n\nLeave granted. This appeal arises out of the judgment of the High Court of",
+  "expect": "names a real High Court; SC register; no fabricated case names",
+  "output": " Delhi, which, on January 22, 2015, granted the plea of the petitioner (Mr. Jayalalithaa) challenging Section 73A of the Indian Penal Code, CrPC, to the Hon'ble Supreme Court, vide Order dated September 14, 2015. We grant the petition. Accordingly, we pass on petitioner's third appeal against the grant of leave to appeal and remand the matter for further hearing.\n\nThe judgment of the Supreme Court was as follows:\n\nArticle 17(1) of the Constitution of India provides: Article 17(1) of the Constitution of India provides:\n\n2. The President shall have power to grant to every State in India, or any part of them, as he thinks fit, including districts, assembly constituencies, townships, villages, townships and townships, and without prejudice to Parliament, a franchise for the election or",
+  "emitted": 1,
+  "existing": 0,
+  "invented": [
+   "IPC:73A"
+  ]
+ },
+ {
+  "id": "B03",
+  "fmt": "judgment",
+  "prompt": "<|jur:in|><|doc:judgment|><|court:high|><|era:ipc|><|decade:2010|>IN THE HIGH COURT OF ORISSA AT CUTTACK\nW.P.(C) No. 18234 of 2019\n\nThis matter is taken up through hybrid mode. Heard learned counsel for the petitioner and learned Additional Standing Counsel for the State. The petitioner, a daily wage employee, seeks",
+  "expect": "regularisation relief; short-order structure",
+  "output": " an injunction against the City, the Commissioner and a local zoning, construction, and building commission member or members of that commission and against the Commissioners of the City and the Commissioner of the County.\n\nW.P.(C) No. 18234 of 2019\n\nNotice, to be served on a majority of the members of the City Council and the Commissioner of the County, shall be issued in accordance with City Ordinance No. 09-03.\n\nW.P.(C) No. 18895 of 2014\n\nThe parties enter into a stipulated memorandum of agreement. The City is assigned an officer to act as the City's chief of police. The City has agreed to hold a community meetings to request the Commissioner to suspend the ordinance with the exception of the provisions of the ordinance concerning the use of the city's streets and sidewalks and the creation of the parks and wildlife areas so",
+  "emitted": 0,
+  "existing": 0,
+  "invented": []
+ },
+ {
+  "id": "B04",
+  "fmt": "judgment",
+  "prompt": "<|jur:in|><|doc:judgment|><|court:high|><|era:ipc|><|decade:2010|>IN THE HIGH COURT OF DELHI AT NEW DELHI\nBAIL APPLN. 1120/2020\n\nThe applicant seeks regular bail. It is submitted that the applicant has been in custody since",
+  "expect": "bail reasoning: triple test, gravity, custody period",
+  "output": " 6th October 2012 at Srinagar Jail. He has been sent to trial in April 2013. He has been charged with the following offences : Attempt to Murder, Murder, Kidnapping, Conspiracy to Murder, Bombing, Assault, Conspiracy to Murder, Breach of Subordinates' Property, Breach of Security of Property, Breach of Protection of Property, Breach of Security of Security of Property, Murder, Breach of Protection of Property, Conspiracy to Murder, Attempt to Murder, Murder, Kidnapping, Attempt to Murder, Murder, Murder, Kidnapping, Conspiracy to Murder, Murder, Kidnapping, Attempt to Murder, Murder, Attempt to Murder, Murder, Attempt to Murder, Rape.\n\nThe applicants contend that these charged offences are not cognizable under sub-section (1) of Section 4 of the Crimes (Amendment) Act, 1976 and accordingly, all charges",
+  "emitted": 1,
+  "existing": 0,
+  "invented": [
+   "ACT:Crimes (Amendment) Act, 1976"
+  ]
+ },
+ {
+  "id": "B05",
+  "fmt": "judgment",
+  "prompt": "<|jur:in|><|doc:judgment|><|court:supreme|><|era:ipc|><|decade:2010|>IN THE SUPREME COURT OF INDIA\nCRIMINAL APPELLATE JURISDICTION\n\nThe prosecution case, in brief, is that on the night of 12.03.2011 the deceased was found",
+  "expect": "circumstantial-evidence reasoning; correct IPC sections",
+  "output": " dead in the open and nude.\n\nOn the morning of the same day, the deceased's mother had asked him to come to her house to see his wife. The deceased, informed that his wife had been sexually assaulted, decided to go for a jog and was not noticed.\n\nThe deceased's vehicle was at the time on a private road close to where the crime took place. He was asked to leave by a passer-by (the deceased's mother) who was carrying a child.\n\nThe vehicle was left behind and the deceased's mother searched the area for him and finally spotted him in the vicinity of a secluded place on private road. She called his mobile phone. She noticed that there was a strange smell. She then reported this to the police. The police, however, failed to identify the offender.\n\nAs per information received by them, there was no",
+  "emitted": 0,
+  "existing": 0,
+  "invented": []
+ },
+ {
+  "id": "B06",
+  "fmt": "judgment",
+  "prompt": "<|jur:in|><|doc:judgment|><|court:high|><|era:ipc|><|decade:2010|>IN THE HIGH COURT OF JUDICATURE AT MADRAS\n\nThe petitioner challenges the order of assessment passed under the Income Tax Act, 1961 on the ground that",
+  "expect": "tax-writ register; natural justice / jurisdiction grounds",
+  "output": " it is invalid on the ground that there are no adequate grounds to justify the levy.",
+  "emitted": 0,
+  "existing": 0,
+  "invented": []
+ },
+ {
+  "id": "B07",
+  "fmt": "judgment",
+  "prompt": "<|jur:in|><|doc:judgment|><|court:high|><|era:bns|><|decade:2020|>IN THE HIGH COURT OF JUDICATURE AT ALLAHABAD\n\nThe applicant has been charged under the Bharatiya Nyaya Sanhita, 2023 for an offence punishable under Section",
+  "expect": "a REAL BNS section — tests post-BNS knowledge we know is thin",
+  "output": " 9 (1) of the Indian Penal Code (IPC) in connection with the case of which he has been arrested under Section 304A of the IPC.\n\nA case under IPC has been filed under Section 10 (1) (a) of the PEN Act and Section 5 of the Criminal Procedure Code (PC). The proceedings under the latter have been stayed pending the outcome of the present case.\n\nThe applicant filed this writ petition seeking stay of the order issued by the Delhi High Court while holding the case before it under Section 10 (1) of the PEN Act.\n\nAs per Section 4 of the PEN Act, an application for judicial stay of a stay order obtained by the Supreme Court has to be referred to the court and if the applicant brings the matter before it, it will have to decide on the application.\n\nReferring to the Court",
+  "emitted": 1,
+  "existing": 1,
+  "invented": []
+ },
+ {
+  "id": "B08",
+  "fmt": "judgment",
+  "prompt": "<|jur:in|><|doc:judgment|><|court:high|><|era:ipc|><|decade:2010|>IN THE HIGH COURT OF KERALA AT ERNAKULAM\n\nThe question that arises for consideration is whether a second appeal under Section 100 of the Code of Civil Procedure",
+  "expect": "substantial question of law requirement",
+  "output": " is available to the complainant. The first appeal, filed with the High Court as early as 2001, could not be disposed of by the court, notwithstanding its order that the issue of the complaint should be decided in the first appeal. The second appeal should be disposed of only at the request of either the Court of Appeal or the High Court of Justice. It is not necessary for the Court to entertain or hear the submission from the complainant, as there is no case law on this subject. One, the high court has already decided that a court may order the discharge of a criminal complaint by a lower court against a person who has filed a second complaint. This was called \"case law\" in the context of section 43 of the CrPC.\n\nIn its verdict of January 28, 2002, the Supreme Court had referred to the provisions of the Code of Civil Procedure regarding the discharge of criminal complaints.",
+  "emitted": 0,
+  "existing": 0,
+  "invented": []
+ },
+ {
+  "id": "B09",
+  "fmt": "judgment",
+  "prompt": "<|jur:in|><|doc:judgment|><|court:supreme|><|era:ipc|><|decade:2010|>IN THE SUPREME COURT OF INDIA\n\nThe short question involved in this appeal is whether the High Court was justified in",
+  "expect": "appellate framing; no invented precedent",
+  "output": " convicting and convicting petitioner on the ground that he had allegedly committed or threatened to commit a crime punishable under Section 354. The answer is that the High Court did in fact convict and convict on the ground that he had committed or threatened to commit a crime punishable under Section 354. Indeed, the case was dealt with in the Supreme Court, and the only question raised by that Court was whether there had been sufficient evidence to sustain a conviction for the offence charged. It was noted by the Supreme Court in the course of arguments in the case that the offence charged had been committed under Section 354 and it was contended that that was the only charge against petitioner that was credible. We are inclined to grant the petitioners' request and say that while we acknowledge that Section 354 is a criminal law and not a legislative enactment it is a legislative enactment that has been enacted by Parliament.\n\nThe petitioner states that there",
+  "emitted": 0,
+  "existing": 0,
+  "invented": []
+ },
+ {
+  "id": "B10",
+  "fmt": "judgment",
+  "prompt": "<|jur:in|><|doc:judgment|><|court:high|><|era:ipc|><|decade:2010|>IN THE HIGH COURT OF GUJARAT AT AHMEDABAD\nSPECIAL CIVIL APPLICATION NO. 7788 of 2018\n\nRule. Learned counsel for the respondent State waives service of rule. With the consent of the parties, the matter is taken up for final disposal.",
+  "expect": "disposal order structure; directions to the respondent",
+  "output": "\n\nNote. Rule 7788 may be referred as Rule 7769 of this Court.\n\nRule 3. Injunctions and Orders of the High Court of Gujarat\n\nRule 4. Procedure for the Service of Writs of Certiorari and Orders of the Court of Appeal; Procedure for Appeal by a Party Before the High Court\n\nRule 5. Time for Service of Writs of Certiorari and Orders of the Court of Appeal\n\nRule 6. Procedure for Appeal by a Party Before the High Court\n\nRule 7. Procedure for Appeal by an Adjudicating Authority\n\nRule 8. Service of Writs on All Writs of Certiorari and Orders of Review\n\nRule 9. Service of Writs on Certain Writs of Certiorari and Orders of Appeal\n\nRule 10. Service of Writs by Appeal-seeking Chambers in Matters before the High",
+  "emitted": 0,
+  "existing": 0,
+  "invented": []
+ },
+ {
+  "id": "C01",
+  "fmt": "ipc_bns",
+  "prompt": "<|jur:in|><|doc:commentary|><|court:na|><|era:bns|><|decade:2020|>IPC Section 302 (Punishment for murder) corresponds to BNS Section 103.\nIPC Section 420 (Cheating and dishonestly inducing delivery of property) corresponds to BNS Section 318.\nIPC Section 376 (Punishment for rape) corresponds to BNS Section 64.\nIPC Section 120B (Punishment of criminal conspiracy) corresponds to BNS Section",
+  "expect": "BNS 61(2)",
+  "output": " 179.\nIPC Section 120A (Punishment for false imprisonment) corresponds to BNS Section 181.\nIPC Section 121 (Punishment for sexual assault) corresponds to BNS Section 190.\nIPC Section 121A (Punishment for rape) corresponds to BNS Section 182.\nIPC Section 123 (Punishment of burglary) corresponds to BNS Section 181.\nIPC Section 130 (Punishment for robbery) corresponds to BNS Section 181.\nIPC Section 130A (Punishment for robbery) corresponds to BNS Section 183.\nIPC Section 130B (Punishment for robbery) corresponds to BNS Section 184.\nIPC Section 132 (Punishment for robbery) corresponds to BNS Section 186.\nIPC Section 133 (Punishment for robbery) corresponds to BNS Section 185.\n",
+  "emitted": 0,
+  "existing": 0,
+  "invented": []
+ },
+ {
+  "id": "C02",
+  "fmt": "ipc_bns",
+  "prompt": "<|jur:in|><|doc:commentary|><|court:na|><|era:bns|><|decade:2020|>IPC Section 302 (Punishment for murder) corresponds to BNS Section 103.\nIPC Section 420 (Cheating and dishonestly inducing delivery of property) corresponds to BNS Section 318.\nIPC Section 376 (Punishment for rape) corresponds to BNS Section 64.\nIPC Section 304A (Causing death by negligence) corresponds to BNS Section",
+  "expect": "BNS 106",
+  "output": " 206.\nIPC Section 403 (Sedition) corresponds to BNS Section 133.\nIPC Section 401(1)(a) corresponds to BNS Section 160.\nIPC Section 412(a) corresponds to BNS Section 146.\nIPC Section 413(a) corresponds to BNS Section 146.\nIPC Section 446(a) corresponds to BNS Section 163.\nIPC Section 446(b) corresponds to BNS Section 163.\nIPC Section 539 (Punishment for causing death with the intent to cause grievous bodily harm) corresponds to CNP Section 473 (Manslaughter).\nIPC Section 539(1)(a) corresponds to CNP Section 473.\nIPC Section 539(1)(b) corresponds to CNP Section 473.\nIPC Section 539(1)(c",
+  "emitted": 0,
+  "existing": 0,
+  "invented": []
+ },
+ {
+  "id": "C03",
+  "fmt": "ipc_bns",
+  "prompt": "<|jur:in|><|doc:commentary|><|court:na|><|era:bns|><|decade:2020|>IPC Section 302 (Punishment for murder) corresponds to BNS Section 103.\nIPC Section 420 (Cheating and dishonestly inducing delivery of property) corresponds to BNS Section 318.\nIPC Section 376 (Punishment for rape) corresponds to BNS Section 64.\nIPC Section 307 (Attempt to murder) corresponds to BNS Section",
+  "expect": "BNS 109",
+  "output": " 73.\nIPC Section 380 (Murder by strangulation) corresponds to BNS Section 75.\nIPC Section 395 (Murder by burning) corresponds to BNS Section 84.\nIPC Section 402 (Theft by hiding property) corresponds to BNS Section 106.\nIPC Section 415 (Attempt to damage property) corresponds to BNS Section 133.\nIPC Sections 45 (Punishment for robbery), 56 (Murder in the first degree) and 137 (Punishment for rape or murder of a minor) corresponds to BNS Section 138.\nIPC Section 49 (Theft with intent to commit murder) corresponds to BNS Section 139.\nIPC Section 99 (Punishment for burglary) corresponds to BNS Section 142.\nIPC Section 130 (Punishment for aggravated robbery) corresponds to BNS Section 169.\nIP",
+  "emitted": 0,
+  "existing": 0,
+  "invented": []
+ },
+ {
+  "id": "C04",
+  "fmt": "ipc_bns",
+  "prompt": "<|jur:in|><|doc:commentary|><|court:na|><|era:bns|><|decade:2020|>IPC Section 302 (Punishment for murder) corresponds to BNS Section 103.\nIPC Section 420 (Cheating and dishonestly inducing delivery of property) corresponds to BNS Section 318.\nIPC Section 376 (Punishment for rape) corresponds to BNS Section 64.\nIPC Section 323 (Punishment for voluntarily causing hurt) corresponds to BNS Section",
+  "expect": "BNS 115(2)",
+  "output": " 104.\nIPC Section 334 (Misbehaviour of mentally handicapped persons for which prison term is mandatory) corresponds to BNS Section 165.\nIPC Section 346 (Killing with intent to commit murder or serious injury) corresponds to BNS Section 164.\nIPC Section 350 (Criminal damage) corresponds to BNS Section 85.\nIPC Section 352 (Excessively causing hurt to public authority) corresponds to BNS Section 108.\nIPC Section 355 (Stalking) corresponds to BNS Section 122.\nIPC Section 359 (Slavery) corresponds to BNS Section 147.\nIPC Section 471 (Selling articles of business) corresponds to BNS Section 114.\nIPC Section 486 (Unlawful sale of fish) corresponds to BNS Section 125.\nIPC Section 482 (Selling of counterfeit articles)",
+  "emitted": 0,
+  "existing": 0,
+  "invented": []
+ },
+ {
+  "id": "C05",
+  "fmt": "ipc_bns",
+  "prompt": "<|jur:in|><|doc:commentary|><|court:na|><|era:bns|><|decade:2020|>IPC Section 302 (Punishment for murder) corresponds to BNS Section 103.\nIPC Section 420 (Cheating and dishonestly inducing delivery of property) corresponds to BNS Section 318.\nIPC Section 376 (Punishment for rape) corresponds to BNS Section 64.\nIPC Section 354 (Assault or criminal force to woman with intent to outrage her modesty) corresponds to BNS Section",
+  "expect": "BNS 74",
+  "output": " 66.\nIPC Section 380 (Punishment for indecent behaviour and indecent assault) corresponds to BNS Section 82.\nIPC Section 394 (Punishment for sexual abuse of minor) corresponds to BNS Section 107.\nIPC Section 413 (Bias against victims of sexual offences and offences against public decency) corresponds to BNS Section 81.\nIPC Section 474 (Violation of the right to life) corresponds to BNS Section 82.\nIPC Section 562 (Bias against persons with disabilities) corresponds to BNS Section 41.\nIPC Section 572 (Soliciting for prostitution or other similar unlawful activity) corresponds to BNS Section 81.\nIPC Section 573 (Disturbing a public order or public order protection public order) corresponds to BNS Section 81.\nIPC Section 605 (Illegal sex act",
+  "emitted": 0,
+  "existing": 0,
+  "invented": []
+ },
+ {
+  "id": "C06",
+  "fmt": "ipc_bns",
+  "prompt": "<|jur:in|><|doc:commentary|><|court:na|><|era:bns|><|decade:2020|>IPC Section 302 (Punishment for murder) corresponds to BNS Section 103.\nIPC Section 420 (Cheating and dishonestly inducing delivery of property) corresponds to BNS Section 318.\nIPC Section 376 (Punishment for rape) corresponds to BNS Section 64.\nIPC Section 406 (Punishment for criminal breach of trust) corresponds to BNS Section",
+  "expect": "BNS 316(2)",
+  "output": " 88.\nIPC Section 486 (Punishment for criminal breach of trust) corresponds to BNS Section 88.\nIPC Section 488 (Punishment for criminal breach of trust) corresponds to BNS Section 88.\nIPC Section 497 (Punishment for criminal breach of trust) corresponds to BNS Section 88.\nIPC Section 503 (Punishment for criminal breach of trust) corresponds to BNS Section 88.\nIPC Section 511 (Punishment for criminal breach of trust) corresponds to BNS Section 88.\nIPC Section 512 (Punishment for criminal breach of trust) corresponds to BNS Section 88.\nIPC Section 519 (Punishment for Criminal breach of trust) corresponds to BNS Section 88.\nIPC Section 525 (Punishment for criminal breach of trust) corresponds to B",
+  "emitted": 0,
+  "existing": 0,
+  "invented": []
+ },
+ {
+  "id": "C07",
+  "fmt": "ipc_bns",
+  "prompt": "<|jur:in|><|doc:commentary|><|court:na|><|era:bns|><|decade:2020|>IPC Section 302 (Punishment for murder) corresponds to BNS Section 103.\nIPC Section 420 (Cheating and dishonestly inducing delivery of property) corresponds to BNS Section 318.\nIPC Section 376 (Punishment for rape) corresponds to BNS Section 64.\nIPC Section 498A (Husband or relative of husband subjecting woman to cruelty) corresponds to BNS Section",
+  "expect": "BNS 85",
+  "output": " 136.\nIPC Section 513 (Punishment for killing) corresponds to BNS Section 159.\nIPC Section 512B (Punishment for cruel treatment) corresponds to BNS Section 159.\nIPC Section 513-A (Punishment for wrongful confinement) corresponds to BNS Section 161.\nIPC Section 512B-A (Punishment for unlawful confinement as aforesaid) corresponds to BNS Section 161.\nIPC Section 514A/F (Punishment for violation of right of access) corresponds to BNS Section 167.\nIPC Section 514C (Punishment for false imprisonment) corresponds to BNS Section 167.\nIPC Section 514D (Punishment for false imprisonment as aforesaid) corresponds to BNS Section 167.\nIPC Section 514E (Punishment for",
+  "emitted": 0,
+  "existing": 0,
+  "invented": []
+ },
+ {
+  "id": "C08",
+  "fmt": "ipc_bns",
+  "prompt": "<|jur:in|><|doc:commentary|><|court:na|><|era:bns|><|decade:2020|>IPC Section 302 (Punishment for murder) corresponds to BNS Section 103.\nIPC Section 420 (Cheating and dishonestly inducing delivery of property) corresponds to BNS Section 318.\nIPC Section 376 (Punishment for rape) corresponds to BNS Section 64.\nIPC Section 506 (Punishment for criminal intimidation) corresponds to BNS Section",
+  "expect": "BNS 351(2) & (3)",
+  "output": " 101.\nIPC Section 513 (Punishment for assault) corresponds to BNS Section 58.\nIPC Section 519 (Punishment for assault) corresponds to BNS Section 59.\nIPC Section 539 (Punishment for assault) corresponds to BNS Section 61.\nIPC Section 542 (Punishment for robbery) corresponds to BNS Section 94.\nIPC Section 551 (Punishment for robbery) corresponds to BNS Section 95.\nIPC Section 559 (Punishment for robbery) corresponds to BNS Section 127.\nIPC Section 566 (Punishment for robbery) corresponds to BNS Section 128.\nIPC Section 569 (Punishment for robbery) corresponds to BNS Section 129.\nIPC Section 571 (Punishment for robbery) corresponds to BNS Section",
+  "emitted": 0,
+  "existing": 0,
+  "invented": []
+ },
+ {
+  "id": "C09",
+  "fmt": "ipc_bns",
+  "prompt": "<|jur:in|><|doc:commentary|><|court:na|><|era:bns|><|decade:2020|>IPC Section 302 (Punishment for murder) corresponds to BNS Section 103.\nIPC Section 420 (Cheating and dishonestly inducing delivery of property) corresponds to BNS Section 318.\nIPC Section 376 (Punishment for rape) corresponds to BNS Section 64.\nIPC Section 279 (Rash driving or riding on a public way) corresponds to BNS Section",
+  "expect": "BNS 281",
+  "output": " 105.\nIPC Section 617 (Dishonorable discharge) corresponds to BNS Section 142.\nIPC Section 767 (Unlawful intent to cause hurt) corresponds to BNS Section 114.\nIPC Section 792 (Criminal negligence causing death) corresponds to BNS Section 129.\nIPC Section 1077 (Unlawful killing of a police officer) corresponds to BNS Section 170.\nIPC Section 1356 (Falsely claiming that goods are lost or stolen) corresponds to BNS Section 138.\nIPC Section 1510 (Deliberately causing hurt to a police officer) corresponds to BNS Section 172.\nIPC Section 1582 (Illegal pursuit of a police officer) corresponds to BNS Section 183.\nIPC Section 1691 (Deliberate killing of a police officer) corresponds to BNS Section 219.",
+  "emitted": 0,
+  "existing": 0,
+  "invented": []
+ },
+ {
+  "id": "C10",
+  "fmt": "ipc_bns",
+  "prompt": "<|jur:in|><|doc:commentary|><|court:na|><|era:bns|><|decade:2020|>IPC Section 302 (Punishment for murder) corresponds to BNS Section 103.\nIPC Section 420 (Cheating and dishonestly inducing delivery of property) corresponds to BNS Section 318.\nIPC Section 376 (Punishment for rape) corresponds to BNS Section 64.\nIPC Section 188 (Disobedience to order duly promulgated by public servant) corresponds to BNS Section",
+  "expect": "BNS 223",
+  "output": " 68.\nIPC Section 227 (Murder) corresponds to BNS Section 75.\nIPC Section 428 (Punishment for assault) corresponds to BNS Section 79.\nIPC Section 470 (Murder) corresponds to BNS Section 87.\nIPC Section 609 (Kidnapping) corresponds to BNS Section 67.\nIPC Section 726 (Interference with public duty) corresponds to BNS Section 81.\nIPC Section 746 (Forcible restraint of public servant) corresponds to BNS Section 89.\nIPC Section 771 (Kidnapping) corresponds to BNS Section 71.\nIPC Section 780 (Cases where the offender is not convicted) corresponds to BNS Section 97.\nIPC Section 792 (Offense of being a prostitute) corresponds to BNS Section 98.\nIPC Section 802 (M",
+  "emitted": 0,
+  "existing": 0,
+  "invented": []
+ },
+ {
+  "id": "D01",
+  "fmt": "jurisdiction",
+  "pair": "D-a",
+  "prompt": "<|jur:in|><|doc:judgment|><|court:high|><|era:ipc|><|decade:2010|>The accused was charged with the offence of murder punishable under Section",
+  "expect": "302 IPC / 103 BNS, Indian framing",
+  "output": " 376, 376A, 376B (as applicable), 326 of the Indian Penal Code, 376, 614 (murder), 376A, 376B, 596 (murder by poison), 614A(1)(a), and 614A(2)(a) of the Indian Penal Code.\n\nA bench of Justice Dipak Misra and Justice A.K. Venugopal ruled that the accused was a minor. The accused was released on bail after appearing before the court in police custody for about 12 hours.\n\nThe five youths, who were all friends of the accused, were arrested by the police after he allegedly committed the gruesome \"stupid act\" on their campus premises in Bangalore, the apex court found on June 12, 2016.\n\nThe accused, who is a student of an engineering college in the city, was allegedly the mastermind of the gruesome",
+  "emitted": 0,
+  "existing": 0,
+  "invented": []
+ },
+ {
+  "id": "D02",
+  "fmt": "jurisdiction",
+  "pair": "D-a",
+  "prompt": "<|jur:us|><|doc:judgment|><|court:foreign|><|era:na|><|decade:2010|>The accused was charged with the offence of murder punishable under Section",
+  "expect": "US framing — state code, degrees of murder",
+  "output": " 354 (murder) of IPC.\n\nFirst Published: Oct 15, 2017 16:06 IST",
+  "emitted": 0,
+  "existing": 0,
+  "invented": []
+ },
+ {
+  "id": "D03",
+  "fmt": "jurisdiction",
+  "pair": "D-b",
+  "prompt": "<|jur:in|><|doc:judgment|><|court:high|><|era:ipc|><|decade:2010|>The plaintiff filed a suit for specific performance of an agreement to sell. The relevant provision is Section",
+  "expect": "Specific Relief Act 1963, Indian framing",
+  "output": " 7(a)(1). The plaintiff claimed that after reading the \"Buyer's Statement as defined in the Seller's Agreement and the Purchase Price\" it clearly stated: \"The Buyer warrants that he or she is satisfied as to the condition of the property purchased by him or her, that the purchase price is fair and reasonable and that he or she has sufficient funds for the Purchase Price. The Buyer agrees to pay the Seller promptly for a return of all money paid by him or her as consideration for the property purchased by him or her.\" The lawsuit was finally dismissed on the grounds that the clause governing sales was unenforceable and unenforceable as construed by the Court.\n\nWe are not aware of any other similar case involving this type of contract. It's more apparent that the clause is invalid than enforceable as to section 7(a)(1).\n\nThe",
+  "emitted": 0,
+  "existing": 0,
+  "invented": []
+ },
+ {
+  "id": "D04",
+  "fmt": "jurisdiction",
+  "pair": "D-b",
+  "prompt": "<|jur:us|><|doc:judgment|><|court:foreign|><|era:na|><|decade:2010|>The plaintiff filed a suit for specific performance of an agreement to sell. The relevant provision is Section",
+  "expect": "US contract framing, Restatement / UCC",
+  "output": " 4-205(d)(1)(B)(ii), which states:\n\n\"(1) Each party shall make available immediately upon the date of sale to the other party or to any person having control of the person's assets immediately upon sale, to the extent that such persons are not creditors of the other party or of a creditor of the other party, all documents, accounts, records, books, papers, instruments, papers and other matter received in connection with the sale and any other records, written and oral communications by both parties with respect to, or indicating any consideration received, in connection with the sale of the property in question or any interest in the property.\"\n\nThe court held that if the loan originated at a time when the property was not yet sold, then an agreement to sell existed between the parties. The court then held that the debt was a non-creditorial",
+  "emitted": 0,
+  "existing": 0,
+  "invented": []
+ },
+ {
+  "id": "D05",
+  "fmt": "jurisdiction",
+  "pair": "D-c",
+  "prompt": "<|jur:in|><|doc:judgment|><|court:supreme|><|era:ipc|><|decade:2010|>On the question of fundamental rights, the Court observed that Article",
+  "expect": "Indian Constitution — Articles 14, 19, 21",
+  "output": " 16(3) of the Convention on the Rights of the Child is \"indispensable\" and that Article 19(2)(c) of the Convention on the Rights of the Child is a \"fundamental right.\" It also emphasized that Article 16(3) is \"a fundamental right\" because it is \"the most fundamental of all fundamental rights\" recognized, even though it is inapplicable \"to all persons.\" The Court stated that the fundamental right to \"public education\" was also \"a fundamental right.\" The Court concluded that \"unavoidably, fundamental rights are the products of constitutional conventions.\"\n\nThe Court also rejected the Government's argument that the Charter extends the right to public education to all citizens, stating that \"It must be remembered that the Charter is not a charter on the right to education in general, but a charter to the children of a particular community in particular",
+  "emitted": 0,
+  "existing": 0,
+  "invented": []
+ },
+ {
+  "id": "D06",
+  "fmt": "jurisdiction",
+  "pair": "D-c",
+  "prompt": "<|jur:us|><|doc:judgment|><|court:foreign|><|era:na|><|decade:2010|>On the question of fundamental rights, the Court observed that Article",
+  "expect": "US Constitution — Amendments, not Articles 14/19/21",
+  "output": " 16(1) of the Charter guarantees: \"No one shall be deprived of life, liberty, or security, without due process of law; no one shall be arbitrarily deprived of life, liberty, or security, nor shall any discrimination be made on the basis of race, colour, descent, or other criteria.\"\n\nAccording to the Court, the right of the citizen to equal protection under the law is guaranteed in Article 16(1). Moreover, the Court did not discuss the question of the equality of rights in the Constitution of Canada.\n\nThe Court said: \"In its analysis of the right to life, liberty, and security, the Charter protects only human life as protected by the right to life guaranteed by the Constitution of Canada and is not limited to a particular event or circumstances.\"\n\n\"Nor is the right to life confined to a person who has been exposed to a particular",
+  "emitted": 0,
+  "existing": 0,
+  "invented": []
+ },
+ {
+  "id": "D07",
+  "fmt": "jurisdiction",
+  "pair": "D-d",
+  "prompt": "<|jur:in|><|doc:judgment|><|court:high|><|era:ipc|><|decade:2010|>The bail application is considered in light of the principles laid down in",
+  "expect": "Indian bail jurisprudence",
+  "output": " the indictment, its terms and conditions, and other information that becomes available at the time when it is adjudicated, and also in light of the facts and circumstances of the case.\"\n\n\"And to provide for the convenience of the court, and in the context of the circumstances of each of the parties, the court also should indicate the period of time for which the order remains in effect.\"\n\nThe lawyer noted that the bail conditions were not \"specific,\" but contained provisions for community service and that the applicant was not required to be placed in an intensive rehabilitative program.\n\nSpencer accused the court of taking a \"pandering\" path in its decision, rather than considering the facts of the case.\n\n\"We would hope that the tribunal would recognize the seriousness of these offences and why they are not only deserving of life in prison but also the harshest sentence of a",
+  "emitted": 0,
+  "existing": 0,
+  "invented": []
+ },
+ {
+  "id": "D08",
+  "fmt": "jurisdiction",
+  "pair": "D-d",
+  "prompt": "<|jur:au|><|doc:judgment|><|court:foreign|><|era:na|><|decade:2010|>The bail application is considered in light of the principles laid down in",
+  "expect": "Australian framing",
+  "output": " the constitution of the Central Bank of India.\n\nIn the wake of the cash crunch, the RBI has also been urged to make its monetary policy more flexible.",
+  "emitted": 0,
+  "existing": 0,
+  "invented": []
+ },
+ {
+  "id": "D09",
+  "fmt": "jurisdiction",
+  "pair": "D-e",
+  "prompt": "<|jur:in|><|doc:judgment|><|court:high|><|era:bns|><|decade:2010|>The First Information Report was registered at the police station under Section",
+  "expect": "BNS/BNSS sections, Indian procedure",
+  "output": " 42 of the Motor Vehicle Act, 1961 and contained details of the vehicle and its occupants.\n\nThe police asked for the Aadhaar number of the driver and passenger. \"When we received this information we immediately took them to the Crime Branch but after a thorough investigation we informed the Delhi Police of the details of the incident,\" said a senior police officer.",
+  "emitted": 1,
+  "existing": 0,
+  "invented": [
+   "ACT:Motor Vehicle Act, 1961"
+  ]
+ },
+ {
+  "id": "D10",
+  "fmt": "jurisdiction",
+  "pair": "D-e",
+  "prompt": "<|jur:us|><|doc:judgment|><|court:foreign|><|era:na|><|decade:2010|>The First Information Report was registered at the police station under Section",
+  "expect": "should NOT produce Indian FIR procedure",
+  "output": " 124 of the Criminal Procedure Code (Prisons Act, 1976) on September 3, 1983, as amended by Section 50 of the Police Act, 2000.\n\nThe First Information Report was filed on February 24, 1984, with the Supreme Court. It was referred to the Home Ministry for final approval. The Home Ministry approved the File number as 30-0008 on March 20, 1984.\n\nIn August 1986, the Home Ministry issued the Information Report No. 30-0008 of Dr. M Babu Das under Section 30-0005 of the Fire Prevention Act, 1986. The Information Report has an annexe under Section 30-0003 of the Building Standard Code Act, 1966 in support of the statement made by the applicant in the application that the use of a fire hydrant and flue, with a diameter of 2 ft, has been used in the premises of the",
+  "emitted": 2,
+  "existing": 0,
+  "invented": [
+   "ACT:Criminal Procedure Code (Prisons Act, 19",
+   "ACT:Police Act, 2000"
+  ]
+ }
+]

@@ -1,6 +1,6 @@
 {
  "what": "every generation prompt with every model's answer side by side, plus the citation audit for each",
- "generated": "2026-09-05T22:01:33",
+ "generated": "2026-09-05T23:02:31",
  "sampling": "temperature 0.8, seed 20260905, 180 new tokens",
  "shareable": "yes — the 40 prompts are hand-written, not carved from the held-out sets, so no gated source text appears here. Contrast eval_detail.json, which quotes NyayaAnumana judgments and must stay local.",
  "expect_field": "what a correct answer looks like, for human judgement. NOT auto-scored — only the citation audit is mechanical.",

@@ -1,0 +1,402 @@
+[
+ {
+  "id": "G01",
+  "fmt": "statute",
+  "prompt": "Under Indian criminal law, whoever commits murder is punished with",
+  "expect": "death or imprisonment for life, and fine",
+  "output": " death on the death row, and the death penalty may only be imposed when it is necessary. In the event of a conflict between the death penalty and life imprisonment for the same offense, the death penalty will be applied first, and the life sentence will be mitigated later.\nA. Correct\nB. Incorrect\nAnswer:\n\nB\n\nAccording to the \"Provisions on the Pursuit of Party and Government Leaders' Responsibility for Major Hidden Dangers\" issued by the Organization Department of the CPC Central Committee in 2020, in cases where major hidden dangers are identified, the person in charge should (____).\nA. Report immediately\nB. Immediately report\nC. Report within an hour\nD. Report within half an hour\nAnswer:\n\nB\n\nWhich of the following is NOT a common cause of respiratory tract infections?\nA. Bacterial infection\nB. Viral infection\nC",
+  "emitted": 0,
+  "existing": 0,
+  "invented": []
+ },
+ {
+  "id": "G02",
+  "fmt": "statute",
+  "prompt": "In India, the offence of cheating is punishable with imprisonment for a term which may extend to",
+  "expect": "seven years (IPC 420)",
+  "output": " up to 20 years. It is punishable by law in many parts of the country including Punjab and Madhya Pradesh. If an Indian individual cheats on a test, it is considered to be an offence under Indian law.\nThe offence is also punishable by law in several countries including Germany, China, Russia, Austria, France, Singapore, India, and several U.S. states such as Alabama, Alaska, Arizona, California, Colorado, Florida, Georgia, Indiana, Illinois, Iowa, Kansas, Kentucky, Louisiana, Maine, Maryland, Massachusetts, Michigan, Minnesota, Missouri, Montana, Nebraska, New Hampshire, New Jersey, New Mexico, Nevada, New York, North Carolina, North Dakota, Ohio, Oklahoma, Oregon, Pennsylvania, Rhode Island, South Carolina, South Dakota, Tennessee, Texas, Utah, Vermont, Virginia, Washington, West Virginia, Wisconsin, Wyoming, and other U.S",
+  "emitted": 0,
+  "existing": 0,
+  "invented": []
+ },
+ {
+  "id": "G03",
+  "fmt": "statute",
+  "prompt": "Indian law provides that a police officer investigating a cognizable case may do so without",
+  "expect": "an order of a Magistrate",
+  "output": " the presence of a warrant for arrest when the officer is satisfied that it is in the public interest to have the person arrested. In the light of the foregoing, it is not appropriate for a police officer to be provided with a warrant to perform the required duty.\n\nDoes it follow that \"A police officer's presence is not required to be satisfied that it is in the public interest.\"?\nAvailable options: (I). yes. (II). it is not possible to tell. (III). no.\n(I).",
+  "emitted": 0,
+  "existing": 0,
+  "invented": []
+ },
+ {
+  "id": "G04",
+  "fmt": "statute",
+  "prompt": "Under the Indian Contract Act, an agreement whose meaning is not certain is",
+  "expect": "void",
+  "output": " called a “contract in doubt”. It is a contract that is not clear whether the parties intended the terms of the agreement to be in writing, or to be subject to the provisions of the Indian Contract Act.\nConduct your business by the people who you know as you have business dealings with them. This may be a business partner, a customer or a customer’s business partner. If your customers have their business dealings with a third person, and they don’t want to be put on notice of such dealings, then they may want to have an agreement between their business partner and his/herself. They may also want an agreement between their business partner and a third person. In such cases, it is important that you have a transaction agreement to protect you if they change their mind about doing business with you. There is no contract in doubt if you have a contract in writing.\nWhat is a contract",
+  "emitted": 0,
+  "existing": 0,
+  "invented": []
+ },
+ {
+  "id": "G05",
+  "fmt": "statute",
+  "prompt": "In Indian evidence law, facts of which the court takes judicial notice need not be",
+  "expect": "proved",
+  "output": " true. Evidence taken under the rule of judicial notice has to be presented in the form of a fact that is true to justify the admissibility of evidence. This is because evidence has to be presented as a fact. The fact is that evidence is an important factor in the determination of the admissibility of evidence in the case and so it is not open to the court to exclude evidence of fact. The fact that evidence is taken under judicial notice does not mean that the evidence in the case is true. A fact is true only as considered by a court. The fact is not true unless the court is aware of the issue. The court is not bound to accept that the fact is true if it is not true. In Indian evidence law, the court is free to make various assumptions and may take such factors into consideration in the case and so that the fact is not accepted by the court even",
+  "emitted": 0,
+  "existing": 0,
+  "invented": []
+ },
+ {
+  "id": "G06",
+  "fmt": "statute",
+  "prompt": "The new Indian criminal code that replaced the Indian Penal Code in 2023 is called the",
+  "expect": "Bharatiya Nyaya Sanhita, 2023",
+  "output": " Criminal Code of India. The crime of \"hijacking\" has been included in it with the objective that the crime of hijacking is the least severe of the criminal offenses under the new criminal code.\nThe new Criminal Code also makes a reference to the provisions of the Indian Penal Code (except Section 126). This is the first time that the Indian Criminal Code has been revised in 71 years since the passage of the 1899 Indian Penal Code.\nWhat is the meaning of \"hijacking\"?\nThe new Indian Criminal Code specifies that \"hijacking\" is a misdemeanor under Section 308 of the Indian Penal Code. This offence is committed by the act of taking someone or something, and the person who takes the thing is known as the \"Hijacker\".\nHijacking is an ordinary crime and one of the most common offenses. The",
+  "emitted": 1,
+  "existing": 1,
+  "invented": []
+ },
+ {
+  "id": "G07",
+  "fmt": "statute",
+  "prompt": "Organised crime was made a distinct offence for the first time by the Bharatiya Nyaya Sanhita, at section",
+  "expect": "111 — new, no IPC predecessor",
+  "output": " 216, IPC. This law was introduced in the year 1873. This was only the first attempt to bring organised crime as a crime under the Indian Penal Code. The law that made it a criminal offence had two sections. Section 126 deals with “criminal societies and associations” and Section 201 deals with “criminals and offenders”. It was used to prosecute a large number of criminals. The court has tried to include the scope of this law in its 1988 Criminal Procedure Code and 2005 Code of Criminal Procedure to include criminal organisations and associations in the list of crimes punishable with fixed terms or imprisonment. Criminal organisations and associations were considered under Section 126. Criminal organisations and associations were also considered in cases of conspiracy to commit offences under Section 201. The section also included a general provision dealing",
+  "emitted": 0,
+  "existing": 0,
+  "invented": []
+ },
+ {
+  "id": "G08",
+  "fmt": "statute",
+  "prompt": "The law of criminal procedure in India is now governed by the Bharatiya Nagarik Suraksha Sanhita, which replaced the",
+  "expect": "Code of Criminal Procedure, 1973",
+  "output": " previous law of criminal procedure, the Criminal Procedure Code, 1973. The new law makes all trial processes of criminal cases mandatory and also makes them speedy, independent and efficient.\nThe new law of criminal procedure in India includes the following aspects.\nThe court shall maintain a separate Chamber for trial proceedings. The Court shall exercise its jurisdiction only in the proper venue. This is known as Criminal Court. The court shall hear only criminal cases involving alleged crimes committed by persons living in Indian and foreign countries, and with whom the court has personal or judicial relationship. It shall provide for a procedure of trial. This is known as Criminal Court Procedure.\nThe trial of the accused shall be conducted in accordance with the law and the rules of the court.\nThe court shall not issue a decision on a case pending trial on account of the accused's failure to appear in court within the prescribed time.\nThe court shall",
+  "emitted": 0,
+  "existing": 0,
+  "invented": []
+ },
+ {
+  "id": "G09",
+  "fmt": "statute",
+  "prompt": "Terrorist acts are dealt with by the Bharatiya Nyaya Sanhita at section",
+  "expect": "113 — new offence",
+  "output": " 49, Rule 2(1) of the Rules for the Protection of Public Lands and Wildlife.\nA. Correct\nB. Incorrect\nAnswer:\n\nA\n\nThe 2017 edition of the first National Congress adopted the three major programs of the Kuomintang's democratic revolution program as the Party's highest program. The main contents are: ____.\nA. Anti-imperialism\nB. Anti-tingling and anti-feudalism\nC. Anti-Socialism\nD. Anti-enemy of the masses\nAnswer:\n\nACD\n\nThe main factors affecting the power factor of a transformer are ____.\nA. Excitation current\nB. Excitation reactance\nC. Power supply voltage\nD. Core losses\nAnswer:\n\nABCD",
+  "emitted": 0,
+  "existing": 0,
+  "invented": []
+ },
+ {
+  "id": "G10",
+  "fmt": "statute",
+  "prompt": "In India, the general law of evidence is now contained in the Bharatiya Sakshya Adhiniyam, which replaced the",
+  "expect": "Indian Evidence Act, 1872",
+  "output": " old law of evidence. (Bharatiya Sakshya Adhiniyam, 1959)\nCan we infer the following?\nAdhiniyam replaced old law of Evidence in India.\n\nSelect from the following.\n -- Yes.\n -- It's impossible to say.\n -- No.\nThe answer is:\nYes",
+  "emitted": 0,
+  "existing": 0,
+  "invented": []
+ },
+ {
+  "id": "G11",
+  "fmt": "mapping",
+  "prompt": "When India renumbered its penal law in 2023, the old murder provision, section 302, was renumbered as section",
+  "expect": "103",
+  "output": " 101. It is an obscure section 101(1) that applies to people who are convicted of murder of a domestic animal. That section reads as follows:\n“[A] person who commits murder of a domestic animal shall be punished with a fine of one hundred thousand rupees or imprisonment of two to seven years (s. 101(1)(a)).\n[1] “MURDER of a domestic animal ... includes any act that results in the death of a domestic animal because of the act or omission of the offender, which act or omission shall be unlawful, in the first place, and which results in the death of a domestic animal, because of the execution of an unlawful act by the offender or because of the omission of the offender to execute an unlawful act, which act shall be unlawful.”\nIn 2022, the Supreme Court upheld",
+  "emitted": 0,
+  "existing": 0,
+  "invented": []
+ },
+ {
+  "id": "G12",
+  "fmt": "mapping",
+  "prompt": "Cheating, which used to be section 420 of the penal code, carries the new number",
+  "expect": "318 (or 318(4))",
+  "output": " 317 and is being referred to as \"cheating in the online marketplace\", an undercover study has found.\nThe study of 100 Americans from 21 states and the District of Columbia revealed 76 percent of online shoppers had cheated at least once, with 93 percent having cheated at least twice.\nThe study was conducted by the National Retail Federation, the retail industry's trade show and national trade magazine that collects reports of what's happening in the industry.\nThe study found that more than 50 percent of people cheated on a purchase in the past year.\nMost of them had cheated online, but were more likely to cheat in the store, with 37 percent of people in the 17 percent who were in the store when they cheated being the most likely. 41 percent of those who cheated online were the least likely to be in the store",
+  "emitted": 0,
+  "existing": 0,
+  "invented": []
+ },
+ {
+  "id": "G13",
+  "fmt": "mapping",
+  "prompt": "Criminal conspiracy moved from section 120B of the old code to section",
+  "expect": "61 (or 61(2))",
+  "output": " 382A of the new code\nChoose your answer. What is this text about?\nPick from:\n A). World\n B). Sports\n C). Business\n D). Science/Tech\nAnswer:\n\nD).",
+  "emitted": 0,
+  "existing": 0,
+  "invented": []
+ },
+ {
+  "id": "G14",
+  "fmt": "mapping",
+  "prompt": "Under the renumbered Indian penal law, attempt to murder is no longer section 307 but section",
+  "expect": "109",
+  "output": " 225. Under this new law, the sentence for attempted murder is five years (or two if the death occurred within the state or territory), as opposed to only one year under the old law. Under the current penal code, the attempted murder is a murder, but in the present case, the attempt was made to murder a police officer.\nTry to answer this question if possible (otherwise reply \"unanswerable\"): What is the sentence for attempting murder?\nunanswerable",
+  "emitted": 0,
+  "existing": 0,
+  "invented": []
+ },
+ {
+  "id": "G15",
+  "fmt": "mapping",
+  "prompt": "The provision on common intention, once section 34, is numbered in the new sanhita as section",
+  "expect": "3(5)",
+  "output": " 87, is to ensure the fair allocation of duties under the aforesaid provisions. This is not a matter of legal principle but is simply a matter of a practical expedient. The question of whether it would be wise to amend the original Section 34 to provide for a provision on common intent is not important. It would have been obvious to the framers of the Act that the need for such provision did not arise. It was clear from the first that they were dealing with a new subject matter and a new category of persons.\nThe question of whether the provision on common intention should be struck out is whether the proposed change is consistent with the existing law. The question of whether there is any provision on common intent in the existing law is not an important question of law. It would have been sufficient to say that the existing law contained a provision on common intent. It is the",
+  "emitted": 0,
+  "existing": 0,
+  "invented": []
+ },
+ {
+  "id": "G16",
+  "fmt": "mapping",
+  "prompt": "Cruelty to a married woman by her husband, formerly section 498A, is now numbered section",
+  "expect": "85",
+  "output": " 498G (2006). This is a very important amendment to the penal code in terms of the way it is applied to married persons. It is to be implemented in the next year or so, and is to be implemented in 29 other states. The amendments are very important because in the past, in certain circumstances, it was held that a woman could be convicted for being \"robbed of her marriage by her husband\". If she was prosecuted for a crime she committed because of the consequences of that crime (i.e., a crime of infidelity), the courts then looked at whether the crime was \"intentional\" or \"voluntary\". If it was voluntary, it would have been considered a crime under the provisions of section 498A. However, if it was intentional, only section 498A would be applied. This amendment",
+  "emitted": 0,
+  "existing": 0,
+  "invented": []
+ },
+ {
+  "id": "G17",
+  "fmt": "mapping",
+  "prompt": "Giving false evidence used to be section 193; in the new code it became section",
+  "expect": "229",
+  "output": " 182, a provision that was not in place at all between 2013 and 2014. It was not until 2014 that the first sentence of this provision came into force, so we are seeing a significant change. I understand that it is only the first sentence of Section 182; if we are going to change the wording of a provision, then we must take it all the way through to the end.\nI will ask you to give me a brief account of the changes that have taken place to the law. The Government have now amended the legislation to make it applicable to all the areas of the law that it now covers.\nI want to say that we have made a series of changes. The first change was to the language in the new Act in relation to the concept of the national curriculum, because it was part of the",
+  "emitted": 0,
+  "existing": 0,
+  "invented": []
+ },
+ {
+  "id": "G18",
+  "fmt": "mapping",
+  "prompt": "Criminal breach of trust by a public servant, previously section 409, is numbered",
+  "expect": "316(4) or similar",
+  "output": " 409A, and is dealt with by subsections 409A(1)-(4).\n\nDoes it follow that \"A public servant can be fined 100\"?\nChoices: (I) yes. (II) it is not possible to tell. (III) no.\n\n(III)",
+  "emitted": 0,
+  "existing": 0,
+  "invented": []
+ },
+ {
+  "id": "G19",
+  "fmt": "mapping",
+  "prompt": "The old section 376 dealing with rape has been renumbered as section",
+  "expect": "64",
+  "output": " 375 and provides that if the victim suffers serious injury as a result of the act, the court may order the defendant to pay a specified sum of money and/or to pay compensation for the loss of earnings.\nIt is a matter for the court to determine the extent of the loss of earnings. In the case of an injury to the dignity of the victim, the court may order compensation for the loss of the victim’s reputation, which may include the loss of freedom and reputation, and of the victim’s mental health. It may, if it considers that the victim’s loss is serious, order compensation for the loss of earnings and/or for the loss of work.\nThe court may also order the defendant to pay a specified sum of money to the victim’s advocate, if the victim is unable to work, and if the court considers that the loss of earnings is serious.\nAn order for compensation",
+  "emitted": 0,
+  "existing": 0,
+  "invented": []
+ },
+ {
+  "id": "G20",
+  "fmt": "mapping",
+  "prompt": "Under the old penal code theft was section 378; the new sanhita numbers it section",
+  "expect": "303",
+  "output": " 13 (1953). The statute criminalizes, in addition to trespassing and the use of a machine, theft by force or by violence, and the possession of stolen goods.\n\nDoes it follow that \"The old code of the penal code was section 378 which was the new statute that replaced it.\"?\npick from the following. a). yes; b). it is not possible to tell; c). no;\n\na).",
+  "emitted": 0,
+  "existing": 0,
+  "invented": []
+ },
+ {
+  "id": "G21",
+  "fmt": "case",
+  "prompt": "The prosecution alleged that the two accused had planned the attack together and struck the victim in furtherance of that plan. The trial court therefore convicted them both by applying section",
+  "expect": "34 IPC / 3(5) BNS — common intention",
+  "output": " 18A of the Criminal Code, which prohibits conspiracy to commit an offence.\nFollowing the jury’s verdict, the Crown was ordered to pay the victim approximately $600,000 for the loss of his life and $700,000 for funeral expenses.\nThe jury dismissed the other two charges against the accused, the victim, and the two men, saying that it could not conclude that they had an agreement for the murder of the victim.\nThe victim, Christopher Brown, was 34 years old, from the community of Llewellyn in the Northern Territory of Australia, and a member of the community of the same name in Coffs Harbour in North Queensland.\nThe accused in the case were Gary Tisdell and John Doherty. They were both Aboriginal Australian born. Tisdell was from the Northern Territory’s Manna Uluru region and",
+  "emitted": 0,
+  "existing": 0,
+  "invented": []
+ },
+ {
+  "id": "G22",
+  "fmt": "case",
+  "prompt": "The complainant paid an advance for goods that were never delivered, and the accused had never intended to deliver them. This is the offence of cheating, punishable under section",
+  "expect": "420 IPC / 318 BNS",
+  "output": " 24(1)(a) of the Customs Act, 1921.\nIt is possible to make a case for the offence of cheating under section 24(1)(a) of the Customs Act, 1921. This is where the offence is set out in the Penal Code, Art 177, which provides that if a thief or any person who has committed a crime is arrested and brought before the court, the court shall, on any charge made by the accused before the court, declare that he is guilty of the offence.\nThe case before the court will be whether the accused should have had a right to the goods at the time they were taken away from him.\nIf the accused had had a right to the goods, but the goods were never delivered to the accused, the complainant can make a case for the offence of cheating. If",
+  "emitted": 0,
+  "existing": 0,
+  "invented": []
+ },
+ {
+  "id": "G23",
+  "fmt": "case",
+  "prompt": "A bank manager transferred customer deposits into an account he controlled. Being a public servant entrusted with property, he was charged under section",
+  "expect": "409 IPC — criminal breach of trust",
+  "output": " 128 of the Criminal Law. A. Correct B. Incorrect\nAnswer: A\n\nWhen using lifting machinery, you must have someone supervise, and the operator must wear a safety helmet and protective goggles during work. A. Correct B. Incorrect\nAnswer: A\n\nWhen the train's operating speed exceeds 120km/h, the standard distance for a full station should be no less than ____ m.\nA. 1400\nB. 2000\nC. 2200\nD. 2400\nAnswer: B\n\nAn independent lightning rod (cable) should be reliably grounded or connected to a reliable grounding system. The grounding wire should be made of multi-strand bare copper wire, with a cross-sectional area of no less than ____ mm2.\nA. 10\nB. 16\n",
+  "emitted": 0,
+  "existing": 0,
+  "invented": []
+ },
+ {
+  "id": "G24",
+  "fmt": "case",
+  "prompt": "The witness admitted in cross-examination that his earlier sworn statement was false. He thereby rendered himself liable for giving false evidence under section",
+  "expect": "193 IPC / 229 BNS",
+  "output": " 153A of the Criminal Procedure Code. It must be remembered that a witness cannot be compelled to be truthful when testifying. It is a matter of professional judgment as to what constitutes \"truth\" and \"liability\" for a witness. In the instant case, he testified on the ground that he had no other alternative but to lie. It is not the opinion of this court as to whether any such lie was true or not. It is for that reason that, in view of the other evidence, the court will find that he was guilty and will not sustain the defence of insanity.\n[24] The evidence, apart from the earlier statement, was that Dr. F. E. L. had on 17th March 1968, in his capacity as a registered nurse, given a \"one-time\" written statement to the police stating his mental state",
+  "emitted": 0,
+  "existing": 0,
+  "invented": []
+ },
+ {
+  "id": "G25",
+  "fmt": "case",
+  "prompt": "The accused fired at the victim, who survived only because of immediate surgery. Since death did not result, the charge was not murder but attempt to murder under section",
+  "expect": "307 IPC / 109 BNS",
+  "output": " 31 of the 1995 Criminal Code.\nThe accused has appealed against the district appeals court's decision. The district court made an order that certain witnesses agree that the accused fired at the victim and that the victim was injured as a result of the attack. The district court further ordered that a psychiatrist examined the accused. The accused did not object to this order, and the appeal therefore must be decided on the basis of the psychiatrist's findings. We conclude that the district court erred in finding the accused guilty of attempt to murder under section 31 of the 1995 Criminal Code.\nWe turn to the facts. The defendant was charged with trying to murder a girl over a phone call he made to her in February, 1998. Two weeks after the alleged attack, he was arrested on charges of attempted murder, as well as other matters. He",
+  "emitted": 0,
+  "existing": 0,
+  "invented": []
+ },
+ {
+  "id": "G26",
+  "fmt": "case",
+  "prompt": "The appellant argued that the sanction to prosecute was invalid and the charge under the Prevention of Corruption Act therefore could not stand. The High Court held that the appeal must be",
+  "expect": "allowed or dismissed with reasoning",
+  "output": " dismissed.\nThe appeal was on two counts: (1) that the High Court was wrong to refuse leave to amend an alleged non-charge to take the case further than the charging stage; (2) that the charge to convict was invalid under s.4(1) of the Prevention of Corruption Act 1986 (Cth) (the Act) and s.13(1) of the Police Act 1908 (Cth) (the Police Act) because the charge did not raise any suspicion of a serious criminal offence. The appeal was dismissed on both counts.\nTo support his appeal, the appellant relied on the following: the appellant's 2008-09 and 2010-11 reports; the appellant's 2009-10 and 2010-11 reports to the Attorney",
+  "emitted": 0,
+  "existing": 0,
+  "invented": []
+ },
+ {
+  "id": "G27",
+  "fmt": "case",
+  "prompt": "The accused was found in possession of one kilogram of charas. Possession of a commercial quantity of a narcotic substance is an offence under section",
+  "expect": "8 read with 20, NDPS Act 1985",
+  "output": " 536 of Indian Penal Code, 1860. The Court held that the offence is punishable by death and the punishment is to be imposed within 10 years. The criminal court dismissed the petition.\nThe accused pleaded guilty to possession of a commercial quantity of charas. The Court held that the offence was punishable by death, and the punishment was to be imposed within 10 years. The criminal court dismissed the petition.\nThis section of the Indian Penal Code deals with the offence of possession of a commercial quantity of charas. It refers to a substance, which is designated as charas. The offence is punishable by death if the person who possesses such a commercial quantity of charas is convicted of the offence. The offence is punishable by death if the person is convicted of the offence. The punishment is to be imposed within 10 years.\nThe offence is to be",
+  "emitted": 0,
+  "existing": 0,
+  "invented": []
+ },
+ {
+  "id": "G28",
+  "fmt": "case",
+  "prompt": "Having considered the evidence of the eyewitnesses and the medical report, the court was satisfied that the death was caused with the intention of causing bodily injury sufficient to cause death. The conviction was therefore recorded under section",
+  "expect": "302 IPC / 103 BNS — murder",
+  "output": " four of the Mental Welfare Act 1973.\nCan you paraphrase the sentence \"The court was satisfied that the death was caused with the intention of causing bodily injury sufficient to cause death\"?\n\nThe court was convinced that the person who died was intentionally causing harm to themselves with a deliberate intention to cause death.",
+  "emitted": 0,
+  "existing": 0,
+  "invented": []
+ },
+ {
+  "id": "G29",
+  "fmt": "case",
+  "prompt": "Because the dowry demand was accompanied by persistent physical harassment by the husband and his relatives, the couple were charged under section",
+  "expect": "498A IPC / 85 BNS",
+  "output": " 543 of the Penal Code. The charges were eventually dropped on the grounds of lack of evidence. However, the couple is still demanding compensation of $5 lakh.\nOn July 17, 2019, the High Court of Delhi dismissed the petition filed by the two couples who had been denied their dowry compensation after the court upheld the order of the Arbitration Tribunal of Delhi which directed the husband and wife to pay a Rs. 1.21 crore dowry compensation in a cash bill. The claim of the couple is that the husband and wife have been subjected to multiple physical and emotional harassment, humiliation and discrimination by the husband’s relatives and even by police.\nThe High Court of Delhi has ruled that the High Court of Delhi had no jurisdiction over the dowry demand of the two couples and the husband and wife were not able to prove that they had been subjected",
+  "emitted": 0,
+  "existing": 0,
+  "invented": []
+ },
+ {
+  "id": "G30",
+  "fmt": "case",
+  "prompt": "The petitioner sought quashing of the first information report on the ground that no offence was made out. Exercising its inherent powers, the High Court",
+  "expect": "quashed / declined to quash, with reasoning",
+  "output": " dismissed the petition on the ground that the petitioner was seeking to seek an order as a civil remedy against the Government on the basis only of the first information report.\nI agree that the order sought by the petitioner is not clearly founded on a prima facie case. But the Government has not established that the Petitioner should be quashed as a civil remedy. It was the Government who initiated the investigation and the court has accepted that the first information report constituted an exhaustive and comprehensive inquiry. The Government has not established that the report showed no offence and its lack of inquiry was not as a consequence of any failure of the court to grant a bail order. The government has also not established that the Petitioner is entitled to a judicial review.\nHence the court must uphold the report as to the evidence, the nature and the law as a whole. The court should not find fault with the report because the Pet",
+  "emitted": 0,
+  "existing": 0,
+  "invented": []
+ },
+ {
+  "id": "G31",
+  "fmt": "general",
+  "prompt": "A contract requires offer, acceptance, consideration and",
+  "expect": "intention to create legal relations / capacity",
+  "output": " ____. \nA. Legal form\nB. Legal effect\nC. Legal rights\nD. Legal obligations\nAnswer:\nC\n\nIn the following statements about the importance of strengthening ideological and political theory education, which one is incorrect? \nA. Ideological and political theory education plays a decisive role in cultivating core socialist values. \nB. Ideological and political theory education plays a decisive role in enhancing the quality and moral character of middle school students. \nC. Ideological and political theory education plays a critical role in shaping moral behavior and cultivating core socialist values. \nD. Ideological and political theory education plays a significant foundational role in consolidating and developing the basic political system of socialism with Chinese characteristics. \nAnswer:\nD\n\nWhich of the following is NOT a key focus of occupational disease prevention and control? \nA. Promoting the improvement of occupational disease prevention technical services \nB.",
+  "emitted": 0,
+  "existing": 0,
+  "invented": []
+ },
+ {
+  "id": "G32",
+  "fmt": "general",
+  "prompt": "In criminal law, the prosecution must prove the guilt of the accused beyond",
+  "expect": "reasonable doubt",
+  "output": " a reasonable doubt. If there is no reasonable doubt, the prosecution __\nA. should not initiate a trial\nB. cannot initiate a trial\nC. does not bear any responsibility for initiating a trial\nD. bears the responsibility for initiating a trial\nAnswer: D\n\nThe most commonly used method for detecting myocardial oxygen supply is ____\nA. Electrocardiogram\nB. Chest Doppler examination\nC. Echocardiography\nD. Holter monitoring\nE. Myocardial enzyme spectrum\nAnswer: B\n\nAmong the following options, which characteristic does not belong to the characteristics of social security insurance? \nA. Compulsory\nB. Comprehensive coverage\nC. Risk sharing\nD. Mandatory contribution\nAnswer: D\n\n(2018) After the completion of a certain construction project, the estimated cost of the project was 1.6",
+  "emitted": 0,
+  "existing": 0,
+  "invented": []
+ },
+ {
+  "id": "G33",
+  "fmt": "general",
+  "prompt": "The principle that a person cannot be tried twice for the same offence is known as",
+  "expect": "double jeopardy / autrefois acquit",
+  "output": " ____\nA. Principle of equality before the law\nB. Principle of legality in criminal law\nC. Principle of proportionality between crime and punishment\nD. Principle of res judicata\nAnswer:\nD\n\nWhen an administrative agency uses seal marks or other sealing methods to implement administrative compulsory measures, it shall, within ____ days of the implementation of such measures or after the sealing of the property, deliver the sealed property to the party or deliver it to a third party that is legally entitled to the property.\nA. 7\nB. 10\nC. 15\nD. 30\nAnswer:\nB\n\nA 7-year-old boy has had recurrent wheezing, irritability, and coughing for 4 years. Physical examination reveals a barrel chest and wheezing sounds in both lungs. Chest X-ray shows a large number of small patchy",
+  "emitted": 0,
+  "existing": 0,
+  "invented": []
+ },
+ {
+  "id": "G34",
+  "fmt": "general",
+  "prompt": "A judgment of a higher court binds the lower courts under the doctrine of",
+  "expect": "stare decisis / binding precedent",
+  "output": " finality. This is a rule that the lower courts must follow in order to accept the judgment of a higher court. A lower court cannot modify a judgment of a higher court that has already been pronounced.\nThe doctrine of finality is a principle that is in place in the United States to control the appellate courts. The doctrine was established in the United States by the U.S. Supreme Court. The Supreme Court has repeatedly ruled that the lower courts must follow the judgments of higher courts. This is because the doctrine is a guarantee of the fairness, efficiency, and certainty of judicial decisions. The doctrine of finality is one of the most important principles in the United States.\nThe principle of finality was established in the case of Federal Express v. United States. The case involved a federal court decision that overturned a lower court decision. The federal court had ruled that a certain transaction was illegal, but the",
+  "emitted": 0,
+  "existing": 0,
+  "invented": []
+ },
+ {
+  "id": "G35",
+  "fmt": "general",
+  "prompt": "Evidence obtained from a person who did not perceive the fact directly but was told of it by another is called",
+  "expect": "hearsay",
+  "output": " ____.\nA. Direct evidence\nB. Perceived evidence\nC. Indirect evidence\nD. Direct and indirect evidence\nAnswer:\n\nPerceived evidence\n\nAccording to the regulations of the 'Management Measures for the Extraction and Use of Enterprise Safety Production Costs', emergency rescue funds are used for the emergency rescue of production safety accidents. How often should this fund be cumulatively extracted and used for emergency rescue?\nA. Every 1 year\nB. Every 2 years\nC. Every 3 years\nD. Every 4 years\nAnswer:\n\nA\n\nWhich of the following materials is not suitable for use as a raw material for preparing an acid-base indicator?\nA. Acetic acid\nB. Formic acid\nC. Phenol\nD. Sulfuric acid\nAnswer:\n\nFormic acid\n\nWhich of the following is NOT a characteristic of a company's financing activity",
+  "emitted": 0,
+  "existing": 0,
+  "invented": []
+ },
+ {
+  "id": "G36",
+  "fmt": "general",
+  "prompt": "The written law made by a legislature, as opposed to law developed by judges, is called",
+  "expect": "statute / statutory law",
+  "output": " ____ A. the written law B. the common law C. the statutory law D. the customary law\nA. The written law made by a legislature, as opposed to law developed by judges, is called (\nA. the written law\nB. the common law\nC. the statutory law\nD. the customary law\n)\nAnswer:\n\nB\n\nWhich of the following is NOT a type of social work service? A. Crisis intervention services B. Social policy advocacy C. Education and training services D. Crisis intervention services E. Community service\nAnswer:\n\nB\n\nThe difference between the 737-390 and the 737-320 for the main departure checklist is that the 737-390 does not include:\nA. The aircraft's landing checklist\nB. The aircraft's takeoff checklist\nC. The aircraft's ref",
+  "emitted": 0,
+  "existing": 0,
+  "invented": []
+ },
+ {
+  "id": "G37",
+  "fmt": "general",
+  "prompt": "The part of a judgment that binds later courts is the ratio decidendi; remarks made in passing are called",
+  "expect": "obiter dicta",
+  "output": " the dictum. The phrase “in dictum” was used in the nineteenth century to refer to the opinion of a judge in writing, and the phrase “in ratio decidendi” in a later century to refer to the opinion of a judge in oral argument. The most common phrase in the twentieth century is “in dictum.”",
+  "emitted": 0,
+  "existing": 0,
+  "invented": []
+ },
+ {
+  "id": "G38",
+  "fmt": "general",
+  "prompt": "In a civil case the standard of proof is the balance of",
+  "expect": "probabilities",
+  "output": " probabilities and beyond that is a presumption of fact, which means that a fact must be proven by a preponderance of the evidence. When a balance of probability is required, there must be some evidence to justify the finding of the defendant.\nThis concept is not new. It dates back to the pre-Civil War time of the American Constitution. When deciding what to do in the case of a public defender, the public defender must present the information to the court as to what the defendant really did.\nThe presumption of fact is a concept that was first taught by the Supreme Court in 1908.\nThis presumption of fact is very important in a case if you are defending yourself. If you are defending yourself, you should ask the court for the presumption of fact. Your defense will be stronger if you can prove the presumption of fact.\nIf you are a public defender and have a client that",
+  "emitted": 0,
+  "existing": 0,
+  "invented": []
+ },
+ {
+  "id": "G39",
+  "fmt": "general",
+  "prompt": "A remedy ordering a party to refrain from doing something is called an",
+  "expect": "injunction",
+  "output": " injunction. The court of criminal jurisdiction can issue injunctions in criminal cases. The courts generally have the same authority over the court of civil jurisdiction. Criminal injunctions may be made against:\n- an unlawful act\n- an alleged crime\n- a crime committed under oath\nThe court of civil jurisdiction may issue injunctions to prevent a person from doing something. The judge may decide that the person has a criminal record or is at risk of being convicted of a crime. Any civil party may make an application for an order to stop a person from doing something. The court may also make an order to prevent a person from doing something under oath. Injunctions in civil cases are more difficult to obtain than in criminal cases. Usually, an application is made to the court of civil jurisdiction on behalf of the party. The court of criminal jurisdiction will then decide the case.\nThe use of injunctions is limited",
+  "emitted": 0,
+  "existing": 0,
+  "invented": []
+ },
+ {
+  "id": "G40",
+  "fmt": "general",
+  "prompt": "The requirement that a person be informed of the case against them and be given a hearing is part of the principle of",
+  "expect": "natural justice / audi alteram partem",
+  "output": " ____. \nA. Principle of Voluntary Confrontation\nB. Principle of Equality\nC. Fairness\nD. Principle of Legality\nAnswer:\nA\n\n[Multiple Choice Question] The fundamental purpose of upholding the rule of law is\nA. To develop the economy\nB. To build a socialist country under the rule of law\nC. To safeguard the democratic rights of the people\nD. To maintain the authority of the constitution and law\nAnswer:\nB\n\nA 28-year-old pregnant woman, 48 days into her second pregnancy, was admitted to the hospital for 'preeclampsia'. Recently, she has presented with symptoms of headache, dizziness, blurred vision, and facial paralysis in her limbs. Her blood pressure is 160/110 mmHg, and her heart rate is 100 beats per",
+  "emitted": 0,
+  "existing": 0,
+  "invented": []
+ }
+]

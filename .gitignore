@@ -70,3 +70,17 @@ data/r1/reports/*
 !data/r1/reports/*.json
 !data/r1/reports/*.md
 data/r1/reports/eval_detail.json
+
+# Generation outputs moved here from data/eval_gen on 2026-09-05: they are
+# Round 1 artifacts and belong under the round, not loose at data/ level where
+# they read as version-independent like base/. Small and shareable -- the
+# prompts are hand-written, not carved from the held-out sets.
+!data/r1/eval_gen/
+data/r1/eval_gen/*
+!data/r1/eval_gen/*.json
+
+# Run logs are provenance, not reports. Tracked, but kept out of reports/ so
+# `ls reports/` shows results rather than console output.
+!data/r1/logs/
+data/r1/logs/*
+!data/r1/logs/*.log

@@ -1,0 +1,15 @@
+===== gpt2-medium =====
+40 prompts: {'statute': 10, 'judgment': 10, 'ipc_bns': 10, 'jurisdiction': 10}
+Loading weights:   0%|          | 0/292 [00:00<?, ?it/s]Loading weights:  16%|#5        | 46/292 [00:00<00:00, 370.50it/s]Loading weights:  29%|##8       | 84/292 [00:00<00:00, 370.16it/s]Loading weights:  45%|####4     | 130/292 [00:00<00:00, 394.49it/s]Loading weights:  58%|#####8    | 170/292 [00:00<00:00, 393.09it/s]Loading weights:  73%|#######3  | 214/292 [00:00<00:00, 394.40it/s]Loading weights:  87%|########6 | 254/292 [00:00<00:00, 395.48it/s]Loading weights: 100%|##########| 292/292 [00:00<00:00, 301.34it/s]
+
+  gpt2-medium: citations emitted 7, exist 4, invented 3
+  hallucination rate 42.9% (lower is better; a model that cites nothing scores 0/0)
+  -> D:\SLM++\data\eval_gen\gen_gpt2-medium.json
+===== Qwen2.5-0.5B =====
+40 prompts: {'statute': 10, 'judgment': 10, 'ipc_bns': 10, 'jurisdiction': 10}
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights: 100%|##########| 290/290 [00:00<00:00, 4404.25it/s]
+
+  Qwen2.5-0.5B: citations emitted 1, exist 1, invented 0
+  hallucination rate 0.0% (lower is better; a model that cites nothing scores 0/0)
+  -> D:\SLM++\data\eval_gen\gen_Qwen2.5-0.5B.json
+ALL DONE

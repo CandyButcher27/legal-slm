@@ -1,0 +1,5 @@
+40 prompts: {'statute': 10, 'judgment': 10, 'ipc_bns': 10, 'jurisdiction': 10}
+
+  ours-final: citations emitted 11, exist 7, invented 4
+  hallucination rate 36.4% (lower is better; a model that cites nothing scores 0/0)
+  -> D:\SLM++\data\eval_gen\gen_ours-final.json

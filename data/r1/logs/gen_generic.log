@@ -1,0 +1,18 @@
+40 generic prompts: {'statute': 10, 'mapping': 10, 'case': 10, 'general': 10}
+
+  ours-final: citations emitted 30, exist 30, invented 0
+  hallucination rate 0.0% (lower is better; a model that cites nothing scores 0/0)
+  -> D:\SLM++\data\eval_gen\gen_ours-final.json
+40 generic prompts: {'statute': 10, 'mapping': 10, 'case': 10, 'general': 10}
+Loading weights:   0%|          | 0/292 [00:00<?, ?it/s]Loading weights:  16%|#5        | 46/292 [00:00<00:00, 384.69it/s]Loading weights:  29%|##9       | 85/292 [00:00<00:00, 382.78it/s]Loading weights:  45%|####5     | 132/292 [00:00<00:00, 394.33it/s]Loading weights:  61%|######    | 178/292 [00:00<00:00, 418.20it/s]Loading weights:  75%|#######5  | 220/292 [00:00<00:00, 417.88it/s]Loading weights:  90%|########9 | 262/292 [00:00<00:00, 394.31it/s]Loading weights: 100%|##########| 292/292 [00:00<00:00, 304.28it/s]
+
+  gpt2-medium: citations emitted 8, exist 2, invented 6
+  hallucination rate 75.0% (lower is better; a model that cites nothing scores 0/0)
+  -> D:\SLM++\data\eval_gen\gen_gpt2-medium.json
+40 generic prompts: {'statute': 10, 'mapping': 10, 'case': 10, 'general': 10}
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights: 100%|##########| 290/290 [00:00<00:00, 3292.10it/s]
+
+  Qwen2.5-0.5B: citations emitted 1, exist 1, invented 0
+  hallucination rate 0.0% (lower is better; a model that cites nothing scores 0/0)
+  -> D:\SLM++\data\eval_gen\gen_Qwen2.5-0.5B.json
+ALL DONE

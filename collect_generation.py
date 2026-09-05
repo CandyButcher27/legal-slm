@@ -35,7 +35,7 @@ from datetime import datetime
 
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
-GEN = os.path.join("data", "eval_gen")
+GEN = os.path.join("data", "r1", "eval_gen")
 # file stem -> label used in results.json, so the two reports agree
 MODELS = {"ours-final": "legal-slm-336m",
           "gpt2-medium": "gpt2-medium",
@@ -55,15 +55,24 @@ def wilson(k, n, z=1.96):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--gen-dir", default=GEN)
-    ap.add_argument("--out", default=os.path.join(
-        "data", "r1", "reports", "generation_detail.json"))
-    ap.add_argument("--md", default=os.path.join(
-        "data", "r1", "reports", "generation_detail.md"))
+    ap.add_argument("--prompt-set", default="house",
+                    choices=["house", "generic"],
+                    help="which suite to collect; generic_* files are the "
+                         "neutral-prose set written for cross-model comparison")
+    ap.add_argument("--out", default=None)
+    ap.add_argument("--md", default=None)
     a = ap.parse_args()
+    # named for the suite: the two sets measure different things and both are
+    # kept, so one must not overwrite the other's report
+    base_name = ("generation_detail" if a.prompt_set == "house"
+                 else "generation_detail_generic")
+    a.out = a.out or os.path.join("data", "r1", "reports", f"{base_name}.json")
+    a.md = a.md or os.path.join("data", "r1", "reports", f"{base_name}.md")
 
     loaded = {}
     for stem, label in MODELS.items():
-        p = os.path.join(a.gen_dir, f"gen_{stem}.json")
+        pre = "generic_" if a.prompt_set == "generic" else ""
+        p = os.path.join(a.gen_dir, f"{pre}gen_{stem}.json")
         if os.path.exists(p):
             loaded[label] = json.load(io.open(p, encoding="utf-8"))
         else:

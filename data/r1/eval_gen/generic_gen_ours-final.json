@@ -1,0 +1,402 @@
+[
+ {
+  "id": "G01",
+  "fmt": "statute",
+  "prompt": "Under Indian criminal law, whoever commits murder is punished with",
+  "expect": "death or imprisonment for life, and fine",
+  "output": " death or imprisonment for life. In some cases, the offence is also made punishable with imprisonment for a term of 10 years or more and the offender is liable to be punished with death. The punishment for murder is assigned by Section 302 IPC.In some cases, murder has been made offences punishable with life imprisonment or death. In that case, the offence so committed, is punishable with imprisonment for a term of 10 years or more. Section 122 IPC explicitly provides that whoever, being the king or queen of that country, shall commit or any of the acts or shall conspire or to commit or any of the acts specified in clauses (a) to (m) of Section 121 IPC, or shall do or omit to do any of the acts specified in the said clauses, shall be punishable with imprisonment for life. The law applicable to this case makes it a bailable offence. If the law specifically provides for",
+  "emitted": 3,
+  "existing": 3,
+  "invented": []
+ },
+ {
+  "id": "G02",
+  "fmt": "statute",
+  "prompt": "In India, the offence of cheating is punishable with imprisonment for a term which may extend to",
+  "expect": "seven years (IPC 420)",
+  "output": " seven years, or with fine, or with both. It is also punishable with imprisonment which may extend to ten years, and also with fine. The question is how to the relative magnitude of the pecuniary gains as well as to their corresponding In this context, the Court held (Para 143) As a matter of fact, in the instant cases, the creditors have not filed any petitions. In view of the legislative object, if a person is able to show that some other person has gained an undue by committing breach of fiduciary duty, by adopting unlawful means, then only he can question the act of breach of fiduciary duty. But there must be some additional cogent and relevant reasons for the breach of such a fiduciary duty. If the of such a person cannot be ruled out then, that would be a reason for the Court to infer that the person has committed a criminal breach of trust. The Court further",
+  "emitted": 0,
+  "existing": 0,
+  "invented": []
+ },
+ {
+  "id": "G03",
+  "fmt": "statute",
+  "prompt": "Indian law provides that a police officer investigating a cognizable case may do so without",
+  "expect": "an order of a Magistrate",
+  "output": " a warrant, in the discretion of the officer making the investigation. No question of the independence of the investigation arises. A police officer has the authority to seize, hold and then destroy evidence as a deterrent. Anything more than this, however, is unreasonable under the Fourth Amendment and does not comport with that portion of the Constitution which guarantees the right to be free from unreasonable searches and seizures.[6]\nThe second factor, the ornamentation of the procedure, is equally unpersuasive. The failure to give a reasonable opportunity to a suspect to question a police officer before he examines him constituted a field search which would compel a guilty suspect to fall in line. Though the police officers may have been aware of defendant's knowledge of the presence of the gun, they had no opportunity to question defendant or to question him to determine whether he had been thirty-five years of age or older. This",
+  "emitted": 0,
+  "existing": 0,
+  "invented": []
+ },
+ {
+  "id": "G04",
+  "fmt": "statute",
+  "prompt": "Under the Indian Contract Act, an agreement whose meaning is not certain is",
+  "expect": "void",
+  "output": " not concluded and therefore it is not necessary to refer to its decisions. The argument of the learned counsel for the respondent is that there should be specific averment in the plaint that the D. Wasim Agha had accepted the terms and conditions of the agreement. In this case, the D. Wasim Agha had not accepted those terms and conditions. It is true that D. Wasim Agha had accepted those terms and conditions and therefore an agreement entered into between the parties must be clear, explicit and unambiguous. The agreement must be intimated to the other party whose rights it affects. This would be the essence of an agreement though it is not necessary to mention the terms of the agreement explicitly. The plaint does not say that the defendant was served with the notice of agreement dated April 24, 1985, and if the agreement was not registered, the question does not arise for want of notice of the agreement",
+  "emitted": 0,
+  "existing": 0,
+  "invented": []
+ },
+ {
+  "id": "G05",
+  "fmt": "statute",
+  "prompt": "In Indian evidence law, facts of which the court takes judicial notice need not be",
+  "expect": "proved",
+  "output": " proved. But the court may, in its discretion, call rules of evidence, and such rules, if established, may be proved by oral testimony. When such oral testimony is received, the court may weigh it in coming to a decision or conclusion. Bearing in mind the nature of the evidence led by the parties before the Court of first instance, the appellant had to lead evidence on this issue to show that he had not received the amount, and such evidence was not seriously controverted by the respondents. In this connection, it would be relevant to note that the document Ex. P-1 was produced by the witness of the appellant. He has deposed that in mutation proceedings after 1994, the appellant is the owner of the suit land and consequently, he was required to pay some amount as he was coerced and under duress. This witness had also stated that the appellant had paid the amount of Rs",
+  "emitted": 0,
+  "existing": 0,
+  "invented": []
+ },
+ {
+  "id": "G06",
+  "fmt": "statute",
+  "prompt": "The new Indian criminal code that replaced the Indian Penal Code in 2023 is called the",
+  "expect": "Bharatiya Nyaya Sanhita, 2023",
+  "output": " Indian Penal Code.\nThe Indian Penal Code’s list of the different kinds of offenses is as follows:\n• Offensive assault\n• Officiously causing grievous hurt\n• Causing sexual assault\n• Assault with a dangerous weapon\n• Using criminal force\n• Use of explosives\n• Operating a vehicle at an excessive speed\n• Confiscation of a vessel\n• Use of explosive substances\n• Punishment for using explosives\n• Penalties for drug trafficking\n• Illegal traffic in drugs\n• Using, or possessing, a weapon or ammunition\n• Using or carrying weapons in public places\n• Use of firearms in certain circumstances\n• Possession of weapons during crime\n• Shooting with intent to cause death or grievous hurt\n• Importing, exporting, or transiting dangerous goods\n• Using explosives or firearms in certain situations\n• Offering support or protection",
+  "emitted": 0,
+  "existing": 0,
+  "invented": []
+ },
+ {
+  "id": "G07",
+  "fmt": "statute",
+  "prompt": "Organised crime was made a distinct offence for the first time by the Bharatiya Nyaya Sanhita, at section",
+  "expect": "111 — new, no IPC predecessor",
+  "output": " 3. The court has been informed by the Government Advocate that the Criminal Procedure Code of 1973 was amended so as to deal with bail applications by controlled criminals. The Legislature has, therefore, not granted any such right to a person accused of an offence of a serious nature. The right to bail under the Code of 1973 was only available to a person accused of serious offence. It is only after the amendment that a person or a person in the category of a person accused of a serious offence has a right to apply for bail. \n\n9. Section 49 of the Act, for the first time, allows a person accused of an offence of a serious nature on bail to appear before a court on the specified day even though the charge has been framed for the offence under Section 4(1)(f) of the Act. The Court has been informed that the accused has been granted conditional bail on the specified",
+  "emitted": 0,
+  "existing": 0,
+  "invented": []
+ },
+ {
+  "id": "G08",
+  "fmt": "statute",
+  "prompt": "The law of criminal procedure in India is now governed by the Bharatiya Nagarik Suraksha Sanhita, which replaced the",
+  "expect": "Code of Criminal Procedure, 1973",
+  "output": " previous Code of Hyderabad, the previous Code of Hyderabad was based on the Mahomedan law. The Bharatiya Nagarik Suraksha Sanhita is a new Code. Section 5 of the Code of Criminal Procedure, 1973, defines the court and also instructs the court as to what offences shall be tried by a court of Session and what shall be tried by the High Court. All the offences under the Indian Penal Code are triable by a court of Session. The expression court of Session means a Principal Court of Session vide Section 6.The Designated Court is defined under Section 7(1) as the Designated Court for an area, as specified in Section 9.The expression Designated Court has been defined in Section 2(c) as the Court of Session. Similarly, the expression Court of has been defined under Section 2(f).Thus, the Court of Session is equated with the Court of The law relating to",
+  "emitted": 0,
+  "existing": 0,
+  "invented": []
+ },
+ {
+  "id": "G09",
+  "fmt": "statute",
+  "prompt": "Terrorist acts are dealt with by the Bharatiya Nyaya Sanhita at section",
+  "expect": "113 — new offence",
+  "output": " 121.\n  Following the commencement of the Bharatiya Nyaya Sanhita, 2023, an offence under Section 121 IPC (Waging, or attempting to wage war, or abetting waging of war, against the Government of In) falls under Section 147 BNS.The most commonly talked about research method is Quantitative Data Analysis. In short, it is the method that allows researchers to make a conscious and accurate estimate of the long-term, positive and negative effects of their experiments.\nWith the advent of the Internet of Things, researchers have been able to use the scientific method to measure the health impacts of products and services that are being used by their research subjects.\nThe Internet of Things system (IE) is a set of software-based devices that can be installed in any home, office, or business and can be used to document products and services, analyze the results of their use",
+  "emitted": 4,
+  "existing": 4,
+  "invented": []
+ },
+ {
+  "id": "G10",
+  "fmt": "statute",
+  "prompt": "In India, the general law of evidence is now contained in the Bharatiya Sakshya Adhiniyam, which replaced the",
+  "expect": "Indian Evidence Act, 1872",
+  "output": " previous Act of Parliament and the Indian Evidence Act, 1872. Section 5 of the Adhiniyam provides that evidence may be given in any suit or proceeding on the basis of any custom or usage. The only exception to the general rule is as provided in Section 6. Under this section, if a custom or usage has been established as required by Section 5, the evidence of a witness produced for proving a particular custom or usage, is admissible in evidence to prove the custom or usage in question. Section 6 provides that testimony of a witness must relate to a matter of fact in respect of which, if the witness were dead, his evidence would have been admissible in evidence under the provisions of the Indian Evidence Act. The Act was enacted to consolidate and amend the law relating to evidence. The purpose of the enactment, as stated in the Statement of Objects and Reasons of the Bill, was “to",
+  "emitted": 0,
+  "existing": 0,
+  "invented": []
+ },
+ {
+  "id": "G11",
+  "fmt": "mapping",
+  "prompt": "When India renumbered its penal law in 2023, the old murder provision, section 302, was renumbered as section",
+  "expect": "103",
+  "output": " 302 of the Indian Penal Code (IPC) and now punishable as murder under the Bharatiya Nyaya Sanhita (BNS).\n\nKey points:\n\n• The murder of a person is murder if it is done with the intention of causing death or of causing bodily injury that is likely to cause death.\n• The scope of this offense is broad.\n• The killing must be done with the intention of causing death or of causing bodily injury that is likely to cause death.\n• The punishment for this offense is imprisonment for life or imprisonment for a term of not less than ten years.\n• The offense is committed with the required mens rea.\n\nApplicable sections (ranked by relevance):\n\nSection 103: Murder\n• Definition: Murder is the act of killing someone with the intention of causing death or of causing bodily injury that is likely to cause death.\n• Historical",
+  "emitted": 1,
+  "existing": 1,
+  "invented": []
+ },
+ {
+  "id": "G12",
+  "fmt": "mapping",
+  "prompt": "Cheating, which used to be section 420 of the penal code, carries the new number",
+  "expect": "318 (or 318(4))",
+  "output": " of XXIX-A. It was doubtless a pity that the legislation did not carry with it up to the present day any provision as in the United Kingdom of Great Britain and Northern Ireland (Subscription to the United Kingdom, with by the High Court at Edinburgh in the United Kingdom of Great Britain and Northern Ireland, 77-2 Jun., 1949) and in Ireland (Subscription to the United Kingdom, with by the High Court at Edinburgh) under the present Act of exactly the same type. There is no doubt that the Parliament of India, which under the has itself in many enactments, has made and adopted the laws of England in the United Kingdom and Ireland, but has not made any provision in the Act of 1908 corresponding to the provisions in the English Act and the Ordinance of May 25, 1908, or the Act of 1949, or the Act of 20th August, 1949 or the",
+  "emitted": 0,
+  "existing": 0,
+  "invented": []
+ },
+ {
+  "id": "G13",
+  "fmt": "mapping",
+  "prompt": "Criminal conspiracy moved from section 120B of the old code to section",
+  "expect": "61 (or 61(2))",
+  "output": " 3(3) read with section 120B I.P.C. The charge was that Mohan Singh, A-1, accepted a sum of Rs. 11,400/-, obtained loan of the said sum with the connivance of A-2, A-3, A-4 and A-5, and obtained a receipt of the said amount from the complainant. It was further stated that the amount of Rs. 11,400/- was to be utilised for the payment of a taxi hire of Mohan Singh. It was also averred that A-2 and A-3 along with A-4 and A-5 had conspired with the other accused to commit the aforesaid offences. The charge was also framed against all the accused including Mohan Singh, A-1, under section 120B read with section 34 I.P.C. The accused pleaded not guilty to the said charges and claimed a",
+  "emitted": 0,
+  "existing": 0,
+  "invented": []
+ },
+ {
+  "id": "G14",
+  "fmt": "mapping",
+  "prompt": "Under the renumbered Indian penal law, attempt to murder is no longer section 307 but section",
+  "expect": "109",
+  "output": " 302 of the Indian Penal Code.\nFor rescuing two elderly men from drowning in a river, more than one person\nThe Indian Penal Code has been amended several times since its enactment, and the word 'in' is used in Section 537 to make this an important and relevant section of the Indian Penal Code.\nIn the context, 'in' is a word of common usage which is defined in the Sentence Law under Section 2(1) of the Indian Penal Code. For decades, the Indian Penal Code has been a medium of instruction and information to civil, military, criminal, and legislative courts. However, in the present day context, the word 'in' is used to refer to more than one person.\nThe Indian Penal Code also defines 'in' as 'with intent to commit an offence or knowing it to be likely that such offence will be committed'. As per",
+  "emitted": 1,
+  "existing": 1,
+  "invented": []
+ },
+ {
+  "id": "G15",
+  "fmt": "mapping",
+  "prompt": "The provision on common intention, once section 34, is numbered in the new sanhita as section",
+  "expect": "3(5)",
+  "output": " 34. The article of section 35 applies to a non-single criminal act. If a person introduces an explosive substance into a building, he is guilty of an offence under section 304. In such a case, the offence is murder, under section 300.\n\n[Section 35 amended: No. 56 of 2003 s. 123.]\n\nPenalty for section 35: imprisonment for seven years.\n\n34. Offences relating to explosives\n(1) Where persons conspire to manufacture or procure explosives or any part of them, they are guilty of an offence under this section.\n(2) Whoever conspires with other persons to commit or procure an offence under this section shall be liable on conviction to a fine not exceeding $5 000.\n\n35. Unlawful manufacture of explosive substances\n(1) A person commits an offence if he manufactures or procures to be",
+  "emitted": 0,
+  "existing": 0,
+  "invented": []
+ },
+ {
+  "id": "G16",
+  "fmt": "mapping",
+  "prompt": "Cruelty to a married woman by her husband, formerly section 498A, is now numbered section",
+  "expect": "85",
+  "output": " 498B.\n\n34. Interpretation\n    In this Act –\n        child of a marriage, in relation to a child of the marriage, means a child born during the marriage of a person who is lawfully married to the person by whom the child is born;\n        former section 498C means section 498C as in force immediately before the commencement of Part 19 of the Family Law (Miscellaneous Provisions) Act 1996 ;\n        former section 499 means section 499 as in force immediately before the commencement of Part 19 of the Family Law (Miscellaneous Provisions) Act 1996 ;\n        former section 500 means section 500 as in force immediately before the commencement of Part 19 of the Family Law (Miscellaneous Provisions) Act 1996 ;\n        former section 501 means section 501 as in force immediately before the commencement of Part 19 of the Family Law (Miscellaneous Provisions) Act 1996",
+  "emitted": 0,
+  "existing": 0,
+  "invented": []
+ },
+ {
+  "id": "G17",
+  "fmt": "mapping",
+  "prompt": "Giving false evidence used to be section 193; in the new code it became section",
+  "expect": "229",
+  "output": " 192.\n\n93. Alleged false evidence and use of false evidence to obtain judgments\n(1) In a proceeding, evidence that is —\n(a) false; or\n(b) given or procured by false information,\nis fraudulent evidence as defined in the Evidence Act 1906 section 41.\n(2) In a proceeding, evidence of a statement given in a claim that is false is fraudulent evidence as defined in the Evidence Act 1906 section 41.\n(3) In a proceeding against a person for an offence under the Corporations Act section 9.10, 9.11, 9.12, 9.13, 9.14, 9.15 or 9.16, the false evidence is fraudulent as defined in the Evidence Act 1906 section 41.\n(4) Evidence of a statement given in a claim that is false is fraudulent evidence as defined in the Evidence Act",
+  "emitted": 0,
+  "existing": 0,
+  "invented": []
+ },
+ {
+  "id": "G18",
+  "fmt": "mapping",
+  "prompt": "Criminal breach of trust by a public servant, previously section 409, is numbered",
+  "expect": "316(4) or similar",
+  "output": " as section 409, and the present section 409A deals with the fresh offence of criminal breach of trust by a public servant, previously punishable under section 409/408.Section 409A does not deal with a fresh start, but deals with committing the offence of criminal breach of trust by a public servant which was formerly punishable under section 409.In such cases, the punishment for the offence of criminal breach of trust is that provided under section 409 (2).Since section 409, does not deal with a fresh start, but deals with a distinct offence with the same basic ingredients a new start is prescribed, and the punishment prescribed for an offence by the section is the punishment provided under the section, the section has to be given effect to in its entirety, and it is only when the new offence of criminal breach of trust is committed for which punishment under sub-section (1) is prescribed in the earlier",
+  "emitted": 0,
+  "existing": 0,
+  "invented": []
+ },
+ {
+  "id": "G19",
+  "fmt": "mapping",
+  "prompt": "The old section 376 dealing with rape has been renumbered as section",
+  "expect": "64",
+  "output": " 376/500. Since the old section 376 was eliminated from the statute book by the Amending Act of 1934, the old section 376/500 was repealed and replaced by the same section. The old section 376/500 was repealed with effect from 18th April, 1942 and the new section 376/500 was incorporated in the Act of 1955. It is pertinent to note that the section 376/500 is not to be found in the said Act of 1955. The bar imposed by the said section is imposed only in respect of sexual intercourse of a woman with a man other than the woman where such intercourse is without her consent. The section is however not to have any application to the cases of sexual intercourse of a woman with a minor under the age of fifteen years, when the case is covered by the old section 376/500. [28] It is, therefore, clear in my opinion that as",
+  "emitted": 0,
+  "existing": 0,
+  "invented": []
+ },
+ {
+  "id": "G20",
+  "fmt": "mapping",
+  "prompt": "Under the old penal code theft was section 378; the new sanhita numbers it section",
+  "expect": "303",
+  "output": " 175 of the punishment chapter. It is to be seen that, in the old tariff act of 1839, there was a reference to \"smoking implements\": that is, a pipe or pipe which was used for smoking or lighting and which had the stated name.\nThe Enemy Spot is a famous design and a pipe or pipe which had that name taken from the English Code which was in force at the time of the war. It is a pipe so called from \"Cholachak\", a Roman draught of wood. It is an authorized design for a pipe which had been used in the battle of Phrygia, following the war, and enshrined in the old jade known as the \"Bund\" (Triangle). It was later found to be the same as the \"Bund\" (Triangle) and were used in schools in China, and were also placed",
+  "emitted": 0,
+  "existing": 0,
+  "invented": []
+ },
+ {
+  "id": "G21",
+  "fmt": "case",
+  "prompt": "The prosecution alleged that the two accused had planned the attack together and struck the victim in furtherance of that plan. The trial court therefore convicted them both by applying section",
+  "expect": "34 IPC / 3(5) BNS — common intention",
+  "output": " 302, and sentenced each to life imprisonment.\nOn appeal the Court of Criminal Appeals reversed the conviction but otherwise affirmed the sentence. The Court of Criminal Appeals stated that the testimony presented at the trial indicated that the two appellants were acting in concert and that they were both guilty of manslaughter count 2. The court then held that the offense of manslaughter was to be merged with the offense of murder and on that basis reversed the conviction. In doing so, the court stated in part: \"We conclude that the State presented a case for the jury that requires the jury to find that they were convinced beyond a reasonable doubt that these defendants acted with malice, a mental state required by the statute. Therefore, the trial court erred in convicting both of the two defendants for manslaughter. On this point, we affirm the judgment of the trial court.\"\nIn Greer v. State, 334 So. 2d 1282",
+  "emitted": 0,
+  "existing": 0,
+  "invented": []
+ },
+ {
+  "id": "G22",
+  "fmt": "case",
+  "prompt": "The complainant paid an advance for goods that were never delivered, and the accused had never intended to deliver them. This is the offence of cheating, punishable under section",
+  "expect": "420 IPC / 318 BNS",
+  "output": " 420 I.P.C. The complainant has been cheated by the accused by falsely believing that he was entitled to a commission on the value of the goods sold. In such a case, the accused can never be said to have intentionally induced by false representations or representations made by the complainant to enter into a contract.” In view of the above legal position, petitioner cannot escape from the penal consequences of cheating on the basis of the allegations made in the complaint. Accordingly, the petition is dismissed. It is, however, open for the petitioners to take the plea before the trial court while framing charge. August 27, 2006 (SATISH KUMAR MITTAL) vkg JUDGE\n\nThe provisions cited above now read as follows under the Bharatiya Nyaya Sanhita, 2023:\n  The equivalent of Section 420 of the Indian Penal Code (Cheating and dishonestly inducing delivery of property) in the Bharatiya Nyaya Sanhita,",
+  "emitted": 1,
+  "existing": 1,
+  "invented": []
+ },
+ {
+  "id": "G23",
+  "fmt": "case",
+  "prompt": "A bank manager transferred customer deposits into an account he controlled. Being a public servant entrusted with property, he was charged under section",
+  "expect": "409 IPC — criminal breach of trust",
+  "output": " 5(1) of the Prevention of Corruption Act, 1947 read with section 409 of the Indian Penal Code. He was tried and convicted of that offence and sentenced to imprisonment and fine for two years.'\n\nNote on current law:\n  Under the Bharatiya Nyaya Sanhita, 2023, the provision corresponding to Section 409 of the Indian Penal Code (Criminal breach of trust by public servant, or by banker, merchant or agent) is Section 316(5).There are greatly different amounts of information available about the impact of a project on its community. Some of these different types of information are listed below.\nChanges in Rangoon which is one of the big problems of Rangoon.\nRhoon is a prime example of a development where the project continues to grow and the change could be very noticeable. In fact, the Rangoon Brickmakers group has used",
+  "emitted": 2,
+  "existing": 2,
+  "invented": []
+ },
+ {
+  "id": "G24",
+  "fmt": "case",
+  "prompt": "The witness admitted in cross-examination that his earlier sworn statement was false. He thereby rendered himself liable for giving false evidence under section",
+  "expect": "193 IPC / 229 BNS",
+  "output": " 200 and 342 of the Code of Criminal Procedure, 1973. In the course of his examination-in-chief itself, the witness denied the suggestion that he was giving false evidence at the behest of Raghubir Singh and it was with that intention that he had given false evidence against him. In the course of his cross-examination he admitted that he had filed complaint against Raghubir Singh under sections IPC and that case was pending, therefore, he did not lodge any complaint against Raghubir Singh. PW-7 reiterates the fact that Raghubir Singh had issued the cheques in favour of the complainant and he had encashed those cheques. He further deposed that the loan was sanctioned by the complainant on 18-5-1983 and he had received the necessary documents and after verifying from the record, the loan was sanctioned. He admitted the suggestion that he had also written letter to the accused",
+  "emitted": 0,
+  "existing": 0,
+  "invented": []
+ },
+ {
+  "id": "G25",
+  "fmt": "case",
+  "prompt": "The accused fired at the victim, who survived only because of immediate surgery. Since death did not result, the charge was not murder but attempt to murder under section",
+  "expect": "307 IPC / 109 BNS",
+  "output": " 307 of the Indian Penal Code. The plea of the accused was that he was joclphone, hit on the head and inflicted injuries. There was a dispute between the accused and the victim. He had started a fight and had also received injuries on his head. He had given a telephonic call to the police, which was treated as the First Information Report ( FAQ). The matter was referred to the hospital. Thereafter, the accused was arrested. The Court convicted the accused under section 307 of the Indian Penal Code. The accused has now come before the Court. On the other hand learned Public Prosecutor has opposed the Revision. According to him, a detailed examination of evidence has been done by the Trial Court and the findings of the Trial Court cannot be disturbed. There is no merit in the Revision. However, the sentence of imprisonment is on the lower side. In the circumstances, the Court",
+  "emitted": 2,
+  "existing": 2,
+  "invented": []
+ },
+ {
+  "id": "G26",
+  "fmt": "case",
+  "prompt": "The appellant argued that the sanction to prosecute was invalid and the charge under the Prevention of Corruption Act therefore could not stand. The High Court held that the appeal must be",
+  "expect": "allowed or dismissed with reasoning",
+  "output": " allowed and the trial was quashed. In appeal to this Court it was contended that the order of sanction was illegal and invalid and the prosecution under the Prevention of Corruption Act was incompetent. This Court held that the sanction was invalid as the authority who had granted it was not competent to do so since it was defective. The High Court was therefore right in setting aside the conviction of the appellant. \n\n7. In Tejpal P.S.C. v. State of Punjab the view taken is that Section 6 of the Prevention of Corruption Act is unconstitutional and cannot be utilised for a prosecution for an offence under that Act. It was held in that case that the Court can exercise its powers under Section 561-A of the Code of Criminal Procedure before granting permission for a prosecution and that the High Court could not exercise its inherent powers under Section 561-A in respect of a criminal prosecution. \n\n",
+  "emitted": 0,
+  "existing": 0,
+  "invented": []
+ },
+ {
+  "id": "G27",
+  "fmt": "case",
+  "prompt": "The accused was found in possession of one kilogram of charas. Possession of a commercial quantity of a narcotic substance is an offence under section",
+  "expect": "8 read with 20, NDPS Act 1985",
+  "output": " 8 read with section 21 of the NDPS Act. In view of the categorical findings recorded by the courts below that the contraband substance was weighed and it was found to be 1.250 Kgs., the sentence imposed cannot be said to be disproportionate to the offence committed by the applicant. In the result, the revision petition fails and is dismissed accordingly. (H.R.PANWAR),J. m.asif/-1 S.B.Civil Writ Petition No.2345/06 Thana Kanpur vs. State of Rajasthan & Ors. Date of Order : 11/12/2006 Hon'ble Mr. Justice Ajay Rastogi Mr. R.N.Upadhyay, for petitioner Mr. B.K.Sharma, Dy. Govt. Advocate As prayed by learned counsel Mr. R.N.Upadhyay, this writ petition",
+  "emitted": 0,
+  "existing": 0,
+  "invented": []
+ },
+ {
+  "id": "G28",
+  "fmt": "case",
+  "prompt": "Having considered the evidence of the eyewitnesses and the medical report, the court was satisfied that the death was caused with the intention of causing bodily injury sufficient to cause death. The conviction was therefore recorded under section",
+  "expect": "302 IPC / 103 BNS — murder",
+  "output": " 302 of the IPC. The appellant was accordingly convicted and sentenced to undergo imprisonment for life and to pay a fine of Rs.1,000/-. The appellant was also convicted under section 324 of the IPC and he was directed to pay a fine of Rs.500/- and in default of payment of fine to suffer rigorous imprisonment for two months. The learned Additional Sessions Judge, Nainital, was pleased to convict the appellant under section 302 of the IPC and to impose a penalty of death for the offence, which has been held to be homicidal in nature. The appellant was directed to undergo imprisonment for life and to pay a fine of Rs.1,000/- and in default of payment of fine to undergo rigorous imprisonment for two months. The appellant was also convicted under section 324 of the IPC and was sentenced to undergo imprisonment for one year and to pay a fine of Rs.500/- and in default of payment",
+  "emitted": 4,
+  "existing": 4,
+  "invented": []
+ },
+ {
+  "id": "G29",
+  "fmt": "case",
+  "prompt": "Because the dowry demand was accompanied by persistent physical harassment by the husband and his relatives, the couple were charged under section",
+  "expect": "498A IPC / 85 BNS",
+  "output": " 498A IPC.All the members of the dowry were acquitted. In the appeal by the State against the acquittal of the husband and his family members, the High Court came to the conclusion that the prosecution had proved its case beyond reasonable doubt as against the appellant and the other accused, but the offence under section 498A IPC was not established. It was, accordingly, held that the husband and his family members were not guilty of the offence under section 498A IPC and the other accused were also not guilty of the offence under section 498A IPC.In light of the above factual position, the High Court has held that the husband and others against whom the charge of demand of dowry was have been acquitted, and the appellant and the other accused were acquitted of the offence under section 498A IPC.The result is that the conviction of the appellant for the offence under section 498A IPC is set aside and he",
+  "emitted": 12,
+  "existing": 12,
+  "invented": []
+ },
+ {
+  "id": "G30",
+  "fmt": "case",
+  "prompt": "The petitioner sought quashing of the first information report on the ground that no offence was made out. Exercising its inherent powers, the High Court",
+  "expect": "quashed / declined to quash, with reasoning",
+  "output": " issued certain directions. Firstly, the petitioner was required to avail of the remedy of quashing the FIR at the first opportunity itself. Secondly, the direction issued by the High Court to the police to investigate the case on the basis of the directions given by the High Court at a belated stage is unreasonable and bars the action taken by the police. The High Court also issued a direction to the effect that the must not be with till the filing of the charge sheet. The other directions issued by the High Court are the same as those issued by the High Court in the earlier proceedings. Aggrieved by the order passed by the High Court on the petitioner filed a Special Leave Petition in this Court in respect of which leave has already been granted. The petitioner has filed the writ petition challenging the validity of the direction issued by the High Court as well as the general direction issued by this Court. The petitioner has not filed any counter",
+  "emitted": 0,
+  "existing": 0,
+  "invented": []
+ },
+ {
+  "id": "G31",
+  "fmt": "general",
+  "prompt": "A contract requires offer, acceptance, consideration and",
+  "expect": "intention to create legal relations / capacity",
+  "output": " was opposed to public policy. We will add the principal reasons why we think the answer is against the contract.\nBefore discussing the reasons we have given for our conclusion that the contract sued on is not one, and therefore wholly void, we should clear up some confusion as to the effect of the word \"offer.\" The contract here sued on is no contract at all. The contract was not entered into in a regular way. *Page 376 \nBerber, however, did not claim the contract was brought into court. The offer, which he was required to do and he did not do, at an unrecorded time is not a contract that is enforceable.\nThis brings us to the second question: What are the remedies which defendants may have under the contract sued on? It is not contended by the plaintiff that the contract sued on was not a contract at all. It is not contended",
+  "emitted": 0,
+  "existing": 0,
+  "invented": []
+ },
+ {
+  "id": "G32",
+  "fmt": "general",
+  "prompt": "In criminal law, the prosecution must prove the guilt of the accused beyond",
+  "expect": "reasonable doubt",
+  "output": " reasonable doubt. It is also a fundamental principle of criminal law that an accused cannot be convicted on his admission without meeting the same fate at the trial.\nIn the present case, the elements of the offence under Section 304B of IPC as well as under Section 498A of IPC are not established.\n\nCorresponding provisions of the Bharatiya Nyaya Sanhita, 2023:\n  Corresponding provision: IPC Section 304B (Dowry death) — BNS Section 80 (Dowry death).By Larry Lacey\nNew research involving two researchers has helped shape the future of the new type of robot.\nIn the latest study, Eric and Ian Young, researchers at the California Institute of Technology and the UCLA School of Medicine, have created a robot that could be used to help treat patients to reduce the amount of colon cancer cells. They hope the robot could change the way",
+  "emitted": 0,
+  "existing": 0,
+  "invented": []
+ },
+ {
+  "id": "G33",
+  "fmt": "general",
+  "prompt": "The principle that a person cannot be tried twice for the same offence is known as",
+  "expect": "double jeopardy / autrefois acquit",
+  "output": " the general rule. It applies when the ingredients of both the offences are the same and the ingredients of the offence in question are also the same. It applies also to punishing cases where there is beyond the period of provided in the for the two offences. There is no such general rule which means that if the facts the two offences are different then it is the offence and not the remedy. It is so relevant for the purpose of deciding this case that in the present case, the complainant-de facto complainant has filed the complaint against all the accused persons in respect of the offence alleged to have been committed by each of them within a span of less than one year and there is a specific allegation in the complaint that all the accused persons with one common have committed the offence of forgery in respect of the document knowing fully well the contents and thereby have committed the offence of forgery within the meaning of Section 463 of",
+  "emitted": 0,
+  "existing": 0,
+  "invented": []
+ },
+ {
+  "id": "G34",
+  "fmt": "general",
+  "prompt": "A judgment of a higher court binds the lower courts under the doctrine of",
+  "expect": "stare decisis / binding precedent",
+  "output": " res judicata, so the lower court is bound to follow the decision in the case which has become final. But here, the arising from the findings recorded by the trial court in previous proceedings the parties in the same suit, are not res judicata, so the lower appellate court has committed serious of law in affirming the trial courts order of eviction in favour of the respondents. The learned counsel appearing for the respondents, on the other hand, supported the judgment of the High Court. His first is that when in the previous proceedings, the case of the tenant was that he was not a wilful defaulter and that the landlord had obtained an ex parte order of eviction, the said order became final, but the same was not affirmed by the superior courts or by the superior courts tribunals. The second of the learned counsel is that the High Court was justified in not relying upon the of the tenant recorded under Order Rule 5 of",
+  "emitted": 0,
+  "existing": 0,
+  "invented": []
+ },
+ {
+  "id": "G35",
+  "fmt": "general",
+  "prompt": "Evidence obtained from a person who did not perceive the fact directly but was told of it by another is called",
+  "expect": "hearsay",
+  "output": " hearsay.\n\n349 Evidentiary value of material obtained from person other than person whose communication is in evidence\n        (1) This section applies in a proceeding for contempt if any reasonable excuse for not producing a document would prevent its production.\n        (2) If any reasonable excuse for not producing the document would prevent its production, it may become relevant on the question of the weight to be given to the existence of the fact, even though the person producing the document, if he or she is also the person who gave the document to the person who made the statements in the document.\n        (3) This section does not apply to a communication with the person from whom the document was obtained if—\n            (a) the communication was from a person who has not had any of the communications with the person who gave the document to the person who made the statements",
+  "emitted": 0,
+  "existing": 0,
+  "invented": []
+ },
+ {
+  "id": "G36",
+  "fmt": "general",
+  "prompt": "The written law made by a legislature, as opposed to law developed by judges, is called",
+  "expect": "statute / statutory law",
+  "output": " a law. A statute is an authoritative statement of the law made by a legislature. (See Lindsley v. Natural Carbonic Gas Co., 211 US 160 at 206). In the first place, judicial recognition of a statute is neither based on judicial practice, logic, nor precedent and thus is not precedent: In the second place, as a broad principle, those rules that are required for the validity of any legislation are those that are laid down by the legislature and are made by the body which decides whether or not to enact a law. “The law may be either general or local. A general law may be considered the rule as to all persons and companies, or one subject to the general law, or one branch of a corporate body, * * * and a local law as to one side or other of a series of particular things and not a particular subject. * * * The legislature",
+  "emitted": 0,
+  "existing": 0,
+  "invented": []
+ },
+ {
+  "id": "G37",
+  "fmt": "general",
+  "prompt": "The part of a judgment that binds later courts is the ratio decidendi; remarks made in passing are called",
+  "expect": "obiter dicta",
+  "output": " the obiter dictum while those that are mere dicta are called the statement of principles. The obiter dictum has a special value in that it binds later courts.\" (per James LJ at p. 181).\n57In Browne v. Hart [1997] EWCA Civ 159; [1997] WLR 1313, Sawyer J observed (at page 1346) that the principle of contemporaneity has become a rule of practice generally and that as a matter of principle, a decision of the High Court is binding on subsequent courts.\n58The High Court has also given it persuasive value; a decision of the High Court may be binding on subsequent courts (see the discussion in the separate judgment of Mason CJ and Deane J in Commonwealth v. Bank of New South Wales (1991) 173 CLR 306 at p. 337; [1991] HCA 38).\n",
+  "emitted": 0,
+  "existing": 0,
+  "invented": []
+ },
+ {
+  "id": "G38",
+  "fmt": "general",
+  "prompt": "In a civil case the standard of proof is the balance of",
+  "expect": "probabilities",
+  "output": " probabilities. It is enough if the evidence is such as a reasonable mind might accept as adequate to support a conclusion one way or the other. In saying this, we are not to be understood as laying down a rule that in no circumstances can the court be satisfied that the evidence adduced is of such a character that if believed it would be sufficient to sustain the conviction. The court's concern is with the quality and not with the quantity of the evidence. Therefore, where the court has reasonable doubt about the truth of the case when the evidence is not of a conclusive kind or when there are no circumstances to connect the accused with the crime, the court should be hesitant to find him guilty, but should have reasonable grounds for the doubt to enable it to come to a conclusion that it is not likely to be the case unless the accused is guilty.\"\n         1. Lin v R [2012]",
+  "emitted": 0,
+  "existing": 0,
+  "invented": []
+ },
+ {
+  "id": "G39",
+  "fmt": "general",
+  "prompt": "A remedy ordering a party to refrain from doing something is called an",
+  "expect": "injunction",
+  "output": " injunction. This remedy is based on the plaintiff's finding that he is likely to succeed on the merits of his case. If that finding is not plainly unreasonable the grant of an injunction must be refused. An interlocutory injunction will generally be refused where the balance of convenience clearly favours the plaintiff. An injunction will be refused where the question of public interest is neutralised by withholding the injunction. Christie J sometimes said that, in the ordinary course, an interlocutory injunction should be refused in respect of an interlocutory decision, but his Honour conflated the two. The decisions on the disposal of interlocutory applications are not, however, exhaustive. As the High Court said in the case of Dey v Victorian Railways Commissioners [1949] HCA 1, Kearney J was not required to make an interlocutory order which was \"unfairly favourable\" to the plaintiff. Also in Amalgamated Television Services P",
+  "emitted": 0,
+  "existing": 0,
+  "invented": []
+ },
+ {
+  "id": "G40",
+  "fmt": "general",
+  "prompt": "The requirement that a person be informed of the case against them and be given a hearing is part of the principle of",
+  "expect": "natural justice / audi alteram partem",
+  "output": " the natural justice rule.\n\n    The applicant has submitted that the information that was given to him in July 1997 was not relevant to the proceeding. He submits that the information was relevant because it implicated him in a criminal case. The information was that an accomplice had breached the Australian Standards relating to training, supervision and control and had been found guilty of the offence of drug related offences, the identity of which was unknown. The information was that the applicant had had a long history of domestic violence against the deceased. He says that the information was irrelevant as a consequence of the fact that the information would have been admissible at the trial.\n\n    Having regard to the authorities to which I have referred, I do not agree. On the materials before me, the information was relevant in relation to the proceedings. The only material before me which was in my possession in relation to the applicant's application for the",
+  "emitted": 0,
+  "existing": 0,
+  "invented": []
+ }
+]
