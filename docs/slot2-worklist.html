@@ -1,4 +1,4 @@
-<title>Slot 2 Worklist</title>
+<title>Slot 1 Findings, Slot 2 Plan</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,600;0,700;1,400&family=Source+Sans+3:wght@300;400;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
@@ -48,40 +48,60 @@ body{
 h1,h2,h3,h4{font-family:Spectral,Georgia,serif; color:var(--ink); text-wrap:balance; margin:0}
 a{color:var(--lapis)}
 
-header.mast{border-bottom:1px solid var(--rule); margin-bottom:44px; padding:56px 0 30px}
+header.mast{border-bottom:1px solid var(--rule); margin-bottom:40px; padding:56px 0 30px}
 .eyebrow{
   font-family:"IBM Plex Mono",monospace; font-size:11.5px; font-weight:500;
   letter-spacing:.16em; text-transform:uppercase; color:var(--lapis); margin-bottom:18px;
 }
-h1{font-size:clamp(2.3rem,5.4vw,3.5rem); font-weight:700; line-height:1.08; letter-spacing:-.018em}
-.dek{font-size:1.17rem; color:var(--mute); max-width:62ch; margin-top:16px; font-weight:300}
+h1{font-size:clamp(2.2rem,5.2vw,3.35rem); font-weight:700; line-height:1.08; letter-spacing:-.018em}
+.dek{font-size:1.15rem; color:var(--mute); max-width:64ch; margin-top:16px; font-weight:300}
 .mast-facts{
-  display:flex; flex-wrap:wrap; gap:10px 34px; margin-top:28px;
+  display:flex; flex-wrap:wrap; gap:10px 34px; margin-top:26px;
   font-family:"IBM Plex Mono",monospace; font-size:12.5px; color:var(--mute);
 }
 .mast-facts b{color:var(--ink); font-weight:600}
 
-.thesis{
-  background:var(--surface); border:1px solid var(--rule); border-left:3px solid var(--lapis);
-  border-radius:3px; padding:28px 32px; margin:0 0 52px; box-shadow:var(--shadow);
+/* part divider */
+.part{
+  display:flex; align-items:center; gap:16px; margin:0 0 34px;
+  padding-top:8px;
 }
-.thesis h2{font-size:1.34rem; font-weight:600; margin-bottom:12px}
-.thesis p{margin:0 0 12px}
-.thesis p:last-child{margin-bottom:0}
-.pullnum{
-  font-family:"IBM Plex Mono",monospace; font-weight:600; color:var(--good);
-  font-variant-numeric:tabular-nums;
+.part-n{
+  font-family:"IBM Plex Mono",monospace; font-size:11px; font-weight:600;
+  letter-spacing:.14em; text-transform:uppercase; color:var(--on-lapis);
+  background:var(--lapis); padding:4px 10px; border-radius:3px; white-space:nowrap;
 }
+.part h2{font-size:1.9rem; font-weight:600; letter-spacing:-.014em}
+.part-rule{flex:1; height:1px; background:var(--rule); min-width:20px}
 
-section{margin-bottom:64px}
+/* stat strip */
+.stats{
+  display:grid; grid-template-columns:repeat(2,1fr); gap:1px;
+  background:var(--rule); border:1px solid var(--rule); border-radius:4px;
+  overflow:hidden; margin-bottom:34px;
+}
+.stat{background:var(--surface); padding:17px 18px}
+.stat .k{
+  font-family:"IBM Plex Mono",monospace; font-size:10px; font-weight:600;
+  letter-spacing:.1em; text-transform:uppercase; color:var(--mute); margin-bottom:6px;
+}
+.stat .v{
+  font-family:"IBM Plex Mono",monospace; font-size:1.32rem; font-weight:600;
+  color:var(--ink); font-variant-numeric:tabular-nums; line-height:1.15;
+}
+.stat .v small{font-size:.62em; font-weight:400; color:var(--mute)}
+.stat.hl .v{color:var(--good)}
+
+section{margin-bottom:52px}
 .sec-head{display:flex; align-items:baseline; gap:14px; margin-bottom:8px; flex-wrap:wrap}
-.sec-head h2{font-size:1.75rem; font-weight:600; letter-spacing:-.012em}
+.sec-head h3{font-size:1.4rem; font-weight:600; letter-spacing:-.01em}
 .track-tag{
   font-family:"IBM Plex Mono",monospace; font-size:11px; font-weight:600;
   letter-spacing:.1em; text-transform:uppercase; padding:3px 8px; border-radius:3px;
   background:var(--lapis-soft); color:var(--lapis);
 }
-.sec-sub{color:var(--mute); max-width:66ch; margin:0 0 26px; font-size:1.02rem}
+.sec-sub{color:var(--mute); max-width:68ch; margin:0 0 22px; font-size:1.01rem}
+p{margin:0 0 14px}
 
 .act{
   background:var(--surface); border:1px solid var(--rule); border-radius:4px;
@@ -105,7 +125,7 @@ section{margin-bottom:64px}
 .p-must{background:var(--good-soft); color:var(--good)}
 .p-cond{background:var(--warn-soft); color:var(--warn)}
 .p-new{background:var(--crit-soft); color:var(--crit)}
-.act h3{font-size:1.14rem; font-weight:600; margin-bottom:7px; line-height:1.34}
+.act h4{font-size:1.12rem; font-weight:600; margin-bottom:7px; line-height:1.34}
 .act p{margin:0 0 10px; font-size:.965rem}
 .act p:last-child{margin-bottom:0}
 .act-meas{
@@ -144,6 +164,8 @@ th{
 }
 td{padding:9px 14px; border-bottom:1px solid var(--rule-soft); vertical-align:top}
 tr:last-child td{border-bottom:none}
+tr.ours td{background:var(--lapis-soft)}
+tr.ours td:first-child{font-weight:600; color:var(--ink)}
 td.num{font-family:"IBM Plex Mono",monospace; font-variant-numeric:tabular-nums; text-align:right; white-space:nowrap}
 .win{color:var(--good); font-weight:600}
 .loss{color:var(--crit); font-weight:600}
@@ -153,6 +175,13 @@ caption{
   caption-side:bottom; text-align:left; padding:10px 14px; font-size:.85rem;
   color:var(--faint); border-top:1px solid var(--rule-soft);
 }
+
+.note{
+  border-left:3px solid var(--lapis); background:var(--surface);
+  border:1px solid var(--rule); border-left-width:3px;
+  padding:16px 20px; border-radius:0 3px 3px 0; margin:0 0 18px; font-size:.95rem;
+}
+.note b{color:var(--ink); display:block; margin-bottom:3px; font-size:.98rem}
 
 .dec{border:1px solid var(--rule); border-radius:4px; overflow:hidden; background:var(--surface)}
 .dec-q{
@@ -185,6 +214,7 @@ p code,li code,td code{background:var(--rule-soft); padding:1px 5px; border-radi
 footer{border-top:1px solid var(--rule); padding-top:22px; margin-top:12px; font-size:.88rem; color:var(--faint)}
 ul{padding-left:20px; margin:0 0 12px}
 li{margin-bottom:6px}
+@media (min-width:600px){ .stats{grid-template-columns:repeat(3,1fr)} }
 @media (max-width:640px){
   .clock{padding-left:0}
   .clock::before{display:none}
@@ -197,222 +227,389 @@ li{margin-bottom:6px}
 <div class="wrap">
 
 <header class="mast">
-  <div class="eyebrow">legal-slm-336m &middot; round 2</div>
-  <h1>Slot 2 Worklist</h1>
-  <p class="dek">Everything queued for the second GPU window &mdash; what we change in the
-  model, and what we measure to prove it worked. Each is paired, deliberately.</p>
+  <div class="eyebrow">legal-slm-336m</div>
+  <h1>Slot 1 Findings, Slot 2 Plan</h1>
+  <p class="dek">Evaluation results from the first training run of a 332M-parameter
+  Indian legal language model, and the work scheduled for the second GPU window.</p>
   <div class="mast-facts">
-    <div>Window <b>07 Sep 03:00&ndash;23:00 IST</b></div>
-    <div>Node B &middot; <b>1&times; H200</b></div>
-    <div>Budget <b>20 h hard</b></div>
-    <div>Prep <b>~3 days, laptop</b></div>
+    <div>Slot 1 <b>complete, 04 Sep</b></div>
+    <div>Slot 2 <b>07 Sep 03:00&ndash;23:00 IST</b></div>
+    <div>Hardware <b>1&times; H200</b></div>
+    <div>Repo <b>legalslm/legal-slm-336m</b></div>
   </div>
 </header>
 
-<div class="thesis">
-  <h2>The rule this list is built on</h2>
-  <p>Round 1's largest intervention shipped <em>untested</em>. The IPC&rarr;BNS augmentation
-  added 51.8M tokens across 801,714 documents, and nothing in the eval suite asked whether
-  the model had learned the mapping. We found out afterwards, from a probe written once the
-  GPU was already gone: <span class="pullnum">74.0%</span> against
-  <span class="pullnum">29.0%</span> for the best control.</p>
-  <p>That was a good result arrived at by luck. Had it failed, we would have burned a full
-  window and not known why. So Round 2 has one standing rule &mdash; <strong>no intervention
-  enters the corpus without its probe written first</strong> &mdash; and every activity below
-  is listed with the measurement that will judge it.</p>
+<div class="part">
+  <span class="part-n">Part 1</span><h2>Slot 1 &mdash; evaluation findings</h2>
+  <span class="part-rule"></span>
+</div>
+
+<div class="stats">
+  <div class="stat"><div class="k">Parameters</div><div class="v">332.4<small> M</small></div></div>
+  <div class="stat"><div class="k">Tokens seen</div><div class="v">12.198<small> B</small></div></div>
+  <div class="stat"><div class="k">Tokens / param</div><div class="v">36.7</div></div>
+  <div class="stat"><div class="k">Wall clock</div><div class="v">17<small>h</small> 43<small>m</small></div></div>
+  <div class="stat hl"><div class="k">Throughput</div><div class="v">205<small>K tok/s</small></div></div>
+  <div class="stat hl"><div class="k">MFU</div><div class="v">44.5<small>%</small></div></div>
 </div>
 
 <section>
-  <div class="sec-head"><h2>Where Round 1 finished</h2></div>
-  <p class="sec-sub">The baseline every Round 2 number gets compared against. Bits per byte,
-  context 1024, lower is better &mdash; byte-denominated, so models with different tokenizers
-  are genuinely comparable.</p>
+  <div class="sec-head"><h3>Headline result</h3></div>
+  <p class="sec-sub">The model is the strongest of its comparison set on Indian legal text
+  and on statutes, by a clear margin, and the weakest on general text. Both halves of that
+  are the intended consequence of the corpus mixture.</p>
   <div class="tw"><table>
-    <thead><tr><th>Slice</th><th>Ours (332M)</th><th>Best external</th><th>Margin</th><th>Round 2 intent</th></tr></thead>
+    <thead><tr><th>Model</th><th>Params</th><th>general</th><th>global_legal</th><th>indian_legal</th><th>statutes</th></tr></thead>
     <tbody>
-      <tr><td>indian_legal</td><td class="num">0.6444</td><td class="num">0.9319 <span class="dim">Qwen 494M</span></td><td class="num win">+30.9%</td><td>hold, extend to current codes</td></tr>
-      <tr><td>statutes</td><td class="num">0.5029</td><td class="num">0.6719 <span class="dim">Qwen 494M</span></td><td class="num win">+25.2%</td><td>hold</td></tr>
-      <tr><td>global_legal</td><td class="num">1.3249</td><td class="num">1.2655 <span class="dim">pythia 405M</span></td><td class="num loss">&minus;4.7%</td><td>not a target</td></tr>
-      <tr><td>general</td><td class="num">1.0332</td><td class="num">0.8002 <span class="dim">SmolLM2 362M</span></td><td class="num loss">&minus;29.1%</td><td>accept, or decide D2</td></tr>
+      <tr><td><code>Qwen2.5-0.5B</code></td><td class="num">494M</td><td class="num">0.8346</td><td class="num">1.2951</td><td class="num">0.9319</td><td class="num">0.6719</td></tr>
+      <tr><td><code>pythia-410m</code></td><td class="num">405M</td><td class="num">0.8917</td><td class="num win">1.2655</td><td class="num">0.9903</td><td class="num">0.7877</td></tr>
+      <tr><td><code>SmolLM2-360M</code></td><td class="num">362M</td><td class="num win">0.8002</td><td class="num">1.3669</td><td class="num">0.9851</td><td class="num">0.7696</td></tr>
+      <tr><td><code>gpt2-medium</code></td><td class="num">355M</td><td class="num">0.9264</td><td class="num">1.5731</td><td class="num">1.0195</td><td class="num">0.7574</td></tr>
+      <tr class="ours"><td>legal-slm-336m</td><td class="num">332M</td><td class="num">1.0332</td><td class="num">1.3249</td><td class="num win">0.6444</td><td class="num win">0.5029</td></tr>
+      <tr><td><code>gpt2</code></td><td class="num">124M</td><td class="num">1.0123</td><td class="num">1.8129</td><td class="num">1.1133</td><td class="num">0.8569</td></tr>
     </tbody>
-    <caption>We are the weakest model in the table on general text &mdash; beaten by GPT-2 at
-    124M. That is the price of an 18.4% general slice, and it gets reported at the same
-    prominence as the wins.</caption>
+    <caption>Bits per byte, context 1024, lower is better. Best value in each column in
+    green.</caption>
   </table></div>
   <div class="tw"><table>
-    <thead><tr><th>Downstream task</th><th>predecay.pt</th><th>final.pt</th><th>Baseline</th><th>Reading</th></tr></thead>
+    <thead><tr><th>Slice</th><th>Ours</th><th>Best external</th><th>Margin</th><th>Assessment</th></tr></thead>
     <tbody>
-      <tr><td>IPC&rarr;BNS mapping</td><td class="num dim">&mdash;</td><td class="num win">74.0%</td><td class="num">25.0% random</td><td>augmentation worked</td></tr>
-      <tr><td>Statute ID (sum)</td><td class="num">66.6%</td><td class="num win">73.2%</td><td class="num">25.0% random</td><td>anneal helped</td></tr>
-      <tr><td>Outcome prediction</td><td class="num win">76.0%</td><td class="num loss">68.1%</td><td class="num">50.0% majority</td><td><strong>anneal cost 8 points</strong></td></tr>
+      <tr><td>indian_legal</td><td class="num">0.6444</td><td class="num">0.9319 <span class="dim">Qwen 494M</span></td><td class="num win">+30.9%</td><td>second-best model is 44% worse than us</td></tr>
+      <tr><td>statutes</td><td class="num">0.5029</td><td class="num">0.6719 <span class="dim">Qwen 494M</span></td><td class="num win">+25.2%</td><td>clear lead over a model 49% larger</td></tr>
+      <tr><td>global_legal</td><td class="num">1.3249</td><td class="num">1.2655 <span class="dim">pythia 405M</span></td><td class="num loss">&minus;4.7%</td><td>narrow loss; The Pile contains FreeLaw</td></tr>
+      <tr><td>general</td><td class="num">1.0332</td><td class="num">0.8002 <span class="dim">SmolLM2 362M</span></td><td class="num loss">&minus;29.1%</td><td>the cost of an 18.4% general slice</td></tr>
     </tbody>
-    <caption>BPB improved on all four slices while outcome prediction lost 8 points.
-    Compression and usefulness are different measurements &mdash; which is why B2 dilutes the
-    anneal rather than repeating it.</caption>
+  </table></div>
+  <p>Against <code>gpt2-medium</code> &mdash; the size-matched comparison at 355M against our
+  332M &mdash; the model is <strong>36.8% better on indian_legal and 33.6% better on
+  statutes</strong>. Same parameter count, different corpus, which makes this the cleanest
+  available demonstration that the result comes from the data rather than from scale.</p>
+</section>
+
+<section>
+  <div class="sec-head"><h3>Domain knowledge: the IPC&rarr;BNS mapping probe</h3></div>
+  <p class="sec-sub">A four-way multiple choice over 300 items drawn from 534 known-correct
+  IPC-to-BNS section pairs, with distractors sampled from real BNS targets. Phrased in the
+  register of the corpus but matching none of the augmentation templates.</p>
+  <div class="tw"><table>
+    <thead><tr><th>Model</th><th>Params</th><th>Accuracy</th><th>Over random</th></tr></thead>
+    <tbody>
+      <tr class="ours"><td>legal-slm-336m</td><td class="num">332M</td><td class="num win">74.0%</td><td class="num win">+49.0 pts</td></tr>
+      <tr><td><code>Qwen2.5-0.5B</code></td><td class="num">494M</td><td class="num">29.0%</td><td class="num">+4.0 pts</td></tr>
+      <tr><td><code>gpt2-medium</code></td><td class="num">355M</td><td class="num">23.0%</td><td class="num">&minus;2.0 pts</td></tr>
+    </tbody>
+    <caption>Random baseline 25.0%. Both control models are at or near chance, so the
+    correspondence is not recoverable from general pretraining.</caption>
+  </table></div>
+  <p>This is the clearest single result of the run. The corpus augmentation added IPC-to-BNS
+  correspondence notes across 801,714 documents alongside a 30&times;-weighted bare-act
+  mapping file, and the probe confirms the model absorbed the mapping: <strong>45 points
+  ahead of the best control, which is itself 49% larger and trained on roughly 1,500&times;
+  more data.</strong></p>
+</section>
+
+<section>
+  <div class="sec-head"><h3>Effect of the annealing phase</h3></div>
+  <p class="sec-sub">The run used a warmup-stable-decay schedule with a two-phase curriculum:
+  broad interleaved data, then a high-quality anneal during the learning-rate decay.
+  <code>predecay.pt</code> is the checkpoint immediately before that decay.</p>
+  <div class="tw"><table>
+    <thead><tr><th>Slice</th><th>predecay</th><th>final</th><th>Delta</th></tr></thead>
+    <tbody>
+      <tr><td>general</td><td class="num">1.0449</td><td class="num">1.0332</td><td class="num win">&minus;0.0116</td></tr>
+      <tr><td>global_legal</td><td class="num">1.3613</td><td class="num">1.3249</td><td class="num win">&minus;0.0364</td></tr>
+      <tr><td>indian_legal</td><td class="num">0.7434</td><td class="num">0.6444</td><td class="num win">&minus;0.0990</td></tr>
+      <tr><td>statutes</td><td class="num">0.5885</td><td class="num">0.5029</td><td class="num win">&minus;0.0856</td></tr>
+    </tbody>
+    <caption>Every slice improved. The design had assumed general text would degrade slightly
+    as the price of specialisation; it did not.</caption>
+  </table></div>
+  <p>No catastrophic forgetting was observed. Domain slices improved between two and eight
+  times more than the general slice, which is the intended shape. The per-slice trace during
+  the decay shows the transition rather than only the endpoints &mdash; general rises 1.176
+  &rarr; 1.226 &rarr; 1.274 as anneal data arrives, then falls 1.106 &rarr; 1.072 &rarr;
+  1.047 as the decaying learning rate consolidates it, ending well below where it started.
+  That transient is the evidence the curriculum reached the model at all; a loader sampling
+  shards uniformly would show smooth improvement with no such signature.</p>
+</section>
+
+<section>
+  <div class="sec-head"><h3>A downstream task regressed while compression improved</h3></div>
+  <p class="sec-sub">The most consequential finding of the evaluation, and the one that
+  directly shapes the Slot 2 configuration.</p>
+  <div class="tw"><table>
+    <thead><tr><th>Task</th><th>Measure</th><th>predecay</th><th>final</th><th>Baseline</th></tr></thead>
+    <tbody>
+      <tr><td rowspan="3">Statute identification<br><span class="dim">4-way MCQ</span></td><td>sum</td><td class="num">66.6%</td><td class="num win">73.2%</td><td class="num">25.0%</td></tr>
+      <tr><td>mean</td><td class="num win">61.0%</td><td class="num loss">54.0%</td><td class="num">25.0%</td></tr>
+      <tr><td>byte</td><td class="num win">57.0%</td><td class="num loss">53.2%</td><td class="num">25.0%</td></tr>
+      <tr><td rowspan="3">Outcome prediction<br><span class="dim">binary accept/reject</span></td><td>accuracy</td><td class="num win">76.0%</td><td class="num loss">68.1%</td><td class="num">50.0%</td></tr>
+      <tr><td>recall, accept</td><td class="num">75.7%</td><td class="num loss">54.5%</td><td class="dim num">&mdash;</td></tr>
+      <tr><td>recall, reject</td><td class="num">76.3%</td><td class="num">81.7%</td><td class="dim num">&mdash;</td></tr>
+    </tbody>
+    <caption>The evaluation set is balanced 50/50. predecay predicts "accept" 49.7% of the
+    time; final predicts it 36.4% of the time.</caption>
+  </table></div>
+  <p><strong>Bits per byte improved on all four slices while outcome prediction lost 8
+  points.</strong> The <code>predecay</code> checkpoint is almost perfectly calibrated on a
+  balanced set; the final checkpoint became reject-biased and its per-class recalls separated
+  by 27 points. The MCQ tells a consistent story: the unnormalised <code>sum</code> score
+  improved while both length-normalised measures fell, which indicates a shift in the
+  output-length prior rather than better discrimination.</p>
+  <div class="note"><b>Conclusion carried into Slot 2</b>
+  Compression and downstream usefulness are separate measurements and can move in opposite
+  directions. Both checkpoints are retained and published: <code>final.pt</code> for statute
+  knowledge and language modelling, <code>predecay.pt</code> for classification. Slot 2
+  dilutes the anneal (<code>--anneal-ratio 0.3</code>) rather than shortening it, on the
+  hypothesis that the regression is a dosage effect.</div>
+</section>
+
+<section>
+  <div class="sec-head"><h3>Throughput</h3></div>
+  <p class="sec-sub">Measured on the H200 before committing to the configuration. At
+  d_model=1024 the matrix multiplications are small enough that the run is bandwidth- and
+  launch-bound rather than compute-bound.</p>
+  <div class="tw"><table>
+    <thead><tr><th>Configuration</th><th>Throughput</th><th>MFU</th><th>Memory</th></tr></thead>
+    <tbody>
+      <tr><td>micro-batch 48</td><td class="num">121,477 tok/s</td><td class="num">26.4%</td><td class="num">91.8 GB</td></tr>
+      <tr><td>micro-batch 64</td><td class="num">121,348 tok/s</td><td class="num">26.3%</td><td class="num">120.4 GB</td></tr>
+      <tr class="ours"><td>micro-batch 48 + <code>torch.compile</code></td><td class="num win">205,000 tok/s</td><td class="num win">44.5%</td><td class="num win">62.2 GB</td></tr>
+    </tbody>
+    <caption>Raising the micro-batch gained 1% and cost 29 GB. Compilation gained 69% and
+    saved 30 GB.</caption>
+  </table></div>
+  <p>A short compilation test reports a much smaller gain (141K tok/s) because compilation
+  time is inside the average; steady state is what matters. Compilation is enabled from
+  minute one in Slot 2.</p>
+</section>
+
+<section>
+  <div class="sec-head"><h3>Method and caveats</h3></div>
+  <p class="sec-sub">Stated at the same prominence as the results, because two of them affect
+  how the margins above should be read.</p>
+
+  <div class="note"><b>Contamination is asymmetric, and it favours the comparison models</b>
+  This corpus was decontaminated against these exact evaluation sets: 415,481 documents were
+  removed by 13-gram Bloom filtering, and the packer asserts that no held-out document
+  reached a shard. None of the five comparison models carries such a guarantee, and
+  pile-of-law and Indian Kanoon scrapes are plausible components of several of their
+  pretraining sets. <strong>Our margins are therefore a lower bound, and theirs may include
+  memorisation.</strong></div>
+
+  <div class="note"><b>Every model is scored at context 1024, ours included</b>
+  Bits per byte falls as context grows, so scoring an 8192-context model at its native window
+  against ours at 1024 would measure window size rather than modelling quality. Handicapping
+  the longer-context models to our window is the conservative direction.</div>
+
+  <div class="note"><b>Bits per byte, not perplexity</b>
+  Perplexity is per token, so a model with a better-compressing tokenizer scores better on
+  identical text. Our custom 32K byte-level BPE would have flattered us against any other
+  tokenizer. Bits per byte gives every model the same denominator and is the only reason
+  these numbers are comparable at all.</div>
+
+  <div class="note"><b>We are the weakest model in the table on general text</b>
+  Beaten even by GPT-2 at 124M. FineWeb-Edu was 18.4% of the corpus and it shows. This is
+  reported alongside the wins deliberately: a domain model that beat everything on everything
+  would indicate a contaminated evaluation rather than a better model.</div>
+</section>
+
+<section>
+  <div class="sec-head"><h3>Run configuration</h3></div>
+  <div class="tw"><table>
+    <tbody>
+      <tr><td>Architecture</td><td>RMSNorm + RoPE + SwiGLU (h=3200) + GQA (16 query / 4 KV heads), tied embeddings</td></tr>
+      <tr><td>Parameters</td><td class="num">332.4M total, 298.9M non-embedding</td></tr>
+      <tr><td>Tokenizer</td><td>custom byte-level BPE, 32,768 vocab, 38 reserved structural tags</td></tr>
+      <tr><td>Training corpus</td><td class="num">12.000B tokens, 121 uint16 shards (23 GB), 6,127,121 documents</td></tr>
+      <tr><td>Corpus mixture</td><td>global_legal 45.3% &middot; indian_legal 30.6% &middot; general 18.4% &middot; anneal 5.0% &middot; statutes 0.6% &middot; posttrain 0.1%</td></tr>
+      <tr><td>Schedule</td><td>warmup-stable-decay, wall-clock driven, two-phase curriculum</td></tr>
+      <tr><td>Steps / final loss</td><td class="num">62,043 steps, 1.9966</td></tr>
+      <tr><td>Published artifacts</td><td><code>final.pt</code>, <code>predecay.pt</code>, <code>latest.pt</code>, <code>model_bf16.pt</code>, <code>train.log</code>, <code>eval_report.json</code></td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<div class="part">
+  <span class="part-n">Part 2</span><h2>Slot 2 &mdash; plan</h2>
+  <span class="part-rule"></span>
+</div>
+
+<section>
+  <div class="sec-head"><h3>What Slot 1 exposed</h3></div>
+  <p class="sec-sub">Three gaps identified during evaluation, in priority order. The Slot 2
+  workplan addresses each.</p>
+  <div class="tw"><table>
+    <thead><tr><th>#</th><th>Gap</th><th>Evidence</th><th>Addressed by</th></tr></thead>
+    <tbody>
+      <tr><td class="num">1</td><td><strong>The corpus carries the repealed criminal codes but not their successors</strong></td><td>BNSS and BSA are entirely absent; BNS is present only partially, via the mapping file</td><td>A1, A2</td></tr>
+      <tr><td class="num">2</td><td>The anneal cost 8 points on outcome prediction</td><td>predecay 76.0% against final 68.1%, with recalls separating by 27 points</td><td>B2</td></tr>
+      <tr><td class="num">3</td><td>Weakest model in the set on general text</td><td>BPB 1.0332 against SmolLM2's 0.8002</td><td>D2 &mdash; open decision</td></tr>
+    </tbody>
   </table></div>
 </section>
 
 <section>
   <div class="sec-head">
-    <h2>Track A &mdash; before the window</h2><span class="track-tag">laptop &middot; ~3 days</span>
+    <h3>Track A &mdash; corpus work before the window</h3><span class="track-tag">laptop &middot; ~3 days</span>
   </div>
-  <p class="sec-sub">All corpus work happens off the clock. None of it needs a GPU, and every
-  hour spent on it inside the window is an hour not spent training.</p>
+  <p class="sec-sub">None of this requires a GPU, and every hour of it spent inside the window
+  is an hour not spent training.</p>
 
   <div class="act">
     <div class="act-top">
-      <div class="act-id"><span class="badge">A1</span><span class="dur">~2 h</span><span class="pill p-must">do regardless</span></div>
-      <h3>Add the three current codes &mdash; BNS, BNSS, BSA</h3>
-      <p>The largest correctness defect in the corpus, and it is not about annotation
-      coverage. <strong>The model was taught the repealed procedural and evidence law and
-      nothing of what replaced it.</strong> CrPC appears in 10.9% of Indian judgments in the
-      corpus; its successor appears nowhere. Ask about arrest procedure and it knows CrPC 41
-      and has never seen BNSS 35.</p>
+      <div class="act-id"><span class="badge">A1</span><span class="dur">~2 h</span><span class="pill p-must">priority</span></div>
+      <h4>Add the three current codes &mdash; BNS, BNSS, BSA</h4>
+      <p>The most significant correctness gap in the corpus. <strong>The model was trained on
+      the repealed procedural and evidence law and on none of what replaced it.</strong> The
+      Code of Criminal Procedure appears in 10.9% of the Indian judgments in the corpus; its
+      successor appears nowhere. Asked about arrest procedure, the model knows CrPC 41 and
+      has never encountered BNSS 35.</p>
       <div class="tw"><table>
-        <thead><tr><th>Code</th><th>Status</th><th>Sections</th><th>Packed tokens</th></tr></thead>
+        <thead><tr><th>Code</th><th>Status</th><th>Sections</th><th>In corpus</th></tr></thead>
         <tbody>
-          <tr><td>IPC 1860</td><td>repealed</td><td class="num">534</td><td class="num">1.26M @ 12&times;</td></tr>
-          <tr><td>CrPC 1973</td><td>repealed</td><td class="num">527</td><td class="num">2.01M @ 12&times;</td></tr>
-          <tr><td>Evidence 1872</td><td>repealed</td><td class="num">172</td><td class="num">0.47M @ 12&times;</td></tr>
-          <tr><td>BNS 2023</td><td>current</td><td class="num">343 / 358</td><td class="num">partial</td></tr>
-          <tr><td>BNSS 2023</td><td>current</td><td class="num zero">0</td><td class="num zero">ZERO</td></tr>
-          <tr><td>BSA 2023</td><td>current</td><td class="num zero">0</td><td class="num zero">ZERO</td></tr>
+          <tr><td>Indian Penal Code 1860</td><td>repealed</td><td class="num">534</td><td class="num">1.26M tok @ 12&times;</td></tr>
+          <tr><td>Cr.P.C. 1973</td><td>repealed</td><td class="num">527</td><td class="num">2.01M tok @ 12&times;</td></tr>
+          <tr><td>Evidence Act 1872</td><td>repealed</td><td class="num">172</td><td class="num">0.47M tok @ 12&times;</td></tr>
+          <tr><td>Bharatiya Nyaya Sanhita 2023</td><td>current</td><td class="num">343 / 358</td><td class="num">partial</td></tr>
+          <tr><td>Bharatiya Nagarik Suraksha Sanhita 2023</td><td>current</td><td class="num">531</td><td class="num zero">absent</td></tr>
+          <tr><td>Bharatiya Sakshya Adhiniyam 2023</td><td>current</td><td class="num">170</td><td class="num zero">absent</td></tr>
         </tbody>
       </table></div>
-      <p>Source <code>GSMS-B/indian-legal-sections-bns-bnss-bsa-2023</code> &mdash; 1,059
-      sections, 290K tokens, all three complete. It also fills the 15 BNS sections the mapping
-      file lacks, which include s.111 organised crime, s.112 petty organised crime and s.113
-      terrorism: exactly what a demo gets asked about. At 30&times; that is ~8.7M packed
-      tokens, 0.07% of a 12B run. <strong>No new special tokens, so the tokenizer is unchanged
-      and <code>predecay.pt</code> still resumes cleanly.</strong></p>
+      <p>Source: <code>GSMS-B/indian-legal-sections-bns-bnss-bsa-2023</code> &mdash; 1,059
+      sections, 290K tokens, all three codes complete. It also supplies the 15 BNS sections
+      the mapping file lacks, which include s.111 organised crime, s.112 petty organised
+      crime and s.113 terrorism. At 30&times; weighting this is approximately 8.7M packed
+      tokens, 0.07% of a 12B run. <strong>No new special tokens are required, so the
+      tokenizer is unchanged and <code>predecay.pt</code> resumes cleanly.</strong></p>
     </div>
-    <div class="act-meas"><span class="meas-label">Measured by</span>
-      A2's probe. Section counts and token totals verified against the packed corpus with
-      <code>sample_packing.py</code> before the repack is accepted.</div>
+    <div class="act-meas"><span class="meas-label">Verification</span>
+      A2's probe measures whether the addition reached the model. Section counts and token
+      totals are checked against the packed corpus with <code>sample_packing.py</code> before
+      the repack is accepted.</div>
   </div>
 
   <div class="act">
     <div class="act-top">
-      <div class="act-id"><span class="badge">A2</span><span class="dur">~1 h</span><span class="pill p-new">script does not exist</span></div>
-      <h3>Write the BNSS and BSA probe &mdash; <em>before</em> A1 ships</h3>
-      <p>This is the standing rule applied to ourselves. <code>eval_bns_mapping.py</code>
-      loads only <code>nandhakumarg/IPC_and_BNS_transformation</code>, so it can score
-      IPC&rarr;BNS and nothing else. If A1 lands without this, we repeat Round 1's near-miss
-      exactly: three codes added to the corpus with no test of whether the model absorbed
-      them.</p>
+      <div class="act-id"><span class="badge">A2</span><span class="dur">~1 h</span><span class="pill p-new">new script</span></div>
+      <h4>Extend the evaluation probe to BNSS and BSA</h4>
+      <p><code>eval_bns_mapping.py</code> currently loads only the IPC-to-BNS correspondence
+      table, so it can score that one pair and nothing else. Without an equivalent for the
+      other two codes, A1 would ship unmeasured &mdash; and the IPC&rarr;BNS probe is
+      precisely what demonstrated the value of the existing augmentation.</p>
       <p>Generalise it to <code>eval_code_mapping.py</code> with a <code>--code</code> switch
-      over the three pairs, plus a bare-recall task &mdash; "Section 35 of the Bharatiya
-      Nagarik Suraksha Sanhita, 2023 provides that&hellip;" &mdash; which works even where no
-      mapping table exists, and which A1 alone should move.</p>
+      across the three pairs, and add a bare-recall task &mdash; "Section 35 of the Bharatiya
+      Nagarik Suraksha Sanhita, 2023 provides that&hellip;" &mdash; which functions even
+      where no correspondence table exists, and which A1 alone should move.</p>
     </div>
-    <div class="act-meas"><span class="meas-label">Measured by</span>
-      Self-validating: run it against <code>final.pt</code> today. BNSS and BSA recall
-      <em>must</em> score at chance, because the corpus contains zero of both. A non-chance
-      score means the probe is leaking and has to be fixed before it can judge anything.</div>
+    <div class="act-meas"><span class="meas-label">Verification</span>
+      Self-validating. Run it against the current <code>final.pt</code>: BNSS and BSA recall
+      must score at chance, because the corpus contains neither. A non-chance result would
+      indicate the probe is leaking and must be corrected before it can judge anything.</div>
   </div>
 
   <div class="act">
     <div class="act-top">
       <div class="act-id"><span class="badge">A3</span><span class="dur">4&ndash;6 h</span><span class="pill p-cond">conditional</span></div>
-      <h3>Derive CrPC&rarr;BNSS and Evidence&rarr;BSA correspondence</h3>
-      <p>No mapping table for either exists on the Hub &mdash; checked; the datasets naming
-      BNSS carry bare-act text with no correspondence field. But both sides of the alignment
-      are in hand: India Code has CrPC (527) and Evidence (172); GSMS-B has BNSS (531) and BSA
-      (170). Near 1:1, because both new codes largely re-enact the old with renumbering.</p>
-      <p><strong>Validate the method before trusting it.</strong> Align IPC(534)&harr;BNS(358)
-      by section-text similarity and score against the 563 known-correct pairs. Only if
-      precision clears the gate does the same method run on the two unknown pairs. Precision
-      matters far more than recall here: a missing mapping costs an annotation, a wrong one
-      teaches false law &mdash; for a legal model the worst available failure mode, and one
-      nothing downstream would flag.</p>
+      <h4>Derive the CrPC&rarr;BNSS and Evidence&rarr;BSA correspondences</h4>
+      <p>No published mapping table exists for either pair; the datasets naming BNSS carry
+      bare-act text with no correspondence field. Both sides of the alignment are however in
+      hand: India Code supplies CrPC (527 sections) and the Evidence Act (172), and the
+      GSMS-B set supplies BNSS (531) and BSA (170). The correspondence is close to 1:1,
+      because both new codes largely re-enact the old with renumbering.</p>
+      <p><strong>The method is validated before it is trusted.</strong> Align IPC (534)
+      against BNS (358) by section-text similarity and score the result against the 563
+      known-correct pairs. The unknown pairs are attempted only if precision clears the gate.
+      Precision matters considerably more than recall here: a missing mapping costs an
+      annotation, whereas an incorrect one teaches false law &mdash; for a legal model the
+      most serious available failure mode, and one that nothing downstream would flag.</p>
       <p>Expected gain is <strong>1.37&times; annotation coverage</strong>, from 16.3% of
-      Indian judgments annotatable today to 22.3% with both tables &mdash; not the 3&times;
-      that <code>augment_bns.py</code>'s docstring claims.</p>
+      Indian judgments annotatable today to 22.3% with both tables.</p>
     </div>
     <div class="act-meas"><span class="meas-label">Gate</span>
-      Precision on the 563 known IPC&rarr;BNS pairs. Below threshold, <strong>drop A3 entirely
-      and ship A1 alone</strong> &mdash; A1 delivers most of the value at a fraction of the
-      risk, and a wrong mapping is worse than no mapping.</div>
+      Precision against the 563 known IPC&rarr;BNS pairs. Below threshold, <strong>A3 is
+      dropped and A1 ships alone</strong> &mdash; A1 delivers most of the value at a fraction
+      of the risk.</div>
   </div>
 
   <div class="act">
     <div class="act-top">
       <div class="act-id"><span class="badge">A4</span><span class="dur">~6 h</span><span class="pill p-must">required</span></div>
-      <h3>Extract, augment, repack</h3>
-      <p><code>sections_qualified</code> currently holds only <code>IPC:</code> prefixes
-      &mdash; the extractor never looked for anything else. Add <code>CRPC:</code> and
-      <code>EVID:</code> patterns <strong>inside <code>augment_bns_v3</code></strong>,
-      operating on <code>text</code> &mdash; not by re-running <code>build_corpus_v2</code>,
-      which would regenerate five stages and ~90 GB to add two regexes.</p>
-      <p>Then <code>data/r1/decontaminated</code> &rarr; <code>data/r2/augmented</code> &rarr;
-      <code>data/r2/shards</code>. Weights carry over unchanged: <code>ipc_bns_map</code>
-      30&times;, <code>bns_scenarios</code> 8&times;, <code>indiacode</code> 12&times;, with the
-      new codes at 30&times;. Remember weights are realised <em>only</em> as repetition at pack
-      time &mdash; there is no weight field in the shards and no sampler at train time, so a
-      weighting mistake cannot be corrected later, only re-packed.</p>
+      <h4>Extract, augment, repack</h4>
+      <p><code>sections_qualified</code> currently holds only <code>IPC:</code> prefixes.
+      <code>CRPC:</code> and <code>EVID:</code> patterns are added <strong>inside
+      <code>augment_bns_v3</code></strong>, operating on <code>text</code> &mdash; not by
+      re-running <code>build_corpus_v2</code>, which would regenerate five stages and roughly
+      90 GB to add two regular expressions.</p>
+      <p>Pipeline: <code>data/r1/decontaminated</code> &rarr; <code>data/r2/augmented</code>
+      &rarr; <code>data/r2/shards</code>. Sampling weights carry over unchanged, with the new
+      codes at 30&times;. Note that weights are realised solely as repetition at pack time
+      &mdash; there is no weight field in the shards and no sampler at training time, so a
+      weighting error cannot be corrected downstream, only re-packed.</p>
     </div>
-    <div class="act-meas"><span class="meas-label">Measured by</span>
-      A 400M-token smoke pack first. It runs <em>both</em> phases in ~7 minutes, including the
-      anneal replay that in a 12B run does not execute until hour six &mdash; this caught four
-      separate defects in Round 1. Then <code>validate_tags()</code> (exits 2 on an unreserved
-      tag) and <code>rehearse.py --shards</code>.</div>
+    <div class="act-meas"><span class="meas-label">Verification</span>
+      A 400M-token smoke pack runs first. It exercises both curriculum phases in about seven
+      minutes, including the anneal replay that in a 12B run does not execute until hour six.
+      Then <code>validate_tags()</code>, which exits non-zero on any unreserved structural
+      tag, and <code>rehearse.py --shards</code>.</div>
   </div>
 </section>
 
 <section>
   <div class="sec-head">
-    <h2>Track B &mdash; inside the window</h2><span class="track-tag">20 h &middot; H200</span>
+    <h3>Track B &mdash; inside the window</h3><span class="track-tag">20 h &middot; H200</span>
   </div>
-  <p class="sec-sub">Ordering matters more than contents. The benchmark runs first because
-  Round 1 deferred it to the end and lost it to a dropped connection, recovering it only by
-  luck.</p>
+  <p class="sec-sub">Sequencing is deliberate. The external benchmark runs first, before any
+  long-running job can put it at risk.</p>
 
   <div class="clock">
     <div class="slot">
       <div class="slot-time">03:00<span>45 min</span></div>
       <div class="act">
         <div class="act-top">
-          <div class="act-id"><span class="badge">B0</span><span class="pill p-must">first, always</span></div>
-          <h3>Benchmark the legal LLMs</h3>
-          <p>Needs the H200 only because these models will not fit a 15.8 GB laptop. Four
-          models, all with published provenance:</p>
+          <div class="act-id"><span class="badge">B0</span><span class="pill p-must">first</span></div>
+          <h4>Benchmark against the legal language models</h4>
+          <p>Requires the H200 only because these models exceed the memory of the build
+          machine. Four models, each with published provenance:</p>
           <div class="tw"><table>
-            <thead><tr><th>Model</th><th>Params</th><th>Why it is queued</th></tr></thead>
+            <thead><tr><th>Model</th><th>Params</th><th>Rationale</th></tr></thead>
             <tbody>
               <tr><td><code>Equall/Saul-7B-Base</code></td><td class="num">7B</td><td>the reference legal LLM &mdash; Mistral-7B continued-pretrained on legal text</td></tr>
-              <tr><td><code>AdaptLLM/law-LLM</code></td><td class="num">13B</td><td>a different approach: domain-adaptive pretraining</td></tr>
-              <tr><td><code>Tizzzzy/LawLLM</code></td><td class="num">7B</td><td>Llama-based legal</td></tr>
-              <tr><td><code>Pravincoder/pythia-legal-llm-v4</code></td><td class="num">~1.4B</td><td>the nearest thing to a size comparison</td></tr>
+              <tr><td><code>AdaptLLM/law-LLM</code></td><td class="num">13B</td><td>an alternative approach: domain-adaptive pretraining</td></tr>
+              <tr><td><code>Tizzzzy/LawLLM</code></td><td class="num">7B</td><td>Llama-based legal model</td></tr>
+              <tr><td><code>Pravincoder/pythia-legal-llm-v4</code></td><td class="num">~1.4B</td><td>closest available size comparison</td></tr>
             </tbody>
           </table></div>
-          <p><strong>State the hypothesis before the numbers arrive, so it cannot be fitted
-          afterwards.</strong> Saul is legal but <em>not Indian</em> &mdash; English and EU
-          law, essentially our <code>global_legal</code> slice. It should beat us clearly
-          there and on <code>general</code>. The open question is <code>indian_legal</code>
-          and <code>statutes</code>. A 332M model beating a 7B legal model on those is
-          21&times; fewer parameters, and it isolates <em>which</em> legal corpus rather than
-          legal-versus-general &mdash; a considerably stronger claim than beating Qwen.</p>
+          <p><strong>The hypothesis is recorded before the numbers arrive, so that it cannot
+          be fitted afterwards.</strong> Saul is a legal model but not an Indian one &mdash;
+          it is trained on English and EU law, which corresponds to our
+          <code>global_legal</code> slice. It should therefore beat us clearly on
+          <code>global_legal</code> and <code>general</code>. The open question is
+          <code>indian_legal</code> and <code>statutes</code>. A 332M model outperforming a 7B
+          legal model on those slices would represent 21&times; fewer parameters and would
+          isolate <em>which</em> legal corpus matters, rather than legal-versus-general
+          &mdash; a materially stronger claim than the current comparison set supports.</p>
+          <p>The IPC&rarr;BNS probe is run against the same models. Saul demonstrating
+          knowledge of the mapping would be a genuinely surprising result.</p>
         </div>
-        <div class="act-meas meas-none"><span class="meas-label">Known limitation &mdash; state it, don't work around it</span>
+        <div class="act-meas meas-none"><span class="meas-label">Limitation, stated rather than worked around</span>
           <code>law-ai/InLegalBERT</code>, the principal Indian legal model, is an
-          <em>encoder</em>. Masked LMs have no left-to-right factorisation and therefore no
-          comparable bits-per-byte; the same holds for <code>legal-bert</code> and
-          <code>casehold/legalbert</code>. <strong>There is no Indian-legal causal LM in
-          existence to compare against.</strong> Our size-matched comparison stays gpt2-medium
-          (355M, general-purpose), where we win 36.8% on indian_legal &mdash; same parameters,
-          different corpus, which is the cleaner ablation anyway.</div>
+          <em>encoder</em>. Masked language models have no left-to-right factorisation and
+          therefore no comparable bits-per-byte; the same applies to
+          <code>nlpaueb/legal-bert</code> and <code>casehold/legalbert</code>. <strong>No
+          Indian-legal causal language model exists to compare against.</strong> The
+          size-matched comparison consequently remains gpt2-medium.</div>
       </div>
     </div>
 
     <div class="slot">
       <div class="slot-time">03:45<span>15 min</span></div>
       <div class="act"><div class="act-top">
-        <div class="act-id"><span class="badge">B1</span><span class="pill p-must">gate on this</span></div>
-        <h3>Pre-flight &mdash; overfit a single batch</h3>
-        <p>Two minutes that catch a broken data path, a mis-shaped resume or a dead gradient
-        before eighteen hours ride on them. Loss must collapse toward zero over 200 steps on
-        one batch; if it does not, <strong>stop and diagnose &mdash; do not start the
-        run.</strong></p>
+        <div class="act-id"><span class="badge">B1</span><span class="pill p-must">gate</span></div>
+        <h4>Pre-flight &mdash; single-batch overfit</h4>
+        <p>Two minutes that surface a broken data path, a mis-shaped resume or a dead
+        gradient before eighteen hours depend on them. Loss must collapse toward zero over
+        200 steps on one batch; if it does not, <strong>the run does not start.</strong></p>
         <pre>python train.py --shards $SHARDS --tokenizer $SHARDS/bpe_32768_v2.json \
   --eval-dir $EVAL --out $CKPT --arch modern --overfit-batch 200</pre>
       </div></div>
@@ -423,146 +620,137 @@ li{margin-bottom:6px}
       <div class="act">
         <div class="act-top">
           <div class="act-id"><span class="badge">B2</span><span class="pill p-must">the run</span></div>
-          <h3>Train &mdash; three changes from Round 1, each earned</h3>
+          <h4>Training &mdash; three configuration changes from Slot 1</h4>
           <pre>COMPILE=1 HOURS=18 bash bootstrap_gpu.sh</pre>
           <ul>
-            <li><strong><code>--compile</code> from minute one.</strong> Measured 205,000
-            tok/s against 121,000 without: +69%, and 30 GB <em>less</em> memory. Raising the
-            micro-batch instead gained 1% and cost 29 GB. A five-minute test understates the
-            gain badly, because compilation time sits inside the average.</li>
-            <li><strong><code>--anneal-ratio 0.3</code></strong> instead of 0.5. Round 1's
-            anneal improved BPB on every slice but cost 8 points on outcome prediction and
-            shifted the output-length prior. Dilute it rather than shorten it.</li>
+            <li><strong><code>--compile</code> enabled from the start.</strong> Measured at
+            205,000 tok/s against 121,000 without: +69% throughput and 30 GB less memory.</li>
+            <li><strong><code>--anneal-ratio 0.3</code></strong> rather than 0.5, addressing
+            the outcome-prediction regression documented in Part 1. The anneal is diluted
+            rather than shortened, on the hypothesis that the effect is dosage-related.</li>
             <li><strong><code>--resume $CKPT/predecay.pt</code></strong> &mdash; continue the
-            stable phase on the improved corpus and decay at Round 2's end. Exactly what the
-            two-slot WSD design is for, and the tokenizer is unchanged so it loads
-            cleanly.</li>
+            stable phase on the improved corpus and decay at the end of Slot 2. This is what
+            the two-slot WSD schedule was designed for, and the unchanged tokenizer means the
+            checkpoint loads cleanly.</li>
           </ul>
         </div>
-        <div class="act-meas"><span class="meas-label">Measured by</span>
-          The per-slice BPB trace <em>during</em> the decay, not just the endpoints. Round 1's
-          receipt that the curriculum reached the model was the transient &mdash; general
-          1.176 &rarr; 1.226 &rarr; 1.274 as anneal data arrives, then 1.106 &rarr; 1.072
-          &rarr; 1.047 as the LR decays past the starting point. A loader sampling shards
-          uniformly would show smooth improvement with no transient. If that spike is absent,
-          the curriculum is not being delivered.</div>
+        <div class="act-meas"><span class="meas-label">Monitoring</span>
+          The per-slice BPB trace during the decay, not the endpoints alone. The Slot 1
+          transient &mdash; general rising then falling below its starting point &mdash; is
+          the signature that the curriculum is being delivered. Its absence would indicate
+          the anneal is not reaching the model.</div>
       </div>
     </div>
 
     <div class="slot">
       <div class="slot-time">22:00<span>1 h</span></div>
       <div class="act"><div class="act-top">
-        <div class="act-id"><span class="badge">B3</span><span class="pill p-must">reserve it</span></div>
-        <h3>Evaluate, collect, upload</h3>
-        <p>Run <code>evaluate.py</code> on both checkpoints, then the extended probe from A2,
-        then <code>collect_results.py</code> to merge everything into one
-        <code>results.json</code> plus a rendered <code>RESULTS.md</code>. Push checkpoints and
-        reports to the Hub <em>inside this hour</em>, not after it.</p>
-        <p><strong><code>--end-by</code> an hour before the hard kill</strong>, so the decay
-        completes and <code>final.pt</code> actually reaches the Hub. Round 1's window ended
-        with the benchmark unrun; this hour is reserved, not opportunistic.</p>
+        <div class="act-id"><span class="badge">B3</span><span class="pill p-must">reserved</span></div>
+        <h4>Evaluate, consolidate, publish</h4>
+        <p><code>evaluate.py</code> on both checkpoints, the extended probe from A2, then
+        <code>collect_results.py</code> to merge the outputs into a single
+        <code>results.json</code> and a rendered <code>RESULTS.md</code>. Checkpoints and
+        reports are pushed to the Hub within this hour.</p>
+        <p><strong><code>--end-by</code> is set an hour before the hard cutoff</strong> so the
+        decay completes and <code>final.pt</code> reaches the Hub. This hour is reserved
+        rather than opportunistic.</p>
       </div></div>
     </div>
   </div>
 </section>
 
 <section>
-  <div class="sec-head">
-    <h2>Track C &mdash; what we will be able to say afterwards</h2><span class="track-tag">deliverables</span>
-  </div>
-  <p class="sec-sub">The eval outputs, and for each the question it settles. Anything not on
-  this list is a question Round 2 will not answer.</p>
+  <div class="sec-head"><h3>Track C &mdash; deliverables</h3></div>
+  <p class="sec-sub">The evaluation outputs and the question each one settles. Anything not
+  listed here is a question Slot 2 will not answer.</p>
   <div class="tw"><table>
-    <thead><tr><th>#</th><th>Deliverable</th><th>Question it settles</th><th>Status</th></tr></thead>
+    <thead><tr><th>#</th><th>Deliverable</th><th>Question settled</th><th>Status</th></tr></thead>
     <tbody>
-      <tr><td class="num">C1</td><td><code>benchmark_legal.json</code></td><td>Does a 332M Indian-legal model beat 7&ndash;13B general legal LLMs on Indian law?</td><td>script exists</td></tr>
-      <tr><td class="num">C2</td><td><code>code_probe.json</code></td><td>Did adding BNS/BNSS/BSA teach the current codes? Chance-level today, by construction.</td><td class="loss">A2 must build it</td></tr>
-      <tr><td class="num">C3</td><td><code>results.json</code> + <code>RESULTS.md</code></td><td>Did <code>--anneal-ratio 0.3</code> recover the 8 points outcome prediction lost?</td><td>script exists</td></tr>
-      <tr><td class="num">C4</td><td>ablation run <span class="dim">(optional, ~1 h)</span></td><td>Are the 51.8M tokens of appended notes worth it, or was the 30&times;-weighted mapping file doing the work? Round 1 shipped both together and cannot separate them.</td><td><code>bns_annotated</code> flag ready</td></tr>
-      <tr><td class="num">C5</td><td><code>eval_generation.py --sheet</code></td><td>Does it read like law? 40 prompts, automatic citation checking, blind human scoring.</td><td>script exists</td></tr>
-      <tr><td class="num">C6</td><td><span class="dim">&mdash;</span></td><td>Do we accept last place on general text, or spend corpus share to fix it? <strong>Team decision &mdash; see D2.</strong></td><td class="loss">undecided</td></tr>
+      <tr><td class="num">C1</td><td><code>benchmark_legal.json</code></td><td>Does a 332M Indian-legal model outperform 7&ndash;13B general legal LLMs on Indian law?</td><td>script ready</td></tr>
+      <tr><td class="num">C2</td><td><code>code_probe.json</code></td><td>Did adding BNS, BNSS and BSA teach the current codes?</td><td class="loss">A2 builds it</td></tr>
+      <tr><td class="num">C3</td><td><code>results.json</code>, <code>RESULTS.md</code></td><td>Did the diluted anneal recover the 8 points lost on outcome prediction?</td><td>script ready</td></tr>
+      <tr><td class="num">C4</td><td>ablation run <span class="dim">(optional, ~1 h)</span></td><td>Are the appended correspondence notes carrying the result, or is the 30&times;-weighted mapping file? Slot 1 shipped both together and cannot separate them.</td><td>flag in place</td></tr>
+      <tr><td class="num">C5</td><td><code>eval_generation.py --sheet</code></td><td>Does the output read as law? 40 prompts, automatic citation checking, blind human scoring.</td><td>script ready</td></tr>
     </tbody>
   </table></div>
 </section>
 
 <section>
-  <div class="sec-head"><h2>Decisions we need from the team</h2></div>
-  <p class="sec-sub">Four calls that change what gets built. The first two need answering
-  before Track A starts.</p>
+  <div class="sec-head"><h3>Decisions required</h3></div>
+  <p class="sec-sub">Four calls that change what gets built. The first two are needed before
+  Track A begins.</p>
   <div class="dec">
     <div class="dec-q"><div class="dec-n">D1</div><div>
-      <h4>Does A3 run at all?</h4>
-      <p>Deriving CrPC&rarr;BNSS costs 4&ndash;6 hours and buys 1.37&times; annotation
-      coverage &mdash; but a wrong mapping teaches false law that nothing downstream flags.
-      <span class="rec">Recommendation: gate it on the IPC&rarr;BNS precision check, and be
-      willing to drop it.</span> A1 alone delivers most of the value.</p>
+      <h4>Does A3 proceed?</h4>
+      <p>Deriving the CrPC&rarr;BNSS correspondence costs 4&ndash;6 hours and yields
+      1.37&times; annotation coverage, but an incorrect mapping teaches false law that nothing
+      downstream would flag. <span class="rec">Recommendation: gate on the IPC&rarr;BNS
+      precision check and be prepared to drop it.</span></p>
     </div></div>
     <div class="dec-q"><div class="dec-n">D2</div><div>
       <h4>Do we spend corpus share on the general slice?</h4>
-      <p>We are last in the table on general text. Raising FineWeb-Edu above 18.4% trades
-      directly against the domain wins that are the entire point of the model.
-      <span class="rec">Recommendation: accept it and report it prominently.</span> A domain
-      model that beat everything on everything would indicate a contaminated eval, not a
-      better model.</p>
+      <p>The model is last in its comparison set on general text. Raising FineWeb-Edu above
+      18.4% trades directly against the domain margins that are the purpose of the model.
+      <span class="rec">Recommendation: accept the position and report it prominently.</span></p>
     </div></div>
     <div class="dec-q"><div class="dec-n">D3</div><div>
-      <h4>Which checkpoint do we call "the model"?</h4>
-      <p><code>predecay.pt</code> is 8 points better at outcome prediction and almost perfectly
-      calibrated; <code>final.pt</code> is better at statute knowledge and language modelling.
-      <span class="rec">Recommendation: ship both, named for what they are.</span> If Round 2's
-      dilution converges them, this decision disappears.</p>
+      <h4>Which checkpoint is designated the release model?</h4>
+      <p><code>predecay.pt</code> is 8 points stronger on outcome prediction and better
+      calibrated; <code>final.pt</code> is stronger on statute knowledge and language
+      modelling. <span class="rec">Recommendation: publish both, named for their
+      strengths.</span> If the diluted anneal converges them, the question resolves itself.</p>
     </div></div>
     <div class="dec-q"><div class="dec-n">D4</div><div>
-      <h4>Does the optional ablation (C4) get an hour of the window?</h4>
-      <p>It is the only way to separate the appended notes from the 30&times;-weighted mapping
-      file. <span class="rec">Recommendation: yes if training finishes early, no if it competes
-      with B3.</span> The upload hour is not negotiable.</p>
+      <h4>Does the optional ablation receive an hour of the window?</h4>
+      <p>It is the only means of separating the appended notes from the 30&times;-weighted
+      mapping file. <span class="rec">Recommendation: proceed if training completes early;
+      not at the expense of B3.</span></p>
     </div></div>
   </div>
 </section>
 
 <section>
-  <div class="sec-head"><h2>Risks, and the operational rules that exist because of them</h2></div>
+  <div class="sec-head"><h3>Operational risks</h3></div>
 
-  <div class="risk crit"><b>Storage is tight &mdash; 64 GB free, a round writes ~45 GB</b>
-  A new <code>augmented</code> (~21 GB) plus new shards (~24 GB). Clear
-  <code>data/scratch/*</code> before starting, or the pack fails at hour two &mdash; and the
-  failure surfaces as an unrelated allocation error, not as a disk message.</div>
+  <div class="risk crit"><b>Storage &mdash; 64 GB free against a ~45 GB round</b>
+  A new <code>augmented</code> stage (~21 GB) plus new shards (~24 GB). Clear
+  <code>data/scratch/*</code> before starting; the failure otherwise appears at hour two as an
+  allocation error that does not mention disk.</div>
 
-  <div class="risk"><b>Everything runs in tmux, including short jobs</b>
-  Round 1 lost a benchmark to a dropped SSH session because a five-minute command was run
-  bare. The tmux server on that box is shared &mdash; use named sessions only, never
-  <code>tmux kill-server</code>.</div>
+  <div class="risk"><b>All jobs run inside tmux, including short ones</b>
+  Slot 1 lost a benchmark to a dropped SSH session because a five-minute command was run
+  bare. The tmux server on the node is shared &mdash; use named sessions only.</div>
 
-  <div class="risk"><b>Persist the HF token to disk before launching</b>
-  A tmux server predating your login hands new sessions <em>its</em> environment, not yours.
-  In Round 1 the token never reached the training process, which authenticated as nobody and
-  died on 403 &mdash; while a write probe in the same shell succeeded throughout.</div>
+  <div class="risk"><b>The Hugging Face token must be persisted to disk before launch</b>
+  A tmux server predating the login passes new sessions its own environment rather than the
+  caller's. In Slot 1 the token never reached the training process, which authenticated as an
+  anonymous user and failed on a 403, while a write probe in the same shell succeeded
+  throughout.</div>
 
-  <div class="risk"><b>The token needs <em>write</em> on <code>legalslm</code>, not read</b>
+  <div class="risk"><b>The token requires write access on the <code>legalslm</code> organisation</b>
   Organisation access is granted separately from repository access, and
-  <code>create_repo(exist_ok=True)</code> still requires create rights on the namespace. This
-  is currently blocking the Round 1 report sync and must be fixed before the window
-  opens.</div>
+  <code>create_repo(exist_ok=True)</code> requires create rights on the namespace. This
+  currently blocks the Slot 1 report sync and must be resolved before the window opens.</div>
 
   <div class="risk"><b>One GPU per team &mdash; <code>cuda:0</code> only</b>
-  <code>nvidia-smi</code> displays all 8 H200s on the host; the environment is locked to the
-  assigned card. Do not modify <code>CUDA_VISIBLE_DEVICES</code> and do not run multi-GPU jobs.
-  Check GPU access from <em>inside</em> a tmux session before concluding the window has not
-  opened &mdash; Round 1 spent hours on a cgroup <code>DeviceAllow</code> restriction that
-  presented as a file-permissions problem.</div>
+  <code>nvidia-smi</code> displays all eight H200s on the host; the environment is locked to
+  the assigned card. <code>CUDA_VISIBLE_DEVICES</code> must not be modified and multi-GPU
+  jobs must not be run. Verify GPU access from inside a tmux session before concluding the
+  window has not opened &mdash; Slot 1 spent several hours on a cgroup
+  <code>DeviceAllow</code> restriction that presented as a file-permissions fault.</div>
 
-  <div class="risk"><b>Shards and eval sets stay private</b>
-  They contain gated NyayaAnumana and IL-TUR text. <code>upload_shards.py</code> hard-refuses
-  public repos, and <code>data/r1/reports/eval_detail.json</code> &mdash; which quotes gated
-  judgments &mdash; never leaves the machine.</div>
+  <div class="risk"><b>Shards and evaluation sets remain private</b>
+  They contain gated NyayaAnumana and IL-TUR text. <code>upload_shards.py</code> refuses
+  public repositories, and the per-item evaluation detail file, which quotes gated judgments,
+  does not leave the build machine.</div>
 </section>
 
 <footer>
-  Sources: <code>ROUND2.md</code>, <code>RESULTS.md</code>, <code>PIPELINE.md</code>,
-  <code>STORAGE.md</code> and <code>TRAINING.md</code> in the project repo; Round 1 figures
-  from <code>data/r1/reports/results.json</code>. Every figure here is measured rather than
-  estimated &mdash; where something is an estimate, it says so.
+  Figures from <code>data/r1/reports/results.json</code>, <code>benchmark.json</code> and
+  <code>bns_probe.json</code>. Supporting documentation: <code>RESULTS.md</code>,
+  <code>ROUND2.md</code>, <code>PIPELINE.md</code>, <code>TRAINING.md</code> and
+  <code>STORAGE.md</code> in the project repository. All figures are measured; estimates are
+  identified as such where they appear.
 </footer>
 
 </div>
