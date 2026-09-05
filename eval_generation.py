@@ -288,9 +288,18 @@ def generate_ours(ckpt, tok_path, prompts, max_new=180):
     from train import GPT, Config
     tok = Tokenizer.from_file(tok_path)
     ck = torch.load(ckpt, map_location="cpu", weights_only=False)
-    cfg = Config(**ck["config"])
+    # Config gained fields after this script was written; ignore what it does
+    # not know rather than dying on an unexpected keyword.
+    known = set(Config.__dataclass_fields__)
+    cfg = Config(**{k: v for k, v in ck["config"].items() if k in known})
     model = GPT(cfg)
-    model.load_state_dict({k: v.float() for k, v in ck["model"].items()})
+    # torch.compile wraps the model in an OptimizedModule whose state_dict keys
+    # are all prefixed `_orig_mod.`. train.save() unwraps, but checkpoints from
+    # the compiled Round 1 run still carry it. evaluate.py was fixed for this;
+    # this script never was, because it had never been run.
+    model.load_state_dict({(k[len("_orig_mod."):] if k.startswith("_orig_mod.")
+                            else k): v.float()
+                           for k, v in ck["model"].items()}, strict=True)
     dev = "cuda" if torch.cuda.is_available() else "cpu"
     model.to(dev).eval()
     out = []
