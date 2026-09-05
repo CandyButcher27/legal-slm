@@ -131,6 +131,83 @@ PUNISH = re.compile(
     r"punishable with[^.]{10,200}\.)", re.I)
 
 
+PLACEHOLDER = re.compile(r"\[?\s*(omitted|repealed|rep\.\s*by|\*\*\*)\s*\]?",
+                         re.I)
+
+
+def is_placeholder(t):
+    """Omitted and repealed provisions carry no content to reason about.
+
+    India Code and the bare Acts keep them as stubs -- "[Omitted]",
+    "Rep. by Act 3 of 1951", "***" -- and an item built on one asks the model
+    to distinguish nothing from nothing."""
+    head = t[:200]
+    return bool(PLACEHOLDER.search(head)) or len(t.strip()) < 60
+
+
+def distinct_options(gold, wrong, tol=0.15):
+    """True only if every distractor is genuinely distinguishable from the gold.
+
+    Necessary for `punishment`: many provisions carry word for word the same
+    sentence -- "...may extend to three years, or with fine, or with both" --
+    so sampling a distractor from another section can reproduce the gold
+    exactly. The audit found 23 such items. An item where two options say the
+    same thing has no single right answer, and a model cannot be marked wrong
+    for choosing the other one."""
+    g = " ".join(gold.lower().split())
+    for w in wrong:
+        x = " ".join(w.lower().split())
+        if x == g:
+            return False
+        if (g in x or x in g) and abs(len(x) - len(g)) / max(len(g), 1) < tol:
+            return False
+    if len({" ".join(w.lower().split()) for w in wrong}) != len(wrong):
+        return False
+    return True
+
+
+SUCCESSOR = {"bnss": "crpc", "bns": "ipc", "bsa": "evid"}
+
+
+def _shingles(t, k=8):
+    w = re.sub(r"[^a-z ]", " ", t.lower()).split()
+    return {" ".join(w[i:i + k]) for i in range(max(0, len(w) - k + 1))}
+
+
+def mark_novelty(codes, thresh=0.5):
+    """Flag each 2023 provision as novel, or as a re-enactment of its ancestor.
+
+    MEASURED, NOT ASSUMED: 64% of BNSS is word-for-word CrPC, and 54% of BSA is
+    the Evidence Act (BNS is only 13% IPC -- it was rewritten more heavily).
+    That has two consequences the eval must respect.
+
+    An item asking which code a passage is from is UNANSWERABLE when the text
+    is identical in both; the label is arbitrary and no model could be right.
+
+    And more importantly for Round 2: CrPC is already in the corpus at 12x
+    weight, so a model can score above chance on re-enacted BNSS text without
+    ever having seen BNSS. Measuring the corpus addition on such passages would
+    credit it for knowledge the model already had. Items carry `novel` so the
+    two populations can be reported apart.
+    """
+    for new, old in SUCCESSOR.items():
+        if not codes.get(new) or not codes.get(old):
+            continue
+        anc = set()
+        for r in codes[old]:
+            anc |= _shingles(r["body"])
+        for r in codes[new]:
+            sh = _shingles(r["body"])
+            overlap = len(sh & anc) / max(1, len(sh))
+            r["novel"] = overlap < thresh
+            r["ancestor_overlap"] = round(overlap, 3)
+    for c in ("ipc", "crpc", "evid"):
+        for r in codes.get(c, []):
+            r["novel"] = True          # old law has no ancestor here
+            r["ancestor_overlap"] = 0.0
+    return codes
+
+
 def sentences(t):
     return [s.strip() for s in re.split(r"(?<=[.;])\s+", t) if s.strip()]
 
@@ -202,7 +279,8 @@ def no_leak(prompt, choices, n=5):
 
 def cloze_items(code, rows, n, rnd):
     items = []
-    pool = [r for r in rows if len(sentences(r["body"])) >= 3]
+    pool = [r for r in rows
+            if len(sentences(r["body"])) >= 3 and not is_placeholder(r["body"])]
     rnd.shuffle(pool)
     for r in pool:
         s = sentences(clean_passage(r["body"]))
@@ -222,6 +300,8 @@ def cloze_items(code, rows, n, rnd):
         if len(wrong) < 3:
             continue
         opts = [tail[:400]] + wrong
+        if not distinct_options(opts[0], opts[1:]):
+            continue
         order = list(range(4))
         rnd.shuffle(order)
         prompt = head[:900] + " "
@@ -230,7 +310,9 @@ def cloze_items(code, rows, n, rnd):
             continue
         items.append({"task": f"cloze:{code}", "key": r["num"],
                       "prompt": prompt, "choices": ch,
-                      "answer": order.index(0)})
+                      "answer": order.index(0),
+                      "novel": bool(r.get("novel", True)),
+                      "ancestor_overlap": r.get("ancestor_overlap", 0.0)})
         if len(items) >= n:
             break
     return items
@@ -257,7 +339,10 @@ def code_id_items(codes, n, rnd):
             "bsa": "evid", "evid": "bsa"}
     for c, r in pool:
         body = clean_passage(SCRUB.sub("this Act", r["body"]))[:700]
-        if len(body) < 300 or not usable_passage(body):
+        if len(body) < 300 or not usable_passage(body) or is_placeholder(body):
+            continue
+        # identical text under two codes: the label would be arbitrary
+        if not r.get("novel", True):
             continue
         gold = CODE_NAME[c]
         # always include the counterpart code; fill the rest at random
@@ -281,7 +366,8 @@ def code_id_items(codes, n, rnd):
 
 def heading_items(code, rows, n, rnd):
     items = []
-    pool = [r for r in rows if r["title"] and len(r["title"]) > 12]
+    pool = [r for r in rows if r["title"] and len(r["title"]) > 12
+            and not is_placeholder(r["body"])]
     rnd.shuffle(pool)
     for r in pool:
         others = [x for x in pool if x["title"] != r["title"]]
@@ -308,6 +394,8 @@ def punishment_items(rows, n, rnd):
     """Offence heading -> the sentence it carries. Hop 3 of the chain."""
     withp = []
     for r in rows:
+        if is_placeholder(r["body"]):
+            continue
         m = PUNISH.search(r["body"])
         if m and len(m.group(1)) > 40:
             withp.append((r, m.group(1).strip()))
@@ -317,7 +405,16 @@ def punishment_items(rows, n, rnd):
         others = [q for q2, q in withp if q != p]
         if len(others) < 3:
             break
-        wrong = rnd.sample(others, 3)
+        # resample until every option is distinguishable, then give up on
+        # this provision rather than emit an unanswerable item
+        wrong = None
+        for _ in range(12):
+            cand = rnd.sample(others, 3)
+            if distinct_options(p, cand):
+                wrong = cand
+                break
+        if wrong is None:
+            continue
         opts = [p] + wrong
         order = list(range(4))
         rnd.shuffle(order)
@@ -398,6 +495,8 @@ def illustration_items(code, rows, n, rnd):
         if not r["title"] or len(heads) < 5:
             continue
         wrong = rnd.sample([h for h in heads if h != r["title"]], 3)
+        if not distinct_options(r["title"], wrong):
+            continue
         opts = [r["title"]] + wrong
         order = list(range(4))
         rnd.shuffle(order)
@@ -421,8 +520,13 @@ def main():
     rnd = random.Random(SEED)
     os.makedirs(a.out, exist_ok=True)
 
-    codes = load_codes()
+    codes = mark_novelty(load_codes())
     print("  loaded: " + ", ".join(f"{k} {len(v)}" for k, v in codes.items()))
+    for c in SUCCESSOR:
+        if codes.get(c):
+            nv = sum(1 for r in codes[c] if r["novel"])
+            print(f"    {c:5s} novel vs {SUCCESSOR[c]:5s}: {nv:>4}/{len(codes[c])} "
+                  f"({100*nv/len(codes[c]):.0f}%) — the rest re-enacts its ancestor")
 
     items = []
     print("  -- new law (BNS/BNSS/BSA): does Round 2's corpus land? --")
