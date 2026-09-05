@@ -1,0 +1,89 @@
+{
+ "tokenizer": "/data1/users/usr1-iairo/pramana-bootcamp/nosudo/workspaces/team06/legal-slm-shards/bpe_32768_v2.json",
+ "eval_dir": "/data1/users/usr1-iairo/pramana-bootcamp/nosudo/workspaces/team06/eval2",
+ "device": "cuda",
+ "results": [
+  {
+   "checkpoint": "predecay.pt",
+   "step": 55999,
+   "tokens": 11009851392,
+   "params": 332448768,
+   "params_non_embedding": 298894336,
+   "bpb": {
+    "general": 1.0448874228211136,
+    "global_legal": 1.3613053726339852,
+    "indian_legal": 0.7434404596967589,
+    "statutes": 0.5885039306359845
+   },
+   "bpb_chars_per_slice": 4000000,
+   "statute_id": {
+    "n": 500,
+    "accuracy": {
+     "sum": 0.666,
+     "mean": 0.61,
+     "byte": 0.57
+    },
+    "random_baseline": 0.25,
+    "longest_choice_baseline": 0.152
+   },
+   "outcome": {
+    "n": 2000,
+    "majority_baseline": 0.5,
+    "raw": {
+     "accuracy": 0.76,
+     "recall_accept": 0.757,
+     "recall_reject": 0.763,
+     "predicted_accept_frac": 0.497
+    },
+    "calibrated": {
+     "accuracy": 0.76,
+     "recall_accept": 0.757,
+     "recall_reject": 0.763,
+     "predicted_accept_frac": 0.497
+    }
+   },
+   "seconds": 39.2
+  },
+  {
+   "checkpoint": "final.pt",
+   "step": 62043,
+   "tokens": 12198150144,
+   "params": 332448768,
+   "params_non_embedding": 298894336,
+   "bpb": {
+    "general": 1.0332417683801727,
+    "global_legal": 1.3249462798337945,
+    "indian_legal": 0.6444410620497175,
+    "statutes": 0.5029255079040095
+   },
+   "bpb_chars_per_slice": 4000000,
+   "statute_id": {
+    "n": 500,
+    "accuracy": {
+     "sum": 0.732,
+     "mean": 0.54,
+     "byte": 0.532
+    },
+    "random_baseline": 0.25,
+    "longest_choice_baseline": 0.152
+   },
+   "outcome": {
+    "n": 2000,
+    "majority_baseline": 0.5,
+    "raw": {
+     "accuracy": 0.681,
+     "recall_accept": 0.545,
+     "recall_reject": 0.817,
+     "predicted_accept_frac": 0.364
+    },
+    "calibrated": {
+     "accuracy": 0.6935,
+     "recall_accept": 0.692,
+     "recall_reject": 0.695,
+     "predicted_accept_frac": 0.4985
+    }
+   },
+   "seconds": 37.9
+  }
+ ]
+}

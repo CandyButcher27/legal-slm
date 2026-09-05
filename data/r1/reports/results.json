@@ -1,0 +1,248 @@
+{
+  "model": "legalslm/legal-slm-336m",
+  "generated": "2026-09-05T14:35:47",
+  "run": {
+    "params_m": 332.4,
+    "params_non_embedding_m": 298.9,
+    "tokens_b": 12.198,
+    "steps": 62043,
+    "tokens_per_param": 36.7,
+    "architecture": "RMSNorm + RoPE + SwiGLU + GQA(16q/4kv), tied embeddings",
+    "tokenizer": "/data1/users/usr1-iairo/pramana-bootcamp/nosudo/workspaces/team06/legal-slm-shards/bpe_32768_v2.json"
+  },
+  "bits_per_byte": {
+    "what": "total NLL in bits divided by UTF-8 bytes of the same text",
+    "why": "perplexity is per token, so a model with a better-compressing tokenizer scores better on identical text. Bytes give every model the same denominator.",
+    "context": 1024,
+    "chars_per_slice": 4000000,
+    "lower_is_better": true,
+    "by_model": {
+      "openai-community/gpt2": {
+        "params_m": 124,
+        "external": true,
+        "bpb": {
+          "general": 1.0123,
+          "global_legal": 1.8129,
+          "indian_legal": 1.1133,
+          "statutes": 0.8569
+        }
+      },
+      "openai-community/gpt2-medium": {
+        "params_m": 355,
+        "external": true,
+        "bpb": {
+          "general": 0.9264,
+          "global_legal": 1.5731,
+          "indian_legal": 1.0195,
+          "statutes": 0.7574
+        }
+      },
+      "EleutherAI/pythia-410m": {
+        "params_m": 405,
+        "external": true,
+        "bpb": {
+          "general": 0.8917,
+          "global_legal": 1.2655,
+          "indian_legal": 0.9903,
+          "statutes": 0.7877
+        }
+      },
+      "HuggingFaceTB/SmolLM2-360M": {
+        "params_m": 362,
+        "external": true,
+        "bpb": {
+          "general": 0.8002,
+          "global_legal": 1.3669,
+          "indian_legal": 0.9851,
+          "statutes": 0.7696
+        }
+      },
+      "Qwen/Qwen2.5-0.5B": {
+        "params_m": 494,
+        "external": true,
+        "bpb": {
+          "general": 0.8346,
+          "global_legal": 1.2951,
+          "indian_legal": 0.9319,
+          "statutes": 0.6719
+        }
+      },
+      "ours/predecay.pt": {
+        "params_m": 332,
+        "external": false,
+        "bpb": {
+          "general": 1.0449,
+          "global_legal": 1.3613,
+          "indian_legal": 0.7434,
+          "statutes": 0.5885
+        }
+      },
+      "ours/final.pt": {
+        "params_m": 332,
+        "external": false,
+        "bpb": {
+          "general": 1.0332,
+          "global_legal": 1.3249,
+          "indian_legal": 0.6444,
+          "statutes": 0.5029
+        }
+      }
+    },
+    "margin_vs_best_external": {
+      "general": {
+        "ours": 1.0332,
+        "best_external": {
+          "model": "HuggingFaceTB/SmolLM2-360M",
+          "bpb": 0.8002,
+          "params_m": 362
+        },
+        "we_win": false,
+        "relative_pct": -29.1
+      },
+      "global_legal": {
+        "ours": 1.3249,
+        "best_external": {
+          "model": "EleutherAI/pythia-410m",
+          "bpb": 1.2655,
+          "params_m": 405
+        },
+        "we_win": false,
+        "relative_pct": -4.7
+      },
+      "indian_legal": {
+        "ours": 0.6444,
+        "best_external": {
+          "model": "Qwen/Qwen2.5-0.5B",
+          "bpb": 0.9319,
+          "params_m": 494
+        },
+        "we_win": true,
+        "relative_pct": 30.9
+      },
+      "statutes": {
+        "ours": 0.5029,
+        "best_external": {
+          "model": "Qwen/Qwen2.5-0.5B",
+          "bpb": 0.6719,
+          "params_m": 494
+        },
+        "we_win": true,
+        "relative_pct": 25.2
+      }
+    }
+  },
+  "anneal_effect": {
+    "note": "predecay.pt is the model immediately before the learning-rate decay; final.pt is after it. Negative delta = improved.",
+    "bpb": {
+      "general": {
+        "predecay": 1.0449,
+        "final": 1.0332,
+        "delta": -0.0116
+      },
+      "global_legal": {
+        "predecay": 1.3613,
+        "final": 1.3249,
+        "delta": -0.0364
+      },
+      "indian_legal": {
+        "predecay": 0.7434,
+        "final": 0.6444,
+        "delta": -0.099
+      },
+      "statutes": {
+        "predecay": 0.5885,
+        "final": 0.5029,
+        "delta": -0.0856
+      }
+    }
+  },
+  "downstream": {
+    "predecay.pt": {
+      "statute_identification": {
+        "format": "4-way multiple choice",
+        "n": 500,
+        "accuracy_pct": {
+          "sum": 66.6,
+          "mean": 61.0,
+          "byte": 57.0
+        },
+        "baselines_pct": {
+          "random": 25.0,
+          "always_longest": 15.2
+        },
+        "note": "sum is unnormalised and favours short answers; mean and byte are length-normalised. They disagree, and the disagreement is the finding."
+      },
+      "outcome_prediction": {
+        "format": "binary accept/reject",
+        "n": 2000,
+        "accuracy_pct": {
+          "raw": 76.0,
+          "calibrated": 76.0
+        },
+        "recall_pct": {
+          "accept": 75.7,
+          "reject": 76.3
+        },
+        "predicts_accept_pct": 49.7,
+        "baseline_pct": 50.0,
+        "note": "the set is 50/50, so predicts_accept near 50% means calibrated. A split between the two recalls is the signal a headline accuracy hides."
+      }
+    },
+    "final.pt": {
+      "statute_identification": {
+        "format": "4-way multiple choice",
+        "n": 500,
+        "accuracy_pct": {
+          "sum": 73.2,
+          "mean": 54.0,
+          "byte": 53.2
+        },
+        "baselines_pct": {
+          "random": 25.0,
+          "always_longest": 15.2
+        },
+        "note": "sum is unnormalised and favours short answers; mean and byte are length-normalised. They disagree, and the disagreement is the finding."
+      },
+      "outcome_prediction": {
+        "format": "binary accept/reject",
+        "n": 2000,
+        "accuracy_pct": {
+          "raw": 68.1,
+          "calibrated": 69.3
+        },
+        "recall_pct": {
+          "accept": 54.5,
+          "reject": 81.7
+        },
+        "predicts_accept_pct": 36.4,
+        "baseline_pct": 50.0,
+        "note": "the set is 50/50, so predicts_accept near 50% means calibrated. A split between the two recalls is the signal a headline accuracy hides."
+      }
+    }
+  },
+  "bns_mapping_probe": {
+    "n_items": 300,
+    "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section {ipc} of the Indian Penal Code, 1860 is now Section",
+    "random": 0.25,
+    "results": {
+      "ours:model_bf16.pt": {
+        "accuracy": 0.74,
+        "params": 332448768
+      },
+      "openai-community/gpt2-medium": {
+        "accuracy": 0.23,
+        "params": 354823168
+      },
+      "Qwen/Qwen2.5-0.5B": {
+        "accuracy": 0.29,
+        "params": 494032768
+      }
+    }
+  },
+  "caveats": [
+    "Contamination is asymmetric and favours the external models. This corpus was decontaminated against these exact eval sets (415,481 documents removed, and the packer asserts none reached a shard). The comparison models have no such guarantee, and pile-of-law and Indian Kanoon scrapes are plausible in several of their pretraining sets. Our margins are a LOWER bound; theirs may include memorisation.",
+    "Every model is scored at the same context, ours included. BPB falls as context grows, so scoring an 8192-context model at its native length against ours at 1024 would measure window size. Handicapping the longer-context models is the conservative direction.",
+    "We are the weakest model here on general text. That is the cost of the corpus mixture and is reported at the same prominence as the wins.",
+    "predecay.pt beats final.pt on outcome prediction. BPB improved on every slice while that task lost ground: compression and usefulness are different measurements."
+  ]
+}

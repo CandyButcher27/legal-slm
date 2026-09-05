@@ -1,0 +1,19 @@
+{
+ "n_items": 300,
+ "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section {ipc} of the Indian Penal Code, 1860 is now Section",
+ "random": 0.25,
+ "results": {
+  "ours:model_bf16.pt": {
+   "accuracy": 0.74,
+   "params": 332448768
+  },
+  "openai-community/gpt2-medium": {
+   "accuracy": 0.23,
+   "params": 354823168
+  },
+  "Qwen/Qwen2.5-0.5B": {
+   "accuracy": 0.29,
+   "params": 494032768
+  }
+ }
+}

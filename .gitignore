@@ -54,3 +54,19 @@ samples.csv
 # Run records are the provenance trail and are always tracked.
 !runs/
 !runs/**
+
+# Evaluation reports are small and are the record of what the model can do, so
+# they are tracked -- except eval_detail.json, which quotes gated NyayaAnumana
+# judgments and must never leave the machine. See STORAGE.md.
+#
+# EACH PARENT MUST BE RE-ADMITTED BEFORE ITS CHILDREN. git does not descend into
+# an excluded directory, so `!data/r1/reports/*.json` under a blanket `data/*`
+# never matches anything: the negation is not even considered. Every level has
+# to be opened and then re-narrowed.
+!data/r1/
+data/r1/*
+!data/r1/reports/
+data/r1/reports/*
+!data/r1/reports/*.json
+!data/r1/reports/*.md
+data/r1/reports/eval_detail.json

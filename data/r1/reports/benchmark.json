@@ -1,0 +1,62 @@
+{
+ "context": 1024,
+ "max_chars": 4000000,
+ "eval_dir": "/data1/users/usr1-iairo/pramana-bootcamp/nosudo/workspaces/team06/eval2",
+ "results": {
+  "openai-community/gpt2": {
+   "params": 124439808,
+   "vocab": 50257,
+   "bpb": {
+    "general": 1.0122863252724794,
+    "global_legal": 1.8129032542255583,
+    "indian_legal": 1.1133385215626097,
+    "statutes": 0.8569039537261119
+   },
+   "seconds": 15.9
+  },
+  "openai-community/gpt2-medium": {
+   "params": 354823168,
+   "vocab": 50257,
+   "bpb": {
+    "general": 0.9263672674003423,
+    "global_legal": 1.5731064187953734,
+    "indian_legal": 1.0194577753136738,
+    "statutes": 0.7574425711817211
+   },
+   "seconds": 25.8
+  },
+  "EleutherAI/pythia-410m": {
+   "params": 405334016,
+   "vocab": 50277,
+   "bpb": {
+    "general": 0.8917121999693506,
+    "global_legal": 1.265455034651978,
+    "indian_legal": 0.9903028310736636,
+    "statutes": 0.7877159066704559
+   },
+   "seconds": 17.8
+  },
+  "HuggingFaceTB/SmolLM2-360M": {
+   "params": 361821120,
+   "vocab": 49152,
+   "bpb": {
+    "general": 0.8002486953390437,
+    "global_legal": 1.3669268284221767,
+    "indian_legal": 0.9851407193074717,
+    "statutes": 0.7695521130116035
+   },
+   "seconds": 20.6
+  },
+  "Qwen/Qwen2.5-0.5B": {
+   "params": 494032768,
+   "vocab": 151665,
+   "bpb": {
+    "general": 0.8345644268955699,
+    "global_legal": 1.2950533804102389,
+    "indian_legal": 0.9319333118260477,
+    "statutes": 0.6718858977875428
+   },
+   "seconds": 21.9
+  }
+ }
+}

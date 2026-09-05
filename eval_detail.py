@@ -22,10 +22,14 @@ keep it private, and do not paste excerpts into public writeups. The statute
 items come from India Code and are public, which is why they are separable
 below via --tasks.
 
-Scoring matches evaluate.py exactly so the per-item picks reconstruct the
-aggregate: mean per-token log-likelihood of each continuation, the highest
-wins. Nothing here re-derives a score by a different route, because two
-scoring paths that disagree would be worse than having only one.
+SCORING IS MEAN PER-TOKEN LOG-LIKELIHOOD, WHICH IS ONE OF evaluate.py's THREE.
+The highest-scoring continuation wins. evaluate.py reports `sum`, `mean` and
+`byte`; these picks reconstruct `mean` and NOT the `sum` headline. On statute
+identification that is the difference between 54.2% and 73.2%, and between a
+3-point margin over gpt2-medium and a 22-point one. `mean` is the honest choice
+for per-item inspection because `sum` systematically prefers short answers, but
+quoting a margin from this file against the headline in results.json would be
+comparing two different measurements.
 """
 from __future__ import annotations
 

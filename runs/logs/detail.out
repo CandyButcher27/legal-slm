@@ -1,0 +1,10 @@
+device cpu · statute 500 items · outcome 50 items
+models: ours/model_bf16.pt, openai-community/gpt2-medium
+  statute   ours/model_bf16.pt                  54.2%
+  statute   openai-community/gpt2-medium        51.2%
+  outcome   ours/model_bf16.pt                  70.0%
+  outcome   openai-community/gpt2-medium        50.0%
+
+wrote data/r1/reports/eval_detail.json (1.1 MB)
+  statute: every model wrong on 161 items (32.2%) — inspect these first
+  outcome: every model wrong on 10 items (20.0%) — inspect these first
