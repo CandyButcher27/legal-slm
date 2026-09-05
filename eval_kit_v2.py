@@ -56,6 +56,11 @@ def build_prompt(it, same_task, idx, k):
     return "\n\n".join(parts)
 
 
+# how much of the assembled prompt to keep per item. A k=5 prompt runs to
+# several thousand characters; 6000 holds all of it in practice.
+PROMPT_CHARS = 6000
+
+
 @torch.no_grad()
 def score(fwd, enc, items, k, max_ctx=1024, log_every=100):
     by_task = {}
@@ -78,8 +83,21 @@ def score(fwd, enc, items, k, max_ctx=1024, log_every=100):
                 sc.append(tok[0, len(p) - 1:].mean().item())
             pick = max(range(len(sc)), key=lambda j: sc[j])
             right += int(pick == it["answer"])
+            srt = sorted(sc, reverse=True)
+            # Store the PROMPT AS SEEN, not just the outcome. At k>0 it is
+            # assembled at run time from exemplars and exists nowhere else, so
+            # without this the run is unauditable. Scores and the margin over
+            # the runner-up separate a confident wrong answer from a coin flip,
+            # which accuracy alone cannot -- the same reason eval_detail.py
+            # records them.
             per.append({"task": task, "key": it.get("key"), "pick": pick,
-                        "gold": it["answer"], "correct": bool(pick == it["answer"])})
+                        "gold": it["answer"],
+                        "correct": bool(pick == it["answer"]),
+                        "prompt": prompt[:PROMPT_CHARS],
+                        "prompt_truncated": len(prompt) > PROMPT_CHARS,
+                        "choices": it["choices"],
+                        "logprobs": [round(x, 4) for x in sc],
+                        "margin": round(srt[0] - srt[1], 4)})
             if n and n % log_every == 0:
                 print(f"    {task} {n}/{len(sel)}  "
                       f"{(time.time()-t0)/n:.2f}s/item", flush=True)
@@ -110,7 +128,12 @@ def main():
         return 0
 
     DEV = a.device or ("cuda:0" if torch.cuda.is_available() else "cpu")
-    items = json.load(io.open(a.items, encoding="utf-8"))
+    raw = io.open(a.items, encoding="utf-8").read()
+    # pin which item set produced these numbers; a silently edited file would
+    # otherwise make two runs look comparable when they are not
+    import hashlib
+    items_hash = hashlib.sha256(raw.encode()).hexdigest()[:16]
+    items = json.loads(raw)
     if a.tasks:
         items = [i for i in items if i["task"] in a.tasks]
     if a.limit:
@@ -151,9 +174,19 @@ def main():
     res, per = score(fwd, enc, items, a.k)
     os.makedirs(os.path.dirname(a.out) or ".", exist_ok=True)
     json.dump({"model": name, "k": a.k, "items_file": a.items,
+               "items_sha256_16": items_hash, "n_items": len(items),
                "random_baseline": 0.25, "device": DEV,
+               "scoring": ("mean per-token log-likelihood of each option given "
+                           "the prompt; highest wins"),
+               "shot_selection": ("k exemplars drawn from the same task with "
+                                  "random.Random(20260906 + item_index), never "
+                                  "the item being scored"),
+               "stored_per_item": ("prompt as seen (assembled, so k>0 runs are "
+                                   "auditable), choices, per-choice logprobs, "
+                                   "margin over the runner-up, pick and gold"),
                "results": res, "per_item": per},
-              io.open(a.out, "w", encoding="utf-8"), indent=1)
+              io.open(a.out, "w", encoding="utf-8"),
+              ensure_ascii=False, indent=1)
     print(f"wrote {a.out}")
     return 0
 
