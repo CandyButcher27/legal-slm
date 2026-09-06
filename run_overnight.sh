@@ -58,8 +58,8 @@ step "ours k=0"        "$OUT/ours_k0.json"        $OURS --k 0
 step "gpt2-medium k=0" "$OUT/gpt2-medium_k0.json" --hf openai-community/gpt2-medium --k 0
 
 # --- 2. few-shot: the delta against k=0 is the measurement -------------------
-step "ours k=5"        "$OUT/ours_k5.json"        $OURS --k 5
-step "gpt2-medium k=5" "$OUT/gpt2-medium_k5.json" --hf openai-community/gpt2-medium --k 5
+step "ours k=3"        "$OUT/ours_k3.json"        $OURS --k 3
+step "gpt2-medium k=3" "$OUT/gpt2-medium_k3.json" --hf openai-community/gpt2-medium --k 3
 
 # --- 3. comparison breadth, zero-shot ---------------------------------------
 for M in Qwen/Qwen2.5-0.5B HuggingFaceTB/SmolLM2-360M EleutherAI/pythia-410m \

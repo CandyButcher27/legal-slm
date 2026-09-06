@@ -52,19 +52,39 @@ def sha(obj):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default="shared_eval")
-    ap.add_argument("--n", type=int, default=150, help="items per probe task")
+    ap.add_argument("--n", type=int, default=150, help="mapping items")
+    ap.add_argument("--per-task", type=int, default=60,
+                    help="items per ranking task. Fixed, not a runtime flag: "
+                         "everyone must score the SAME items or the numbers "
+                         "are not comparable, and nothing in the output would "
+                         "show that they differed.")
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
 
+    import random
     import eval_code_mapping as E
     from eval_generation import PROMPTS, _assert_sane
     from generic_prompts import build as generic_build
 
-    # ---- code probe: recall for each code, plus the IPC->BNS mapping -------
+    # ---- ranking kit: kit v2 tasks + the IPC->BNS mapping ----------------
+    # recall:* is GONE. It asked "Section 76 of the BNS provides as follows"
+    # and offered four section texts, each opening with its own number, so the
+    # answer was copyable from the prompt. Measured on our model: 72.5% when
+    # scoring only the first six tokens (the copy), 30% with the number
+    # stripped, against a 25% baseline. Shipping it would have had four people
+    # measure string matching and call it legal knowledge.
+    kit = json.load(io.open(os.path.join("shared_eval_v2", "kit_v2_items.json"),
+                            encoding="utf-8"))
+    by = {}
+    for i in kit:
+        by.setdefault(i["task"], []).append(i)
+    rnd = random.Random(SEED)
     items = []
-    for c in E.FILES:
-        rows = E.load_code(c)
-        items += E.recall_items(c, rows, a.n, SEED)
+    for t in sorted(by):
+        sel = list(by[t])
+        rnd.shuffle(sel)
+        items += sel[:a.per_task]
+    # mapping still works and is the strongest discriminator we have
     items += E.mapping_items(a.n, SEED)
     p = os.path.join(a.out, "code_probe.json")
     json.dump(items, io.open(p, "w", encoding="utf-8"),
@@ -72,7 +92,7 @@ def main():
     tasks = {}
     for i in items:
         tasks[i["task"]] = tasks.get(i["task"], 0) + 1
-    print(f"  code_probe.json      {len(items):>5} items  {tasks}")
+    print(f"  code_probe.json      {len(items):>5} items across {len(tasks)} tasks")
 
     # ---- generation prompts, both suites ----------------------------------
     gen = {"house": PROMPTS, "generic": generic_build()}
@@ -124,7 +144,12 @@ def main():
         "scoring": {
             "code_probe": ("4-way multiple choice, mean per-token log-"
                            "likelihood of each option given the prompt; "
-                           "highest wins. Random baseline 25%."),
+                           "highest wins. Random baseline 25%. Tasks: cloze "
+                           "(has the model seen this provision), heading (read "
+                           "it and name it), illustration (FACTS TO LAW, drawn "
+                           "from the statutes' own worked examples), code_id "
+                           "(old code or new), punishment, and the IPC->BNS "
+                           "mapping."),
             "generation": ("sample 180 tokens at temperature 0.8, seed "
                            "20260905, then check every cited section against "
                            "citation_index.json. Report emitted / real / "
@@ -133,10 +158,11 @@ def main():
                            "not the result."),
         },
         "reference_scores_legal_slm_336m": {
-            "code_probe": {"recall:bns": 0.350, "recall:bnss": 0.217,
-                           "recall:bsa": 0.317, "mapping:ipc_bns": 0.683,
-                           "note": "n=60 run; recall:bnss at chance is "
-                                   "expected, that corpus has no BNSS"},
+            "code_probe": {"mapping:ipc_bns": 0.673,
+                           "note": "the k=0 gate run is in flight; mapping is "
+                                   "the one task with a settled number, 67.3% "
+                                   "for us against 20.7% and 24.7% for the two "
+                                   "gpt2 controls"},
             "generation_generic": {"emitted": 30, "real": 30, "invented": 0},
         },
     }

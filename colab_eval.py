@@ -124,6 +124,9 @@ def main():
     ap.add_argument("--limit", type=int, default=None,
                     help="cap probe items, for a quick smoke test")
     ap.add_argument("--skip-generation", action="store_true")
+    ap.add_argument("--device", default=None,
+                    help="force cpu when a machine's GPU driver is unstable; "
+                         "on Colab leave unset")
     a = ap.parse_args()
 
     import torch
@@ -137,7 +140,7 @@ def main():
                  if keep.setdefault(i["task"], 0) < a.limit
                  and (keep.update({i["task"]: keep[i["task"]] + 1}) or True)]
 
-    dev = "cuda:0" if torch.cuda.is_available() else "cpu"
+    dev = a.device or ("cuda:0" if torch.cuda.is_available() else "cpu")
     kw = {}
     if a.load_4bit or a.load_8bit:
         from transformers import BitsAndBytesConfig
@@ -182,9 +185,19 @@ def main():
             pick, sc = rank(it["prompt"], it["choices"])
             ok = pick == it["answer"]
             right += ok
-            per_item.append({"task": t, "section": it["section"],
+            srt = sorted(sc, reverse=True)
+            # Store the prompt as seen, the choices and the per-choice scores,
+            # not just the outcome. A number nobody can audit is not worth
+            # collecting -- and this project has already had one result
+            # inverted by a scoring bug that only per-item inspection caught.
+            per_item.append({"task": t,
+                             "key": it.get("key", it.get("section")),
                              "pick": pick, "gold": it["answer"],
-                             "correct": bool(ok)})
+                             "correct": bool(ok),
+                             "prompt": it["prompt"][:4000],
+                             "choices": it["choices"],
+                             "logprobs": [round(x, 4) for x in sc],
+                             "margin": round(srt[0] - srt[1], 4)})
             if n % 50 == 0:
                 print(f"    {t} {n}/{len(sel)}", flush=True)
         probe[t] = {"accuracy": round(right / max(1, len(sel)), 4),

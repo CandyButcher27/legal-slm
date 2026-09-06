@@ -1,5 +1,5 @@
 {
-  "generated": "2026-09-06T11:16:38",
+  "generated": "2026-09-06T11:24:32",
   "seed": 20260905,
   "why_frozen": "distractors are sampled; if each person regenerated items the scores would not be comparable and nobody would notice. Load these, never re-derive them.",
   "contains_gated_text": false,
@@ -11,14 +11,26 @@
   },
   "files": {
     "code_probe.json": {
-      "items": 600,
+      "items": 1046,
       "tasks": {
-        "recall:bns": 150,
-        "recall:bnss": 150,
-        "recall:bsa": 150,
+        "cloze:bns": 60,
+        "cloze:bnss": 60,
+        "cloze:bsa": 56,
+        "cloze:crpc": 60,
+        "cloze:evid": 60,
+        "cloze:ipc": 60,
+        "code_id": 60,
+        "heading:bns": 60,
+        "heading:bnss": 60,
+        "heading:crpc": 60,
+        "heading:ipc": 60,
+        "illustration:bns": 60,
+        "illustration:bsa": 60,
+        "illustration:ipc": 60,
+        "punishment": 60,
         "mapping:ipc_bns": 150
       },
-      "sha256_16": "7f441027732a5268"
+      "sha256_16": "e71022f433d8ae0e"
     },
     "generation.json": {
       "house": 40,
@@ -33,16 +45,13 @@
     }
   },
   "scoring": {
-    "code_probe": "4-way multiple choice, mean per-token log-likelihood of each option given the prompt; highest wins. Random baseline 25%.",
+    "code_probe": "4-way multiple choice, mean per-token log-likelihood of each option given the prompt; highest wins. Random baseline 25%. Tasks: cloze (has the model seen this provision), heading (read it and name it), illustration (FACTS TO LAW, drawn from the statutes' own worked examples), code_id (old code or new), punishment, and the IPC->BNS mapping.",
     "generation": "sample 180 tokens at temperature 0.8, seed 20260905, then check every cited section against citation_index.json. Report emitted / real / invented -- a model that cites nothing scores a perfect 0% hallucination, so the rate alone is not the result."
   },
   "reference_scores_legal_slm_336m": {
     "code_probe": {
-      "recall:bns": 0.35,
-      "recall:bnss": 0.217,
-      "recall:bsa": 0.317,
-      "mapping:ipc_bns": 0.683,
-      "note": "n=60 run; recall:bnss at chance is expected, that corpus has no BNSS"
+      "mapping:ipc_bns": 0.673,
+      "note": "the k=0 gate run is in flight; mapping is the one task with a settled number, 67.3% for us against 20.7% and 24.7% for the two gpt2 controls"
     },
     "generation_generic": {
       "emitted": 30,
