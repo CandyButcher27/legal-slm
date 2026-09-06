@@ -101,8 +101,39 @@ def main():
                      "acc_k0": k0, f"acc_k{a.k}": k3,
                      "delta": None if k0 is None else round(k3 - k0, 1)})
 
+    # ---- why ONE task collapses: the size of its answer space ---------------
+    # The window is ruled out above, so the question becomes what is different
+    # about code_id. It is the only task whose answers come from a small closed
+    # label set -- five enactment names -- rather than being a section number
+    # unique to the item. That makes it the only task where an exemplar's
+    # answer is usually also an OPTION for the item being scored, which is the
+    # precondition for the model anchoring on the exemplars' distribution
+    # instead of reading the passage.
+    import random as _rnd
+    label = []
+    for t, sel in sorted(by.items()):
+        golds = {i["choices"][i["answer"]].strip() for i in sel}
+        hit = shots_tot = 0
+        for n, it in enumerate(sel):
+            r = _rnd.Random(20260906 + n)          # same seed as build_prompt
+            pool = [x for x in sel if x is not it]
+            opts = {c.strip() for c in it["choices"]}
+            for s in r.sample(pool, min(a.k, len(pool))):
+                shots_tot += 1
+                hit += s["choices"][s["answer"]].strip() in opts
+        label.append({"task": t, "distinct_golds": len(golds),
+                      "exemplar_gold_is_an_option": hit,
+                      "of_shots": shots_tot,
+                      "pct": round(100 * hit / max(1, shots_tot), 1)})
+
     doc = {"generated": datetime.now().isoformat(timespec="seconds"),
            "items": a.items, "k": a.k, "max_ctx": a.max_ctx,
+           "answer_space": label,
+           "answer_space_note": (
+               "code_id has 5 distinct golds against 23-179 elsewhere, and its "
+               "exemplars supply an option for the scored item 76.1% of the "
+               "time against at most 13.2% for any other task. It is the only "
+               "task where anchoring on the exemplars is even possible."),
            "n_items": tot, "over_window": over_tot,
            "over_window_pct": round(100 * over_tot / tot, 1),
            "conclusion": (
@@ -133,6 +164,28 @@ def main():
             d="–" if d is None else f"{d:+.1f}"))
     L.append(f"\n**{over_tot} of {tot} prompts ({doc['over_window_pct']}%) "
              f"exceed the window.**\n")
+    L.append("\n## Why only `code_id` collapses: the size of its answer space\n")
+    L.append("| task | distinct golds | exemplar gold is an option |")
+    L.append("|---|---|---|")
+    for r in sorted(label, key=lambda z: -z["pct"]):
+        L.append(f"| {r['task']} | {r['distinct_golds']} | "
+                 f"{r['exemplar_gold_is_an_option']}/{r['of_shots']} "
+                 f"({r['pct']}%) |")
+    L.append("\nEvery other task answers with a section number unique to the "
+             "item, so an exemplar's answer is almost never among the current "
+             "item's options and the model cannot anchor on it. `code_id` "
+             "answers from a closed set of five enactment names, so three "
+             "exemplars hand the model three answers that are options for the "
+             "item in front of it 76% of the time. Its golds are also skewed "
+             "(IPC 19, CrPC 18, BNSS 12, Evidence 6, BNS 5), so a 3-shot "
+             "sample is a noisy prior pointing at the wrong answer as often "
+             "as the right one.\n")
+    L.append("The task is also the one with the weakest content signal: BNSS "
+             "is 7% novel against CrPC, BNS 13% against IPC and BSA 9% "
+             "against the Evidence Act, so for most passages the old and new "
+             "code read almost identically. A weak signal is what makes a "
+             "prior able to override it.\n")
+    L.append("\n## The window\n")
     L.append("The two worst regressions truncate on NO items: `code_id` loses "
              "18.4 points on a 592-token prompt and `chain_section:bns` 5.0 on "
              "a 112-token one. `cloze:bns`, the most-truncated task, does not "

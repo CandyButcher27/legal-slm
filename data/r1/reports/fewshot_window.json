@@ -1,0 +1,249 @@
+{
+ "generated": "2026-09-06T21:36:51",
+ "items": "shared_eval\\code_probe.json",
+ "k": 3,
+ "max_ctx": 1024,
+ "answer_space": [
+  {
+   "task": "chain_section:bns",
+   "distinct_golds": 60,
+   "exemplar_gold_is_an_option": 3,
+   "of_shots": 180,
+   "pct": 1.7
+  },
+  {
+   "task": "cloze:bns",
+   "distinct_golds": 38,
+   "exemplar_gold_is_an_option": 2,
+   "of_shots": 114,
+   "pct": 1.8
+  },
+  {
+   "task": "cloze:bnss",
+   "distinct_golds": 60,
+   "exemplar_gold_is_an_option": 2,
+   "of_shots": 180,
+   "pct": 1.1
+  },
+  {
+   "task": "cloze:bsa",
+   "distinct_golds": 28,
+   "exemplar_gold_is_an_option": 4,
+   "of_shots": 84,
+   "pct": 4.8
+  },
+  {
+   "task": "cloze:crpc",
+   "distinct_golds": 60,
+   "exemplar_gold_is_an_option": 2,
+   "of_shots": 180,
+   "pct": 1.1
+  },
+  {
+   "task": "cloze:evid",
+   "distinct_golds": 32,
+   "exemplar_gold_is_an_option": 3,
+   "of_shots": 96,
+   "pct": 3.1
+  },
+  {
+   "task": "cloze:ipc",
+   "distinct_golds": 41,
+   "exemplar_gold_is_an_option": 13,
+   "of_shots": 150,
+   "pct": 8.7
+  },
+  {
+   "task": "code_id",
+   "distinct_golds": 5,
+   "exemplar_gold_is_an_option": 137,
+   "of_shots": 180,
+   "pct": 76.1
+  },
+  {
+   "task": "illustration:bns",
+   "distinct_golds": 23,
+   "exemplar_gold_is_an_option": 19,
+   "of_shots": 144,
+   "pct": 13.2
+  },
+  {
+   "task": "illustration:bsa",
+   "distinct_golds": 23,
+   "exemplar_gold_is_an_option": 16,
+   "of_shots": 180,
+   "pct": 8.9
+  },
+  {
+   "task": "illustration:ipc",
+   "distinct_golds": 26,
+   "exemplar_gold_is_an_option": 11,
+   "of_shots": 165,
+   "pct": 6.7
+  },
+  {
+   "task": "mapping:ipc_bns",
+   "distinct_golds": 179,
+   "exemplar_gold_is_an_option": 5,
+   "of_shots": 630,
+   "pct": 0.8
+  },
+  {
+   "task": "punishment",
+   "distinct_golds": 58,
+   "exemplar_gold_is_an_option": 6,
+   "of_shots": 180,
+   "pct": 3.3
+  }
+ ],
+ "answer_space_note": "code_id has 5 distinct golds against 23-179 elsewhere, and its exemplars supply an option for the scored item 76.1% of the time against at most 13.2% for any other task. It is the only task where anchoring on the exemplars is even possible.",
+ "n_items": 821,
+ "over_window": 33,
+ "over_window_pct": 4.0,
+ "conclusion": "The window does NOT explain the k=3 regression. Only 4.0% of prompts overrun, the worst-regressing task overruns on none of them, and the most-truncated task does not move.",
+ "per_task": [
+  {
+   "task": "chain_section:bns",
+   "n": 60,
+   "mean_tokens_k0": 25,
+   "mean_tokens_k3": 112,
+   "over_window": 0,
+   "over_window_pct": 0.0,
+   "acc_k0": 81.7,
+   "acc_k3": 76.7,
+   "delta": -5.0
+  },
+  {
+   "task": "cloze:bns",
+   "n": 38,
+   "mean_tokens_k0": 143,
+   "mean_tokens_k3": 808,
+   "over_window": 8,
+   "over_window_pct": 21.1,
+   "acc_k0": 50.0,
+   "acc_k3": 50.0,
+   "delta": 0.0
+  },
+  {
+   "task": "cloze:bnss",
+   "n": 60,
+   "mean_tokens_k0": 125,
+   "mean_tokens_k3": 756,
+   "over_window": 10,
+   "over_window_pct": 16.7,
+   "acc_k0": 51.7,
+   "acc_k3": 50.0,
+   "delta": -1.7
+  },
+  {
+   "task": "cloze:bsa",
+   "n": 28,
+   "mean_tokens_k0": 128,
+   "mean_tokens_k3": 733,
+   "over_window": 5,
+   "over_window_pct": 17.9,
+   "acc_k0": 46.4,
+   "acc_k3": 50.0,
+   "delta": 3.6
+  },
+  {
+   "task": "cloze:crpc",
+   "n": 60,
+   "mean_tokens_k0": 141,
+   "mean_tokens_k3": 776,
+   "over_window": 7,
+   "over_window_pct": 11.7,
+   "acc_k0": 40.0,
+   "acc_k3": 36.7,
+   "delta": -3.3
+  },
+  {
+   "task": "cloze:evid",
+   "n": 32,
+   "mean_tokens_k0": 123,
+   "mean_tokens_k3": 643,
+   "over_window": 1,
+   "over_window_pct": 3.1,
+   "acc_k0": 65.6,
+   "acc_k3": 62.5,
+   "delta": -3.1
+  },
+  {
+   "task": "cloze:ipc",
+   "n": 50,
+   "mean_tokens_k0": 130,
+   "mean_tokens_k3": 706,
+   "over_window": 2,
+   "over_window_pct": 4.0,
+   "acc_k0": 38.0,
+   "acc_k3": 42.0,
+   "delta": 4.0
+  },
+  {
+   "task": "code_id",
+   "n": 60,
+   "mean_tokens_k0": 140,
+   "mean_tokens_k3": 592,
+   "over_window": 0,
+   "over_window_pct": 0.0,
+   "acc_k0": 51.7,
+   "acc_k3": 33.3,
+   "delta": -18.4
+  },
+  {
+   "task": "illustration:bns",
+   "n": 48,
+   "mean_tokens_k0": 72,
+   "mean_tokens_k3": 316,
+   "over_window": 0,
+   "over_window_pct": 0.0,
+   "acc_k0": 29.2,
+   "acc_k3": 35.4,
+   "delta": 6.2
+  },
+  {
+   "task": "illustration:bsa",
+   "n": 60,
+   "mean_tokens_k0": 65,
+   "mean_tokens_k3": 298,
+   "over_window": 0,
+   "over_window_pct": 0.0,
+   "acc_k0": null,
+   "acc_k3": null,
+   "delta": null
+  },
+  {
+   "task": "illustration:ipc",
+   "n": 55,
+   "mean_tokens_k0": 73,
+   "mean_tokens_k3": 313,
+   "over_window": 0,
+   "over_window_pct": 0.0,
+   "acc_k0": null,
+   "acc_k3": null,
+   "delta": null
+  },
+  {
+   "task": "mapping:ipc_bns",
+   "n": 210,
+   "mean_tokens_k0": 25,
+   "mean_tokens_k3": 111,
+   "over_window": 0,
+   "over_window_pct": 0.0,
+   "acc_k0": null,
+   "acc_k3": null,
+   "delta": null
+  },
+  {
+   "task": "punishment",
+   "n": 60,
+   "mean_tokens_k0": 24,
+   "mean_tokens_k3": 189,
+   "over_window": 0,
+   "over_window_pct": 0.0,
+   "acc_k0": null,
+   "acc_k3": null,
+   "delta": null
+  }
+ ]
+}
