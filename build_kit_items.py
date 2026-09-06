@@ -443,8 +443,14 @@ def no_leak(prompt, choices, n=5):
     of person" is three words, and the check was looking for four.
     """
     pl = leak_norm(prompt)
-    # direct containment, folded, which catches any length
-    inside = [1 if leak_norm(c) in pl else 0 for c in choices]
+    # Direct containment, folded -- but on WORD BOUNDARIES. Plain substring
+    # matching fires on numeric options: "23" is inside "2023" and "42" inside
+    # "423", so 23 of 300 mapping items were rejected for a cue no model could
+    # use. The choices there are bare section numbers and the prompt names both
+    # a section and two years.
+    inside = [1 if re.search(r"(?<![0-9A-Za-z])" + re.escape(leak_norm(c))
+                             + r"(?![0-9A-Za-z])", pl) else 0
+              for c in choices]
     if sum(inside) == 1:
         return False
     pw = pl.split()
@@ -780,6 +786,17 @@ def main():
     got = punishment_items(codes["bns"], a.n, rnd)
     items += got
     print(f"  punishment         {len(got):>4}")
+    # mapping:ipc_bns was built in eval_code_mapping and reached the Colab kit
+    # but never this one, so the gate was validating the kit WITHOUT its best
+    # task. It is the only task that has ever separated the models decisively:
+    # 67.3% against 20.7% for gpt2-medium, a +46.6 margin where everything else
+    # managed +/-10. It works because the answer is an arbitrary fact -- 302
+    # becomes 103 -- that cannot be inferred from the words in the prompt,
+    # which is exactly the property the leaky tasks lacked.
+    import eval_code_mapping as _E
+    got = _E.mapping_items(a.n, SEED)
+    items += got
+    print(f"  mapping:ipc_bns    {len(got):>4}   <- arbitrary fact, no inference")
     for c in ("bns", "ipc", "bsa"):
         if not codes.get(c):
             continue

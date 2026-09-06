@@ -147,8 +147,14 @@ def mapping_items(n, seed):
         # "331(2, 4)" has two defensible answers. Found by external review of
         # the mapping pack: 13 of 534 items offered such a sibling.
         base = gold.split("(")[0].strip()
+        # A distractor equal to the IPC number already in the prompt is
+        # copyable: the model can score by matching or by avoiding the number
+        # it just read, neither of which is knowledge. no_leak catches these
+        # and aborts the build, which is how they were found.
         pool = [t for t in targets
-                if t != gold and t.split("(")[0].strip() != base]
+                if t != gold and t.split("(")[0].strip() != base
+                and t.split("(")[0].strip() != k.strip()
+                and t.strip() != k.strip()]
         if len(pool) < 3:
             continue
         wrong = rnd.sample(pool, 3)

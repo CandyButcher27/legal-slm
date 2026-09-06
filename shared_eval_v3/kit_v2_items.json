@@ -7024,6 +7024,3606 @@
   "answer": 1
  },
  {
+  "task": "mapping:ipc_bns",
+  "section": "171D",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 171D of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 333",
+   " 140(2)",
+   " 172",
+   " 330"
+  ],
+  "answer": 2
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "423",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 423 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 322",
+   " 42",
+   " 77",
+   " 87"
+  ],
+  "answer": 0
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "125",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 125 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 192",
+   " 8(5)",
+   " 3(9)",
+   " 153"
+  ],
+  "answer": 3
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "14",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 14 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 318(4)",
+   " 2(28)",
+   " 231",
+   " 324(6)"
+  ],
+  "answer": 1
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "122",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 122 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 2(23)",
+   " 2(9)",
+   " 258",
+   " 149"
+  ],
+  "answer": 3
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "6",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 6 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 80",
+   " 3",
+   " 140(2)",
+   " 254"
+  ],
+  "answer": 1
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "166",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 166 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 157",
+   " 198",
+   " 308(2)",
+   " 44"
+  ],
+  "answer": 1
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "216A",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 216A of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 319(2)",
+   " 231",
+   " 18",
+   " 254"
+  ],
+  "answer": 3
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "29A",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 29A of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 304",
+   " 295",
+   " 2(39)",
+   " 336(1)"
+  ],
+  "answer": 2
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "230",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 230 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 223",
+   " 178",
+   " 275",
+   " 282"
+  ],
+  "answer": 1
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "322",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 322 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 310(3)",
+   " 10",
+   " 4",
+   " 117(1)"
+  ],
+  "answer": 3
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "225",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 225 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 263",
+   " 2(31)",
+   " 338",
+   " 166"
+  ],
+  "answer": 0
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "482",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 482 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 25",
+   " 342(1)",
+   " 257",
+   " 345(2)"
+  ],
+  "answer": 3
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "104",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 104 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 303",
+   " 42",
+   " 148",
+   " 326(a)"
+  ],
+  "answer": 1
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "354C",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 354C of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 217",
+   " 232",
+   " 77",
+   " 221"
+  ],
+  "answer": 2
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "34",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 34 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 212",
+   " 233",
+   " 3(5)",
+   " 264"
+  ],
+  "answer": 2
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "367",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 367 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 164",
+   " 39",
+   " 140",
+   " 325"
+  ],
+  "answer": 2
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "85",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 85 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 23",
+   " 93",
+   " 331(2, 4)",
+   " 107"
+  ],
+  "answer": 0
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "344",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 344 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 173",
+   " 127",
+   " 2(5)",
+   " 209"
+  ],
+  "answer": 1
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "51",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 51 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 89",
+   " 2(23)",
+   " 349",
+   " 350"
+  ],
+  "answer": 1
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "387",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 387 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 271",
+   " 308(5)",
+   " 356(1)",
+   " 254"
+  ],
+  "answer": 1
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "400",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 400 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 342(2)",
+   " 313",
+   " 2(9)",
+   " 3"
+  ],
+  "answer": 1
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "424",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 424 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 237",
+   " 260",
+   " 323",
+   " 344"
+  ],
+  "answer": 2
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "160",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 160 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 194(2)",
+   " 182",
+   " 190",
+   " 2(5)"
+  ],
+  "answer": 0
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "198",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 198 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 235",
+   " 129",
+   " 104",
+   " 319"
+  ],
+  "answer": 0
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "385",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 385 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 72",
+   " 229",
+   " 308(3)",
+   " 227"
+  ],
+  "answer": 2
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "94",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 94 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 299",
+   " 327(1)",
+   " 32",
+   " 189(2)"
+  ],
+  "answer": 2
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "270",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 270 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 119",
+   " 272",
+   " 2(34)",
+   " 8(3)"
+  ],
+  "answer": 1
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "326B",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 326B of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 66",
+   " 97",
+   " 61(2)",
+   " 124(2)"
+  ],
+  "answer": 3
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "121",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 121 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 132",
+   " 147",
+   " 316",
+   " 189(8)(9)"
+  ],
+  "answer": 1
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "350",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 350 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 121",
+   " 129",
+   " 317(1)",
+   " 212"
+  ],
+  "answer": 1
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "442",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 442 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 147",
+   " 2(26)",
+   " 289",
+   " 330"
+  ],
+  "answer": 3
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "447",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 447 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 300",
+   " 329(3)",
+   " 160",
+   " 318(3)"
+  ],
+  "answer": 1
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "450",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 450 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 189(2)",
+   " 332(b)",
+   " 316(4)",
+   " 236"
+  ],
+  "answer": 1
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "271",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 271 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 273",
+   " 274",
+   " 215",
+   " 342(1)"
+  ],
+  "answer": 0
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "189",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 189 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 298",
+   " 152",
+   " 224",
+   " 288"
+  ],
+  "answer": 2
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "74",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 74 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 208",
+   " 12",
+   " 309",
+   " 326(a)"
+  ],
+  "answer": 1
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "48",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 48 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 2(32)",
+   " 57",
+   " 194(2)",
+   " 332(c)"
+  ],
+  "answer": 0
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "376DB",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 376DB of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 289",
+   " 235",
+   " 70",
+   " 82(1)"
+  ],
+  "answer": 2
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "499",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 499 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 174",
+   " 351(2) & (3)",
+   " 356(1)",
+   " 242"
+  ],
+  "answer": 2
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "500",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 500 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 2(31)",
+   " 93",
+   " 356(2)",
+   " 338"
+  ],
+  "answer": 2
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "206",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 206 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 40",
+   " 312",
+   " 241",
+   " 243"
+  ],
+  "answer": 3
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "235",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 235 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 330",
+   " 181",
+   " 157",
+   " 338"
+  ],
+  "answer": 1
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "294",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 294 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 296",
+   " 198",
+   " 313",
+   " 125"
+  ],
+  "answer": 0
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "280",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 280 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 153",
+   " 220",
+   " 203",
+   " 282"
+  ],
+  "answer": 3
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "278",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 278 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 345(2)",
+   " 280",
+   " 138",
+   " 331"
+  ],
+  "answer": 1
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "381",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 381 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 2(35)",
+   " 306",
+   " 134",
+   " 114"
+  ],
+  "answer": 1
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "70",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 70 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 264",
+   " 290",
+   " 310(3)",
+   " 8(7)"
+  ],
+  "answer": 3
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "76",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 76 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 216",
+   " 14",
+   " 338",
+   " 38"
+  ],
+  "answer": 1
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "287",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 287 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 189(3)(5)",
+   " 82(2)",
+   " 216",
+   " 289"
+  ],
+  "answer": 3
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "101",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 101 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 39",
+   " 310(5)",
+   " 37",
+   " 326(f)"
+  ],
+  "answer": 0
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "376D",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 376D of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 198",
+   " 135",
+   " 70",
+   " 308"
+  ],
+  "answer": 2
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "392",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 392 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 315",
+   " 255",
+   " 31",
+   " 309"
+  ],
+  "answer": 3
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "494",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 494 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 186",
+   " 85",
+   " 70",
+   " 82(1)"
+  ],
+  "answer": 3
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "475",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 475 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 159",
+   " 208",
+   " 229",
+   " 342(1)"
+  ],
+  "answer": 3
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "463",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 463 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 336(1)",
+   " 97",
+   " 3(9)",
+   " 327(2)"
+  ],
+  "answer": 0
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "64",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 64 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 281",
+   " 60",
+   " 303(1)",
+   " 8"
+  ],
+  "answer": 3
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "365",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 365 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 191(1)",
+   " 137(2)",
+   " 39",
+   " 140(3)"
+  ],
+  "answer": 3
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "216",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 216 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 226",
+   " 207",
+   " 8(5)",
+   " 253"
+  ],
+  "answer": 3
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "379A",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 379A of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 304",
+   " 273",
+   " 241",
+   " 2(26)"
+  ],
+  "answer": 0
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "171H",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 171H of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 144",
+   " 28",
+   " 84",
+   " 176"
+  ],
+  "answer": 3
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "105",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 105 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 339",
+   " 59",
+   " 255",
+   " 43"
+  ],
+  "answer": 3
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "426",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 426 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 99",
+   " 324",
+   " 36",
+   " 20"
+  ],
+  "answer": 1
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "458",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 458 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 223",
+   " 154",
+   " 331",
+   " 33"
+  ],
+  "answer": 2
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "108A",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 108A of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 8(3)",
+   " 47",
+   " 2(20)",
+   " 36"
+  ],
+  "answer": 1
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "464",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 464 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 335",
+   " 157",
+   " 190",
+   " 319"
+  ],
+  "answer": 0
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "192",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 192 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 290",
+   " 228",
+   " 99",
+   " 327(1)"
+  ],
+  "answer": 1
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "145",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 145 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 332",
+   " 268",
+   " 92",
+   " 189(3)(5)"
+  ],
+  "answer": 3
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "407",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 407 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 207",
+   " 306",
+   " 355",
+   " 316(3)"
+  ],
+  "answer": 3
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "379",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 379 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 308(6)",
+   " 140(2)",
+   " 341(2)",
+   " 303"
+  ],
+  "answer": 3
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "363A",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 363A of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 347(2)",
+   " 295",
+   " 139",
+   " 356(2)"
+  ],
+  "answer": 2
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "414",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 414 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 317(5)",
+   " 191(2)",
+   " 125",
+   " 278"
+  ],
+  "answer": 0
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "339",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 339 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 62",
+   " 126",
+   " 312",
+   " 318"
+  ],
+  "answer": 1
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "186",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 186 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 205",
+   " 221",
+   " 356(1)",
+   " 189(2)"
+  ],
+  "answer": 1
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "380",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 380 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 305",
+   " 106",
+   " 284",
+   " 308(3)"
+  ],
+  "answer": 0
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "256",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 256 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 191(3)",
+   " 181",
+   " 123",
+   " 40"
+  ],
+  "answer": 1
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "342",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 342 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 160",
+   " 238",
+   " 303",
+   " 127"
+  ],
+  "answer": 3
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "461",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 461 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 308(4)",
+   " 334",
+   " 261",
+   " 354"
+  ],
+  "answer": 1
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "251",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 251 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 2(39)",
+   " 213",
+   " 180",
+   " 318(4)"
+  ],
+  "answer": 2
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "134",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 134 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 326(g)",
+   " 161",
+   " 16",
+   " 162"
+  ],
+  "answer": 3
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "245",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 245 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 99",
+   " 144",
+   " 188",
+   " 8(6)"
+  ],
+  "answer": 2
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "148",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 148 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 8(7)",
+   " 134",
+   " 41",
+   " 191(3)"
+  ],
+  "answer": 3
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "320",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 320 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 2(39)",
+   " 116",
+   " 317(2)",
+   " 129"
+  ],
+  "answer": 1
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "483",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 483 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 99",
+   " 347(1)",
+   " 188",
+   " 47"
+  ],
+  "answer": 1
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "153A",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 153A of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 315",
+   " 196",
+   " 184",
+   " 9"
+  ],
+  "answer": 1
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "83",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 83 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 222",
+   " 21",
+   " 326(e)",
+   " 187"
+  ],
+  "answer": 1
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "489A",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 489A of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 119",
+   " 2(9)",
+   " 178",
+   " 131"
+  ],
+  "answer": 2
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "376DA",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 376DA of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 70",
+   " 124(1)",
+   " 309",
+   " 301"
+  ],
+  "answer": 0
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "128",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 128 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 8(6)",
+   " 241",
+   " 156",
+   " 341(2)"
+  ],
+  "answer": 2
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "78",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 78 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 316(5)",
+   " 30",
+   " 16",
+   " 134"
+  ],
+  "answer": 2
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "155",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 155 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 43",
+   " 193(2)",
+   " 216",
+   " 280"
+  ],
+  "answer": 1
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "72",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 72 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 193(1)",
+   " 323",
+   " 10",
+   " 291"
+  ],
+  "answer": 2
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "263",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 263 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 38",
+   " 185",
+   " 181",
+   " 129"
+  ],
+  "answer": 1
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "334",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 334 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 316(4)",
+   " 276",
+   " 122",
+   " 191(2)"
+  ],
+  "answer": 2
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "232",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 232 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 233",
+   " 2(33)",
+   " 178",
+   " 311"
+  ],
+  "answer": 2
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "375",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 375 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 63",
+   " 320",
+   " 189(4)",
+   " 239"
+  ],
+  "answer": 0
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "170",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 170 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 204",
+   " 129",
+   " 123",
+   " 47"
+  ],
+  "answer": 0
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "183",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 183 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 218",
+   " 334",
+   " 106",
+   " 145"
+  ],
+  "answer": 0
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "196",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 196 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 340",
+   " 92",
+   " 229",
+   " 233"
+  ],
+  "answer": 3
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "436",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 436 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 212",
+   " 287",
+   " 326(g)",
+   " 52"
+  ],
+  "answer": 2
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "333",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 333 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 153",
+   " 179",
+   " 259",
+   " 121"
+  ],
+  "answer": 3
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "304",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 304 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 336(2)",
+   " 230",
+   " 189(8)(9)",
+   " 105"
+  ],
+  "answer": 3
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "203",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 203 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 306",
+   " 308(2)",
+   " 240",
+   " 254"
+  ],
+  "answer": 2
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "263A",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 263A of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 186",
+   " 284",
+   " 251",
+   " 140"
+  ],
+  "answer": 0
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "182",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 182 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 217",
+   " 27",
+   " 57",
+   " 300"
+  ],
+  "answer": 0
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "95",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 95 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 33",
+   " 237",
+   " 213",
+   " 174"
+  ],
+  "answer": 0
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "498A",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 498A of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 2(24)",
+   " 27",
+   " 85",
+   " 162"
+  ],
+  "answer": 2
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "140",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 140 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 168",
+   " 2(27)",
+   " 84",
+   " 300"
+  ],
+  "answer": 0
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "376B",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 376B of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 228",
+   " 67",
+   " 2(33)",
+   " 2(13)"
+  ],
+  "answer": 1
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "218",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 218 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 160",
+   " 311",
+   " 148",
+   " 256"
+  ],
+  "answer": 3
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "252",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 252 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 148",
+   " 45",
+   " 206",
+   " 180 Explanation"
+  ],
+  "answer": 3
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "354B",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 354B of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 316(3)",
+   " 332",
+   " 76",
+   " 339"
+  ],
+  "answer": 2
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "291",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 291 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 310(3)",
+   " 160",
+   " 336(3)",
+   " 293"
+  ],
+  "answer": 3
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "506",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 506 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 216",
+   " 215",
+   " 313",
+   " 351(2) & (3)"
+  ],
+  "answer": 3
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "211",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 211 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 2(28)",
+   " 351(2) & (3)",
+   " 248",
+   " 318"
+  ],
+  "answer": 2
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "57",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 57 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 2(19)",
+   " 224",
+   " 6",
+   " 137(2)"
+  ],
+  "answer": 2
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "472",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 472 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 58",
+   " 270",
+   " 341",
+   " 107"
+  ],
+  "answer": 2
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "250",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 250 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 180",
+   " 56",
+   " 96",
+   " 63"
+  ],
+  "answer": 0
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "137",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 137 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 2(9)",
+   " 197",
+   " 12",
+   " 165"
+  ],
+  "answer": 3
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "306",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 306 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 2(19)",
+   " 230",
+   " 108",
+   " 76"
+  ],
+  "answer": 2
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "440",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 440 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 326(e)",
+   " 35",
+   " 324(6)",
+   " 197"
+  ],
+  "answer": 2
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "441",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 441 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 207",
+   " 310(5)",
+   " 329",
+   " 2(10)"
+  ],
+  "answer": 2
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "364A",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 364A of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 140",
+   " 331",
+   " 227",
+   " 2(23)"
+  ],
+  "answer": 0
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "225B",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 225B of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 310",
+   " 265",
+   " 38",
+   " 144"
+  ],
+  "answer": 1
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "346",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 346 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 127",
+   " 2(10)",
+   " 42",
+   " 332(c)"
+  ],
+  "answer": 0
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "153B",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 153B of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 2(32)",
+   " 124(2)",
+   " 44",
+   " 197"
+  ],
+  "answer": 3
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "477A",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 477A of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 344",
+   " 353",
+   " 71",
+   " 325"
+  ],
+  "answer": 0
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "319",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 319 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 229",
+   " 11",
+   " 114",
+   " 25"
+  ],
+  "answer": 2
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "231",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 231 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 178",
+   " 62",
+   " 194(2)",
+   " 2(35)"
+  ],
+  "answer": 0
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "36",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 36 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 3(7)",
+   " 71",
+   " 205",
+   " 187"
+  ],
+  "answer": 0
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "221",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 221 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 104",
+   " 198",
+   " 30",
+   " 259"
+  ],
+  "answer": 3
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "329",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 329 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 93",
+   " 10",
+   " 246",
+   " 119"
+  ],
+  "answer": 3
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "187",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 187 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 253",
+   " 33",
+   " 14",
+   " 222"
+  ],
+  "answer": 3
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "89",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 89 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 270",
+   " 115(2)",
+   " 27",
+   " 336(1)"
+  ],
+  "answer": 2
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "42",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 42 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 148",
+   " 205",
+   " 2(18)",
+   " 156"
+  ],
+  "answer": 2
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "228",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 228 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 1",
+   " 248",
+   " 277",
+   " 267"
+  ],
+  "answer": 3
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "175",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 175 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 236",
+   " 210",
+   " 102",
+   " 81"
+  ],
+  "answer": 1
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "456",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 456 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 173",
+   " 321",
+   " 288",
+   " 331(2, 4)"
+  ],
+  "answer": 3
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "363",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 363 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 1(6)",
+   " 35",
+   " 70",
+   " 137(2)"
+  ],
+  "answer": 3
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "168",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 168 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 46",
+   " 308(5)",
+   " 108",
+   " 202"
+  ],
+  "answer": 3
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "327",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 327 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 2(28)",
+   " 2(32)",
+   " 119",
+   " 129"
+  ],
+  "answer": 2
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "455",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 455 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 93",
+   " 331(3)",
+   " 49",
+   " 1"
+  ],
+  "answer": 1
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "92",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 92 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 327(2)",
+   " 305",
+   " 30",
+   " 317(4)"
+  ],
+  "answer": 2
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "469",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 469 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 83",
+   " 28",
+   " 336(3)",
+   " 152"
+  ],
+  "answer": 2
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "117",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 117 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 286",
+   " 75",
+   " 310(4)",
+   " 57"
+  ],
+  "answer": 3
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "382",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 382 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 118",
+   " 307",
+   " 172",
+   " 61(1)"
+  ],
+  "answer": 1
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "354",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 354 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 74",
+   " 344",
+   " 204",
+   " 140"
+  ],
+  "answer": 0
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "202",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 202 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 239",
+   " 347(2)",
+   " 348",
+   " 34"
+  ],
+  "answer": 0
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "376AB",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 376AB of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 22",
+   " 332(b)",
+   " 194(1)",
+   " 65(2)"
+  ],
+  "answer": 3
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "188",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 188 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 223",
+   " 229",
+   " 10",
+   " 2(23)"
+  ],
+  "answer": 0
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "288",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 288 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 290",
+   " 2(28)",
+   " 110",
+   " 252"
+  ],
+  "answer": 0
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "257",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 257 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 181",
+   " 2(8)",
+   " 331(8)",
+   " 275"
+  ],
+  "answer": 0
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "10",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 10 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 2(19)",
+   " 174",
+   " 198",
+   " 175"
+  ],
+  "answer": 0
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "274",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 274 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 278",
+   " 276",
+   " 88",
+   " 46"
+  ],
+  "answer": 1
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "112",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 112 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 128",
+   " 29",
+   " 52",
+   " 191(1)"
+  ],
+  "answer": 2
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "136",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 136 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 7",
+   " 159",
+   " 2(31)",
+   " 164"
+  ],
+  "answer": 3
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "462",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 462 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 130",
+   " 8",
+   " 334",
+   " 351(2) & (3)"
+  ],
+  "answer": 2
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "212",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 212 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 309",
+   " 51",
+   " 188",
+   " 249"
+  ],
+  "answer": 3
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "84",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 84 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 36",
+   " 22",
+   " 5",
+   " 151"
+  ],
+  "answer": 1
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "262",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 262 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 97",
+   " 184",
+   " 248",
+   " 189(1)"
+  ],
+  "answer": 1
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "87",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 87 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 331(2, 4)",
+   " 4",
+   " 88",
+   " 25"
+  ],
+  "answer": 3
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "33",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 33 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 2(1)",
+   " 138",
+   " 279",
+   " 317(3)"
+  ],
+  "answer": 0
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "98",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 98 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 36",
+   " 270",
+   " 20",
+   " 250"
+  ],
+  "answer": 0
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "413",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 413 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 280",
+   " 317(4)",
+   " 297",
+   " 210"
+  ],
+  "answer": 1
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "443",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 443 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 140(3)",
+   " 2(18)",
+   " 331",
+   " 263"
+  ],
+  "answer": 2
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "295A",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 295A of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 108",
+   " 299",
+   " 238",
+   " 308(3)"
+  ],
+  "answer": 1
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "487",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 487 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 207",
+   " 267",
+   " 194(2)",
+   " 350"
+  ],
+  "answer": 3
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "369",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 369 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 2(28)",
+   " 97",
+   " 221",
+   " 310(4)"
+  ],
+  "answer": 1
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "215",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 215 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 239",
+   " 232",
+   " 237",
+   " 252"
+  ],
+  "answer": 3
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "273",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 273 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 195",
+   " 275",
+   " 301",
+   " 331(3)"
+  ],
+  "answer": 1
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "448",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 448 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 148",
+   " 250",
+   " 173",
+   " 331"
+  ],
+  "answer": 3
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "390",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 390 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 309",
+   " 178(5)",
+   " 262",
+   " 48"
+  ],
+  "answer": 0
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "77",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 77 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 300",
+   " 326(g)",
+   " 15",
+   " 255"
+  ],
+  "answer": 2
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "213",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 213 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 313",
+   " 36",
+   " 2(11)",
+   " 250"
+  ],
+  "answer": 3
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "374",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 374 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 146",
+   " 351",
+   " 269",
+   " 117(2)"
+  ],
+  "answer": 0
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "410",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 410 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 317(1)",
+   " 14",
+   " 264",
+   " 204"
+  ],
+  "answer": 0
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "379B",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 379B of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 137(2)",
+   " 2(19)",
+   " 304",
+   " 2(31)"
+  ],
+  "answer": 2
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "428",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 428 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 266",
+   " 308(7)",
+   " 219",
+   " 325"
+  ],
+  "answer": 3
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "171C",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 171C of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 215",
+   " 323",
+   " 171",
+   " 145"
+  ],
+  "answer": 2
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "109",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 109 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 191(1)",
+   " 326(g)",
+   " 152",
+   " 49"
+  ],
+  "answer": 3
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "356",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 356 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 308(3)",
+   " 308(7)",
+   " 134",
+   " 40"
+  ],
+  "answer": 2
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "216B",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 216B of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 143",
+   " 132",
+   " 2(13)",
+   " 308(4)"
+  ],
+  "answer": 2
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "190",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 190 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 225",
+   " 260",
+   " 302",
+   " 42"
+  ],
+  "answer": 0
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "376",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 376 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 341(2)",
+   " 64",
+   " 295",
+   " 293"
+  ],
+  "answer": 1
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "434",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 434 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 100",
+   " 326(e)",
+   " 143",
+   " 332"
+  ],
+  "answer": 1
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "26",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 26 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 141",
+   " 53",
+   " 2(29)",
+   " 122"
+  ],
+  "answer": 2
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "401",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 401 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 313",
+   " 39",
+   " 304",
+   " 27"
+  ],
+  "answer": 0
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "366A",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 366A of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 96",
+   " 290",
+   " 161",
+   " 89"
+  ],
+  "answer": 0
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "208",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 208 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 3(9)",
+   " 270",
+   " 245",
+   " 141"
+  ],
+  "answer": 2
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "261",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 261 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 55",
+   " 180 Explanation",
+   " 183",
+   " 143"
+  ],
+  "answer": 2
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "149",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 149 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 260",
+   " 285",
+   " 190",
+   " 187"
+  ],
+  "answer": 2
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "154",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 154 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 331(8)",
+   " 193(1)",
+   " 61(1)",
+   " 313"
+  ],
+  "answer": 1
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "53",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 53 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 182",
+   " 4",
+   " 193(1)",
+   " 242"
+  ],
+  "answer": 1
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "416",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 416 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 44",
+   " 147",
+   " 319",
+   " 162"
+  ],
+  "answer": 2
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "52A",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 52A of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 2(13)",
+   " 105",
+   " 87",
+   " 187"
+  ],
+  "answer": 0
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "141",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 141 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 55",
+   " 171",
+   " 189(1)",
+   " 121"
+  ],
+  "answer": 2
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "102",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 102 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 2(30)",
+   " 40",
+   " 2(18)",
+   " 321"
+  ],
+  "answer": 1
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "237",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 237 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 270",
+   " 344",
+   " 179",
+   " 291"
+  ],
+  "answer": 2
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "242",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 242 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 180 Explanation",
+   " 1",
+   " 252",
+   " 76"
+  ],
+  "answer": 0
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "259",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 259 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 53",
+   " 107",
+   " 180",
+   " 165"
+  ],
+  "answer": 2
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "295",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 295 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 163",
+   " 354",
+   " 287",
+   " 298"
+  ],
+  "answer": 3
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "431",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 431 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 306",
+   " 139",
+   " 89",
+   " 326(b)"
+  ],
+  "answer": 3
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "177",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 177 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 217",
+   " 181",
+   " 310",
+   " 212"
+  ],
+  "answer": 3
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "308",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 308 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 312",
+   " 110",
+   " 5",
+   " 225"
+  ],
+  "answer": 1
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "8",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 8 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 194(2)",
+   " 66",
+   " 2(10)",
+   " 209"
+  ],
+  "answer": 2
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "219",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 219 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 257",
+   " 194(1)",
+   " 235",
+   " 2(33)"
+  ],
+  "answer": 0
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "171E",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 171E of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 214",
+   " 119",
+   " 173",
+   " 249"
+  ],
+  "answer": 2
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "110",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 110 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 50",
+   " 62",
+   " 337",
+   " 316(5)"
+  ],
+  "answer": 0
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "439",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 439 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 328",
+   " 26",
+   " 103",
+   " 260"
+  ],
+  "answer": 0
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "330",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 330 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 23",
+   " 356(1)",
+   " 272",
+   " 120"
+  ],
+  "answer": 3
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "489",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 489 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 2(32)",
+   " 327(2)",
+   " 352",
+   " 291"
+  ],
+  "answer": 2
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "225A",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 225A of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 13",
+   " 188",
+   " 135",
+   " 264"
+  ],
+  "answer": 3
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "171",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 171 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 305",
+   " 205",
+   " 329(3)",
+   " 239"
+  ],
+  "answer": 1
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "491",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 491 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 147",
+   " 2(11)",
+   " 345(1)",
+   " 357"
+  ],
+  "answer": 3
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "324",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 324 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 118(1)",
+   " 2(29)",
+   " 189(4)",
+   " 310(3)"
+  ],
+  "answer": 0
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "139",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 139 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 25",
+   " 257",
+   " 117(1)",
+   " 167"
+  ],
+  "answer": 3
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "360",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 360 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 310(4)",
+   " 189(1)",
+   " 137",
+   " 53"
+  ],
+  "answer": 2
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "153",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 153 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 192",
+   " 2(22)",
+   " 64",
+   " 213"
+  ],
+  "answer": 0
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "9",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 9 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 90",
+   " 140(2)",
+   " 198",
+   " 2(22)"
+  ],
+  "answer": 3
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "151",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 151 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 100",
+   " 189(5)",
+   " 214",
+   " 348"
+  ],
+  "answer": 1
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "364",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 364 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 2(28)",
+   " 140",
+   " 348",
+   " 356(1)"
+  ],
+  "answer": 1
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "473",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 473 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 341(2)",
+   " 128",
+   " 189(3)",
+   " 318(3)"
+  ],
+  "answer": 0
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "88",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 88 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 155",
+   " 26",
+   " 336(1)",
+   " 328"
+  ],
+  "answer": 1
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "194",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 194 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 13",
+   " 230",
+   " 210",
+   " 36"
+  ],
+  "answer": 1
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "335",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 335 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 72",
+   " 52",
+   " 287",
+   " 122"
+  ],
+  "answer": 3
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "97",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 97 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 35",
+   " 19",
+   " 236",
+   " 21"
+  ],
+  "answer": 0
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "283",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 283 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 11",
+   " 84",
+   " 332",
+   " 285"
+  ],
+  "answer": 3
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "351",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 351 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 8(7)",
+   " 77",
+   " 130",
+   " 268"
+  ],
+  "answer": 2
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "393",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 393 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 162",
+   " 287",
+   " 309",
+   " 351(2) & (3)"
+  ],
+  "answer": 2
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "488",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 488 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 335",
+   " 168",
+   " 175",
+   " 351"
+  ],
+  "answer": 3
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "352",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 352 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 326(e)",
+   " 131",
+   " 2(21)",
+   " 56"
+  ],
+  "answer": 1
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "398",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 398 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 312",
+   " 24",
+   " 124(2)",
+   " 265"
+  ],
+  "answer": 0
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "290",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 290 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 292",
+   " 193(1)",
+   " 138",
+   " 308(6)"
+  ],
+  "answer": 0
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "199",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 199 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 189(4)",
+   " 310(4)",
+   " 345(1)",
+   " 236"
+  ],
+  "answer": 3
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "452",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 452 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 333",
+   " 184",
+   " 303(1)",
+   " 17"
+  ],
+  "answer": 0
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "159",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 159 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 194(1)",
+   " 2(19)",
+   " 15",
+   " 178"
+  ],
+  "answer": 0
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "129",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 129 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 289",
+   " 157",
+   " 316(3)",
+   " 105"
+  ],
+  "answer": 1
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "286",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 286 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 154",
+   " 278",
+   " 288",
+   " 189(3)(5)"
+  ],
+  "answer": 2
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "39",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 39 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 46",
+   " 213",
+   " 2(33)",
+   " 159"
+  ],
+  "answer": 2
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "276",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 276 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 278",
+   " 308(4)",
+   " 274",
+   " 193(3)"
+  ],
+  "answer": 0
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "107",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 107 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 275",
+   " 227",
+   " 45",
+   " 116"
+  ],
+  "answer": 2
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "243",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 243 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 2(30)",
+   " 90",
+   " 2(39)",
+   " 180 Explanation"
+  ],
+  "answer": 3
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "29",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 29 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 303",
+   " 173",
+   " 270",
+   " 2(8)"
+  ],
+  "answer": 3
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "126",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 126 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 312",
+   " 107",
+   " 154",
+   " 252"
+  ],
+  "answer": 2
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "234",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 234 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 331",
+   " 75",
+   " 299",
+   " 181"
+  ],
+  "answer": 3
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "284",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 284 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 286",
+   " 2(16)",
+   " 42",
+   " 1(3)"
+  ],
+  "answer": 0
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "193",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 193 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 229",
+   " 318(3)",
+   " 184",
+   " 211"
+  ],
+  "answer": 0
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "419",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 419 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 55",
+   " 106",
+   " 263",
+   " 319(2)"
+  ],
+  "answer": 3
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "504",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 504 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 352",
+   " 345(1)",
+   " 325",
+   " 106"
+  ],
+  "answer": 0
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "210",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 210 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 313",
+   " 263",
+   " 247",
+   " 1(3)"
+  ],
+  "answer": 2
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "406",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 406 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 316(2)",
+   " 326(e)",
+   " 351(4)",
+   " 124(2)"
+  ],
+  "answer": 0
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "438",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 438 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 218",
+   " 71",
+   " 328",
+   " 327(2)"
+  ],
+  "answer": 3
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "224",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 224 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 262",
+   " 2(15)",
+   " 316(2)",
+   " 137(2)"
+  ],
+  "answer": 0
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "411",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 411 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 223",
+   " 125",
+   " 317(2)",
+   " 178(5)"
+  ],
+  "answer": 2
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "336",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 336 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 125",
+   " 328",
+   " 189(5)",
+   " 61(1)"
+  ],
+  "answer": 0
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "201",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 201 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 67",
+   " 187",
+   " 238",
+   " 2(24)"
+  ],
+  "answer": 2
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "60",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 60 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 2(7)",
+   " 2(21)",
+   " 308",
+   " 7"
+  ],
+  "answer": 3
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "341",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 341 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 156",
+   " 127",
+   " 115(1)",
+   " 264"
+  ],
+  "answer": 1
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "396",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 396 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 310(3)",
+   " 218",
+   " 104",
+   " 13"
+  ],
+  "answer": 0
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "409",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 409 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 101",
+   " 180 Explanation",
+   " 316(5)",
+   " 2(32)"
+  ],
+  "answer": 2
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "227",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 227 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 2(35)",
+   " 279",
+   " 320",
+   " 266"
+  ],
+  "answer": 3
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "31",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 31 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 136",
+   " 160",
+   " 45",
+   " 2(34)"
+  ],
+  "answer": 3
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "282",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 282 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 15",
+   " 80",
+   " 310(3)",
+   " 284"
+  ],
+  "answer": 3
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "272",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 272 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 195",
+   " 1",
+   " 274",
+   " 342(2)"
+  ],
+  "answer": 2
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "54",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 54 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 60",
+   " 5",
+   " 305",
+   " 345(2)"
+  ],
+  "answer": 1
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "493",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 493 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 2(8)",
+   " 329(3)",
+   " 266",
+   " 81"
+  ],
+  "answer": 3
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "180",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 180 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 242",
+   " 326(f)",
+   " 8",
+   " 215"
+  ],
+  "answer": 3
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "24",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 24 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 118",
+   " 326(a)",
+   " 191(3)",
+   " 2(7)"
+  ],
+  "answer": 3
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "150",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 150 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 163",
+   " 207",
+   " 189(6)",
+   " 317(2)"
+  ],
+  "answer": 2
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "302",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 302 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 103",
+   " 263",
+   " 318(2)",
+   " 279"
+  ],
+  "answer": 0
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "337",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 337 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 2(35)",
+   " 310",
+   " 36",
+   " 125"
+  ],
+  "answer": 3
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "13",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 13 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 298",
+   " 322",
+   " 2(27)",
+   " 9"
+  ],
+  "answer": 2
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "204",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 204 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 240",
+   " 241",
+   " 249",
+   " 236"
+  ],
+  "answer": 1
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "22",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 22 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 310(4)",
+   " 331",
+   " 26",
+   " 2(21)"
+  ],
+  "answer": 3
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "260",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 260 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 8",
+   " 179",
+   " 1(3)",
+   " 329"
+  ],
+  "answer": 1
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "106",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 106 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 44",
+   " 318",
+   " 42",
+   " 317(4)"
+  ],
+  "answer": 0
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "355",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 355 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 133",
+   " 201",
+   " 324",
+   " 255"
+  ],
+  "answer": 0
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "68",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 68 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 320",
+   " 8(6)",
+   " 182",
+   " 155"
+  ],
+  "answer": 1
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "5",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 5 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 1(6)",
+   " 356(1)",
+   " 92",
+   " 344"
+  ],
+  "answer": 0
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "80",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 80 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 308(4)",
+   " 221",
+   " 18",
+   " 57"
+  ],
+  "answer": 2
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "314",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 314 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 317(1)",
+   " 276",
+   " 178",
+   " 90"
+  ],
+  "answer": 3
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "357",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 357 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 298",
+   " 205",
+   " 135",
+   " 81"
+  ],
+  "answer": 2
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "368",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 368 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 342(2)",
+   " 124(2)",
+   " 140(2)",
+   " 236"
+  ],
+  "answer": 2
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "509",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 509 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 141",
+   " 100",
+   " 79",
+   " 277"
+  ],
+  "answer": 2
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "113",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 113 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 53",
+   " 308(6)",
+   " 355",
+   " 233"
+  ],
+  "answer": 0
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "298",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 298 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 302",
+   " 188",
+   " 331(2, 4)",
+   " 122"
+  ],
+  "answer": 0
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "152",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 152 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 304",
+   " 39",
+   " 174",
+   " 195"
+  ],
+  "answer": 3
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "93",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 93 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 2(9)",
+   " 31",
+   " 146",
+   " 331(8)"
+  ],
+  "answer": 1
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "55",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 55 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 2(33)",
+   " 5",
+   " 2(28)",
+   " 81"
+  ],
+  "answer": 1
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "25",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 25 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 271",
+   " 191(2)",
+   " 68",
+   " 2(9)"
+  ],
+  "answer": 3
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "275",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 275 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 2(26)",
+   " 2(1)",
+   " 277",
+   " 177"
+  ],
+  "answer": 2
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "484",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 484 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 9",
+   " 263",
+   " 347(2)",
+   " 2(4)"
+  ],
+  "answer": 2
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "386",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 386 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 45",
+   " 42",
+   " 308(4)",
+   " 285"
+  ],
+  "answer": 2
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "403",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 403 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 316",
+   " 145",
+   " 49",
+   " 325"
+  ],
+  "answer": 0
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "124A",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 124A of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 154",
+   " 274",
+   " 152",
+   " 133"
+  ],
+  "answer": 2
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "172",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 172 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 2(26)",
+   " 118",
+   " 206",
+   " 1(3)"
+  ],
+  "answer": 2
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "131",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 131 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 260",
+   " 347(1)",
+   " 8(4), (5)",
+   " 159"
+  ],
+  "answer": 3
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "383",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 383 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 94",
+   " 158",
+   " 308",
+   " 2(22)"
+  ],
+  "answer": 2
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "4",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 4 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 1(5)",
+   " 2(10)",
+   " 162",
+   " 273"
+  ],
+  "answer": 0
+ },
+ {
+  "task": "mapping:ipc_bns",
+  "section": "214",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, the offence previously punishable under Section 214 of the Indian Penal Code, 1860 is now Section",
+  "choices": [
+   " 334",
+   " 267",
+   " 211",
+   " 251"
+  ],
+  "answer": 3
+ },
+ {
   "task": "illustration:bns",
   "key": "9",
   "prompt": "A gives Z fifty strokes with a stick. Here A may have committed the offence of voluntarily causing hurt to Z by the whole beating, and also by each of the blows which make up the whole beating. If A were liable to punishment for every blow, he might be imprisoned for fifty years, one for each blow. But he is liable only to one punishment for the whole beating.\n\nThese facts illustrate the provision headed",
