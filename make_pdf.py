@@ -42,6 +42,7 @@ import io
 import os
 import shutil
 import subprocess
+import tempfile
 import sys
 from datetime import date
 
@@ -148,16 +149,44 @@ def main() -> int:
     tmp = os.path.splitext(os.path.abspath(a.out))[0] + ".print.html"
     io.open(tmp, "w", encoding="utf-8").write(build(a.src, a.url))
 
+    # A PRIVATE PROFILE, ALWAYS. With a browser already open, --headless=new
+    # attaches to the running instance, exits at once and prints nothing. The
+    # old check was os.path.exists(out), which is satisfied by the PREVIOUS
+    # run's file -- so this reported "wrote ... (374 KB)" over a stale PDF and
+    # the edit it was built for was silently absent. Found by extracting the
+    # text and failing to find a paragraph that was definitely in the source.
+    profile = tempfile.mkdtemp(prefix="makepdf-")
+    before = os.path.getmtime(a.out) if os.path.exists(a.out) else 0
     cmd = [browser, "--headless=new", "--disable-gpu", "--no-sandbox",
            "--no-pdf-header-footer",
+           f"--user-data-dir={profile}",
+           # a fresh profile means Chrome does its FIRST-RUN work: default
+           # browser prompt, bundled web-app installs, extension setup. It
+           # spends its startup on that and exits without printing, so the
+           # private profile alone traded one silent failure for another.
+           "--no-first-run", "--no-default-browser-check",
+           "--disable-extensions", "--disable-default-apps",
+           "--disable-sync", "--disable-background-networking",
+           "--disable-component-update",
            "--virtual-time-budget=20000",       # let webfonts resolve
            f"--print-to-pdf={os.path.abspath(a.out)}",
            "file:///" + tmp.replace("\\", "/")]
     print(f"{os.path.basename(browser)} → {a.out}")
-    r = subprocess.run(cmd, capture_output=True, text=True, timeout=180)
+    try:
+        r = subprocess.run(cmd, capture_output=True, text=True, timeout=180)
+    finally:
+        shutil.rmtree(profile, ignore_errors=True)
     if not os.path.exists(a.out):
         print(r.stderr[-2000:] or r.stdout[-2000:])
         sys.exit("chrome produced no PDF")
+    # existence is not proof of writing: require a NEWER file than we started
+    # with, or this silently ships the previous build again
+    if os.path.getmtime(a.out) <= before:
+        print(r.stderr[-2000:] or r.stdout[-2000:])
+        sys.exit(f"chrome left {a.out} untouched — the PDF on disk is STALE, "
+                 "not the page you just edited. Read chrome's message above: "
+                 "'used by another process' means a viewer has the PDF open, "
+                 "so close it or render to a different --out.")
     if not a.keep_html:
         os.remove(tmp)
     print(f"wrote {a.out} ({os.path.getsize(a.out)/1024:.0f} KB)")
