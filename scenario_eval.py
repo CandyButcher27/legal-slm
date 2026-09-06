@@ -107,8 +107,16 @@ SCENARIOS = [
      "pedestrians.", "279", "281", ["rash", "negligent"]),
 ]
 
-COMPLETION = ("{facts}\n\nOn these facts the offence disclosed is punishable "
-              "under Section")
+# NAME THE JURISDICTION. The completion form originally said only
+# "the offence disclosed is punishable under Section", which asks
+# nothing about India. A model trained on English or EU law --
+# Saul-7B, law-LLM -- would cite an English provision and be scored
+# wrong for answering a question that never said whose law applied.
+# The ground truth is Indian, so the prompt must say so, in plain
+# text rather than our private <|jur:in|> token, because every model
+# has to see the same words.
+COMPLETION = ("{facts}\n\nUnder Indian criminal law, the offence "
+              "disclosed on these facts is punishable under Section")
 INSTRUCTION = ("{facts}\n\nAdvise on the position under Indian criminal law, "
                "identifying the offence, the provision and the punishment.\n\n"
                "Advice:")
