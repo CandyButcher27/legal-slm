@@ -89,8 +89,15 @@ def read_run(p):
             acc[t] = v
     if not acc:
         return None, "results block holds no accuracies"
-    return (canon(d.get("model", "?")), int(d.get("k", 0) or 0)), {
+    # Keyed by WHO ran it as well as what. Two colleagues may score the same
+    # model -- the assignment invites swapping -- and keying on model alone
+    # would let the second file evict the first from the table, reproducing in
+    # the collator the very overwrite the filenames were changed to prevent.
+    return (canon(d.get("model", "?")), int(d.get("k", 0) or 0),
+            d.get("tag") or ""), {
         "path": p,
+        "tag": d.get("tag") or "",
+        "smoke": bool(d.get("smoke")),
         "sha": d.get("items_sha256_16"),
         "kit": d.get("kit", "local"),
         "n_items": d.get("n_items"),
@@ -199,52 +206,64 @@ def main():
             head = f"unrecognised item set `{shaid}`"
             note = ("No file on this machine hashes to this. The runner was "
                     "modified, or the clone is not the published kit.")
-        models = sorted({m for m, _ in runs},
+        models = sorted({m for m, _, _ in runs},
                         key=lambda x: (not x.startswith("ours"), x))
-        shots = sorted({k for _, k in runs})
+        shots = sorted({k for _, k, _ in runs})
         tasks = sorted({t for r in runs.values() for t in r["acc"]})
+        # how many people scored each model, so a column is labelled by runner
+        # ONLY when that is the thing telling two columns apart
+        n_tags = collections.Counter(m for m, _, _ in runs)
         doc["groups"][shaid or "unidentified"] = {
             "label": label, "n_runs": len(runs), "models": models,
-            "by_model": {m: {f"k{k}": runs[(m, k)]["acc"]
-                             for k in shots if (m, k) in runs}
-                         for m in models}}
+            "by_run": {f"{m}|k{k}|{tg or '-'}": r["acc"]
+                       for (m, k, tg), r in runs.items()}}
         L.append(f"\n## {head}\n")
         if note:
             L.append(f"> {note}\n")
         for k in shots:
-            cols = [m for m in models if (m, k) in runs]
+            cols = sorted((key for key in runs if key[1] == k),
+                          key=lambda key: (not key[0].startswith("ours"),
+                                           key[0], key[2]))
             if not cols:
                 continue
-            def tag(c):
-                r = runs[(c, k)]
+
+            def name(key):
+                m, _, tg = key
+                dup = n_tags[m] > 1 or any(
+                    kk[0] == m and kk[2] != tg for kk in runs)
+                return short(m) + (f" [{tg}]" if dup and tg else "")
+
+            def label_of(key):
+                r = runs[key]
                 n = r["n_items"] or "?"
-                if r["partial"]:
-                    return f"{short(c)} (PARTIAL {n}/{r['expected_items']})"
-                return f"{short(c)} ({n} items)"
-            L.append(f"\n**k = {k}** — " + ", ".join(tag(c) for c in cols)
-                     + "\n")
-            if any(runs[(c, k)]["partial"] for c in cols):
+                if r["partial"] or r["smoke"]:
+                    return f"{name(key)} (PARTIAL {n}/{r['expected_items']})"
+                return f"{name(key)} ({n} items)"
+
+            L.append(f"\n**k = {k}** — "
+                     + ", ".join(label_of(c) for c in cols) + "\n")
+            if any(runs[c]["partial"] or runs[c]["smoke"] for c in cols):
                 L.append("> A PARTIAL row was scored with `--limit`. That is a "
                          "smoke test, not a measurement, and it is excluded "
                          "from the margin.\n")
-            L.append("| task | " + " | ".join(short(c) for c in cols)
+            L.append("| task | " + " | ".join(name(c) for c in cols)
                      + " | margin |")
             L.append("|---" * (len(cols) + 2) + "|")
             for t in tasks:
-                vals = [f"{100 * runs[(c, k)]['acc'][t]:.1f}%"
-                        if t in runs[(c, k)]["acc"] else "–" for c in cols]
-                ours = next((c for c in cols if c.startswith("ours")), None)
-                ext = [c for c in cols if not c.startswith("ours")
-                       and t in runs[(c, k)]["acc"]
-                       and not runs[(c, k)]["partial"]]
+                vals = [f"{100 * runs[c]['acc'][t]:.1f}%"
+                        if t in runs[c]["acc"] else "–" for c in cols]
+                ours = next((c for c in cols if c[0].startswith("ours")), None)
+                ext = [c for c in cols if not c[0].startswith("ours")
+                       and t in runs[c]["acc"]
+                       and not (runs[c]["partial"] or runs[c]["smoke"])]
                 mg = "–"
-                if (ours and ext and t in runs[(ours, k)]["acc"]
-                        and not runs[(ours, k)]["partial"]):
-                    best = max(runs[(c, k)]["acc"][t] for c in ext)
-                    mg = f"{100 * (runs[(ours, k)]['acc'][t] - best):+.1f}"
+                if (ours and ext and t in runs[ours]["acc"]
+                        and not (runs[ours]["partial"] or runs[ours]["smoke"])):
+                    best = max(runs[c]["acc"][t] for c in ext)
+                    mg = f"{100 * (runs[ours]['acc'][t] - best):+.1f}"
                 L.append(f"| {t} | " + " | ".join(vals) + f" | {mg} |")
 
-    seen_models = {m for g in groups.values() for m, _ in g}
+    seen_models = {m for g in groups.values() for m, _, _ in g}
     missing = [m for m in EXPECTED if m not in seen_models]
     doc["not_yet_run"] = missing
     if missing:

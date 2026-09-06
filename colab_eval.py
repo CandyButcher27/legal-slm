@@ -39,6 +39,7 @@ import os
 import collections
 import random
 import re
+import socket
 import sys
 from datetime import datetime
 
@@ -172,6 +173,10 @@ def main():
                     help="context for BPB. Fixed: BPB falls as context grows, "
                          "so scoring one model at a longer window measures the "
                          "window, not the model.")
+    ap.add_argument("--tag", default=None,
+                    help="who ran this; goes in the filename so four people "
+                         "writing to one Drive folder cannot overwrite each "
+                         "other. Defaults to this machine's hostname.")
     ap.add_argument("--device", default=None,
                     help="force cpu when a machine's GPU driver is unstable; "
                          "on Colab leave unset")
@@ -411,7 +416,20 @@ def main():
               f"({n_win} windows of {a.seq_len})")
 
     os.makedirs(a.out, exist_ok=True)
-    stem = a.model.replace("/", "__") + (f"_k{a.k}" if a.k else "")
+    # THE FILENAME IS THE ONLY THING KEEPING FOUR PEOPLE APART. They all write
+    # into one shared Drive folder, and Drive does not merge -- the last write
+    # wins, silently. Two ways that bites with a bare model name:
+    #   - the assignment invites swapping, so two people may both run Saul and
+    #     one loses forty minutes with nothing to show it happened;
+    #   - everyone is told to smoke test with --limit first, and a smoke test
+    #     would otherwise write the same name as a finished run, so a 39-item
+    #     file can replace an 821-item result.
+    # So the stem carries who ran it and whether it was a smoke test.
+    tag = re.sub(r"[^A-Za-z0-9._-]", "", a.tag or socket.gethostname() or "run")[:24]
+    stem = (a.model.replace("/", "__")
+            + (f"_k{a.k}" if a.k else "")
+            + (f"__{tag}" if tag else "")
+            + ("__smoke" if a.limit or a.scenario_limit else ""))
     doc = {"model": a.model, "run_at": datetime.now().isoformat(timespec="seconds"),
            "device": str(md.device), "quantised": bool(a.load_4bit or a.load_8bit),
            "shared_eval_seed": 20260905, "k": a.k,
@@ -419,6 +437,7 @@ def main():
            # a run on this kit from a run on any other, and a returned file was
            # dropped in silence rather than compared or refused.
            "kit": "shared_eval", "items_sha256_16": items_sha,
+           "tag": tag, "smoke": bool(a.limit or a.scenario_limit),
            "n_items": len(items),
            "random_baseline": 0.25,
            "code_probe": probe, "generation": gres,
