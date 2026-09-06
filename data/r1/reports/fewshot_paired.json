@@ -1,0 +1,130 @@
+{
+ "generated": "2026-09-06T22:59:12",
+ "a": "data\\r1\\reports\\kit\\ours_k0.json",
+ "b": "data\\r1\\reports\\kit\\ours_k3.json",
+ "model": "ours:model_bf16.pt",
+ "items_sha256_16": "e69a00f1663ffd7a",
+ "n_tasks": 13,
+ "bonferroni_threshold": 0.0038,
+ "any_survives_correction": false,
+ "per_task": [
+  {
+   "lost": 20,
+   "gained": 9,
+   "n": 60,
+   "task": "code_id",
+   "net": -11,
+   "p": 0.0614,
+   "significant_uncorrected": false
+  },
+  {
+   "lost": 10,
+   "gained": 4,
+   "n": 55,
+   "task": "illustration:ipc",
+   "net": -6,
+   "p": 0.1796,
+   "significant_uncorrected": false
+  },
+  {
+   "lost": 5,
+   "gained": 2,
+   "n": 60,
+   "task": "chain_section:bns",
+   "net": -3,
+   "p": 0.4531,
+   "significant_uncorrected": false
+  },
+  {
+   "lost": 2,
+   "gained": 0,
+   "n": 60,
+   "task": "cloze:crpc",
+   "net": -2,
+   "p": 0.5,
+   "significant_uncorrected": false
+  },
+  {
+   "lost": 11,
+   "gained": 9,
+   "n": 60,
+   "task": "punishment",
+   "net": -2,
+   "p": 0.8238,
+   "significant_uncorrected": false
+  },
+  {
+   "lost": 3,
+   "gained": 2,
+   "n": 60,
+   "task": "cloze:bnss",
+   "net": -1,
+   "p": 1.0,
+   "significant_uncorrected": false
+  },
+  {
+   "lost": 2,
+   "gained": 1,
+   "n": 32,
+   "task": "cloze:evid",
+   "net": -1,
+   "p": 1.0,
+   "significant_uncorrected": false
+  },
+  {
+   "lost": 1,
+   "gained": 1,
+   "n": 38,
+   "task": "cloze:bns",
+   "net": 0,
+   "p": 1.0,
+   "significant_uncorrected": false
+  },
+  {
+   "lost": 2,
+   "gained": 3,
+   "n": 28,
+   "task": "cloze:bsa",
+   "net": 1,
+   "p": 1.0,
+   "significant_uncorrected": false
+  },
+  {
+   "lost": 8,
+   "gained": 10,
+   "n": 50,
+   "task": "cloze:ipc",
+   "net": 2,
+   "p": 0.8145,
+   "significant_uncorrected": false
+  },
+  {
+   "lost": 4,
+   "gained": 7,
+   "n": 48,
+   "task": "illustration:bns",
+   "net": 3,
+   "p": 0.5488,
+   "significant_uncorrected": false
+  },
+  {
+   "lost": 3,
+   "gained": 13,
+   "n": 60,
+   "task": "illustration:bsa",
+   "net": 10,
+   "p": 0.0213,
+   "significant_uncorrected": true
+  },
+  {
+   "lost": 9,
+   "gained": 19,
+   "n": 210,
+   "task": "mapping:ipc_bns",
+   "net": 10,
+   "p": 0.0872,
+   "significant_uncorrected": false
+  }
+ ],
+ "note": "paired McNemar exact on flip counts. A percentage delta on 60 items is six items per ten points and should not be read as an effect."
+}
