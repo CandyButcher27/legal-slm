@@ -19,8 +19,26 @@ at chance: it has no section-number-to-content binding at all. The task could
 never have detected whether the Round 2 corpus addition worked, which was its
 only purpose.
 
-EVERY TASK HERE AVOIDS A COPYABLE CUE BY CONSTRUCTION, and the builder asserts
-it: no option may contain a token sequence lifted from its own prompt.
+TWO LEAK GUARDS, because the first one was not enough.
+
+`no_leak` catches an option copyable verbatim from its prompt. `lexical_leak`
+catches the subtler and far more common case: the gold sharing more STEMMED
+vocabulary with the prompt than any distractor. Inflection defeated the first
+guard entirely -- a prompt saying "A made a false document" against a heading
+"Making a false document" shares no 4-gram and contains no exact substring, yet
+the answer needs no law at all.
+
+This was found by the gate, not by inspection. Over 1,523 items our model and
+gpt2-medium tied at 47.9% and 47.8%. Splitting the SAME items by whether
+stemmed overlap gives the answer showed two opposite effects cancelling:
+
+    leaky items   771   ours 53.2%   gpt2 58.6%   -5.4   gpt2 wins
+    clean items   723   ours 42.5%   gpt2 36.0%   +6.5   we win
+
+gpt2-medium is the better general language model and wins wherever the answer
+is a surface match. Where an arbitrary fact is required, the Indian legal model
+wins. Every task is now filtered on the stemmed guard, and heading:* is dropped
+outright.
 
     cloze:<code>     first half of a section -> its true second half, against
                      three second halves from other sections of the same code.
@@ -350,6 +368,52 @@ def leak_norm(t):
     return " ".join(t.translate(QUOTES).lower().replace('"', "").split())
 
 
+_SUF = ("ations", "ation", "ements", "ement", "ings", "ing", "ed", "es",
+        "s", "or", "er", "ment")
+_STOP = set("the a an of or and to in for by with be is are shall any such "
+            "person who whoever which that on at from not no this these those "
+            "it he she his her their been have has had may must".split())
+
+
+def _stem(w):
+    w = w.lower()
+    for suf in _SUF:
+        if len(w) > len(suf) + 3 and w.endswith(suf):
+            return w[:-len(suf)]
+    return w
+
+
+def _content(t):
+    return {_stem(w) for w in re.findall(r"[a-zA-Z]+", t.lower())
+            if w not in _STOP and len(w) > 3}
+
+
+def lexical_leak(prompt, choices, margin=0.10):
+    """True when the gold shares more STEMMED vocabulary with the prompt than
+    any distractor -- so the item is answerable by word matching.
+
+    no_leak() tested exact containment and 4-grams and missed this entirely,
+    because inflection defeats both: a prompt saying "A made a false document"
+    against a heading "Making a false document" shares no 4-gram and contains
+    no exact substring, yet the answer is obvious without knowing any law.
+    Measured on kit v2 before this guard: heading tasks 83-95% leaky, cloze
+    59-82%, illustration 51-68%. Only code_id (7%) and punishment (5%) were
+    clean -- the two tasks needing an arbitrary fact rather than a match.
+
+    That is why gpt2-medium, which knows no Indian law, tied our model at 47.8%
+    against 47.9% over 1,523 items.
+    """
+    p = _content(prompt)
+    if not p:
+        return False
+    sc = [len(p & _content(c)) / max(1, len(_content(c))) for c in choices]
+    top = max(sc)
+    if top <= 0:
+        return False
+    second = sorted(sc, reverse=True)[1] if len(sc) > 1 else 0.0
+    return sc[0] == top and sc.count(top) == 1 and (top - second) >= margin
+
+
 def no_leak(prompt, choices, n=5):
     """No option may be recoverable from its own prompt.
 
@@ -408,6 +472,8 @@ def cloze_items(code, rows, n, rnd):
         ch = [opts[k] for k in order]
         if not no_leak(prompt, ch):
             continue
+        if lexical_leak(prompt, [tail[:400]] + wrong):
+            continue
         items.append({"task": f"cloze:{code}", "key": r["num"],
                       "prompt": prompt, "choices": ch,
                       "answer": order.index(0),
@@ -458,6 +524,8 @@ def code_id_items(codes, n, rnd):
         ch = [f" {opts[k]}" for k in order]
         prompt = body.strip() + "\n\nThe provision set out above is from the"
         if not no_leak(prompt, ch, n=4):
+            continue
+        if lexical_leak(prompt, [gold] + [o for o in opts if o != gold]):
             continue
         items.append({"task": "code_id", "key": f"{c}:{r['num']}",
                       "prompt": prompt, "choices": ch,
@@ -554,6 +622,8 @@ def punishment_items(rows, n, rnd):
         ch = [f" {opts[k]}" for k in order]
         if not no_leak(prompt, ch, n=4):
             continue
+        if lexical_leak(prompt, [p] + wrong):
+            continue
         items.append({"task": "punishment", "key": r["num"],
                       "prompt": prompt, "choices": ch,
                       "answer": order.index(0)})
@@ -635,6 +705,8 @@ def illustration_items(code, rows, n, rnd):
         ch = [f" {opts[k]}" for k in order]
         if not no_leak(prompt, ch, n=4):
             continue
+        if lexical_leak(prompt, [r["title"]] + wrong):
+            continue
         items.append({"task": f"illustration:{code}", "key": str(r["num"]),
                       "prompt": prompt, "choices": ch,
                       "answer": order.index(0)})
@@ -676,12 +748,15 @@ def main():
     got = code_id_items(codes, a.n, rnd)
     items += got
     print(f"  code_id            {len(got):>4}")
-    for c in ("bns", "bnss", "ipc", "crpc"):
-        if not codes.get(c):
-            continue
-        got = heading_items(c, codes[c], a.n // 2, rnd)
-        items += got
-        print(f"  heading:{c:5s}      {len(got):>4}")
+    # heading:* is REMOVED, not merely filtered. Measured leakage was 83-95%:
+    # the task asks which label fits a passage, and the label's words are in the
+    # passage, so it is a word-matching exercise that needs no legal knowledge.
+    # gpt2-medium, which knows no Indian law, BEAT us on it -- 70.7% to 53.3%
+    # on heading:ipc -- because it is the better general language model and that
+    # is the only skill the task rewards. Under the stemmed guard only 5 of 75
+    # heading:ipc items survive; a task that cannot produce 20 clean items is
+    # not a task.
+    print("  heading:*          dropped — 83-95% solvable by word overlap")
     got = punishment_items(codes["bns"], a.n, rnd)
     items += got
     print(f"  punishment         {len(got):>4}")

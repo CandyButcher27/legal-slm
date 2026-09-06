@@ -19,6 +19,13 @@
 # reset costs one step rather than the whole run. The skip lives in
 # eval_kit_v2.py, not here, so it holds however this is invoked.
 #
+# ITEMS ARE v3. v2 tied our model with gpt2-medium at 47.9% vs 47.8% over 1,523
+# items -- not because the model is weak but because 51% of the items were
+# answerable by stemmed word overlap, and gpt2-medium is the better general
+# language model. Splitting the same items showed the tie was two opposite
+# effects cancelling: leaky items gpt2 +5.4, clean items ours +6.5. v3 applies
+# the stemmed guard and drops heading:* outright. 751 items, 0 leaky.
+#
 # ORDERED BY VALUE, because it will not all finish. The gate comes first: kit
 # v2 is unproven, and if it cannot separate our model from gpt2-medium then the
 # rest of the night is spent on a broken instrument.
@@ -30,15 +37,17 @@ set -u
 cd /d/SLM++
 PY=./.venv/Scripts/python.exe
 DEVICE="--device cpu"
-ITEMS=shared_eval_v2/kit_v2_items.json
+ITEMS=shared_eval_v3/kit_v2_items.json
 OUT=data/r1/reports/kit
 mkdir -p "$OUT" data/r1/logs
 
 step () {   # step <label> <outfile> <args...>
   local label=$1 out=$2; shift 2
-  if [ -f "$out" ]; then
-    echo "[skip] $label  ($out exists)"; return 0
-  fi
+  # NO FILE-EXISTS SKIP HERE. eval_kit_v2 skips only when the output was built
+  # on the SAME item set, comparing a recorded hash. A shell-level "-f" test
+  # pre-empted that check entirely and silently reused gate results computed
+  # on a different item set -- exactly the failure the hash guard was added to
+  # prevent, defeated by the wrapper around it.
   echo "[run ] $label  -> $out  $(date '+%H:%M')"
   # --line-buffered or grep holds every progress line until the step ends,
   # which makes an overnight run opaque exactly when it needs watching
