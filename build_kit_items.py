@@ -741,6 +741,53 @@ def illustration_items(code, rows, n, rnd):
     return items
 
 
+def chain_section_items(code, rows, n, rnd):
+    """Offence name -> its section number. The MIDDLE hop of the chain.
+
+    Multi-step is scored as three hops, not end to end, because an end-to-end
+    score on a 332M model would be near zero and localise nothing:
+
+        hop 1  facts   -> offence name     = illustration:*   (exists)
+        hop 2  offence -> section number   = THIS             (new)
+        hop 3  offence -> punishment       = punishment       (exists)
+
+    Each hop is given the correct previous answer, so a failure names the step
+    that broke rather than the chain. The unassisted end-to-end version is the
+    scenario task, and the gap between the two is the measurement: a model that
+    passes every hop but fails end-to-end cannot carry state across steps.
+
+    The answer is an arbitrary fact -- nothing in "Punishment for murder" tells
+    you it is section 103 -- which is the property that made mapping the only
+    task to separate the models decisively.
+    """
+    pool = [r for r in rows
+            if r["title"] and len(r["title"]) > 12
+            and re.fullmatch(r"\d+[A-Z]?", str(r["num"]) or "")
+            and not is_placeholder(r["body"])]
+    rnd.shuffle(pool)
+    nums = sorted({str(r["num"]) for r in pool})
+    items = []
+    for r in pool:
+        gold = str(r["num"])
+        wrong = rnd.sample([x for x in nums if x != gold], 3)
+        opts = [gold] + wrong
+        order = list(range(4))
+        rnd.shuffle(order)
+        prompt = (f"Under the {CODE_NAME.get(code, code)}, the offence of "
+                  f"{r['title'].lower().rstrip('.')} is dealt with by Section")
+        ch = [f" {opts[k]}" for k in order]
+        if not no_leak(prompt, ch, n=4):
+            continue
+        if lexical_leak(prompt, [f" {gold}"] + [f" {w}" for w in wrong]):
+            continue
+        items.append({"task": f"chain_section:{code}", "key": gold,
+                      "prompt": prompt, "choices": ch,
+                      "answer": order.index(0)})
+        if len(items) >= n:
+            break
+    return items
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default="shared_eval_v2")
@@ -785,7 +832,13 @@ def main():
     print("  heading:*          dropped — 83-95% solvable by word overlap")
     got = punishment_items(codes["bns"], a.n, rnd)
     items += got
-    print(f"  punishment         {len(got):>4}")
+    print(f"  punishment         {len(got):>4}   <- chain hop 3")
+    for c in ("bns", "ipc"):
+        if not codes.get(c):
+            continue
+        got = chain_section_items(c, codes[c], a.n // 2, rnd)
+        items += got
+        print(f"  chain_section:{c:4s} {len(got):>4}   <- chain hop 2")
     # mapping:ipc_bns was built in eval_code_mapping and reached the Colab kit
     # but never this one, so the gate was validating the kit WITHOUT its best
     # task. It is the only task that has ever separated the models decisively:

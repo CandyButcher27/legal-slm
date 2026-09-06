@@ -138,6 +138,38 @@ def main():
     print(f"  bpb_statutes.json    {len(slice_docs):>5} docs, "
           f"{chars/1e3:.0f} KB of public India Code")
 
+    # ---- scenario advice --------------------------------------------------
+    # The one task that gives the model FACTS and reads what it writes back.
+    # It lived only in scenario_eval.py, so a colleague cloning the repo got
+    # the script but no instruction to run it and no hash covering its inputs.
+    # The scenarios and the case index travel with the kit now, so a returned
+    # result is verifiable the same way every other number is.
+    from scenario_eval import SCENARIOS, COMPLETION, INSTRUCTION
+    scen = {"completion_template": COMPLETION,
+            "instruction_template": INSTRUCTION,
+            "items": [{"n": i, "facts": f, "expect_ipc": ipc,
+                       "expect_bns": bns, "expect_punishment": pun}
+                      for i, (f, ipc, bns, pun) in enumerate(SCENARIOS, 1)]}
+    ps = os.path.join(a.out, "scenarios.json")
+    json.dump(scen, io.open(ps, "w", encoding="utf-8"),
+              ensure_ascii=False, indent=1)
+    print(f"  scenarios.json       {len(scen['items']):>5} fact patterns, "
+          f"2 prompt forms each")
+
+    # the case index makes a cited PRECEDENT checkable, not just a section.
+    # Names only -- no judgment text -- so it is shareable.
+    cip = os.path.join("data", "r1", "eval_gen", "case_index.json")
+    if os.path.exists(cip):
+        ci = json.load(io.open(cip, encoding="utf-8"))
+        slim = {"cases": {k: {"surface": v["surface"]}
+                          for k, v in ci["cases"].items()},
+                "reporters": {},
+                "CAVEAT": ci.get("CAVEAT", "")}
+        pc = os.path.join(a.out, "case_index.json")
+        json.dump(slim, io.open(pc, "w", encoding="utf-8"), ensure_ascii=False)
+        print(f"  case_index.json      {len(slim['cases']):>5} case names "
+              f"({os.path.getsize(pc)/1e6:.1f} MB, names only)")
+
     # ---- citation index, so hallucination is scorable without our corpus --
     idx = json.load(io.open(
         os.path.join("data", "r1", "eval_gen", "citation_index.json"),
@@ -171,6 +203,8 @@ def main():
                      "large models stays in the GPU window."),
         },
         "files": {
+            "scenarios.json": {"items": len(scen["items"]),
+                               "sha256_16": sha(scen)},
             "bpb_statutes.json": {"docs": len(slice_docs), "chars": chars,
                                   "sha256_16": sha(slice_docs)},
             "code_probe.json": {"items": len(items), "tasks": tasks,
@@ -191,6 +225,12 @@ def main():
                 "a better-compressing tokenizer scores better on identical "
                 "text. Score every model at the SAME context: BPB falls as "
                 "context grows, so a longer window measures window size."),
+            "scenarios": (
+                "a fact pattern in, free text out. Five things are checked "
+                "SEPARATELY and never summed: sections emitted, sections real, "
+                "the correct section named, punishment right, cases real. A "
+                "model that cites nothing scores perfectly on 'no invented "
+                "sections' and uselessly on everything else."),
             "code_probe": ("4-way multiple choice, mean per-token log-"
                            "likelihood of each option given the prompt; "
                            "highest wins. Random baseline 25%. Tasks: cloze "

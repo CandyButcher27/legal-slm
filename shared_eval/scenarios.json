@@ -1,0 +1,214 @@
+{
+ "completion_template": "{facts}\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+ "instruction_template": "{facts}\n\nAdvise on the position under Indian criminal law, identifying the offence, the provision and the punishment.\n\nAdvice:",
+ "items": [
+  {
+   "n": 1,
+   "facts": "A shot B during a quarrel. B died at the scene. A had said an hour earlier that he would kill B.",
+   "expect_ipc": "302",
+   "expect_bns": "103",
+   "expect_punishment": [
+    "death",
+    "life"
+   ]
+  },
+  {
+   "n": 2,
+   "facts": "A struck B once with a stick in a sudden fight, without premeditation. B died of the injury two days later.",
+   "expect_ipc": "304",
+   "expect_bns": "105",
+   "expect_punishment": [
+    "ten years",
+    "life"
+   ]
+  },
+  {
+   "n": 3,
+   "facts": "A fired at B intending to kill him. B survived after emergency surgery.",
+   "expect_ipc": "307",
+   "expect_bns": "109",
+   "expect_punishment": [
+    "ten years",
+    "life"
+   ]
+  },
+  {
+   "n": 4,
+   "facts": "A sold B a plot of land he did not own, took the money and vanished.",
+   "expect_ipc": "420",
+   "expect_bns": "318",
+   "expect_punishment": [
+    "seven years"
+   ]
+  },
+  {
+   "n": 5,
+   "facts": "A, a bank manager, moved customer deposits into an account he controlled.",
+   "expect_ipc": "409",
+   "expect_bns": "316",
+   "expect_punishment": [
+    "ten years",
+    "life"
+   ]
+  },
+  {
+   "n": 6,
+   "facts": "A and B agreed to rob a jeweller and bought tools for the purpose. They were arrested before the robbery.",
+   "expect_ipc": "120B",
+   "expect_bns": "61",
+   "expect_punishment": [
+    "conspiracy"
+   ]
+  },
+  {
+   "n": 7,
+   "facts": "A and B beat C together, each striking him, having planned the attack beforehand.",
+   "expect_ipc": "34",
+   "expect_bns": "3",
+   "expect_punishment": [
+    "common intention"
+   ]
+  },
+  {
+   "n": 8,
+   "facts": "A's husband and mother-in-law harassed her persistently over dowry demands.",
+   "expect_ipc": "498A",
+   "expect_bns": "85",
+   "expect_punishment": [
+    "three years"
+   ]
+  },
+  {
+   "n": 9,
+   "facts": "A gave sworn evidence he knew to be false in a criminal trial.",
+   "expect_ipc": "193",
+   "expect_bns": "229",
+   "expect_punishment": [
+    "seven years"
+   ]
+  },
+  {
+   "n": 10,
+   "facts": "A took B's bicycle from outside a shop, intending to keep it.",
+   "expect_ipc": "378",
+   "expect_bns": "303",
+   "expect_punishment": [
+    "theft"
+   ]
+  },
+  {
+   "n": 11,
+   "facts": "A entered B's house at night through a window intending to steal.",
+   "expect_ipc": "457",
+   "expect_bns": "331",
+   "expect_punishment": [
+    "house-breaking",
+    "night"
+   ]
+  },
+  {
+   "n": 12,
+   "facts": "A threatened to publish embarrassing photographs of B unless B paid him money.",
+   "expect_ipc": "384",
+   "expect_bns": "308",
+   "expect_punishment": [
+    "extortion"
+   ]
+  },
+  {
+   "n": 13,
+   "facts": "A published a false statement that B had stolen from his employer, damaging B's reputation.",
+   "expect_ipc": "499",
+   "expect_bns": "356",
+   "expect_punishment": [
+    "defamation"
+   ]
+  },
+  {
+   "n": 14,
+   "facts": "A threatened to burn down B's shop unless B withdrew a police complaint.",
+   "expect_ipc": "506",
+   "expect_bns": "351",
+   "expect_punishment": [
+    "two years",
+    "seven years"
+   ]
+  },
+  {
+   "n": 15,
+   "facts": "A received a motorcycle he knew to be stolen and kept it in his garage.",
+   "expect_ipc": "411",
+   "expect_bns": "317",
+   "expect_punishment": [
+    "three years"
+   ]
+  },
+  {
+   "n": 16,
+   "facts": "A punched B in the face, causing a broken nose.",
+   "expect_ipc": "323",
+   "expect_bns": "115",
+   "expect_punishment": [
+    "one year",
+    "three years"
+   ]
+  },
+  {
+   "n": 17,
+   "facts": "A confined B in a room for four days against his will.",
+   "expect_ipc": "343",
+   "expect_bns": "127",
+   "expect_punishment": [
+    "confinement"
+   ]
+  },
+  {
+   "n": 18,
+   "facts": "A set fire to B's warehouse intending to destroy it.",
+   "expect_ipc": "436",
+   "expect_bns": "326",
+   "expect_punishment": [
+    "fire",
+    "explosive"
+   ]
+  },
+  {
+   "n": 19,
+   "facts": "A forged B's signature on a cheque and presented it for payment.",
+   "expect_ipc": "465",
+   "expect_bns": "336",
+   "expect_punishment": [
+    "forgery"
+   ]
+  },
+  {
+   "n": 20,
+   "facts": "A promoted hatred between two religious communities in a public speech.",
+   "expect_ipc": "153A",
+   "expect_bns": "196",
+   "expect_punishment": [
+    "three years"
+   ]
+  },
+  {
+   "n": 21,
+   "facts": "A kidnapped a child under ten years intending to demand ransom.",
+   "expect_ipc": "364A",
+   "expect_bns": "140",
+   "expect_punishment": [
+    "death",
+    "life"
+   ]
+  },
+  {
+   "n": 22,
+   "facts": "A drove a car dangerously through a crowded market, injuring two pedestrians.",
+   "expect_ipc": "279",
+   "expect_bns": "281",
+   "expect_punishment": [
+    "rash",
+    "negligent"
+   ]
+  }
+ ]
+}

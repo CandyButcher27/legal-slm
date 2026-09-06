@@ -36,6 +36,8 @@ import hashlib
 import io
 import json
 import os
+import collections
+import random
 import re
 import sys
 from datetime import datetime
@@ -67,6 +69,12 @@ def sha(obj):
 def load_shared(d):
     man = json.load(io.open(os.path.join(d, "MANIFEST.json"), encoding="utf-8"))
     items = json.load(io.open(os.path.join(d, "code_probe.json"), encoding="utf-8"))
+    sc_path = os.path.join(d, "scenarios.json")
+    scen = (json.load(io.open(sc_path, encoding="utf-8"))
+            if os.path.exists(sc_path) else None)
+    ci_path = os.path.join(d, "case_index.json")
+    cases = (json.load(io.open(ci_path, encoding="utf-8"))
+             if os.path.exists(ci_path) else None)
     bpb_path = os.path.join(d, "bpb_statutes.json")
     bpb = (json.load(io.open(bpb_path, encoding="utf-8"))
            if os.path.exists(bpb_path) else None)
@@ -84,8 +92,11 @@ def load_shared(d):
         want = man["files"]["bpb_statutes.json"]["sha256_16"]
         if sha(bpb) != want:
             sys.exit(f"bpb_statutes.json does not match MANIFEST. Re-clone.")
+    if scen is not None and "scenarios.json" in man["files"]:
+        if sha(scen) != man["files"]["scenarios.json"]["sha256_16"]:
+            sys.exit("scenarios.json does not match MANIFEST. Re-clone.")
     print(f"  item sets verified against MANIFEST (seed {man['seed']})")
-    return items, gen, idx, bpb
+    return items, gen, idx, bpb, scen, cases
 
 
 def check_citations(text, idx, prompt=""):
@@ -132,6 +143,15 @@ def main():
                     help="cap probe items, for a quick smoke test")
     ap.add_argument("--skip-generation", action="store_true")
     ap.add_argument("--skip-bpb", action="store_true")
+    ap.add_argument("--skip-scenario", action="store_true")
+    ap.add_argument("--k", type=int, default=0,
+                    help="few-shot exemplars prepended to each ranking item, "
+                         "drawn from the SAME task and never the item being "
+                         "scored. k=0 is zero-shot. Use 3, not 5: measured "
+                         "share of prompts overflowing the 1024-token window "
+                         "is 0% at k=1, 2% at k=3 and 32% at k=5, and the "
+                         "scorer truncates from the left, so a 'k=5' score is "
+                         "really 2- or 3-shot for a third of the items.")
     ap.add_argument("--seq-len", type=int, default=1024,
                     help="context for BPB. Fixed: BPB falls as context grows, "
                          "so scoring one model at a longer window measures the "
@@ -145,7 +165,7 @@ def main():
     import torch.nn.functional as F
     from transformers import AutoModelForCausalLM, AutoTokenizer
 
-    items, gen, idx, bpb = load_shared(a.shared)
+    items, gen, idx, bpb, scen, cases = load_shared(a.shared)
     if a.limit:
         keep = {}
         items = [i for i in items
@@ -188,13 +208,25 @@ def main():
             sc.append(tokv[0, len(p) - 1:].mean().item())
         return max(range(len(sc)), key=lambda i: sc[i]), sc
 
+    def build_prompt(it, same_task, idx, k):
+        """k solved exemplars from the same task, then the item itself.
+        Seeded per item so the run reproduces."""
+        if not k:
+            return it["prompt"]
+        rnd = random.Random(20260906 + idx)
+        pool = [x for x in same_task if x is not it]
+        shots = rnd.sample(pool, min(k, len(pool)))
+        sep = chr(10) * 2
+        return sep.join([s["prompt"] + s["choices"][s["answer"]]
+                         for s in shots] + [it["prompt"]])
+
     tasks = sorted({i["task"] for i in items})
     probe, per_item = {}, []
     for t in tasks:
         sel = [i for i in items if i["task"] == t]
         right = 0
         for n, it in enumerate(sel):
-            pick, sc = rank(it["prompt"], it["choices"])
+            pick, sc = rank(build_prompt(it, sel, n, a.k), it["choices"])
             ok = pick == it["answer"]
             right += ok
             srt = sorted(sc, reverse=True)
@@ -206,7 +238,8 @@ def main():
                              "key": it.get("key", it.get("section")),
                              "pick": pick, "gold": it["answer"],
                              "correct": bool(ok),
-                             "prompt": it["prompt"][:4000],
+                             "prompt": build_prompt(it, sel, n, a.k)[:4000],
+                             "k": a.k,
                              "choices": it["choices"],
                              "logprobs": [round(x, 4) for x in sc],
                              "margin": round(srt[0] - srt[1], 4)})
@@ -243,6 +276,90 @@ def main():
             print(f"  generation/{suite:8s} emitted {e_t}, real {ok_t}, "
                   f"invented {bad_t}")
 
+    # ---------------- scenario advice -------------------------------------
+    scen_res, scen_raw = {}, []
+    if scen and not a.skip_scenario:
+        import difflib
+        cmap = cases["cases"] if cases else {}
+        ctok = {}
+        for k in cmap:
+            for t in set(k.replace(" | ", " ").split()):
+                ctok.setdefault(t, []).append(k)
+
+        def case_exists(x, y):
+            """Both parties must match one entry. Matching the combined name
+            admitted 37.5% of fabricated pairings, because 'Union of India'
+            appears in thousands of cases and carried the score alone."""
+            def nm(t):
+                t = re.sub(r"[^A-Za-z ]", " ", t).lower()
+                stop = {"the", "of", "and", "anr", "ors", "state", "union",
+                        "india", "ltd", "another", "others", "smt", "shri"}
+                return " ".join(sorted(w for w in t.split()
+                                       if w not in stop and len(w) > 1))
+            ka, kb = nm(x), nm(y)
+            if not ka or not kb:
+                return False
+            cand = []
+            for t in sorted(set(ka.split()) | set(kb.split()),
+                            key=lambda z: len(ctok.get(z, ())))[:3]:
+                cand += ctok.get(t, [])[:400]
+            for c in set(cand):
+                p_, q_ = c.split(" | ")
+                for u, v in ((p_, q_), (q_, p_)):
+                    if (difflib.SequenceMatcher(None, ka, u).ratio() >= 0.80 and
+                            difflib.SequenceMatcher(None, kb, v).ratio() >= 0.80):
+                        return True
+            return False
+
+        SECRX = re.compile(r"[Ss]ection\s+(\d+[A-Z]{0,2})")
+        CASERX = re.compile(r"\b([A-Z][A-Za-z.&\'\- ]{3,40})\s+"
+                            r"v(?:s?\.|ersus)\s+([A-Z][A-Za-z.&\'\- ]{3,40})")
+        ipc_ok, bns_ok = set(idx["ipc"]), set(idx["bns"])
+        for form, tmpl in (("completion", scen["completion_template"]),
+                           ("instruction", scen["instruction_template"])):
+            tot = collections.Counter()
+            for it in scen["items"]:
+                prompt = tmpl.format(facts=it["facts"])
+                ids = tk(prompt, return_tensors="pt").to(md.device)
+                with torch.no_grad():
+                    g = md.generate(**ids, max_new_tokens=140, do_sample=True,
+                                    temperature=0.8, pad_token_id=tk.eos_token_id)
+                out = tk.decode(g[0][ids["input_ids"].shape[1]:],
+                                skip_special_tokens=True)
+                secs = {m.group(1) for m in SECRX.finditer(out)}
+                real = sum(1 for s_ in secs if s_ in ipc_ok or s_ in bns_ok)
+                corr = it["expect_ipc"] in secs or it["expect_bns"] in secs
+                pun = any(w.lower() in out.lower()
+                          for w in it["expect_punishment"])
+                cl = CASERX.findall(out)
+                creal = sum(1 for x, y in cl if case_exists(x, y))
+                tot["sections_emitted"] += len(secs)
+                tot["sections_real"] += real
+                tot["correct_section"] += int(corr)
+                tot["punishment_right"] += int(pun)
+                tot["cases_emitted"] += len(cl)
+                tot["cases_real"] += creal
+                scen_raw.append({"n": it["n"], "form": form,
+                                 "facts": it["facts"], "output": out,
+                                 "expect_ipc": it["expect_ipc"],
+                                 "expect_bns": it["expect_bns"],
+                                 "sections": sorted(secs),
+                                 "correct_section": bool(corr),
+                                 "punishment_right": bool(pun)})
+            N = len(scen["items"])
+            scen_res[form] = {
+                "n": N,
+                "correct_section_pct": round(100 * tot["correct_section"] / N, 1),
+                "punishment_right_pct": round(100 * tot["punishment_right"] / N, 1),
+                "sections_emitted": tot["sections_emitted"],
+                "sections_real": tot["sections_real"],
+                "invented_sections": tot["sections_emitted"] - tot["sections_real"],
+                "cases_emitted": tot["cases_emitted"],
+                "cases_real": tot["cases_real"]}
+            print(f"  scenario/{form:12s} correct section "
+                  f"{scen_res[form]['correct_section_pct']}%, "
+                  f"{scen_res[form]['invented_sections']} invented sections")
+
     # ---------------- bits per byte ---------------------------------------
     bpb_res = {}
     if bpb and not a.skip_bpb:
@@ -276,19 +393,21 @@ def main():
               f"({n_win} windows of {a.seq_len})")
 
     os.makedirs(a.out, exist_ok=True)
-    stem = a.model.replace("/", "__")
+    stem = a.model.replace("/", "__") + (f"_k{a.k}" if a.k else "")
     doc = {"model": a.model, "run_at": datetime.now().isoformat(timespec="seconds"),
            "device": str(md.device), "quantised": bool(a.load_4bit or a.load_8bit),
-           "shared_eval_seed": 20260905,
+           "shared_eval_seed": 20260905, "k": a.k,
            "random_baseline": 0.25,
            "code_probe": probe, "generation": gres,
            "bpb_statutes": bpb_res,
+           "scenario": scen_res,
            "read_this": ("emitted is a behaviour, not a denominator: a model "
                          "that never cites scores a perfect 0% hallucination. "
                          "Report the pair.")}
     json.dump(doc, io.open(os.path.join(a.out, f"{stem}.json"), "w",
                            encoding="utf-8"), indent=2)
-    json.dump({"per_item": per_item, "generations": graw},
+    json.dump({"per_item": per_item, "generations": graw,
+               "scenarios": scen_raw},
               io.open(os.path.join(a.out, f"{stem}__raw.json"), "w",
                       encoding="utf-8"), ensure_ascii=False, indent=1)
     print(f"\nwrote {a.out}/{stem}.json and {stem}__raw.json")
