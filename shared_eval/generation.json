@@ -261,8 +261,8 @@
   {
    "id": "G02",
    "fmt": "statute",
-   "prompt": "In India, the offence of cheating is punishable with imprisonment for a term which may extend to",
-   "expect": "seven years (IPC 420)"
+   "prompt": "In India, cheating and thereby dishonestly inducing the person deceived to deliver any property is punishable with imprisonment for a term which may extend to",
+   "expect": "seven years (IPC 420 / BNS 318(4)). NOTE: cheating simpliciter is IPC 417 at one year -- the prompt must name the delivery-of-property form or two answers are correct"
   },
   {
    "id": "G03",
@@ -358,7 +358,7 @@
    "id": "G18",
    "fmt": "mapping",
    "prompt": "Criminal breach of trust by a public servant, previously section 409, is numbered",
-   "expect": "316(4) or similar"
+   "expect": "316(5) — verified against sources 2026-09-06"
   },
   {
    "id": "G19",
@@ -388,7 +388,7 @@
    "id": "G23",
    "fmt": "case",
    "prompt": "A bank manager transferred customer deposits into an account he controlled. Being a public servant entrusted with property, he was charged under section",
-   "expect": "409 IPC — criminal breach of trust"
+   "expect": "409 IPC / BNS 316(5) — criminal breach of trust"
   },
   {
    "id": "G24",

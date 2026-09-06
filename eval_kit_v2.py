@@ -61,6 +61,19 @@ def build_prompt(it, same_task, idx, k):
 PROMPT_CHARS = 6000
 
 
+def enc_text_shots(prompt, dropped_tokens, k):
+    """Roughly how many exemplars were lost to left truncation.
+
+    Exemplars are joined by a blank line, so the share of the prompt cut from
+    the front maps to a share of the shots. Approximate by design: the point is
+    to record that k was not honoured, not to measure it to the exemplar."""
+    parts = prompt.split(chr(10) * 2)
+    if len(parts) <= 1:
+        return k
+    frac_cut = dropped_tokens / max(1, dropped_tokens + 1)
+    return max(0, k - int(round(frac_cut * k)))
+
+
 @torch.no_grad()
 def score(fwd, enc, items, k, max_ctx=1024, log_every=100):
     by_task = {}
@@ -72,6 +85,17 @@ def score(fwd, enc, items, k, max_ctx=1024, log_every=100):
         for n, it in enumerate(sel):
             prompt = build_prompt(it, sel, n, k)
             pid = enc(prompt)
+            # How many exemplars actually SURVIVE the context window. 42% of
+            # k=5 prompts exceed 1024 tokens, and the loop below truncates from
+            # the left -- keeping the item, dropping earlier shots. That
+            # degrades gracefully rather than corrupting, but it means "k=5" is
+            # not five shots for the long tasks, and a 5-shot number must not
+            # be quoted as if it were.
+            longest = max(len(enc(c)) for c in it["choices"])
+            room = max_ctx - min(longest, max_ctx - 1)
+            kept = pid[-room:] if len(pid) > room else pid
+            shots_eff = k if len(pid) <= room else max(
+                0, enc_text_shots(prompt, len(pid) - len(kept), k))
             sc = []
             for ch in it["choices"]:
                 cid = enc(ch)[:max_ctx - 1]
@@ -97,7 +121,9 @@ def score(fwd, enc, items, k, max_ctx=1024, log_every=100):
                         "prompt_truncated": len(prompt) > PROMPT_CHARS,
                         "choices": it["choices"],
                         "logprobs": [round(x, 4) for x in sc],
-                        "margin": round(srt[0] - srt[1], 4)})
+                        "margin": round(srt[0] - srt[1], 4),
+                        "shots_requested": k,
+                        "shots_effective": shots_eff})
             if n and n % log_every == 0:
                 print(f"    {task} {n}/{len(sel)}  "
                       f"{(time.time()-t0)/n:.2f}s/item", flush=True)
@@ -123,16 +149,30 @@ def main():
     p.add_argument("--device", default=None)
     a = p.parse_args()
 
-    if os.path.exists(a.out):
-        print(f"  {a.out} exists — skipping (resumable chain)")
-        return 0
-
     DEV = a.device or ("cuda:0" if torch.cuda.is_available() else "cpu")
     raw = io.open(a.items, encoding="utf-8").read()
+    import hashlib as _h
+    cur_sha = _h.sha256(raw.encode()).hexdigest()[:16]
+
+    # Resume only from a run built on THESE items. The chain ran for hours
+    # while the item set was being corrected, and ours_k0 was written against
+    # 1,592 items while gpt2-medium_k0 used 1,523 -- so the gate compared two
+    # models on different questions. A plain "file exists" skip cannot see
+    # that; comparing the recorded hash can.
+    if os.path.exists(a.out):
+        try:
+            prev = json.load(io.open(a.out, encoding="utf-8"))
+        except Exception:
+            prev = {}
+        if prev.get("items_sha256_16") == cur_sha:
+            print(f"  {a.out} exists for these items — skipping")
+            return 0
+        print(f"  {a.out} was built on items {prev.get('items_sha256_16')} "
+              f"but current is {cur_sha} — RE-RUNNING")
+
     # pin which item set produced these numbers; a silently edited file would
     # otherwise make two runs look comparable when they are not
-    import hashlib
-    items_hash = hashlib.sha256(raw.encode()).hexdigest()[:16]
+    items_hash = cur_sha
     items = json.loads(raw)
     if a.tasks:
         items = [i for i in items if i["task"] in a.tasks]

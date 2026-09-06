@@ -1,5 +1,5 @@
 {
-  "generated": "2026-09-05T23:27:26",
+  "generated": "2026-09-06T11:16:38",
   "seed": 20260905,
   "why_frozen": "distractors are sampled; if each person regenerated items the scores would not be comparable and nobody would notice. Load these, never re-derive them.",
   "contains_gated_text": false,
@@ -18,12 +18,12 @@
         "recall:bsa": 150,
         "mapping:ipc_bns": 150
       },
-      "sha256_16": "fecfdce284acb449"
+      "sha256_16": "7f441027732a5268"
     },
     "generation.json": {
       "house": 40,
       "generic": 40,
-      "sha256_16": "f195f5c1f05a8a06"
+      "sha256_16": "f63f243a1f19a075"
     },
     "citation_index.json": {
       "ipc": 556,
