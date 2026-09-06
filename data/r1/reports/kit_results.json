@@ -1,0 +1,37 @@
+{
+ "generated": "2026-09-06T15:21:25",
+ "reference_items_sha256_16": "dea1028f875612b5",
+ "merged_runs": 0,
+ "excluded": [
+  {
+   "file": "gpt2-medium_k0.json",
+   "why": "items d9618861bc2021be != reference dea1028f875612b5"
+  },
+  {
+   "file": "ours_k0.json",
+   "why": "items 68645f41126f9b4e != reference dea1028f875612b5"
+  },
+  {
+   "file": "ours_k5.json",
+   "why": "items d9618861bc2021be != reference dea1028f875612b5"
+  }
+ ],
+ "why_excluded_not_averaged": "a run scored on a different item set answers different questions. The gate once compared our model on 1,592 items against a control on 1,523, and only the recorded hash revealed it.",
+ "random_baseline": 0.25,
+ "tasks": [],
+ "by_model": {},
+ "scenario": {},
+ "not_yet_run": [
+  "ours/final.pt",
+  "ours/predecay.pt",
+  "openai-community/gpt2",
+  "openai-community/gpt2-medium",
+  "HuggingFaceTB/SmolLM2-360M",
+  "EleutherAI/pythia-410m",
+  "Qwen/Qwen2.5-0.5B",
+  "Equall/Saul-7B-Base",
+  "AdaptLLM/law-LLM",
+  "Tizzzzy/LawLLM",
+  "Pravincoder/pythia-legal-llm-v4"
+ ]
+}
