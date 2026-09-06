@@ -84,3 +84,4 @@ data/r1/eval_gen/*
 !data/r1/logs/
 data/r1/logs/*
 !data/r1/logs/*.log
+docs/*.print.html
