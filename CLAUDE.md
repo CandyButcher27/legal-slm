@@ -946,3 +946,27 @@ the pip line before the tokenizer is fetched.
 LESSON: when a project ships a handout with exact commands, quote it rather
 than reconstructing a plausible-looking install line. The handout was right;
 the paraphrase was not.
+
+## The High Court set is NOT usable SFT data as converted (2026-09-06)
+
+Planning instruction tuning, the corpus was described as already containing
+5.5M supervised examples, on the strength of the earlier note that
+`Immanuel30303/Indian-High-Court-Judgments-all` has an
+`['instruction','output']` schema. Opening the converted files shows the
+pairing did not survive conversion:
+
+- `data/base/clean/highcourt__hc.parquet` — 5,461,190 rows, ONE `text` column,
+  no `instruction` field at any later stage either.
+- `build_corpus_v2` classifies the source as `("IN", "judgment", "ipc")`, i.e.
+  doc_type `judgment`, not `instruction`. Only `bns_scenarios` is typed
+  `instruction`.
+- Sampled rows read as judgment text — cause titles, "For Approval and
+  Signature", counsel appearances — not as question/answer pairs.
+
+So there is no ready-made SFT corpus on disk. The upstream dataset still has
+both columns and can be re-pulled, but that is a download and a re-conversion,
+not a reformat of what we hold. Verify the upstream schema by opening a record
+before planning around it -- the same lesson the BNS correction recorded.
+
+`bns_scenarios` (2,480 rows, 9.99M tokens as packed) is the only genuinely
+instruction-shaped source in the corpus.
