@@ -185,6 +185,7 @@ def main():
     st = {"temp": a.temp, "top_p": a.top_p, "top_k": a.top_k, "rep": a.rep,
           "max": a.max_new, "keep": False, "seed": a.seed}
     ctx, last_raw = "", ("", [])
+    hint = {}
 
     def check_tags(s):
         """A tag the tokenizer never reserved fragments into seven text tokens
@@ -226,12 +227,21 @@ def main():
         emit.n = 0
 
         print()
-        generate(model, cfg, ids, max_new=st["max"], temp=st["temp"],
-                 top_p=st["top_p"], top_k=st["top_k"], rep=st["rep"],
-                 device=a.device, eot_id=eot, on_token=emit)
+        stopped = False
+        try:
+            generate(model, cfg, ids, max_new=st["max"], temp=st["temp"],
+                     top_p=st["top_p"], top_k=st["top_k"], rep=st["rep"],
+                     device=a.device, eot_id=eot, on_token=emit)
+        except KeyboardInterrupt:
+            # Ctrl-C means "stop THIS generation", not "kill the session". At
+            # 1.4 tok/s a 200-token default runs over two minutes, so wanting
+            # out of one completion is the normal case, and losing the loaded
+            # model to it costs another 12 seconds and the whole session state.
+            stopped = True
         dt = time.time() - t
         print(f"\n  [{len(got)} tokens, {dt:.1f}s, "
-              f"{len(got)/max(dt,1e-9):.1f} tok/s]\n")
+              f"{len(got)/max(dt,1e-9):.1f} tok/s"
+              f"{', interrupted' if stopped else ''}]\n")
         if st["keep"]:
             ctx = (text + tok.decode(got))[-4000:]
 
@@ -250,11 +260,30 @@ def main():
     while True:
         try:
             line = input("> ").strip()
-        except (EOFError, KeyboardInterrupt):
+        except EOFError:
             print()
             return 0
+        except KeyboardInterrupt:
+            print("\n  (/quit to exit)")
+            continue
         if not line:
             continue
+        # The first question-shaped or conversational input is the moment the
+        # base-model distinction actually bites, and a banner read 30 seconds
+        # ago will not be remembered. Say it once, at the point of failure.
+        if not line.startswith("/") and not hint.get("shown"):
+            low = line.lower()
+            if (line.endswith("?") or len(line.split()) <= 3
+                    or low.split()[0] in ("what", "why", "how", "who", "when",
+                                          "can", "could", "is", "are", "does",
+                                          "explain", "tell", "hi", "hello",
+                                          "hey", "write", "give")):
+                hint["shown"] = True
+                print("  [this is a completion model: it continues what you "
+                      "type rather than replying to it. For a usable answer, "
+                      "write the opening of one --")
+                print("   e.g. 'Theft is punishable under Section 303 BNS "
+                      "with' rather than 'what is the punishment for theft?']")
         if line in ("/quit", "/exit", "/q"):
             return 0
         if line == "/help":
