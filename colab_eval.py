@@ -67,6 +67,9 @@ def sha(obj):
 def load_shared(d):
     man = json.load(io.open(os.path.join(d, "MANIFEST.json"), encoding="utf-8"))
     items = json.load(io.open(os.path.join(d, "code_probe.json"), encoding="utf-8"))
+    bpb_path = os.path.join(d, "bpb_statutes.json")
+    bpb = (json.load(io.open(bpb_path, encoding="utf-8"))
+           if os.path.exists(bpb_path) else None)
     gen = json.load(io.open(os.path.join(d, "generation.json"), encoding="utf-8"))
     idx = json.load(io.open(os.path.join(d, "citation_index.json"), encoding="utf-8"))
     # a silently edited item set produces numbers nobody can compare
@@ -77,8 +80,12 @@ def load_shared(d):
         if want != got:
             sys.exit(f"{name} does not match MANIFEST ({got} != {want}). "
                      f"Re-clone; do not regenerate the items.")
+    if bpb is not None and "bpb_statutes.json" in man["files"]:
+        want = man["files"]["bpb_statutes.json"]["sha256_16"]
+        if sha(bpb) != want:
+            sys.exit(f"bpb_statutes.json does not match MANIFEST. Re-clone.")
     print(f"  item sets verified against MANIFEST (seed {man['seed']})")
-    return items, gen, idx
+    return items, gen, idx, bpb
 
 
 def check_citations(text, idx, prompt=""):
@@ -124,6 +131,11 @@ def main():
     ap.add_argument("--limit", type=int, default=None,
                     help="cap probe items, for a quick smoke test")
     ap.add_argument("--skip-generation", action="store_true")
+    ap.add_argument("--skip-bpb", action="store_true")
+    ap.add_argument("--seq-len", type=int, default=1024,
+                    help="context for BPB. Fixed: BPB falls as context grows, "
+                         "so scoring one model at a longer window measures the "
+                         "window, not the model.")
     ap.add_argument("--device", default=None,
                     help="force cpu when a machine's GPU driver is unstable; "
                          "on Colab leave unset")
@@ -133,7 +145,7 @@ def main():
     import torch.nn.functional as F
     from transformers import AutoModelForCausalLM, AutoTokenizer
 
-    items, gen, idx = load_shared(a.shared)
+    items, gen, idx, bpb = load_shared(a.shared)
     if a.limit:
         keep = {}
         items = [i for i in items
@@ -231,6 +243,38 @@ def main():
             print(f"  generation/{suite:8s} emitted {e_t}, real {ok_t}, "
                   f"invented {bad_t}")
 
+    # ---------------- bits per byte ---------------------------------------
+    bpb_res = {}
+    if bpb and not a.skip_bpb:
+        text = "\n\n".join(d["text"] for d in bpb)
+        n_bytes = len(text.encode("utf-8"))
+        ids = enc(text)
+        step = a.seq_len
+        n_win = len(ids) // step
+        tot_nll = 0.0
+        with torch.no_grad():
+            for w in range(n_win):
+                chunk = ids[w * step:(w + 1) * step]
+                t = torch.tensor([chunk], device=md.device)
+                lg = md(t[:, :-1]).logits.float()
+                lp = F.log_softmax(lg, dim=-1)
+                tokv = lp.gather(2, t[:, 1:].unsqueeze(-1)).squeeze(-1)
+                tot_nll += -tokv.sum().item()
+                if w % 25 == 0:
+                    print(f"    bpb window {w}/{n_win}", flush=True)
+        # nats -> bits, divided by the bytes of the text actually scored
+        scored_bytes = len(tk.decode(ids[:n_win * step]).encode("utf-8")) \
+            if hasattr(tk, "decode") else n_bytes
+        bpb_res = {"bits_per_byte": round(tot_nll / 0.6931472 / max(1, scored_bytes), 4),
+                   "windows": n_win, "seq_len": a.seq_len,
+                   "bytes_scored": scored_bytes,
+                   "lower_is_better": True,
+                   "note": ("public India Code, held out of our training. Not "
+                            "perplexity: bytes give every tokenizer the same "
+                            "denominator.")}
+        print(f"  bpb_statutes        {bpb_res['bits_per_byte']} "
+              f"({n_win} windows of {a.seq_len})")
+
     os.makedirs(a.out, exist_ok=True)
     stem = a.model.replace("/", "__")
     doc = {"model": a.model, "run_at": datetime.now().isoformat(timespec="seconds"),
@@ -238,6 +282,7 @@ def main():
            "shared_eval_seed": 20260905,
            "random_baseline": 0.25,
            "code_probe": probe, "generation": gres,
+           "bpb_statutes": bpb_res,
            "read_this": ("emitted is a behaviour, not a denominator: a model "
                          "that never cites scores a perfect 0% hallucination. "
                          "Report the pair.")}

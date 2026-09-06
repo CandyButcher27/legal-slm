@@ -69,23 +69,23 @@ def audit(items):
     for i in items:
         ch = i["choices"]
         if len(ch) != 4:
-            B(f"{i['task']} {i['key']}: {len(ch)} choices, expected 4")
+            B(f"{i['task']} {i.get("key", i.get("section", "?"))}: {len(ch)} choices, expected 4")
         if not (0 <= i["answer"] < len(ch)):
-            B(f"{i['task']} {i['key']}: answer index {i['answer']} out of range")
+            B(f"{i['task']} {i.get("key", i.get("section", "?"))}: answer index {i['answer']} out of range")
         if any(not c.strip() for c in ch):
-            B(f"{i['task']} {i['key']}: an empty choice")
+            B(f"{i['task']} {i.get("key", i.get("section", "?"))}: an empty choice")
         if not i["prompt"].strip():
-            B(f"{i['task']} {i['key']}: empty prompt")
+            B(f"{i['task']} {i.get("key", i.get("section", "?"))}: empty prompt")
         if len({norm(c) for c in ch}) != len(ch):
-            B(f"{i['task']} {i['key']}: duplicate choices — more than one "
+            B(f"{i['task']} {i.get("key", i.get("section", "?"))}: duplicate choices — more than one "
               f"option may be correct")
 
     seen = {}
     for i in items:
         k = (i["task"], norm(i["prompt"])[:300])
         if k in seen:
-            W(f"{i['task']}: duplicate prompt ({i['key']} and {seen[k]})")
-        seen[k] = i["key"]
+            W(f"{i['task']}: duplicate prompt ({i.get("key", i.get("section", "?"))} and {seen[k]})")
+        seen[k] = i.get("key", i.get("section", "?"))
 
     print("== technical ==")
     for task, sel in sorted(by_task.items()):
@@ -144,7 +144,7 @@ def audit(items):
     print("\n== legal fixtures ==")
     checked = 0
     for (task, sec), word in LEGAL_FIXTURES.items():
-        hits = [i for i in by_task.get(task, []) if str(i["key"]) == sec]
+        hits = [i for i in by_task.get(task, []) if str(i.get("key", i.get("section", "?"))) == sec]
         for i in hits:
             checked += 1
             gold = norm(i["choices"][i["answer"]])

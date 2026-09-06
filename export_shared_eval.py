@@ -53,6 +53,10 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default="shared_eval")
     ap.add_argument("--n", type=int, default=150, help="mapping items")
+    ap.add_argument("--bpb-chars", type=int, default=600_000,
+                    help="characters in the shareable statutes BPB slice. "
+                         "Fixed like --per-task: everyone must score the same "
+                         "text or the numbers are not comparable.")
     ap.add_argument("--per-task", type=int, default=60,
                     help="items per ranking task. Fixed, not a runtime flag: "
                          "everyone must score the SAME items or the numbers "
@@ -73,7 +77,7 @@ def main():
     # scoring only the first six tokens (the copy), 30% with the number
     # stripped, against a 25% baseline. Shipping it would have had four people
     # measure string matching and call it legal knowledge.
-    kit = json.load(io.open(os.path.join("shared_eval_v2", "kit_v2_items.json"),
+    kit = json.load(io.open(os.path.join("shared_eval_v3", "kit_v2_items.json"),
                             encoding="utf-8"))
     by = {}
     for i in kit:
@@ -102,6 +106,38 @@ def main():
     print(f"  generation.json      {len(gen['house']):>5} house + "
           f"{len(gen['generic'])} generic prompts")
 
+    # ---- statutes BPB slice ----------------------------------------------
+    # The one perplexity-style measure that CAN be shared. ppl_statutes is 100%
+    # India Code, licensed "public domain (India Code)", and 100% of its
+    # documents are in heldout_ids_v2 -- so it never entered training and can
+    # leave the machine. The other three slices cannot: indian_legal is High
+    # Court text, global_legal is hfforlegal, general is FineWeb-Edu held-out
+    # ids. I had grouped statutes with them, which was wrong.
+    #
+    # BITS PER BYTE, NOT PERPLEXITY. Perplexity is per token, so a model whose
+    # tokenizer compresses better scores better on identical text -- our custom
+    # 32K BPE would flatter us against every other tokenizer here. Bytes give
+    # every model the same denominator.
+    ppl = json.load(io.open(os.path.join("data", "base", "eval2",
+                                         "ppl_statutes.json"), encoding="utf-8"))
+    rnd2 = random.Random(SEED)
+    rnd2.shuffle(ppl)
+    slice_docs = []
+    chars = 0
+    for d in ppl:
+        t = d.get("text", "")
+        if len(t) < 200:
+            continue
+        slice_docs.append({"uid": d.get("uid"), "text": t})
+        chars += len(t)
+        if chars >= a.bpb_chars:
+            break
+    pb = os.path.join(a.out, "bpb_statutes.json")
+    json.dump(slice_docs, io.open(pb, "w", encoding="utf-8"),
+              ensure_ascii=False)
+    print(f"  bpb_statutes.json    {len(slice_docs):>5} docs, "
+          f"{chars/1e3:.0f} KB of public India Code")
+
     # ---- citation index, so hallucination is scorable without our corpus --
     idx = json.load(io.open(
         os.path.join("data", "r1", "eval_gen", "citation_index.json"),
@@ -123,7 +159,11 @@ def main():
                        "would notice. Load these, never re-derive them."),
         "contains_gated_text": False,
         "excluded_and_why": {
-            "ppl_*.json": "held-out NyayaAnumana / IL-TUR text, gated",
+            "ppl_indian_legal / global_legal / general":
+                "High Court, hfforlegal and FineWeb-Edu held-out ids — not "
+                "shareable. ppl_statutes IS shareable and is included as "
+                "bpb_statutes.json: 100% India Code, public domain, and 100% "
+                "held out of training.",
             "outcome_prediction.json": "NyayaAnumana judgments, gated",
             "eval_detail.json": "quotes gated judgments",
             "note": ("bits-per-byte therefore cannot be run outside this "
@@ -131,6 +171,8 @@ def main():
                      "large models stays in the GPU window."),
         },
         "files": {
+            "bpb_statutes.json": {"docs": len(slice_docs), "chars": chars,
+                                  "sha256_16": sha(slice_docs)},
             "code_probe.json": {"items": len(items), "tasks": tasks,
                                 "sha256_16": sha(items)},
             "generation.json": {"house": len(gen["house"]),
@@ -142,6 +184,13 @@ def main():
                                     "sha256_16": sha(idx)},
         },
         "scoring": {
+            "bpb_statutes": (
+                "bits per byte at context 1024: total negative log-likelihood "
+                "in bits divided by the UTF-8 byte count of the same text. "
+                "LOWER IS BETTER. Not perplexity -- perplexity is per token, so "
+                "a better-compressing tokenizer scores better on identical "
+                "text. Score every model at the SAME context: BPB falls as "
+                "context grows, so a longer window measures window size."),
             "code_probe": ("4-way multiple choice, mean per-token log-"
                            "likelihood of each option given the prompt; "
                            "highest wins. Random baseline 25%. Tasks: cloze "

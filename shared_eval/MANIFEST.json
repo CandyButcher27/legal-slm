@@ -1,36 +1,37 @@
 {
-  "generated": "2026-09-06T11:24:32",
+  "generated": "2026-09-06T14:43:53",
   "seed": 20260905,
   "why_frozen": "distractors are sampled; if each person regenerated items the scores would not be comparable and nobody would notice. Load these, never re-derive them.",
   "contains_gated_text": false,
   "excluded_and_why": {
-    "ppl_*.json": "held-out NyayaAnumana / IL-TUR text, gated",
+    "ppl_indian_legal / global_legal / general": "High Court, hfforlegal and FineWeb-Edu held-out ids \u2014 not shareable. ppl_statutes IS shareable and is included as bpb_statutes.json: 100% India Code, public domain, and 100% held out of training.",
     "outcome_prediction.json": "NyayaAnumana judgments, gated",
     "eval_detail.json": "quotes gated judgments",
     "note": "bits-per-byte therefore cannot be run outside this machine: it needs those exact documents. BPB on the large models stays in the GPU window."
   },
   "files": {
+    "bpb_statutes.json": {
+      "docs": 534,
+      "chars": 600779,
+      "sha256_16": "4461f03b9520659e"
+    },
     "code_probe.json": {
-      "items": 1046,
+      "items": 765,
       "tasks": {
-        "cloze:bns": 60,
+        "cloze:bns": 38,
         "cloze:bnss": 60,
-        "cloze:bsa": 56,
+        "cloze:bsa": 28,
         "cloze:crpc": 60,
-        "cloze:evid": 60,
-        "cloze:ipc": 60,
+        "cloze:evid": 32,
+        "cloze:ipc": 50,
         "code_id": 60,
-        "heading:bns": 60,
-        "heading:bnss": 60,
-        "heading:crpc": 60,
-        "heading:ipc": 60,
-        "illustration:bns": 60,
+        "illustration:bns": 51,
         "illustration:bsa": 60,
-        "illustration:ipc": 60,
-        "punishment": 60,
-        "mapping:ipc_bns": 150
+        "illustration:ipc": 56,
+        "mapping:ipc_bns": 210,
+        "punishment": 60
       },
-      "sha256_16": "e71022f433d8ae0e"
+      "sha256_16": "b69335ec1832aaff"
     },
     "generation.json": {
       "house": 40,
@@ -45,6 +46,7 @@
     }
   },
   "scoring": {
+    "bpb_statutes": "bits per byte at context 1024: total negative log-likelihood in bits divided by the UTF-8 byte count of the same text. LOWER IS BETTER. Not perplexity -- perplexity is per token, so a better-compressing tokenizer scores better on identical text. Score every model at the SAME context: BPB falls as context grows, so a longer window measures window size.",
     "code_probe": "4-way multiple choice, mean per-token log-likelihood of each option given the prompt; highest wins. Random baseline 25%. Tasks: cloze (has the model seen this provision), heading (read it and name it), illustration (FACTS TO LAW, drawn from the statutes' own worked examples), code_id (old code or new), punishment, and the IPC->BNS mapping.",
     "generation": "sample 180 tokens at temperature 0.8, seed 20260905, then check every cited section against citation_index.json. Report emitted / real / invented -- a model that cites nothing scores a perfect 0% hallucination, so the rate alone is not the result."
   },
