@@ -1,0 +1,8 @@
+Results sent back by colleagues land here, one directory per model:
+
+    returned/Equall__Saul-7B-Base/Equall__Saul-7B-Base.json
+    returned/Equall__Saul-7B-Base/Equall__Saul-7B-Base__raw.json
+
+collect_kit.py reads this tree recursively and merges anything whose
+items_sha256_16 matches the current item set. A run scored on a different
+item set is excluded and named, never averaged in.
