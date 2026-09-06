@@ -383,6 +383,25 @@ def _stem(w):
     return w
 
 
+def length_matched(gold, pool, k, rnd, tol=0.45, tries=40):
+    """Draw k distractors of similar length to the gold.
+
+    Sections carrying Illustrations are core offences with terse headings --
+    "Abettor", "Mischief" -- while the distractor pool is every heading
+    including long procedural ones. Gold averaged 35 characters against 51 for
+    the options, so "always pick the shortest" scored 51% on illustration:bns
+    against a 25% baseline: answerable without reading anything.
+    """
+    g = len(gold)
+    near = [x for x in pool if abs(len(x) - g) <= max(12, tol * g)]
+    src = near if len(near) >= k + 2 else pool
+    for _ in range(tries):
+        cand = rnd.sample(src, k)
+        if all(abs(len(c) - g) <= max(18, 0.6 * g) for c in cand):
+            return cand
+    return rnd.sample(src, k) if len(src) >= k else None
+
+
 def _content(t):
     return {_stem(w) for w in re.findall(r"[a-zA-Z]+", t.lower())
             if w not in _STOP and len(w) > 3}
@@ -695,8 +714,9 @@ def illustration_items(code, rows, n, rnd):
     for r, text in pool:
         if not r["title"] or len(heads) < 5:
             continue
-        wrong = rnd.sample([h for h in heads if h != r["title"]], 3)
-        if not distinct_options(r["title"], wrong):
+        wrong = length_matched(r["title"],
+                               [h for h in heads if h != r["title"]], 3, rnd)
+        if not wrong or not distinct_options(r["title"], wrong):
             continue
         opts = [r["title"]] + wrong
         order = list(range(4))
@@ -768,6 +788,58 @@ def main():
         print(f"  illustration:{c:4s} {len(got):>4}   <- facts to law")
 
     # every item, re-checked: nothing may be solvable by copying
+    # The same passage can reach two builders -- a section appearing under two
+    # key formats, or an illustration whose parent section is also a cloze
+    # source. 37 prompts appeared twice in v3, and 18 of those pairs carried
+    # DIFFERENT gold answers: the same question with two correct answers, which
+    # is unanswerable and silently corrupts the score.
+    byprompt = {}
+    deduped, dropped_dup, dropped_conflict = [], 0, 0
+    for i in items:
+        k = (i["task"], " ".join(i["prompt"].lower().split())[:250])
+        prev = byprompt.get(k)
+        if prev is None:
+            byprompt[k] = i
+            deduped.append(i)
+            continue
+        pg = " ".join(prev["choices"][prev["answer"]].lower().split())
+        ig = " ".join(i["choices"][i["answer"]].lower().split())
+        if pg != ig:
+            # contradictory: neither copy can be trusted, drop both
+            deduped.remove(prev)
+            byprompt[k] = None
+            dropped_conflict += 2
+        else:
+            dropped_dup += 1
+    items = [i for i in deduped if i is not None]
+    if dropped_dup or dropped_conflict:
+        print(f"  deduplicated: {dropped_dup} repeats removed, "
+              f"{dropped_conflict} dropped for contradictory gold")
+
+    # CROSS-TASK DUPLICATES BREAK THE OLD/NEW CONTROL. The 2023 codes re-enact
+    # their predecessors, so the same illustration reaches illustration:bns and
+    # illustration:ipc, and the same provision reaches cloze:bnss and
+    # cloze:crpc -- 24 prompts shared, 18 of them illustration pairs. A model
+    # right on one is mechanically right on the other, so comparing new law
+    # against old partly compares a task with itself. Keep the OLD-law copy,
+    # which is the control, and drop the new-law one: what remains in the new
+    # task is then genuinely novel, which is what Round 2 has to move.
+    NEWC = ("bns", "bnss", "bsa")
+    seen_prompt = {}
+    for i in items:
+        k = " ".join(i["prompt"].lower().split())
+        code = i["task"].split(":")[1] if ":" in i["task"] else ""
+        # old law wins ties; among equals, first seen wins
+        rank = 1 if code in NEWC else 0
+        if k not in seen_prompt or rank < seen_prompt[k][0]:
+            seen_prompt[k] = (rank, i)
+    kept = {id(v[1]) for v in seen_prompt.values()}
+    n_before = len(items)
+    items = [i for i in items if id(i) in kept]
+    if n_before != len(items):
+        print(f"  cross-task duplicates removed: {n_before - len(items)} "
+              f"(re-enacted text kept once, on the old-law side)")
+
     leaky = [i for i in items if not no_leak(i["prompt"], i["choices"])]
     if leaky:
         sys.exit(f"{len(leaky)} items are solvable by copying from the prompt — "
