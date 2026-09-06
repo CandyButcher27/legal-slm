@@ -37,7 +37,14 @@ set -u
 cd /d/SLM++
 PY=./.venv/Scripts/python.exe
 DEVICE="--device cpu"
-ITEMS=shared_eval_v3/kit_v2_items.json
+# THE SHIPPED KIT, not the development set. Two reasons, both learned
+# the hard way. The dev set was rebuilt mid-chain when the multi-step
+# task went in, so ours k=0 scored 1,040 items and everything after it
+# 1,177 -- the gate compared two models on different questions for the
+# third time in this project. And the team runs shared_eval/, so a
+# local run against the dev set can never be a baseline for what they
+# send back. 821 items is also ~30% less CPU per model.
+ITEMS=shared_eval/code_probe.json
 OUT=data/r1/reports/kit
 mkdir -p "$OUT" data/r1/logs
 

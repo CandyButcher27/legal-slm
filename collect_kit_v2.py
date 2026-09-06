@@ -66,6 +66,12 @@ def read_run(p):
     Shape is detected from the payload, not from where the file sits, because
     a colleague may send a file back under any name.
     """
+    # colab_eval writes TWO files per model and both land in the Drive folder.
+    # The __raw one holds per-item logprobs and generations and never has a
+    # results block, so a naive reader lists one "failure" for every model that
+    # ran correctly -- six noise lines in a six-model report.
+    if os.path.basename(p).endswith("__raw.json"):
+        return None, "__RAW__"
     try:
         d = json.load(io.open(p, encoding="utf-8"))
     except Exception as e:
@@ -113,13 +119,16 @@ def main():
     ap.add_argument("--md", default="KIT_RESULTS.md")
     a = ap.parse_args()
 
-    known = {}
+    known, sizes = {}, {}
     for label, path in (("shared_eval", a.shared_items),
                         ("local_v3", a.local_items)):
         h = file_sha(path)
         if h:
             known[h] = (label, path)
-            print(f"item set {h}  {label:12s} {path}")
+            obj = json.load(io.open(path, encoding="utf-8"))
+            sizes[h] = len(obj["items"] if isinstance(obj, dict)
+                           and "items" in obj else obj)
+            print(f"item set {h}  {label:12s} {sizes[h]:>5} items  {path}")
 
     paths = sorted(glob.glob(os.path.join(a.kit_dir, "*.json")))
     paths += sorted(glob.glob(os.path.join(a.returned, "**", "*.json"),
@@ -132,10 +141,20 @@ def main():
         if key is None:
             problems.append((p, rec))
             continue
+        # A --limit smoke run carries the SAME file hash as a full run, because
+        # the hash identifies the item file and not how much of it was scored.
+        # Two such rows would sit side by side in one table with nothing to say
+        # that one answered 39 questions and the other 821. Flag it here.
+        exp = sizes.get(rec["sha"])
+        rec["expected_items"] = exp
+        rec["partial"] = bool(exp and rec["n_items"] and rec["n_items"] < exp)
         groups[rec["sha"]][key] = rec
 
+    raws = [p for p, w in problems if w == "__RAW__"]
+    problems = [(p, w) for p, w in problems if w != "__RAW__"]
     print(f"\nread {sum(len(g) for g in groups.values())} run(s) "
-          f"in {len(groups)} item group(s)")
+          f"in {len(groups)} item group(s); "
+          f"{len(raws)} raw companion file(s)")
     for p, why in problems:
         print(f"  SKIPPED  {os.path.basename(p)} — {why}")
 
@@ -152,6 +171,7 @@ def main():
                          for h, (l, pth) in known.items()},
            "random_baseline": 0.25,
            "groups": {}, "scenario": scen,
+           "raw_companions": len(raws),
            "unreadable": [{"file": os.path.basename(p), "why": w}
                           for p, w in problems],
            "why_grouped_not_merged": (
@@ -195,9 +215,18 @@ def main():
             cols = [m for m in models if (m, k) in runs]
             if not cols:
                 continue
-            L.append(f"\n**k = {k}** — " + ", ".join(
-                f"{short(c)} ({runs[(c, k)]['n_items'] or '?'} items)"
-                for c in cols) + "\n")
+            def tag(c):
+                r = runs[(c, k)]
+                n = r["n_items"] or "?"
+                if r["partial"]:
+                    return f"{short(c)} (PARTIAL {n}/{r['expected_items']})"
+                return f"{short(c)} ({n} items)"
+            L.append(f"\n**k = {k}** — " + ", ".join(tag(c) for c in cols)
+                     + "\n")
+            if any(runs[(c, k)]["partial"] for c in cols):
+                L.append("> A PARTIAL row was scored with `--limit`. That is a "
+                         "smoke test, not a measurement, and it is excluded "
+                         "from the margin.\n")
             L.append("| task | " + " | ".join(short(c) for c in cols)
                      + " | margin |")
             L.append("|---" * (len(cols) + 2) + "|")
@@ -206,9 +235,11 @@ def main():
                         if t in runs[(c, k)]["acc"] else "–" for c in cols]
                 ours = next((c for c in cols if c.startswith("ours")), None)
                 ext = [c for c in cols if not c.startswith("ours")
-                       and t in runs[(c, k)]["acc"]]
+                       and t in runs[(c, k)]["acc"]
+                       and not runs[(c, k)]["partial"]]
                 mg = "–"
-                if ours and ext and t in runs[(ours, k)]["acc"]:
+                if (ours and ext and t in runs[(ours, k)]["acc"]
+                        and not runs[(ours, k)]["partial"]):
                     best = max(runs[(c, k)]["acc"][t] for c in ext)
                     mg = f"{100 * (runs[(ours, k)]['acc'][t] - best):+.1f}"
                 L.append(f"| {t} | " + " | ".join(vals) + f" | {mg} |")
