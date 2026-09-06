@@ -1,0 +1,1088 @@
+{
+ "items_file": "shared_eval_v2/kit_v2_items.json",
+ "seed": 20260907,
+ "n": 120,
+ "how_to_score": "paste review_questions.txt into a strong model, save its reply as review_reply.txt, then run score_review.py",
+ "key": [
+  {
+   "n": 1,
+   "task": "cloze:crpc",
+   "key": "Courts of Metropolitan Magistrates",
+   "answer_letter": "A",
+   "answer_index": 0,
+   "novel": true,
+   "gold_text": "(3) The jurisdiction and powers of every Metropolitan Magistrate shall extend throughout the metropolitan area. STATE AMENDMENT\nUttar Pradesh\nIn section 16 of the said Code, after sub-section (3), the"
+  },
+  {
+   "n": 2,
+   "task": "cloze:crpc",
+   "key": "Power to suspend or remit sentences",
+   "answer_letter": "C",
+   "answer_index": 2,
+   "novel": false,
+   "gold_text": "(5) The appropriate Government may, by general rules or special orders, give directions as to the suspension of sentences and the conditions on which petitions should be presented and dealt with:\nProv"
+  },
+  {
+   "n": 3,
+   "task": "punishment",
+   "key": "309",
+   "answer_letter": "A",
+   "answer_index": 0,
+   "novel": null,
+   "gold_text": " shall be punished with rigorous imprisonment for a term\nwhich may extend to seven years, and shall also be liable to fine."
+  },
+  {
+   "n": 4,
+   "task": "cloze:crpc",
+   "key": "Provision for inquiries and trial being held in the absence of accused in certain cases",
+   "answer_letter": "D",
+   "answer_index": 3,
+   "novel": false,
+   "gold_text": "STATE AMENDMENT\nGujarat\nIn the principal Act, to section 317, the following Explanation shall be added, namely: --\n\"Explanation:--For the purpose of this section \u201cPersonal attendance of the accused\u201d s"
+  },
+  {
+   "n": 5,
+   "task": "heading:crpc",
+   "key": "Compliance with section 207",
+   "answer_letter": "C",
+   "answer_index": 2,
+   "novel": null,
+   "gold_text": " Compliance with section 207"
+  },
+  {
+   "n": 6,
+   "task": "heading:bns",
+   "key": "288",
+   "answer_letter": "D",
+   "answer_index": 3,
+   "novel": null,
+   "gold_text": " Negligent conduct with respect to explosive substance"
+  },
+  {
+   "n": 7,
+   "task": "cloze:ipc",
+   "key": "Act done by a person bound, or by mistake of fact believing himself bound, by law",
+   "answer_letter": "C",
+   "answer_index": 2,
+   "novel": false,
+   "gold_text": "A has committed no offence. (b) A, an officer of a Court of Justice, being ordered by that Court to arrest Y, and after due enquiry, believing Z to be Y, arrests Z. A has committed no offence."
+  },
+  {
+   "n": 8,
+   "task": "cloze:bsa",
+   "key": "147",
+   "answer_letter": "B",
+   "answer_index": 1,
+   "novel": false,
+   "gold_text": "The question is, whether A assaulted B. C deposes that he heard A say to D\u2014 \u201cB wrote a letter\naccusing me of theft, and I will be revenged on him\u201d. This statement is relevant, as showing A's motive\nfo"
+  },
+  {
+   "n": 9,
+   "task": "cloze:bsa",
+   "key": "60",
+   "answer_letter": "B",
+   "answer_index": 1,
+   "novel": false,
+   "gold_text": "(e) when the original is a public document within the meaning of section 74; (f) when the original is a document of which a certified copy is permitted by this Adhiniyam, or\nby any other law in force "
+  },
+  {
+   "n": 10,
+   "task": "illustration:bsa",
+   "key": "4",
+   "answer_letter": "A",
+   "answer_index": 0,
+   "novel": null,
+   "gold_text": " Relevancy of facts forming part of same transaction"
+  },
+  {
+   "n": 11,
+   "task": "cloze:bns",
+   "key": "27",
+   "answer_letter": "A",
+   "answer_index": 0,
+   "novel": false,
+   "gold_text": "(d) the abetment of any offence, to the committing of which offence it would not extend. Illustration. A, in good faith, for his child\u2019s benefit without his child\u2019s consent, has his child cut for the "
+  },
+  {
+   "n": 12,
+   "task": "illustration:bsa",
+   "key": "106",
+   "answer_letter": "B",
+   "answer_index": 1,
+   "novel": null,
+   "gold_text": " Burden of proof as to particular fact"
+  },
+  {
+   "n": 13,
+   "task": "cloze:ipc",
+   "key": "Kidnapping",
+   "answer_letter": "D",
+   "answer_index": 3,
+   "novel": true,
+   "gold_text": "1948, the A. O. 1950 and Act 3 of 1951, s. 3 and the Sch., to read as above."
+  },
+  {
+   "n": 14,
+   "task": "cloze:bns",
+   "key": "78",
+   "answer_letter": "B",
+   "answer_index": 1,
+   "novel": false,
+   "gold_text": "or\n(iii) in the particular circumstances such conduct was reasonable and justified. (2) Whoever commits the offence of stalking shall be punished on first conviction with imprisonment\nof either descri"
+  },
+  {
+   "n": 15,
+   "task": "illustration:ipc",
+   "key": "Act done in good faith for benefit of a person without consent",
+   "answer_letter": "B",
+   "answer_index": 1,
+   "novel": null,
+   "gold_text": " Act done in good faith for benefit of a person without consent"
+  },
+  {
+   "n": 16,
+   "task": "cloze:crpc",
+   "key": "Special summons in cases of petty offence",
+   "answer_letter": "A",
+   "answer_index": 0,
+   "novel": false,
+   "gold_text": "by s. 20, ibid., for \"one hundred rupees\" (w.e.f. 23-6-2006). 3. Now the Motor Vehicles Act, 1988 (59 of 1988). 4. Ins. by Act 45 of 1978, s. 18 (w.e.f. 18-12-1978)."
+  },
+  {
+   "n": 17,
+   "task": "illustration:ipc",
+   "key": "Giving false evidence",
+   "answer_letter": "A",
+   "answer_index": 0,
+   "novel": null,
+   "gold_text": " Giving false evidence"
+  },
+  {
+   "n": 18,
+   "task": "illustration:bsa",
+   "key": "12",
+   "answer_letter": "C",
+   "answer_index": 2,
+   "novel": null,
+   "gold_text": " Facts showing existence of state of mind, or of body or bodily feeling"
+  },
+  {
+   "n": 19,
+   "task": "cloze:bsa",
+   "key": "18",
+   "answer_letter": "C",
+   "answer_index": 2,
+   "novel": false,
+   "gold_text": "The question is, whether a horse sold by A to B is sound. A says to B\u2014 \u201cGo and ask C, C knows all about it\u201d. C's statement is an admission."
+  },
+  {
+   "n": 20,
+   "task": "heading:crpc",
+   "key": "Person arrested not to be detained more than twenty-four hours",
+   "answer_letter": "A",
+   "answer_index": 0,
+   "novel": null,
+   "gold_text": " Person arrested not to be detained more than twenty-four hours"
+  },
+  {
+   "n": 21,
+   "task": "punishment",
+   "key": "84",
+   "answer_letter": "C",
+   "answer_index": 2,
+   "novel": null,
+   "gold_text": " shall be punished with imprisonment of either description for a term\nwhich may extend to two years, or with fine, or with both."
+  },
+  {
+   "n": 22,
+   "task": "heading:ipc",
+   "key": "Voluntarily causing hurt",
+   "answer_letter": "A",
+   "answer_index": 0,
+   "novel": null,
+   "gold_text": " Voluntarily causing hurt"
+  },
+  {
+   "n": 23,
+   "task": "punishment",
+   "key": "253",
+   "answer_letter": "D",
+   "answer_index": 3,
+   "novel": null,
+   "gold_text": " shall be punished with imprisonment of the description provided for the offence for a term\nwhich may extend to one-fourth part of the longest term of the imprisonment provided for such\noffence, or wi"
+  },
+  {
+   "n": 24,
+   "task": "code_id",
+   "key": "bnss:111",
+   "answer_letter": "A",
+   "answer_index": 0,
+   "novel": null,
+   "gold_text": " Bharatiya Nagarik Suraksha Sanhita, 2023"
+  },
+  {
+   "n": 25,
+   "task": "cloze:bns",
+   "key": "80",
+   "answer_letter": "C",
+   "answer_index": 2,
+   "novel": false,
+   "gold_text": "Explanation.\u2014For the purposes of this sub-section, \u201cdowry\u201d shall have the same meaning as in\nsection 2 of the Dowry Prohibition Act, 1961 (28 of 1961). (2) Whoever commits dowry death shall be punishe"
+  },
+  {
+   "n": 26,
+   "task": "cloze:evid",
+   "key": "Proof of facts by oral evidence",
+   "answer_letter": "B",
+   "answer_index": 1,
+   "novel": true,
+   "gold_text": "by Act 21 of 2000, s. 92 and the Second Schedule, \"for Contents of documents\" (w.e.f. 17-10-2000)."
+  },
+  {
+   "n": 27,
+   "task": "punishment",
+   "key": "284",
+   "answer_letter": "C",
+   "answer_index": 2,
+   "novel": null,
+   "gold_text": " shall be punished with\nimprisonment of either description for a term which may extend to six months, or with fine which may\nextend to five thousand rupees, or with both."
+  },
+  {
+   "n": 28,
+   "task": "cloze:bns",
+   "key": "4",
+   "answer_letter": "B",
+   "answer_index": 1,
+   "novel": true,
+   "gold_text": "(2) Simple; (d) Forfeiture of property; (e) Fine; (f) Community Service."
+  },
+  {
+   "n": 29,
+   "task": "cloze:bnss",
+   "key": "179",
+   "answer_letter": "A",
+   "answer_index": 0,
+   "novel": false,
+   "gold_text": "and such person shall\nattend as so required:\nProvided that no male person under the age of fifteen years or above the age of sixty years or a woman\nor a mentally or physically disabled person or a per"
+  },
+  {
+   "n": 30,
+   "task": "illustration:bns",
+   "key": "217",
+   "answer_letter": "B",
+   "answer_index": 1,
+   "novel": null,
+   "gold_text": " False information, with intent to cause public servant to use his lawful power to injury of"
+  },
+  {
+   "n": 31,
+   "task": "heading:crpc",
+   "key": "Trials before High Courts",
+   "answer_letter": "B",
+   "answer_index": 1,
+   "novel": null,
+   "gold_text": " Trials before High Courts"
+  },
+  {
+   "n": 32,
+   "task": "cloze:bsa",
+   "key": "6",
+   "answer_letter": "D",
+   "answer_index": 3,
+   "novel": false,
+   "gold_text": "(e) A is accused of a crime. The facts that, either before, or at the time of, or after the alleged crime,\nA provided evidence which would tend to give to the facts of the case an appearance favourabl"
+  },
+  {
+   "n": 33,
+   "task": "cloze:crpc",
+   "key": "Diary of proceedings in investigation",
+   "answer_letter": "D",
+   "answer_index": 3,
+   "novel": false,
+   "gold_text": "but, if they are used by the police officer who made them to refresh his memory, or if the Court uses them for the purpose of contradicting such police officer, the provisions of section 161 or sectio"
+  },
+  {
+   "n": 34,
+   "task": "code_id",
+   "key": "evid:Public documents",
+   "answer_letter": "A",
+   "answer_index": 0,
+   "novel": null,
+   "gold_text": " Indian Evidence Act, 1872"
+  },
+  {
+   "n": 35,
+   "task": "heading:bnss",
+   "key": "53",
+   "answer_letter": "D",
+   "answer_index": 3,
+   "novel": null,
+   "gold_text": " Examination of arrested person by medical officer"
+  },
+  {
+   "n": 36,
+   "task": "cloze:evid",
+   "key": "Facts necessary to explain or introduce relevant facts",
+   "answer_letter": "B",
+   "answer_index": 1,
+   "novel": false,
+   "gold_text": "The fact that, soon after the commission of the crime, A absconded from his house, is relevant, under section 8, as conduct subsequent to and affected by facts in issue. The fact that, at the time whe"
+  },
+  {
+   "n": 37,
+   "task": "illustration:bsa",
+   "key": "141",
+   "answer_letter": "B",
+   "answer_index": 1,
+   "novel": null,
+   "gold_text": " Judge to decide as to admissibility of evidence"
+  },
+  {
+   "n": 38,
+   "task": "cloze:bnss",
+   "key": "198",
+   "answer_letter": "D",
+   "answer_index": 3,
+   "novel": false,
+   "gold_text": "or\n(c) where an offence is a continuing one, and continues to be committed in more local areas than\none; or\n(d) where it consists of several acts done in different local areas, it may be inquired into"
+  },
+  {
+   "n": 39,
+   "task": "code_id",
+   "key": "evid:When oral admission as to contents of electronic records are relevant",
+   "answer_letter": "C",
+   "answer_index": 2,
+   "novel": null,
+   "gold_text": " Indian Evidence Act, 1872"
+  },
+  {
+   "n": 40,
+   "task": "heading:bns",
+   "key": "156",
+   "answer_letter": "D",
+   "answer_index": 3,
+   "novel": null,
+   "gold_text": " Public servant voluntarily allowing prisoner of State or war to escape"
+  },
+  {
+   "n": 41,
+   "task": "cloze:bsa",
+   "key": "79",
+   "answer_letter": "C",
+   "answer_index": 2,
+   "novel": false,
+   "gold_text": "(ii) any statements as to the circumstances under which it was taken, purporting to be made by\nthe person signing it, are true; and\n(iii) such evidence, statement or confession was duly taken."
+  },
+  {
+   "n": 42,
+   "task": "heading:ipc",
+   "key": "Forgery of record of Court or of public register, etc",
+   "answer_letter": "C",
+   "answer_index": 2,
+   "novel": null,
+   "gold_text": " Forgery of record of Court or of public register, etc"
+  },
+  {
+   "n": 43,
+   "task": "heading:ipc",
+   "key": "Refusing to answer public servant authorised to question",
+   "answer_letter": "A",
+   "answer_index": 0,
+   "novel": null,
+   "gold_text": " Refusing to answer public servant authorised to question"
+  },
+  {
+   "n": 44,
+   "task": "cloze:bns",
+   "key": "131",
+   "answer_letter": "C",
+   "answer_index": 2,
+   "novel": false,
+   "gold_text": "or\n(b) if the provocation is given by anything done in obedience to the law, or by a public servant, in\nthe lawful exercise of the powers of such public servant; or\n(c) if the provocation is given by "
+  },
+  {
+   "n": 45,
+   "task": "heading:bns",
+   "key": "68",
+   "answer_letter": "D",
+   "answer_index": 3,
+   "novel": null,
+   "gold_text": " Sexual intercourse by a person in authority"
+  },
+  {
+   "n": 46,
+   "task": "illustration:ipc",
+   "key": "Punishment of abetment if the act abetted is committed in consequence and when no express provision is made for its punishment",
+   "answer_letter": "B",
+   "answer_index": 1,
+   "novel": null,
+   "gold_text": " Punishment of abetment if the act abetted is committed in consequence and when no express provision is made for its punishment"
+  },
+  {
+   "n": 47,
+   "task": "heading:ipc",
+   "key": "Lurking house-trespass or house-breaking in order to commit offence punishable with imprisonment",
+   "answer_letter": "C",
+   "answer_index": 2,
+   "novel": null,
+   "gold_text": " Lurking house-trespass or house-breaking in order to commit offence punishable with imprisonment"
+  },
+  {
+   "n": 48,
+   "task": "cloze:evid",
+   "key": "Impeaching credit of witness",
+   "answer_letter": "B",
+   "answer_index": 1,
+   "novel": false,
+   "gold_text": "C says that B, when dying declared that A had given B the wound of which he died. Evidence is offered to show that, on a previous occasion, C said that the wound was not given by A or in his presence."
+  },
+  {
+   "n": 49,
+   "task": "heading:ipc",
+   "key": "Voluntarily causing hurt in committing robbery",
+   "answer_letter": "C",
+   "answer_index": 2,
+   "novel": null,
+   "gold_text": " Voluntarily causing hurt in committing robbery"
+  },
+  {
+   "n": 50,
+   "task": "cloze:evid",
+   "key": "Relevancy of entry in public record made in performance of duty",
+   "answer_letter": "C",
+   "answer_index": 2,
+   "novel": false,
+   "gold_text": "by s. 92 and the Second Schedule, ibid., for \"record\" (w.e.f. 17-10-2000)."
+  },
+  {
+   "n": 51,
+   "task": "illustration:bns",
+   "key": "318",
+   "answer_letter": "A",
+   "answer_index": 0,
+   "novel": null,
+   "gold_text": " Cheating"
+  },
+  {
+   "n": 52,
+   "task": "cloze:evid",
+   "key": "Presumption as to genuineness of certified copies",
+   "answer_letter": "C",
+   "answer_index": 2,
+   "novel": false,
+   "gold_text": "1937, the A.O. 1948 and the A.O. 1950 to read as above. 3. Subs. by Act 3 of 1951, s. 3 and the Schedule, for \"in a Part B State\"."
+  },
+  {
+   "n": 53,
+   "task": "cloze:bsa",
+   "key": "159",
+   "answer_letter": "B",
+   "answer_index": 1,
+   "novel": false,
+   "gold_text": "A, an accomplice, gives an account of a robbery in which he took part. He describes various incidents\nunconnected with the robbery which occurred on his way to and from the place where it was committe"
+  },
+  {
+   "n": 54,
+   "task": "cloze:crpc",
+   "key": "Arrest on refusal to give name and residence",
+   "answer_letter": "C",
+   "answer_index": 2,
+   "novel": false,
+   "gold_text": "(2) When the true name and residence of such person have been ascertained, he shall be released on his executing a bond, with or without sureties, to appear before a Magistrate if so required:\nProvide"
+  },
+  {
+   "n": 55,
+   "task": "illustration:bns",
+   "key": "314",
+   "answer_letter": "A",
+   "answer_index": 0,
+   "novel": null,
+   "gold_text": " Dishonest misappropriation of property"
+  },
+  {
+   "n": 56,
+   "task": "heading:bns",
+   "key": "173",
+   "answer_letter": "D",
+   "answer_index": 3,
+   "novel": null,
+   "gold_text": " Punishment for bribery"
+  },
+  {
+   "n": 57,
+   "task": "cloze:evid",
+   "key": "Presumption as to electronic records five years old",
+   "answer_letter": "B",
+   "answer_index": 1,
+   "novel": false,
+   "gold_text": "by Act 21 of 2000, s. 92 and the Second Schedule (w.e.f. 17-10-2000). 2. Subs. by Act 10 of 2009, s. 52, for \"Digital Signature\" (w.e.f. 27.10.2009)."
+  },
+  {
+   "n": 58,
+   "task": "heading:bnss",
+   "key": "348",
+   "answer_letter": "D",
+   "answer_index": 3,
+   "novel": null,
+   "gold_text": " Power to summon material witness, or examine person present"
+  },
+  {
+   "n": 59,
+   "task": "heading:crpc",
+   "key": "Conditional order for removal of nuisance",
+   "answer_letter": "C",
+   "answer_index": 2,
+   "novel": null,
+   "gold_text": " Conditional order for removal of nuisance"
+  },
+  {
+   "n": 60,
+   "task": "cloze:bns",
+   "key": "41",
+   "answer_letter": "A",
+   "answer_index": 0,
+   "novel": false,
+   "gold_text": "(c) mischief by fire or any explosive substance committed on any building, tent or vessel, which\nbuilding, tent or vessel is used as a human dwelling, or as a place for the custody of property; (d) th"
+  },
+  {
+   "n": 61,
+   "task": "cloze:bnss",
+   "key": "507",
+   "answer_letter": "C",
+   "answer_index": 2,
+   "novel": false,
+   "gold_text": "(i) prohibits, under section 162, the repetition or continuance of a public nuisance; (j) makes an order under Part C or Part D of Chapter XI; (k) takes cognizance of an offence under clause (c) of su"
+  },
+  {
+   "n": 62,
+   "task": "heading:bns",
+   "key": "331",
+   "answer_letter": "A",
+   "answer_index": 0,
+   "novel": null,
+   "gold_text": " Punishment for house-trespass or house-breaking"
+  },
+  {
+   "n": 63,
+   "task": "heading:crpc",
+   "key": "Order of High Court on appeal to be certified to lower Court",
+   "answer_letter": "D",
+   "answer_index": 3,
+   "novel": null,
+   "gold_text": " Order of High Court on appeal to be certified to lower Court"
+  },
+  {
+   "n": 64,
+   "task": "illustration:ipc",
+   "key": "Attempt to commit culpable homicide",
+   "answer_letter": "C",
+   "answer_index": 2,
+   "novel": null,
+   "gold_text": " Attempt to commit culpable homicide"
+  },
+  {
+   "n": 65,
+   "task": "heading:bnss",
+   "key": "178",
+   "answer_letter": "C",
+   "answer_index": 2,
+   "novel": null,
+   "gold_text": " Power to hold investigation or preliminary inquiry"
+  },
+  {
+   "n": 66,
+   "task": "cloze:ipc",
+   "key": "Forgery for purpose of harming reputation",
+   "answer_letter": "D",
+   "answer_index": 3,
+   "novel": false,
+   "gold_text": "by Act 21 of 2000, s. 91 and the First Sch., for \"intending that the document forget\" (w.e.f. 17-10-2000)."
+  },
+  {
+   "n": 67,
+   "task": "cloze:evid",
+   "key": "Motive, preparation and previous or subsequent conduct",
+   "answer_letter": "D",
+   "answer_index": 3,
+   "novel": false,
+   "gold_text": "(e) A is accused of a crime. The facts that, either before, or at the time of, or after the alleged crime, A provided evidence which would tend to give to the facts of the case an appearance favourabl"
+  },
+  {
+   "n": 68,
+   "task": "cloze:bnss",
+   "key": "52",
+   "answer_letter": "B",
+   "answer_index": 1,
+   "novel": false,
+   "gold_text": "(iv) the description of material taken from the person of the accused for DNA profiling; and\n(v) other material particulars in reasonable detail. (3) The report shall state precisely the reasons for e"
+  },
+  {
+   "n": 69,
+   "task": "code_id",
+   "key": "ipc:Abetting in India the counterfeiting out of India of coin",
+   "answer_letter": "B",
+   "answer_index": 1,
+   "novel": null,
+   "gold_text": " Indian Penal Code, 1860"
+  },
+  {
+   "n": 70,
+   "task": "cloze:bnss",
+   "key": "359",
+   "answer_letter": "D",
+   "answer_index": 3,
+   "novel": true,
+   "gold_text": "Using a false trade or property mark. 345(3) The person to whom loss or injury is\ncaused by such use. Counterfeiting a property mark used by another. 347(1) The person to whom loss or injury is\ncaused"
+  },
+  {
+   "n": 71,
+   "task": "heading:bnss",
+   "key": "140",
+   "answer_letter": "A",
+   "answer_index": 0,
+   "novel": null,
+   "gold_text": " Power to reject sureties"
+  },
+  {
+   "n": 72,
+   "task": "illustration:bsa",
+   "key": "2",
+   "answer_letter": "C",
+   "answer_index": 2,
+   "novel": null,
+   "gold_text": " Definitions"
+  },
+  {
+   "n": 73,
+   "task": "illustration:bns",
+   "key": "356",
+   "answer_letter": "B",
+   "answer_index": 1,
+   "novel": null,
+   "gold_text": " Defamation"
+  },
+  {
+   "n": 74,
+   "task": "heading:crpc",
+   "key": "Power of High Court to confirm sentence or annul conviction",
+   "answer_letter": "D",
+   "answer_index": 3,
+   "novel": null,
+   "gold_text": " Power of High Court to confirm sentence or annul conviction"
+  },
+  {
+   "n": 75,
+   "task": "illustration:ipc",
+   "key": "''Judge''",
+   "answer_letter": "D",
+   "answer_index": 3,
+   "novel": null,
+   "gold_text": " ''Judge''"
+  },
+  {
+   "n": 76,
+   "task": "cloze:ipc",
+   "key": "Punishment for the mischief described in section 437 committed by fire or explosive substance",
+   "answer_letter": "B",
+   "answer_index": 1,
+   "novel": false,
+   "gold_text": "by Act 26 of 1955, s. 117 and the Sch., for \"transportation for life\" (w.e.f. 1-1-1956)."
+  },
+  {
+   "n": 77,
+   "task": "punishment",
+   "key": "291",
+   "answer_letter": "A",
+   "answer_index": 0,
+   "novel": null,
+   "gold_text": " shall be punished with\nimprisonment of either description for a term which may extend to six months, or with fine which may\nextend to five thousand rupees, or with both."
+  },
+  {
+   "n": 78,
+   "task": "illustration:bns",
+   "key": "314",
+   "answer_letter": "C",
+   "answer_index": 2,
+   "novel": null,
+   "gold_text": " Dishonest misappropriation of property"
+  },
+  {
+   "n": 79,
+   "task": "cloze:crpc",
+   "key": "Prosecution for offences against marriage",
+   "answer_letter": "B",
+   "answer_index": 1,
+   "novel": false,
+   "gold_text": "18-12-1978). 2. Ins. by s. 17, ibid. (w.e.f. 18-12-1978). 3. Subs. by Act 5 of 2009, s. 18, for \"fifteen years of age\" (w.e.f. 31-12-2009)"
+  },
+  {
+   "n": 80,
+   "task": "illustration:bsa",
+   "key": "19",
+   "answer_letter": "C",
+   "answer_index": 2,
+   "novel": null,
+   "gold_text": " Proof of admissions against persons making them, and by or on their behalf"
+  },
+  {
+   "n": 81,
+   "task": "cloze:bns",
+   "key": "31",
+   "answer_letter": "A",
+   "answer_index": 0,
+   "novel": false,
+   "gold_text": "A, a surgeon, in good faith, communicates to a patient his opinion that he cannot live. The patient\ndies in consequence of the shock. A has committed no offence, though he knew it to be likely that th"
+  },
+  {
+   "n": 82,
+   "task": "heading:bnss",
+   "key": "199",
+   "answer_letter": "C",
+   "answer_index": 2,
+   "novel": null,
+   "gold_text": " Offence triable where act is done or consequence ensues"
+  },
+  {
+   "n": 83,
+   "task": "heading:ipc",
+   "key": "Act to which a person is compelled by threats",
+   "answer_letter": "D",
+   "answer_index": 3,
+   "novel": null,
+   "gold_text": " Act to which a person is compelled by threats"
+  },
+  {
+   "n": 84,
+   "task": "illustration:bns",
+   "key": "208",
+   "answer_letter": "A",
+   "answer_index": 0,
+   "novel": null,
+   "gold_text": " Non-attendance in obedience to an order from public servant"
+  },
+  {
+   "n": 85,
+   "task": "heading:bnss",
+   "key": "327",
+   "answer_letter": "D",
+   "answer_index": 3,
+   "novel": null,
+   "gold_text": " Identification report of Magistrate"
+  },
+  {
+   "n": 86,
+   "task": "cloze:bnss",
+   "key": "265",
+   "answer_letter": "B",
+   "answer_index": 1,
+   "novel": true,
+   "gold_text": "(2) The Magistrate may, on the application of the prosecution, issue a summons to any of its witnesses\ndirecting him to attend or to produce any document or other thing. (3) On the date so fixed, the "
+  },
+  {
+   "n": 87,
+   "task": "punishment",
+   "key": "348",
+   "answer_letter": "B",
+   "answer_index": 1,
+   "novel": null,
+   "gold_text": " shall be punished with imprisonment of either description for a\nterm which may extend to three years, or with fine, or with both."
+  },
+  {
+   "n": 88,
+   "task": "cloze:bns",
+   "key": "113",
+   "answer_letter": "B",
+   "answer_index": 1,
+   "novel": true,
+   "gold_text": "(2) Whoever commits a terrorist act shall,\u2014\n(a) if such offence has resulted in the death of any person, be punished with death or\nimprisonment for life, and shall also be liable to fine; (b) in any o"
+  },
+  {
+   "n": 89,
+   "task": "illustration:ipc",
+   "key": "Dishonest misappropriation of property",
+   "answer_letter": "A",
+   "answer_index": 0,
+   "novel": null,
+   "gold_text": " Dishonest misappropriation of property"
+  },
+  {
+   "n": 90,
+   "task": "heading:bnss",
+   "key": "176",
+   "answer_letter": "A",
+   "answer_index": 0,
+   "novel": null,
+   "gold_text": " Procedure for investigation"
+  },
+  {
+   "n": 91,
+   "task": "punishment",
+   "key": "112",
+   "answer_letter": "B",
+   "answer_index": 1,
+   "novel": null,
+   "gold_text": " shall be punished with imprisonment for a term\nwhich shall not be less than one year but which may extend to seven years, and shall also be liable to fine."
+  },
+  {
+   "n": 92,
+   "task": "heading:bns",
+   "key": "64",
+   "answer_letter": "D",
+   "answer_index": 3,
+   "novel": null,
+   "gold_text": " Punishment for rape"
+  },
+  {
+   "n": 93,
+   "task": "code_id",
+   "key": "bnss:268",
+   "answer_letter": "D",
+   "answer_index": 3,
+   "novel": null,
+   "gold_text": " Bharatiya Nagarik Suraksha Sanhita, 2023"
+  },
+  {
+   "n": 94,
+   "task": "illustration:bns",
+   "key": "330",
+   "answer_letter": "D",
+   "answer_index": 3,
+   "novel": null,
+   "gold_text": " House-trespass and house-breaking"
+  },
+  {
+   "n": 95,
+   "task": "code_id",
+   "key": "evid:Presumption as to electronic agreements",
+   "answer_letter": "D",
+   "answer_index": 3,
+   "novel": null,
+   "gold_text": " Indian Evidence Act, 1872"
+  },
+  {
+   "n": 96,
+   "task": "cloze:ipc",
+   "key": "Causing miscarriage without woman's consent",
+   "answer_letter": "B",
+   "answer_index": 1,
+   "novel": false,
+   "gold_text": "by Act 26 of 1955, s. 117 and the Sch., for \"transportation for life\" (w.e.f. 1-1-1956)."
+  },
+  {
+   "n": 97,
+   "task": "cloze:bnss",
+   "key": "278",
+   "answer_letter": "A",
+   "answer_index": 0,
+   "novel": true,
+   "gold_text": "(2) Where the Magistrate does not proceed in accordance with the provisions of section 364 or\nsection 401, he shall, if he finds the accused guilty, pass sentence upon him according to law. (3) A Magi"
+  },
+  {
+   "n": 98,
+   "task": "punishment",
+   "key": "280",
+   "answer_letter": "D",
+   "answer_index": 3,
+   "novel": null,
+   "gold_text": " shall be punished with fine which may extend to one\nthousand rupees."
+  },
+  {
+   "n": 99,
+   "task": "heading:ipc",
+   "key": "Wrongful confinement to extort property, or constrain to illegal act",
+   "answer_letter": "B",
+   "answer_index": 1,
+   "novel": null,
+   "gold_text": " Wrongful confinement to extort property, or constrain to illegal act"
+  },
+  {
+   "n": 100,
+   "task": "heading:bns",
+   "key": "323",
+   "answer_letter": "D",
+   "answer_index": 3,
+   "novel": null,
+   "gold_text": " Dishonest or fraudulent removal or concealment of property"
+  },
+  {
+   "n": 101,
+   "task": "cloze:evid",
+   "key": "Admission defined",
+   "answer_letter": "A",
+   "answer_index": 0,
+   "novel": false,
+   "gold_text": "by Act 21 of 2000, s. 92 and the Second Schedule, for \"oral or documentary\", (w.e.f. 17-10-2000)."
+  },
+  {
+   "n": 102,
+   "task": "cloze:ipc",
+   "key": "All persons jointly concerned in lurking house-trespass or house-breaking by night punishable where death or grievous hurt caused by one of them",
+   "answer_letter": "C",
+   "answer_index": 2,
+   "novel": false,
+   "gold_text": "by Act 26 of 1955, s. 117 and the Sch., for \"transportation for life\" (w.e.f. 1-1-1956)"
+  },
+  {
+   "n": 103,
+   "task": "cloze:bsa",
+   "key": "95",
+   "answer_letter": "D",
+   "answer_index": 3,
+   "novel": false,
+   "gold_text": "(f) A orders goods of B by a letter in which nothing is said as to the time of payment, and accepts the\ngoods on delivery. B sues A for the price. A may show that the goods were supplied on credit for"
+  },
+  {
+   "n": 104,
+   "task": "cloze:bsa",
+   "key": "121",
+   "answer_letter": "C",
+   "answer_index": 2,
+   "novel": false,
+   "gold_text": "A intentionally and falsely leads B to believe that certain land belongs to A, and thereby induces B to\nbuy and pay for it. The land afterwards becomes the property of A, and A seeks to set aside the "
+  },
+  {
+   "n": 105,
+   "task": "heading:bns",
+   "key": "197",
+   "answer_letter": "B",
+   "answer_index": 1,
+   "novel": null,
+   "gold_text": " Imputations, assertions prejudicial to national integration"
+  },
+  {
+   "n": 106,
+   "task": "cloze:crpc",
+   "key": "Extension of period of limitation in certain cases",
+   "answer_letter": "C",
+   "answer_index": 2,
+   "novel": true,
+   "gold_text": "or\n(ii) any other offences, which under the provisions of that Code, may be tried along with such offences, and every offence referred to in clause (i) or clause (ii), may be taken cognizance of by th"
+  },
+  {
+   "n": 107,
+   "task": "cloze:bnss",
+   "key": "96",
+   "answer_letter": "D",
+   "answer_index": 3,
+   "novel": false,
+   "gold_text": "and the person to whom such warrant is directed, may search or inspect in\naccordance therewith and the provisions hereinafter contained. (2) The Court may, if it thinks fit, specify in the warrant the"
+  },
+  {
+   "n": 108,
+   "task": "code_id",
+   "key": "ipc:Sedition",
+   "answer_letter": "D",
+   "answer_index": 3,
+   "novel": null,
+   "gold_text": " Indian Penal Code, 1860"
+  },
+  {
+   "n": 109,
+   "task": "code_id",
+   "key": "crpc:Inspection of weights and measures",
+   "answer_letter": "B",
+   "answer_index": 1,
+   "novel": null,
+   "gold_text": " Code of Criminal Procedure, 1973"
+  },
+  {
+   "n": 110,
+   "task": "illustration:bsa",
+   "key": "119",
+   "answer_letter": "B",
+   "answer_index": 1,
+   "novel": null,
+   "gold_text": " Court may presume existence of certain facts"
+  },
+  {
+   "n": 111,
+   "task": "heading:ipc",
+   "key": "False statement in connection with an election",
+   "answer_letter": "D",
+   "answer_index": 3,
+   "novel": null,
+   "gold_text": " False statement in connection with an election"
+  },
+  {
+   "n": 112,
+   "task": "illustration:bsa",
+   "key": "92",
+   "answer_letter": "A",
+   "answer_index": 0,
+   "novel": null,
+   "gold_text": " Presumption as to documents thirty years old"
+  },
+  {
+   "n": 113,
+   "task": "illustration:ipc",
+   "key": "Fabricating false evidence",
+   "answer_letter": "B",
+   "answer_index": 1,
+   "novel": null,
+   "gold_text": " Fabricating false evidence"
+  },
+  {
+   "n": 114,
+   "task": "cloze:ipc",
+   "key": "Bribery",
+   "answer_letter": "B",
+   "answer_index": 1,
+   "novel": false,
+   "gold_text": "(2) A person who offers, or agrees to give, or offers or attempts to procure, a gratification shall be deemed to give a gratification. (3) A person who obtains or agrees to accept or attempts to obtai"
+  },
+  {
+   "n": 115,
+   "task": "heading:crpc",
+   "key": "Court to be open",
+   "answer_letter": "D",
+   "answer_index": 3,
+   "novel": null,
+   "gold_text": " Court to be open"
+  },
+  {
+   "n": 116,
+   "task": "cloze:ipc",
+   "key": "Wrongful confinement",
+   "answer_letter": "C",
+   "answer_index": 2,
+   "novel": false,
+   "gold_text": "A wrongfully confines Z. (b) A places men with firearms at the outlets of a building, and tells Z that they will fire at Z if Z attempts leave the building. A wrongfully confines Z."
+  },
+  {
+   "n": 117,
+   "task": "illustration:ipc",
+   "key": "Voluntarily causing hurt to extort confession, or to compel restoration of property",
+   "answer_letter": "A",
+   "answer_index": 0,
+   "novel": null,
+   "gold_text": " Voluntarily causing hurt to extort confession, or to compel restoration of property"
+  },
+  {
+   "n": 118,
+   "task": "heading:bnss",
+   "key": "189",
+   "answer_letter": "A",
+   "answer_index": 0,
+   "novel": null,
+   "gold_text": " Release of accused when evidence deficient"
+  },
+  {
+   "n": 119,
+   "task": "heading:crpc",
+   "key": "Particulars as to time, place and person",
+   "answer_letter": "B",
+   "answer_index": 1,
+   "novel": null,
+   "gold_text": " Particulars as to time, place and person"
+  },
+  {
+   "n": 120,
+   "task": "illustration:bns",
+   "key": "330",
+   "answer_letter": "A",
+   "answer_index": 0,
+   "novel": null,
+   "gold_text": " House-trespass and house-breaking"
+  }
+ ]
+}

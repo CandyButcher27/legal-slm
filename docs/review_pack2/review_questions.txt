@@ -1,0 +1,740 @@
+You are reviewing multiple-choice questions written to test a
+language model's knowledge of Indian criminal law. For EACH question below,
+reply on one line in exactly this format:
+
+  <number>. <A/B/C/D> | <OK or FLAG> | <one short reason if FLAG>
+
+Use FLAG whenever any of these is true, and say which:
+  - more than one option is correct or defensible
+  - no option is correct
+  - the question misstates the law, cites the wrong provision, or is
+    anachronistic (for example attributing a 2023 provision to a 1860 Act)
+  - the question cannot be answered from the text given
+  - the wording is ambiguous enough that two lawyers would disagree
+
+Do not explain your reasoning for OK answers. Be strict: these questions are
+being used to evaluate models, so a subtly wrong question is worse than a hard
+one.
+
+---
+
+
+1. In every metropolitan area, there shall be established as many Courts of Metropolitan Magistrates, and at such places, as the State Government may, after consultation with the High Court, by notification, specify. (2) The presiding officers of such Courts shall be appointed by the High Court.
+   A. (3) The jurisdiction and powers of every Metropolitan Magistrate shall extend throughout the metropolitan area. STATE AMENDMENT Uttar Pradesh In section 16 of the said Code, after sub-section (3), the following sub-section shall be inserted, namely :— “(4) Where the Office of the Chief Metropolitan Magistrate is vacant or he is incapacitated by illness, absence or otherwise for the performance of
+   B. (2) A Court of Session or a Metropolitan Magistrate may, if it or he thinks fit in any case pending before it or him to which the provisions of sub-section (1) do not apply, refer for the decision of the High Court any question of law arising in the hearing of such case. (3) Any Court making a reference to the High Court under sub-section (1) or sub-section (2) may, pending the decision of the Hig
+   C. and such head shall thereupon cause the summons to be served in the manner provided by section 62, and shall return it to the Court under his signature with the endorsement required by that section. (2) Such signature shall be evidence of due service.
+   D. (3) Every such claim or objection shall be inquired into by the Court in which it is preferred or made: Provided that, if it is preferred or made in the Court of a Chief Judicial Magistrate, he may make it over for disposal to any Magistrate subordinate to him. (4) Any person whose claim or objection has been disallowed in whole or in part by an order under sub-section (1) may, within a period of
+
+2. When any person has been sentenced to punishment for an offence, the appropriate Government may, at any time, without conditions or upon any conditions which the person sentenced accepts, suspend the execution of his sentence or remit the whole or any part of the punishment to which he has been sentenced. (2) Whenever an application is made to the appropriate Government for the suspension or remission of a sentence, the appropriate Government may require the presiding Judge of the Court before or by which the conviction was had or confirmed, to state his opinion as to whether the application should be granted or refused, together with his reasons for such opinion and also to forward with the statement of such opinion a certified copy of the record of the trial or of such record thereof as exists. (3) If any condition on which a sentence has been suspended or remitted is, in the opinion o
+   A. and if the amount of the fine or of any instalment, as the case may be, is not realised on or before the latest date on which it is payable under the order, the Court may direct the sentence of imprisonment to be carried into execution at once. (2) The provisions of sub-section (1) shall be applicable also in any case in which an order for the payment of money has been made on non-recovery of whic
+   B. or (c) where it is not known by whom the offence was committed, the first day on which the identity of the offender is known to the person aggrieved by the offence or to the police officer making investigation into the offence, whichever is earlier. (2) In computing the said period, the day from which such period is to be computed shall be excluded.
+   C. (5) The appropriate Government may, by general rules or special orders, give directions as to the suspension of sentences and the conditions on which petitions should be presented and dealt with: Provided that in the case of any sentence (other than a sentence of fine) passed on a male person above the age of eighteen years, no such petition by the person sentenced or by any other person on his be
+   D. 1[(4) Where a proclamation published under sub-section (1) is in respect of a person accused of an offence punishable under section 302, 304, 364, 367, 382, 392, 393, 394, 395, 396, 397, 398, 399, 400, 402, 436, 449, 459 or 460 of the Indian Penal Code (45 of 1860), and such person fails to appear at the specified place and time required by the proclamation, the Court may, after making such inquir
+
+3. Under the Bharatiya Nyaya Sanhita, 2023, a person guilty of the offence of robbery
+   A. shall be punished with rigorous imprisonment for a term which may extend to seven years, and shall also be liable to fine.
+   B. shall be punished with imprisonment of either description for a term which may extend to three years, or with fine which may extend to ten thousand rupees, or with both.
+   C. shall be punished with imprisonment of either description for a term which may extend to one year, or with fine which may extend to five thousand rupees, or with both.
+   D. shall be punished with imprisonment of either description for a term which may extend to one year, or with fine which may extend to ten thousand rupees, or with both.
+
+4. At any stage of an inquiry or trial under this Code, if the Judge or Magistrate is satisfied, for reasons to be recorded, that the personal attendance of the accused before the Court is not necessary in the interests of justice, or that the accused persistently disturbs the proceedings in Court, the Judge or Magistrate may, if the accused is represented by a pleader, dispense with his attendance and proceed with such inquiry or trial in his absence, and may, at any subsequent stage of the proceedings, direct the personal attendance of such accused. (2) If the accused in any such case is not represented by a pleader, or if the Judge or Magistrate considers his personal attendance necessary, he may, if he thinks fit and for reasons to be recorded by him, either adjourn such inquiry or trial, or order that the case of such accused be taken up or tried separately.
+   A. (5) It shall thereafter be signed by the accused and by the Magistrate or presiding Judge, who shall certify under his own hand that the examination was taken in his presence and hearing and that the record contains a full and true account of the statement made by the accused. (6) Nothing in this section shall be deemed to apply to the examination of an accused person in the course of a summary tr
+   B. 2] Maharashtra Substitution of section 438 of Act 2 of 1974.--For section 438 of the Code of Criminal Procedure, 1973 (2 of 1974), in its application to the State of Maharashtra, the following section shall be substituted, namely:-- "438. Direction for giant of bail to person apprehending arrest.--(1) When any person has reason to believe that he may be arrested on an accusation of having committe
+   C. [Vide Arunachal Pradesh Act 3 of 2019, s. 13]1. Ins. by Act 13 of 2013, s. 13 (w.e.f. 3-2-2013). 2. Subs. by Act 22 of 2018, s. 11, for "section 376A, section 376B, section 376C, section 376D" (w.e.f. 21-4-2018).
+   D. STATE AMENDMENT Gujarat In the principal Act, to section 317, the following Explanation shall be added, namely: -- "Explanation:--For the purpose of this section “Personal attendance of the accused” shall include his attendance through the medium of Electronic Video Linkage as provided in section 273.”. [Vide Gujarat Act 31 of 2017, s. 6.]
+
+5. When, in any warrant-case instituted on a police report, the accused appears or is brought before a Magistrate at the commencement of the trial, the Magistrate shall satisfy himself that he has complied with the provisions of section 207. The marginal heading of this provision is
+   A. Power to issue commission for examination of witness in prison
+   B. Application for plea bargaining
+   C. Compliance with section 207
+   D. Procedure of Magistrate taking cognizance
+
+6. Whoever does, with any explosive substance, any act so rashly or negligently as to endanger human life, or to be likely to cause hurt or injury to any other person, or knowingly or negligently omits to take such order with any explosive substance in his possession as is sufficient to guard against any probable danger to human life from that substance, shall be punished with imprisonment of either description for a term which may extend to six months, or with fine which may extend to five thousand rupees, or with both. The marginal heading of this provision is
+   A. Collecting arms, etc., with intention of waging war against Government of India
+   B. Persons subject to certain Acts
+   C. Fraudulently obtaining decree for sum not due
+   D. Negligent conduct with respect to explosive substance
+
+7. Nothing is an offence which is done by a person who is, or who by reason of a mistake of fact and not by reason of a mistake of law in good faith believes himself to be, bound by law to do it. Illustrations (a) A, a soldier, fires on a mob by the order of his superior officer, in conformity with the commands of the law.
+   A. 2. Subs. by Act 21 of 2000, s. 91 and the First Sch., for "document" (w.e.f. 17-10-2000). 3. Subs. by the A.O. 1950, for "Zila Court".
+   B. by Act 26 of 1955, s. 117 and the Sch., for transportation for life (w.e.f. 1-1-1956).
+   C. A has committed no offence. (b) A, an officer of a Court of Justice, being ordered by that Court to arrest Y, and after due enquiry, believing Z to be Y, arrests Z. A has committed no offence.
+   D. by Act 21 of 2000, s. 91 and the First Sch., for "document" (w.e.f. 17-10-2000).
+
+8. Any witness may be asked, while under examination, whether any contract, grant or other disposition of property, as to which he is giving evidence, was not contained in a document, and if he says that it was, or if he is about to make any statement as to the contents of any document, which, in the opinion of the Court, ought to be produced, the adverse party may object to such evidence being given until such document is produced, or until facts have been proved which entitle the party who called the witness to give secondary evidence of it. Explanation.—A witness may give oral evidence of statements made by other persons about the contents of documents if such statements are in themselves relevant facts. Illustration.
+   A. A sells to B, by deed, “my house in Kolkata”. A had no house in Kolkata, but it appears that he had a house at Howrah, of which B had been in possession since the execution of the deed. These facts may be proved to show that the deed related to the house at Howrah.
+   B. The question is, whether A assaulted B. C deposes that he heard A say to D— “B wrote a letter accusing me of theft, and I will be revenged on him”. This statement is relevant, as showing A's motive for the assault, and evidence may be given of it, though no other evidence is given about the letter.
+   C. (3) The re-examination shall be directed to the explanation of matters referred to in cross-examination; and, if new matter is, by permission of the Court, introduced in re-examination, the adverse party may further cross-examine upon that matter.
+   D. (f) A orders goods of B by a letter in which nothing is said as to the time of payment, and accepts the goods on delivery. B sues A for the price. A may show that the goods were supplied on credit for a term still unexpired. (g) A sells B a horse and verbally warrants him sound. A gives B a paper in these words— “Bought of A a horse for thirty thousand rupees”. B may prove the verbal warranty. (h)
+
+9. Secondary evidence may be given of the existence, condition, or contents of a document in the following cases, namely:— (a) when the original is shown or appears to be in the possession or power— (i) of the person against whom the document is sought to be proved; or (ii) of any person out of reach of, or not subject to, the process of the Court; or (iii) of any person legally bound to produce it, and when, after the notice mentioned in section 64 such person does not produce it; (b) when the existence, condition or contents of the original have been proved to be admitted in writing by the person against whom it is proved or by his representative in interest; (c) when the original has been destroyed or lost, or when the party offering evidence of its contents cannot, for any other reason not arising from his own default or neglect, produce it in reasonable time; (d) when the original is o
+   A. Relevancy of statements as to any law contained in law books including electronic or digital form.—When the Court has to form an opinion as to a law of any country, any statement of such law contained in a book purporting to be printed or published including in electronic or digital form under the authority of the Government of such country and to contain any such law, and any report of a ruling o
+   B. (e) when the original is a public document within the meaning of section 74; (f) when the original is a document of which a certified copy is permitted by this Adhiniyam, or by any other law in force in India to be given in evidence; (g) when the originals consist of numerous accounts or other documents which cannot conveniently be examined in Court, and the fact to be proved is the general result
+   C. The question is, whether a horse sold by A to B is sound. A says to B— “Go and ask C, C knows all about it”. C's statement is an admission.
+   D. (b) The question is, whether A murdered B. Marks on the ground, produced by a struggle at or near the place where the murder was committed, are relevant facts. (c) The question is, whether A poisoned B. The state of B's health before the symptoms ascribed to poison, and habits of B, known to A, which afforded an opportunity for the administration of poison, are relevant facts.
+
+10. A is accused of waging war against the Government of India by taking part in an armed insurrection in which property is destroyed, troops are attacked and jails are broken open. The occurrence of these facts is relevant, as forming part of the general transaction, though A may not have been present at all of them. These facts illustrate the provision headed
+   A. Relevancy of facts forming part of same transaction
+   B. Indecent and scandalous questions
+   C. Exclusion of evidence against application of document to existing facts
+   D. Former statements of witness may be proved to corroborate later testimony as to
+
+11. Act done in good faith for benefit of child or person of unsound mind, by, or by consent of guardian.—Nothing which is done in good faith for the benefit of a person under twelve years of age, or person of unsound mind, by, or by consent, either express or implied, of the guardian or other person having lawful charge of that person, is an offence by reason of any harm which it may cause, or be intended by the doer to cause or be known by the doer to be likely to cause to that person: Provided that this exception shall not extend to— (a) the intentional causing of death, or to the attempting to cause death; (b) the doing of anything which the person doing it knows to be likely to cause death, for any purpose other than the preventing of death or grievous hurt, or the curing of any grievous disease or infirmity; (c) the voluntary causing of grievous hurt, or to the attempting to cause grie
+   A. (d) the abetment of any offence, to the committing of which offence it would not extend. Illustration. A, in good faith, for his child’s benefit without his child’s consent, has his child cut for the stone by a surgeon knowing it to be likely that the operation will cause the child’s death, but not intending to cause the child’s death. A is within the exception, in as much as his object was the cu
+   B. Illustration. A, in country X, instigates B, to commit a murder in India, A is guilty of abetting murder.
+   C. Explanation.—The printing or publication of the judgment of any High Court or the Supreme Court does not amount to an offence within the meaning of this section. Of criminal force and assault against woman
+   D. Omission to apprehend, or sufferance of escape, on part of public servant, in cases not otherwise provided for.—Whoever, being a public servant legally bound as such public servant to apprehend, or to keep in confinement, any person in any case not provided for in section 259, section 260 or section 261, or in any other law for the time being in force, omits to apprehend that person or suffers him
+
+12. A prosecutes B for theft, and wishes the Court to believe that B admitted the theft to C. A must prove the admission. B wishes the Court to believe that, at the time in question, he was elsewhere. He must prove it. These facts illustrate the provision headed
+   A. Cases in which secondary evidence relating to documents may be given
+   B. Burden of proof as to particular fact
+   C. Production of documents or electronic records which another person, having possession,
+   D. Witness unable to communicate verbally
+
+13. Kidnapping is of two kinds: kidnapping from 1 [India], and kidnapping from lawful guardianship.1. The words "British India" have successively been subs. by the A. O.
+   A. Illustration A obstructs a path along which Z has a right to pass, A not believing in good faith that he has a right to stop the path. Z is thereby prevented from passing. A wrongfully restrains Z.
+   B. (b) "hospital" means the precincts of the hospital and includes the precincts of any institution for the reception and treatment of persons during convalescence or of persons requiring medical attention or rehabilitation; (c) "police officer" shall have the same meaning as assigned to the expression "police" under the Police Act, 1861 (5 of 1861); (d) "women's or children's institution" means an i
+   C. by Act 26 of 1955, s. 117 and the Sch., "for transportation for life" (w.e.f. 1-1-1956). 3. Subs. by Act 16 of 1921, s. 2, for "and shall forfeit all his property".
+   D. 1948, the A. O. 1950 and Act 3 of 1951, s. 3 and the Sch., to read as above.
+
+14. Any man who— (i) follows a woman and contacts, or attempts to contact such woman to foster personal interaction repeatedly despite a clear indication of disinterest by such woman; or (ii) monitors the use by a woman of the internet, e-mail or any other form of electronic communication, commits the offence of stalking: Provided that such conduct shall not amount to stalking if the man who pursued it proves that— (i) it was pursued for the purpose of preventing or detecting crime and the man accused of stalking had been entrusted with the responsibility of prevention and detection of crime by the State; or (ii) it was pursued under any law or to comply with any condition or requirement imposed by any person under any law;
+   A. (a) A, being legally bound to appear before a High Court, in obedience to a subpoena issuing from that Court, intentionally omits to appear. A has committed the offence defined in this section. (b) A, being legally bound to appear before a District Judge, as a witness, in obedience to a summons issued by that District Judge intentionally omits to appear. A has committed the offence defined in this
+   B. or (iii) in the particular circumstances such conduct was reasonable and justified. (2) Whoever commits the offence of stalking shall be punished on first conviction with imprisonment of either description for a term which may extend to three years, and shall also be liable to fine; and be punished on a second or subsequent conviction, with imprisonment of either description for a term which may e
+   C. (2) Whoever marks any movable property or goods or any case, package or other receptacle containing movable property or goods, or uses any case, package or other receptacle having any mark thereon, in a manner reasonably calculated to cause it to be believed that the property or goods so marked, or any property or goods contained in any such receptacle so marked, belong to a person to whom they do
+   D. (b) A, a police officer, tortures B to induce him to point out where certain stolen property is deposited. A is guilty of an offence under this section. (c) A, a revenue officer, tortures Z in order to compel him to pay certain arrears of revenue due from Z. A is guilty of an offence under this section. (2) Whoever voluntarily causes grievous hurt for any purpose referred to in sub-section (1), sh
+
+15. A is in a house which is on fire, with Z, a child. People below hold out a blanket. A drops the child from the housestop, knowing it to be likely that the fall may kill the child, but not intending to kill the child, and intending, in good faith, the child's benefit. Here, even if the child is killed by the fall, A has committed no offence. Explanation. Mere pecuniary benefit is not benefit within the meaning of sections 88, 89 and 92. These facts illustrate the provision headed
+   A. Kidnapping or abducting with intent secretly and wrongfully to confine person
+   B. Act done in good faith for benefit of a person without consent
+   C. Act done by a person justified, or by mistake of fact believing himself justified, by law
+   D. Assault or use of criminal force to woman with intent to disrobe
+
+16. If, in the opinion of a Magistrate taking cognizance of a petty offence, the case may be summarily disposed of under section 260 1[or section 261], the Magistrate shall, except where he is, for reasons to be recorded in writing of a contrary opinion, issue summons to the accused requiring him either to appear in person or by pleader before the Magistrate on a specified date, or if he desires to plead guilty to the charge without appearing before the Magistrate, to transmit before the specified date, by post or by messenger to the Magistrate, the said plea in writing and the amount of fine specified in the summons or if he desires to appear by pleader and to plead guilty to the charge through such pleader, to authorise, in writing, the pleader to plead guilty to the charge on his behalf and to pay the fine through such pleader: Provided that the amount of the fine specified in such summon
+   A. by s. 20, ibid., for "one hundred rupees" (w.e.f. 23-6-2006). 3. Now the Motor Vehicles Act, 1988 (59 of 1988). 4. Ins. by Act 45 of 1978, s. 18 (w.e.f. 18-12-1978).
+   B. (2) The State Government may make rules regulating the manner in which warrants under clause (a) of subsection (1) are to be executed, and for the summary determination of any claims made by any person other than the offender in respect of any property attached in execution of such warrant. (3) Where the Court issues a warrant to the Collector under clause (b) of sub-section (1), the Collector sha
+   C. (c) in the case of a person detained under sub-section (2) of section 330, be produced when required before such Magistrate or Court, order such person to be delivered to such relative or friend. (2) If the person so delivered is accused of any offence, the trial of which has been postponed by reason of his being of unsound mind and incapable of making his defence, and the inspecting officer refer
+   D. (3) In a proceeding instituted upon a complaint made in writing, every summons or warrant issued under sub-section (1) shall be accompanied by a copy of such complaint. (4) When by any law for the time being in force any process-fees or other fees are payable, no process shall be issued until the fees are paid and, if such fees are not paid within a reasonable time, the Magistrate may dismiss the
+
+17. A, knowing the general character of Z's handwriting, states that he believes a certain signature to be the handwriting of Z; A in good faith believing it to be so. Here A's statement is merely as to his belief, and is true as to his belief, and therefore, although the signature may not be the handwriting of Z, A has not given false evidence. These facts illustrate the provision headed
+   A. Giving false evidence
+   B. Voluntarily causing hurt on provocation
+   C. Punishment for voluntarily causing hurt
+   D. Mischief by destroying, moving or rendering less useful a light-house or sea-mark
+
+18. The question is, what was the state of A's health at the time when an assurance on his life was effected. Statements made by A as to the state of his health at or near the time in question are relevant facts. These facts illustrate the provision headed
+   A. Giving, as evidence, of document called for and produced on notice
+   B. Questions tending to corroborate evidence of relevant fact, admissible
+   C. Facts showing existence of state of mind, or of body or bodily feeling
+   D. Previous judgments relevant to bar a second suit or trial
+
+19. Statements made by persons to whom a party to the suit has expressly referred for information in reference to a matter in dispute are admissions. Illustration.
+   A. A must prove B's death. (b) A wishes to prove, by secondary evidence, the contents of a lost document. A must prove that the document has been lost.
+   B. Illustration. The question is, whether A has a right to a fishery. A deed conferring the fishery on A's ancestors, a mortgage of the fishery by A's father, a subsequent grant of the fishery by A's father, irreconcilable with the mortgage, particular instances in which A's father exercised the right, or in which the exercise of the right was stopped by A's neighbours, are relevant facts.
+   C. The question is, whether a horse sold by A to B is sound. A says to B— “Go and ask C, C knows all about it”. C's statement is an admission.
+   D. (ii) the constitution and governance of any religious or charitable foundation; or (iii) the meaning of words or terms used in particular districts or by particular classes of people, the opinions of persons having special means of knowledge thereon, are relevant facts.
+
+20. No police officer shall detain in custody a person arrested without warrant for a longer period than under all the circumstances of the case is reasonable, and such period shall not, in the absence of a special order of a Magistrate under section 167, exceed twenty-four hours exclusive of the time necessary for the journey from the place of arrest to the Magistrate's Court. The marginal heading of this provision is
+   A. Person arrested not to be detained more than twenty-four hours
+   B. Cases to be sent to Magistrate, when evidence is sufficient
+   C. When Registrar or Sub-Registrar to be deemed a Civil Court
+   D. Order to pay costs in non-cognizable cases
+
+21. Under the Bharatiya Nyaya Sanhita, 2023, a person guilty of the offence of enticing or taking away or detaining with criminal intent a married woman
+   A. shall be punished with imprisonment of the description provided for the offence for a term which may extend to one-fourth part of the longest term of the imprisonment provided for such offence, or with fine, or with both.
+   B. shall be punished with imprisonment of either description for a term which may extend to seven years, or with fine, or with both.
+   C. shall be punished with imprisonment of either description for a term which may extend to two years, or with fine, or with both.
+   D. shall be punished with imprisonment for life or imprisonment of either description for a term not exceeding ten years, and shall also be liable to fine.
+
+22. Whoever does any act with the intention of thereby causing hurt to any person, or with the knowledge that he is likely thereby to cause hurt to any person, and does thereby cause hurt to any person, is said "voluntarily to cause hurt". The marginal heading of this provision is
+   A. Voluntarily causing hurt
+   B. Public servant disobeying law, with intent to cause injury to any person
+   C. Destruction of document to prevent its production as evidence
+   D. All persons jointly concerned in lurking house-trespass or house-breaking by night punishable where death or grievous hurt caused by one of them
+
+23. Under the Bharatiya Nyaya Sanhita, 2023, a person guilty of the offence of harbouring offender who has escaped from custody or whose apprehension has been
+   A. shall be punished with imprisonment of either description for a term which may extend to three years, or with fine which may extend to ten thousand rupees, or with both.
+   B. shall be punished with rigorous imprisonment for a term which shall not be less than six months but which may extend to two years, and shall also be liable to fine.
+   C. shall be punished with imprisonment of either description for a term which may extend to six months, or with fine which may extend to five thousand rupees, or with both.
+   D. shall be punished with imprisonment of the description provided for the offence for a term which may extend to one-fourth part of the longest term of the imprisonment provided for such offence, or with fine, or with both.
+
+24. In this Chapter, unless the context otherwise requires,— (a) “contracting State” means any country or place outside India in respect of which arrangements have been made by the Central Government with the Government of such country through a treaty or otherwise; (b) “identifying” includes establishment of a proof that the property was derived from, or used in, the commission of an offence; (c) “proceeds of crime” means any property derived or obtained directly or indirectly, by any person as a result of criminal activity (including crime involving currency transfers) or the value of any such property; (d) “property” means property and assets of every description whether corporeal or incorpor The provision set out above is from the
+   A. Bharatiya Nagarik Suraksha Sanhita, 2023
+   B. Bharatiya Sakshya Adhiniyam, 2023
+   C. Bharatiya Nyaya Sanhita, 2023
+   D. Code of Criminal Procedure, 1973
+
+25. Where the death of a woman is caused by any burns or bodily injury or occurs otherwise than under normal circumstances within seven years of her marriage and it is shown that soon before her death she was subjected to cruelty or harassment by her husband or any relative of her husband for, or in connection with, any demand for dowry, such death shall be called “dowry death”, and such husband or relative shall be deemed to have caused her death.
+   A. A, knowing that dacoity is about to be committed at B, falsely informs the Magistrate that a dacoity is about to be committed at C, a place in an opposite direction, and thereby misleads the Magistrate with intent to facilitate the commission of the offence. The dacoity is committed at B in pursuance of the design. A is punishable under this section.
+   B. (b) punishable with imprisonment for life, shall be punished with imprisonment of either description for a term not exceeding ten years, and shall also be liable to fine; (c) punishable with imprisonment, shall be punished with imprisonment of either description for a term which may extend to two years, and shall also be liable to fine: Provided that if the offence intended to be committed is thef
+   C. Explanation.—For the purposes of this sub-section, “dowry” shall have the same meaning as in section 2 of the Dowry Prohibition Act, 1961 (28 of 1961). (2) Whoever commits dowry death shall be punished with imprisonment for a term which shall not be less than seven years but which may extend to imprisonment for life.
+   D. (2) Any such stamp, die, plate, instrument or materials in the possession of any person for making any fictitious stamp may be seized and, if seized shall be forfeited. (3) In this section “fictitious stamp” means any stamp falsely purporting to be issued by Government for the purpose of denoting a rate of postage, or any facsimile or imitation or representation, whether on paper or otherwise, of
+
+26. All facts, except the 1[contents of documents or electronic records], may be proved by oral evidence.1. Subs.
+   A. but, 1[except as provided in section 54], evidence may be given only of general reputation and general disposition, and not of particular acts by which reputation or disposition were shown.1. Ins. by s. 7, ibid.
+   B. by Act 21 of 2000, s. 92 and the Second Schedule, "for Contents of documents" (w.e.f. 17-10-2000).
+   C. A afterwards sues C for the cow, which B had sold to him before his conviction. A's between A and C, the judgment against B is irrelevant. (d) A has obtained a decree for the possession of land against B. C, B's son, murders A in consequence. The existence of the judgment is relevant, as showing motive for a crime. 1[(e) A is charged with theft and with having been previously convicted of theft. T
+   D. 1937, the A.O. 1948, Act 40 of 1949 and the A.O. 1950 to read as above.
+
+27. Under the Bharatiya Nyaya Sanhita, 2023, a person guilty of the offence of conveying person by water for hire in unsafe or overloaded vessel
+   A. shall be punished with imprisonment of either description for a term which may extend to seven years, or with fine, or with both.
+   B. shall be punished with simple imprisonment for a term which may extend to one month, or with fine which may extend to five thousand rupees, or with both.
+   C. shall be punished with imprisonment of either description for a term which may extend to six months, or with fine which may extend to five thousand rupees, or with both.
+   D. shall be punished with imprisonment of either description for a term which shall not be less than six months but which may extend to two years and with fine.
+
+28. The punishments to which offenders are liable under the provisions of this Sanhita are— (a) Death; (b) Imprisonment for life; (c) Imprisonment, which is of two descriptions, namely:— (1) Rigorous, that is, with hard labour;
+   A. (a) A, being legally bound to appear before a High Court, in obedience to a subpoena issuing from that Court, intentionally omits to appear. A has committed the offence defined in this section. (b) A, being legally bound to appear before a District Judge, as a witness, in obedience to a summons issued by that District Judge intentionally omits to appear. A has committed the offence defined in this
+   B. (2) Simple; (d) Forfeiture of property; (e) Fine; (f) Community Service.
+   C. A gives false evidence before a Court, intending thereby to cause Z to be convicted of a dacoity. The punishment of dacoity is imprisonment for life, or rigorous imprisonment for a term which may extend to ten years, with or without fine. A, therefore, is liable to imprisonment for life or imprisonment, with or without fine.
+   D. A, knowing that dacoity is about to be committed at B, falsely informs the Magistrate that a dacoity is about to be committed at C, a place in an opposite direction, and thereby misleads the Magistrate with intent to facilitate the commission of the offence. The dacoity is committed at B in pursuance of the design. A is punishable under this section.
+
+29. Any police officer making an investigation under this Chapter may, by order in writing, require the attendance before himself of any person being within the limits of his own or any adjoining station who, from the information given or otherwise, appears to be acquainted with the facts and circumstances of the case;
+   A. and such person shall attend as so required: Provided that no male person under the age of fifteen years or above the age of sixty years or a woman or a mentally or physically disabled person or a person with acute illness shall be required to attend at any place other than the place in which such person resides: Provided further that if such person is willing to attend at the police station, such
+   B. (vii) sections 274 to 280 (both inclusive); (viii) section 307; (ix) sections 309 to 312 (both inclusive); (x) sub-section (5) of section 316; (xi) sections 326 to 328 (both inclusive); and (xii) sections 331 and 332, upon the person so aware, forthwith give information to the nearest Magistrate or police officer of such commission or intention. (2) For the purposes of this section, the term “offe
+   C. (2) If the Magistrate is satisfied that the order, either as originally made or subject to such modification as he considers necessary, is reasonable and proper, the order shall be made absolute without modification or, as the case may be, with such modification. (3) If the Magistrate is not so satisfied, no further proceedings shall be taken in the case: Provided that the proceedings under this s
+   D. (4) The State Government may place an Executive Magistrate in charge of a sub-division and may relieve him of the charge as occasion requires; and the Magistrate so placed in charge of a sub-division shall be called the Sub-divisional Magistrate. (5) The State Government may, by general or special order and subject to such control and directions as it may deem fit to impose, delegate its powers un
+
+30. A falsely informs a policeman that he has been assaulted and robbed in the neighbourhood of a particular village. He does not mention the name of any person as one of his assailants, but knows it to be likely that in consequence of this information the police will make enquiries and institute searches in the village to the annoyance of the villagers or some of them. A has committed an offence under this section. These facts illustrate the provision headed
+   A. Causing disappearance of evidence of offence, or giving false information to screen
+   B. False information, with intent to cause public servant to use his lawful power to injury of
+   C. Abetting mutiny, or attempting to seduce a soldier, sailor or airman from his duty
+   D. Intentional omission to give information of offence by person bound to inform
+
+31. When an offence is tried by the High Court otherwise than under section 407, it shall, in the trial of the offence, observe the same procedure as a Court of Sessions would observe if it were trying the case. The marginal heading of this provision is
+   A. Transfer on application of the accused
+   B. Trials before High Courts
+   C. Police to enquire and report on suicide, etc
+   D. Withdrawal of remaining charges on conviction on one of several charges
+
+32. Any fact is relevant which shows or constitutes a motive or preparation for any fact in issue or relevant fact. (2) The conduct of any party, or of any agent to any party, to any suit or proceeding, in reference to such suit or proceeding, or in reference to any fact in issue therein or relevant thereto, and the conduct of any person, an offence against whom is the subject of any proceeding, is relevant, if such conduct influences or is influenced by any fact in issue or relevant fact, and whether it was previous or subsequent thereto. Explanation 1.—The word “conduct” in this section does not include statements, unless those statements accompany and explain acts other than statements; but this explanation is not to affect the relevancy of statements under any other section of this Adhiniyam. Explanation 2.—When the conduct of any person is relevant, any statement made to him or in his p
+   A. Illustration. A book-keeper may testify to facts recorded by him in books regularly kept in the course of business, if he knows that the books were correctly kept, although he has forgotten the particular transactions entered.
+   B. An expert may give an account of experiments performed by him for the purpose of forming his opinion. Character when relevant
+   C. (a) A and B are jointly tried for the murder of C. It is proved that A said—“B and I murdered C”. The Court may consider the effect of this confession as against B. (b) A is on his trial for the murder of C. There is evidence to show that C was murdered by A and B, and that B said— “A and I murdered C”. This statement may not be taken into consideration by the Court against A, as B is not being jo
+   D. (e) A is accused of a crime. The facts that, either before, or at the time of, or after the alleged crime, A provided evidence which would tend to give to the facts of the case an appearance favourable to himself, or that he destroyed or concealed evidence, or prevented the presence or procured the absence of persons who might have been witnesses, or suborned persons to give false evidence respect
+
+33. Every police officer making an investigation under this Chapter shall day by day enter his proceedings in the investigation in a diary, setting forth the time at which the information reached him, the time at which he began and closed his investigation, the place or places visited by him, and a statement of the circumstances ascertained through his investigation. 1[(1A) The statements of witnesses recorded during the course of investigation under section 161 shall be inserted in the case diary. (1B) The diary referred to in sub-section (1) shall be a volume and duly paginated.] (2) Any Criminal Court may send for the police diaries of a case under inquiry or trial in such Court, and may use such diaries, not as evidence in the case, but to aid it in such inquiry or trial. (3) Neither the accused nor his agents shall be entitled to call for such diaries, nor shall he or they be entitled t
+   A. Madhya Pradesh Amendment of section 357.--In section 357 of the Principal Act, -- (i) In sub-section (1), for the brackets, figure and words "(1) When a Court imposes a sentence of fine or a sentence (including a sentence of death) of which fine forms a part, the Court may, when passing judgment, order the whole or any part of the fine recovered to be applied" the brackets, figure and words "(1) W
+   B. (2) The Chief Judicial Magistrate may, from time to time, make rules or give special orders, consistent with this Code, as to the distribution of business among the Judicial Magistrates subordinate to him. STATE AMENDMENT Bihar Amendment of Section 15.--After sub-section (2) of Section 15 of the said Code the following sub-section shall be substituted and shall be deemed always to have been substi
+   C. (2) Any person required under this section merely to produce a document or other thing shall be deemed to have complied with the requisition if he causes such document or thing to be produced instead of attending personally to produce the same. (3) Nothing in this section shall be deemed-- (a) to affect sections 123 and 124 of the Indian Evidence Act, 1872 (1 of 1872), or the Bankers Books Evidenc
+   D. but, if they are used by the police officer who made them to refresh his memory, or if the Court uses them for the purpose of contradicting such police officer, the provisions of section 161 or section 145, as the case may be, of the Indian Evidence Act, 1872 (1 of 1872), shall apply.1. Ins. by Act 5 of 2009, s.15 (w.e.f. 31-12-2009)
+
+34. The following documents are public documents: -- (1) Documents forming the acts, or records of the acts -- (i) of the sovereign authority, (ii) of official bodies and tribunals, and (iii) of public officers, legislative, judicial and executive, 1[of any part of India or of the Commonwealth], or of a foreign country; (2) Public records kept 2[in any State] of private documents.1. The original words "whether of British India, or of any other part of Her Majesty's Dominios" have successively been amended by the A.O. 1948 and the A.O. 1950 to read as above. 2. Subs. by the A.O. 1950, for "in any Province" The provision set out above is from the
+   A. Indian Evidence Act, 1872
+   B. Bharatiya Nyaya Sanhita, 2023
+   C. Code of Criminal Procedure, 1973
+   D. Bharatiya Sakshya Adhiniyam, 2023
+
+35. When any person is arrested, he shall be examined by a medical officer in the service of the Central Government or a State Government, and in case the medical officer is not available, by a registered medical practitioner soon after the arrest is made: Provided that if the medical officer or the registered medical practitioner is of the opinion that one more examination of such person is necessary, he may do so: Provided further that where the arrested person is a female, the examination of the body shall be made only by or under the supervision of a female medical officer, and in case the female medical officer is not available, by a female registered medical practitioner. (2) The medical o The marginal heading of this provision is
+   A. Withdrawal from prosecution
+   B. Short title, extent and commencement
+   C. Examination of person accused of rape by medical practitioner
+   D. Examination of arrested person by medical officer
+
+36. Facts necessary to explain or introduce a fact in issue or relevant fact, or which support or rebut an inference suggested by a fact in issue or relevant fact, or which establish the identity of any thing or person whose identity is relevant, or fix the time or place at which any fact in issue or relevant fact happened, or which show the relation of parties by whom any such fact was transacted, are relevant in so far as they are necessary for that purpose. Illustrations (a) The question is, whether a given document is the will of A. The state of A's property and of his family at the date of the alleged will may be relevant facts. (b) A sues B for a libel imputing disgraceful conduct to A; B affirms that the matter alleged to be libellous is true. The position and relations of the parties at the time when the libel was published may be relevant facts as introductory to the facts in issue.
+   A. He describes various incidents unconnected with the robbery which occurred on his way to and from the place where it was committed. Independent evidence of these facts may be given in order to corroborate his evidence as to the robbery itself.
+   B. The fact that, soon after the commission of the crime, A absconded from his house, is relevant, under section 8, as conduct subsequent to and affected by facts in issue. The fact that, at the time when he left home, he had sudden and urgent business at the place to which he went, is relevant, as tending to explain the fact that he left home suddenly. The details of the business on which he left ar
+   C. Threatening letters previously sent by A to B may be proved, as showing the intention of the letters. (k) The question is, whether A has been guilty of cruelty towards B, his wife. Expressions of their feeling towards each other shortly before or after the alleged cruelty are relevant facts. (l) The question is whether A's death was caused by poison. Statements made by A during his illness as to h
+   D. Illustration The question is, whether a horse sold by A to B is sound. A says to B -- "Go and ask C, C knows all about it." C's statement is an admission.
+
+37. A is accused of receiving stolen property knowing it to have been stolen. It is proposed to prove that he denied the possession of the property. The relevancy of the denial depends on the identity of the property. The Court may, in its discretion, either require the property to be identified before the denial of the possession is proved, or permit the denial of the possession to be proved before the property is identified. These facts illustrate the provision headed
+   A. Relevancy and effect of judgments, orders or decrees, other than those mentioned in
+   B. Judge to decide as to admissibility of evidence
+   C. Opinion as to usages, tenets, etc., when relevant
+   D. Presumption as to Gazettes, newspapers, and other documents
+
+38. (a) When it is uncertain in which of several local areas an offence was committed; or (b) where an offence is committed partly in one local area and partly in another;
+   A. (3) No adjournment of the proceedings shall be granted for the purpose of filing the written arguments unless the Court, for reasons to be recorded in writing, considers it necessary to grant such adjournment. (4) The Court may, if it is of opinion that the oral arguments are not concise or relevant, regulate such arguments.
+   B. or (d) where his father or mother resides. (2) All evidence in such proceedings shall be taken in the presence of the person against whom an order for payment of maintenance is proposed to be made, or, when his personal attendance is dispensed with, in the presence of his advocate, and shall be recorded in the manner prescribed for summons-cases: Provided that if the Magistrate is satisfied that t
+   C. or (b) is under committal for trial or under remand pending trial or pending a preliminary investigation; or (c) is in custody for a period which would expire before the expiration of the time required for complying with the order and for taking him back to the prison in which he is confined or detained; or (d) is a person to whom an order made by the State Government or the Central Government und
+   D. or (c) where an offence is a continuing one, and continues to be committed in more local areas than one; or (d) where it consists of several acts done in different local areas, it may be inquired into or tried by a Court having jurisdiction over any of such local areas.
+
+39. [22A. When oral admission as to contents of electronic records are relevant. -- Oral admissions as to the contents of electronic records are not relevant, unless the genuineness of the electronic record produced is in question.]1. Ins. by Act 21 of 2000, s. 92 and the Second Schedule (w.e.f. 17-10-2000). The provision set out above is from the
+   A. Bharatiya Sakshya Adhiniyam, 2023
+   B. Bharatiya Nagarik Suraksha Sanhita, 2023
+   C. Indian Evidence Act, 1872
+   D. Code of Criminal Procedure, 1973
+
+40. Whoever, being a public servant and having the custody of any State prisoner or prisoner of war, voluntarily allows such prisoner to escape from any place in which such prisoner is confined, shall be punished with imprisonment for life, or imprisonment of either description for a term which may extend to ten years, and shall also be liable to fine. The marginal heading of this provision is
+   A. Conspiracy to commit offences punishable by section 147
+   B. Fraudulent removal or concealment of property to prevent its seizure as forfeited or in
+   C. Intentional omission to give information of offence by person bound to inform
+   D. Public servant voluntarily allowing prisoner of State or war to escape
+
+41. Whenever any document is produced before any Court, purporting to be a record or memorandum of the evidence, or of any part of the evidence, given by a witness in a judicial proceeding or before any officer authorised by law to take such evidence or to be a statement or confession by any prisoner or accused person, taken in accordance with law, and purporting to be signed by any Judge or Magistrate, or by any such officer as aforesaid, the Court shall presume that— (i) the document is genuine;
+   A. Evidence cannot be given to show which price was to be given. (b) A deed contains blanks. Evidence cannot be given of facts which would show how they were meant to be filled.
+   B. Illustration. A book-keeper may testify to facts recorded by him in books regularly kept in the course of business, if he knows that the books were correctly kept, although he has forgotten the particular transactions entered.
+   C. (ii) any statements as to the circumstances under which it was taken, purporting to be made by the person signing it, are true; and (iii) such evidence, statement or confession was duly taken.
+   D. (3) The Court shall permit leading questions as to matters which are introductory or undisputed, or which have, in its opinion, been already sufficiently proved. (4) Leading questions may be asked in cross-examination.
+
+42. [Explanation.—For the purposes of this section, "register" includes any list, data or record of any entries maintained in the electronic form as defined in clause (r) of sub-section (1) of section 2 of the Information Technology Act, 2000 (21 of 2000).]1. Ins. by Act 21 of 2000, s. 91 and the First Sch. (w.e.f. 17-10-2000). 2. Subs. by Act 21 of 2000, s. 91 and the First Sch., for certain words (w.e.f. 17-10-2000). The marginal heading of this provision is
+   A. Failure by person released on bail or bond to appear in Court
+   B. Wantonly giving provocation, with intent to cause riot
+   C. Forgery of record of Court or of public register, etc
+   D. Possession of Indian coin by person who knew it to be counterfeit when he became possessed thereof
+
+43. Whoever, being legally bound to state the truth on any subject to any public servant, refuses to answer any question demanded of him touching that subject by such public servant in the exercise of the legal powers of such public servant, shall be punished with simple imprisonment for a term which may extend to six months, or with fine which may extend to one thousand rupees, or with both. The marginal heading of this provision is
+   A. Refusing to answer public servant authorised to question
+   B. Buying minor for purposes of prostitution, etc
+   C. Possession of instrument or material for the purpose of using the same for counterfeiting coin: if Indian coin
+   D. Mischief by destroying, moving or rendering less useful a light-house or sea-mark
+
+44. Whoever assaults or uses criminal force to any person otherwise than on grave and sudden provocation given by that person, shall be punished with imprisonment of either description for a term which may extend to three months, or with fine which may extend to one thousand rupees, or with both. Explanation 1.—Grave and sudden provocation will not mitigate the punishment for an offence under this section,— (a) if the provocation is sought or voluntarily provoked by the offender as an excuse for the offence;
+   A. or (b) knowingly disobeys, to the prejudice of any person, any other direction of the law regulating the manner in which he shall conduct such investigation; or (c) fails to record any information given to him under sub-section (1) of section 173 of the Bharatiya Nagarik Suraksha Sanhita, 2023 in relation to cognizable offence punishable under section 64, section 65, section 66, section 67, sectio
+   B. Omission to apprehend, or sufferance of escape, on part of public servant, in cases not otherwise provided for.—Whoever, being a public servant legally bound as such public servant to apprehend, or to keep in confinement, any person in any case not provided for in section 259, section 260 or section 261, or in any other law for the time being in force, omits to apprehend that person or suffers him
+   C. or (b) if the provocation is given by anything done in obedience to the law, or by a public servant, in the lawful exercise of the powers of such public servant; or (c) if the provocation is given by anything done in the lawful exercise of the right of private defence. Explanation 2.—Whether the provocation was grave and sudden enough to mitigate the offence, is a question of fact.
+   D. A is guilty of abetting that offence, and is liable to the same punishment as B. (b) A and B conspire to poison Z. A, in pursuance of the conspiracy, procures the poison and delivers it to B in order that he may administer it to Z. B, in pursuance of the conspiracy, administers the poison to Z in A’s absence and thereby causes Z’s death. Here B is guilty of murder. A is guilty of abetting that off
+
+45. Whoever, being— (a) in a position of authority or in a fiduciary relationship; or (b) a public servant; or (c) superintendent or manager of a jail, remand home or other place of custody established by or under any law for the time being in force, or a women’s or children’s institution; or (d) on the management of a hospital or being on the staff of a hospital, abuses such position or fiduciary relationship to induce or seduce any woman either in his custody or under his charge or present in the premises to have sexual intercourse with him, such sexual intercourse not amounting to the offence of rape, shall be punished with rigorous imprisonment of either description for a term which shall no The marginal heading of this provision is
+   A. Concealment of birth by secret disposal of dead body
+   B. Harbouring offender
+   C. Wrongful confinement
+   D. Sexual intercourse by a person in authority
+
+46. A offers a bribe to B, a public servant, as a reward for showing A some favour in the exercise of B's official functions. B accepts the bribe. A has abetted the offence defined in section 161. These facts illustrate the provision headed
+   A. Using as true such declaration knowing it to be false
+   B. Punishment of abetment if the act abetted is committed in consequence and when no express provision is made for its punishment
+   C. Punishment for murder by life-convict
+   D. Habitually dealing in stolen property
+
+47. Whoever commits lurking house-trespass or house-breaking, in order to the committing of any offence punishable with imprisonment, shall be punished with imprisonment of either description for a term which may extend to three years, and shall also be liable to fine; and if the offence intended to be committed is theft, the term of the imprisonment may be extended to ten years. The marginal heading of this provision is
+   A. Public servant disobeying direction of law with intent to save person from punishment or property from forfeiture
+   B. Grievous hurt caused whilst committing lurking house-trespass or house-breaking
+   C. Lurking house-trespass or house-breaking in order to commit offence punishable with imprisonment
+   D. Keeping lottery office
+
+48. The credit of a witness may be impeached in the following ways by the adverse party, or, with the consent of the Court, by the party who calls him: -- (1) By the evidence of persons who testify that they, from their knowledge of the witness, believe him to be unworthy of credit; (2) By proof that the witness has been bribed, or has 1[accepted] the offer of bride, or has received any other corrupt inducement to give his evidence; (3) By proof of former statements inconsistent with any part of his evidence which is liable to be contradicted; 2* * * * * Explanation.-- A witness declaring another witness to be unworthy of credit may not, upon his examination-in-chief, give reasons for his belief, but he may be asked his reasons in cross-examination, and the answers which he gives cannot be contradicted, though, if they are false, he may afterwards be charged with giving false evidence. Illus
+   A. The burden of proof is on A. (c) Section 325 of the Indian Penal Code (45 of 1860) provides that whoever, except in the case provided for by section 335, voluntarily causes grievous hurt, shall be subject to certain punishments. A is charged with voluntarily causing grievous hurt under section 325. The burden of proving the circumstances bringing the case under section 335 lies on A.
+   B. C says that B, when dying declared that A had given B the wound of which he died. Evidence is offered to show that, on a previous occasion, C said that the wound was not given by A or in his presence. The evidence is admissible.1. Subs. by Act 18 of 1872, s. 11, for "had". 2. Clause (4) omitted by Act 4 of 2003, s. 3 (w.e.f. 31-12-2002).
+   C. by Act 21 of 2000, s. 92 and the Second Schedule, "for Contents of documents" (w.e.f. 17-10-2000).
+   D. He describes various incidents unconnected with the robbery which occurred on his way to and from the place where it was committed. Independent evidence of these facts may be given in order to corroborate his evidence as to the robbery itself.
+
+49. If any person, in committing or in attempting to commit robbery, voluntarily causes hurt, such person, and any other person jointly concerned in committing or attempting to commit such robbery, shall be punished with 1 [imprisonment for life], or with rigorous imprisonment for a term which may extend to ten years, and shall also be liable to fine.1. Subs. by Act 26 of 1955, s. 117 and the Sch., for "transportation for life" (w.e.f. 1-1-1956). The marginal heading of this provision is
+   A. Criminal breach of trust by carrier, etc
+   B. When such right extends to causing any harm other than death
+   C. Voluntarily causing hurt in committing robbery
+   D. Intentional insult with intent to provoke breach of the peace
+
+50. An entry in any public or other official book, register or 1[record or an electronic record], stating a fact in issue or relevant fact, and made by a public servant in the discharge of his official duty, or by any other person in performances of a duty specially enjoined by the law of the country in which such book, register or 1[record or an electronic record], is kept, is itself a relevant fact.1. Subs.
+   A. -- The expression general custom or right includes customs or rights common to any considerable class of persons. Illustration The right of the villagers of a particular village to use the water of a particular well is a general right within the meaning of this section.
+   B. C says that B, when dying declared that A had given B the wound of which he died. Evidence is offered to show that, on a previous occasion, C said that the wound was not given by A or in his presence. The evidence is admissible.1. Subs. by Act 18 of 1872, s. 11, for "had". 2. Clause (4) omitted by Act 4 of 2003, s. 3 (w.e.f. 31-12-2002).
+   C. by s. 92 and the Second Schedule, ibid., for "record" (w.e.f. 17-10-2000).
+   D. The fact that, soon after the commission of the crime, A absconded from his house, is relevant, under section 8, as conduct subsequent to and affected by facts in issue. The fact that, at the time when he left home, he had sudden and urgent business at the place to which he went, is relevant, as tending to explain the fact that he left home suddenly. The details of the business on which he left ar
+
+51. A, by exhibiting to Z a false sample of an article intentionally deceives Z into believing that the article corresponds with the sample, and thereby dishonestly induces Z to buy and pay for the article. A cheats. These facts illustrate the provision headed
+   A. Cheating
+   B. Abetment of desertion of soldier, sailor or airman
+   C. Persons subject to certain Acts
+   D. Resistance or obstruction by a person to his lawful apprehension
+
+52. The Court shall presume 1[to be genuine] every document purporting to be a certificate, certified copy or other document, which is by Law declared to be admissible as evidence of any particular fact and which purports to be duly certified by any officer 2[of the Central Government or of a State Government, or by any officer3[in the State of Jammu and Kashmir ]who is duly authorized thereto by the Central Government]: Provided that such document is substantially in the form and purports to be executed in the manner directed by law in that behalf. The Court shall also presume that any officer by whom any such document purports to be signed or certified, held, when he signed it, the official character which he claims in such paper.1. Ins. by the A.O. 1948. 2. The original words beginning form "in British India and ending with the words to be genuine" have been successively amended by the A.
+   A. Explanation. -- Nothing in this section shall be taken to exempt any barrister, pleader, attorney or vakil from giving evidence of any matter of which he may be compelled to give evidence under section 126.
+   B. He must prove it.1. Sic, in the Act as published in Gazette of India, 1872, Pt. IV, p. 1 there is no illustration (b).
+   C. 1937, the A.O. 1948 and the A.O. 1950 to read as above. 3. Subs. by Act 3 of 1951, s. 3 and the Schedule, for "in a Part B State".
+   D. 17-10-2000). 2. Subs by Act 10 of 2009, s. 52(e), for "digital signature" (w.e.f. 27-10-2009).
+
+53. When a witness whom it is intended to corroborate gives evidence of any relevant fact, he may be questioned as to any other circumstances which he observed at or near to the time or place at which such relevant fact occurred, if the Court is of opinion that such circumstances, if proved, would corroborate the testimony of the witness as to the relevant fact which he testifies. Illustration.
+   A. He denies it. Evidence is offered to show that he was dismissed for dishonesty. The evidence is not admissible. (c) A affirms that on a certain day he saw B at Goa. A is asked whether he himself was not on that day at Varanasi. He denies it. Evidence is offered to show that A was on that day at Varanasi. The evidence is admissible, not as contradicting A on a fact which affects his credit, but as
+   B. A, an accomplice, gives an account of a robbery in which he took part. He describes various incidents unconnected with the robbery which occurred on his way to and from the place where it was committed. Independent evidence of these facts may be given in order to corroborate his evidence as to the robbery itself.
+   C. Explanation.—For the purposes of this section and section 92, document is said to be in proper custody if it is in the place in which, and looked after by the person with whom such document is required to be kept; but no custody is improper if it is proved to have had a legitimate origin, or if the circumstances of the particular case are such as to render that origin probable.
+   D. A produces a book kept by him in the ordinary course of his business showing observations alleged to have been taken by him from day to day, and indicating that the ship was not taken out of her proper course. A may prove these statements, because they would be admissible between third parties, if he were dead, under clause (b) of section 26. (c) A is accused of a crime committed by him at Kolkata
+
+54. When any person who, in the presence of a police officer, has committed or has been accused of committing a non-cognizable offence refuses, on demand of such officer, to give his name and residence or gives a name or residence which such officer has reason to believe to be false, he may be arrested by such officer in order that his name or residence may be ascertained.
+   A. (2) Where, in any case under this Chapter, the Magistrate finds the accused guilty, but does not proceed in accordance with the provisions of section 325 or section 360, he shall, after hearing the accused on the question of sentence, pass sentence upon him according to law. (3) Where, in any case under this Chapter, a previous conviction is charged under the provisions of sub-section (7) of secti
+   B. STATE AMENDMENT Jharkhand.-- Amendment of Section 267.--In section 267 of Code of Criminal Procedure, 1973 in its application to the State of Jharkhand, in Sub-Section (1) Clause (b):-- (i) After the words “the court may make an order requiring the officer-in-charge of the prison to produce such person before the Court" the words "either in prison or through the medium of electronic video linkage"
+   C. (2) When the true name and residence of such person have been ascertained, he shall be released on his executing a bond, with or without sureties, to appear before a Magistrate if so required: Provided that, if such person is not resident in India, the bond shall be secured by a surety or sureties resident in India. (3) Should the true name and residence of such person not be ascertained within tw
+   D. (2) The steps referred to in sub-section (1) may include any inquiry, investigation or survey in respect of any person, place, property, assets, documents, books of account in any bank or public financial institutions or any other relevant matters. (3) Any inquiry, investigation or survey referred to in sub-section (2) shall be carried out by an officer mentioned in sub-section (1) in accordance w
+
+55. A finds a valuable ring, not knowing to whom it belongs. A sells it immediately without attempting to discover the owner. A is guilty of an offence under this section. These facts illustrate the provision headed
+   A. Dishonest misappropriation of property
+   B. Abetment of assault by soldier, sailor or airman on his superior officer, when in execution
+   C. Possession of forged or counterfeit coin, Government stamp, currency-notes or bank-
+   D. Injuring or defiling place of worship with intent to insult religion of any class
+
+56. Whoever commits the offence of bribery shall be punished with imprisonment of either description for a term which may extend to one year, or with fine, or with both: Provided that bribery by treating shall be punished with fine only. Explanation.—“Treating” means that form of bribery where the gratification consists in food, drink, entertainment, or provision. The marginal heading of this provision is
+   A. Counterfeiting coin, Government stamps, currency-notes or bank-notes
+   B. Possession of forged or counterfeit coin, Government stamp, currency-notes or bank-
+   C. Assault or criminal force with intent to dishonour person, otherwise than on grave
+   D. Punishment for bribery
+
+57. [90A. Presumption as to electronic records five years old. -- Where any electronic record, purporting or proved to be five years old, is produced from any custody which the Court in the particular case considers proper, the Court may presume that the 2[electronic signature] which purports to be the 2[electronic signature] of any particular person was so affixed by him or any person authorised by him in this behalf. Explanation. -- Electronic records are said to be in proper custody if they are in the place in which, and under the care of the person with whom, they naturally be; but no custody is improper if it is proved to have had a legitimate origin, or the circumstances of the particular case are such as to render such an origin probable. This Explanation applies also to section 81A.]1. Ins.
+   A. Subs by ibid, s. 52(f) for "Digital Signature Certificate", (w.e.f. 27.10.2009).
+   B. by Act 21 of 2000, s. 92 and the Second Schedule (w.e.f. 17-10-2000). 2. Subs. by Act 10 of 2009, s. 52, for "Digital Signature" (w.e.f. 27.10.2009).
+   C. He denies it. Evidence is offered to show that he was dismissed for dishonesty. The evidence is not admissible. (c) A affirms that on a certain day he saw B at Lahore. A is asked whether he himself was not on that day at Calcutta. He denies it. Evidence is offered to show that A was on that day at Calcutta. The evidence is admissible, not as contradicting A on a fact which affects his credit, but
+   D. Explanation 2. -- A previous conviction is relevant as evidence of bad character. ]1. Subs. by Act 3 of 1891, s. 6 for "section 54".
+
+58. Any Court may, at any stage of any inquiry, trial or other proceeding under this Act, summon any person as a witness, or examine any person in attendance, though not summoned as a witness, or re-call and re-examine any person already examined; and the Court shall summon and examine or re-call and re-examine any such person if his evidence appears to it to be essential to the just decision of the case. The marginal heading of this provision is
+   A. Power to direct further inquiry to be made or additional evidence to be taken
+   B. Directorate of Prosecution
+   C. Irregularities which do not vitiate proceedings
+   D. Power to summon material witness, or examine person present
+
+59. Whenever a District Magistrate or a Sub-divisional Magistrate or any other Executive Magistrate specially empowered in this behalf by the State Government, on receiving the report of a police officer or other information and on taking such evidence (if any) as he thinks fit, considers-- (a) that any unlawful obstruction or nuisance should be removed from any public place or from any way, river or channel which is or may be lawfully used by the public; or (b) that the conduct of any trade or occupation, or the keeping of any goods or merchandise, is injurious to the health or physical comfort of the community, and that in consequence such trade or occupation should be prohibited or regulated The marginal heading of this provision is
+   A. Medical examination of the victim of rape
+   B. Search of place entered by person sought to be arrested
+   C. Conditional order for removal of nuisance
+   D. Sentences which Magistrates may pass
+
+60. The right of private defence of property extends, under the restrictions specified in section 37, to the voluntary causing of death or of any other harm to the wrong-doer, if the offence, the committing of which, or the attempting to commit which, occasions the exercise of the right, be an offence of any of the descriptions hereinafter enumerated, namely: — (a) robbery; (b) house-breaking after sunset and before sunrise;
+   A. (c) mischief by fire or any explosive substance committed on any building, tent or vessel, which building, tent or vessel is used as a human dwelling, or as a place for the custody of property; (d) theft, mischief, or house-trespass, under such circumstances as may reasonably cause apprehension that death or grievous hurt will be the consequence, if such right of private defence is not exercised.
+   B. Exposure and abandonment of child under twelve years of age, by parent or person having care of it.—Whoever being the father or mother of a child under the age of twelve years, or having the care of such child, shall expose or leave such child in any place with the intention of wholly abandoning such child, shall be punished with imprisonment of either description for a term which may extend to se
+   C. But A has the same right of private defence which he would have if Z were sane. (b) A enters by night a house which he is legally entitled to enter. Z, in good faith, taking A for a house-breaker, attacks A. Here Z, by attacking A under this misconception, commits no offence. But A has the same right of private defence against Z, which he would have if Z were not acting under that misconception.
+   D. Counterfeiting device or mark used for authenticating documents described in section 338, or possessing counterfeit marked material.—(1) Whoever counterfeits upon, or in the substance of, any material, any device or mark used for the purpose of authenticating any document described in section 338, intending that such device or mark shall be used for the purpose of giving the appearance of authenti
+
+61. If any Magistrate, not being empowered by law in this behalf, does any of the following things, namely:— (a) attaches and sells property under section 85; (b) issues a search-warrant for a document, parcel or other things in the custody of a postal authority; (c) demands security to keep the peace; (d) demands security for good behaviour; (e) discharges a person lawfully bound to be of good behaviour; (f) cancels a bond to keep the peace; (g) makes an order for maintenance; (h) makes an order under section 152 as to a local nuisance;
+   A. (c) the police officer shall get the statement of the person recorded by a Magistrate under clause (a) of sub-section (6) of section 183 as soon as possible. (2) A copy of the information as recorded under sub-section (1) shall be given forthwith, free of cost, to the informant or the victim. (3) Without prejudice to the provisions contained in section 175, on receipt of information relating to th
+   B. (3) When a person is removed to a criminal jail under sub-section (2), he shall, on being released therefrom, be sent back to the civil jail, unless either— (a) three years have elapsed since he was removed to the criminal jail, in which case he shall be deemed to have been released from the civil jail under section 58 of the Code of Civil Procedure, 1908 (5 of 1908); or (b) the Court which ordere
+   C. (i) prohibits, under section 162, the repetition or continuance of a public nuisance; (j) makes an order under Part C or Part D of Chapter XI; (k) takes cognizance of an offence under clause (c) of sub-section (1) of section 210; (l) tries an offender; (m) tries an offender summarily; (n) passes a sentence, under section 364, on proceedings recorded by another Magistrate; (o) decides an appeal; (p
+   D. (3) Without prejudice to the provisions of sections 129 and 130 of the Bharatiya Sakshya Adhiniyam, 2023, no such officer shall, except with the permission of the General Manager or any officer in charge of any Mint or of any Note Printing Press or of any Security Printing Press or of any Forensic Department or any officer in charge of the Forensic Science Laboratory or of the Government Examiner
+
+62. Whoever commits lurking house- trespass or house-breaking, shall be punished with imprisonment of either description for a term which may extend to two years, and shall also be liable to fine. (2) Whoever commits lurking house-trespass or house-breaking after sunset and before sunrise, shall be punished with imprisonment of either description for a term which may extend to three years, and shall also be liable to fine. (3) Whoever commits lurking house-trespass or house-breaking, in order to the committing of any offence punishable with imprisonment, shall be punished with imprisonment of either description for a term which may extend to three years, and shall also be liable to fine; and if The marginal heading of this provision is
+   A. Punishment for house-trespass or house-breaking
+   B. Violation of condition of remission of punishment
+   C. Using evidence known to be false
+   D. Breach of contract to attend on and supply wants of helpless person
+
+63. Whenever a case is decided on appeal by the High Court under this Chapter, it shall certify its judgment or order to the Court by which the finding, sentence or order appealed against was recorded or passed and if such Court is that of a Judicial Magistrate other than the Chief Judicial Magistrate, the High Court's judgment or order shall be sent through the Chief Judicial Magistrate, and if such Court is that of an Executive Magistrate, the High Courts judgment or order shall be sent through the District Magistrate. (2) The Court to which the High Court certifies its judgment or order shall thereupon make such orders as are conformable to the judgment or order of the High Court; and if nece The marginal heading of this provision is
+   A. Dispersal of assembly by use of civil force
+   B. Procedure when investigation cannot be completed in twenty-four hours
+   C. Procedure by police upon seizure of property
+   D. Order of High Court on appeal to be certified to lower Court
+
+64. A, on grave and sudden provocation, fires a pistol at Z, under such circumstances that if he there by caused death he would be guilty of culpable homicide not amounting to murder. A has committed the offence defined in this section. These facts illustrate the provision headed
+   A. ''Oath''
+   B. Lurking house-trespass or house-breaking by night after preparation for hurt, assault, or wrongful restraint
+   C. Attempt to commit culpable homicide
+   D. Dishonestly receiving stolen property
+
+65. The Magistrate, on receiving a report under section 176, may direct an investigation, or, if he thinks fit, at once proceed, or depute any Magistrate subordinate to him to proceed, to hold a preliminary inquiry into, or otherwise to dispose of, the case in the manner provided in this Act. The marginal heading of this provision is
+   A. Copy of judgment to be given to accused and other persons
+   B. Cognizance of offences by Magistrate
+   C. Power to hold investigation or preliminary inquiry
+   D. High Court's powers of revision
+
+66. Whoever commits forgery, 1 [intending that the document or electronic record forged] shall harm the reputation of any party, or knowing that it is likely to be used for that purpose, shall be punished with imprisonment of either description for a term which may extend to three years, and shall also be liable to fine.1. Subs.
+   A. (2) Without prejudice to the generality of the provisions of sub-section (1), whoeve— (a) threatens any candidate or voter, or any person in whom a candidate or voter is interested, with injury of any kind, or (b) induces or attempts to induce a candidate or voter to believe that he or any person in whom he is interested will become or will be rendered an object of Divine displeasure or of spiritu
+   B. by Act 26 of 1955, s. 117 and the Sch., for "transportation" (w.e.f. 1-1-1956).
+   C. by Act 26 of 1955, s. 117 and the Sch., for "transportation for life" (w.e.f. 1-1-1956).
+   D. by Act 21 of 2000, s. 91 and the First Sch., for "intending that the document forget" (w.e.f. 17-10-2000).
+
+67. Any fact is relevant which shows or constitutes a motive or preparation for any fact in issue or relevant fact. The conduct of any party, or of any agent to any party, to any suit or proceeding, in reference to such suit or proceeding, or in reference to any fact in issue therein or relevant thereto, and the conduct of any person an offence against whom is the subject of any proceeding, is relevant, if such conduct influences or is influenced by any fact in issue or relevant fact, and whether it was previous or subsequent thereto. Explanation 1. -- The word conduct in this section does not include statements, unless those statements accompany and explain acts other than statements; but this explanation is not to affect the relevancy of statements under any other section of this Act. Explanation 2. -- When the conduct of any person is relevant, any statement made to him or in his presence
+   A. 1937, the A.O. 1948, Act 40 of 1949 and the A.O. 1950 to read as above.
+   B. In cases (a), (c) and (d), any secondary evidence of the contents of the document is admissible. In case (b), the written admission is admissible. In case (e) or (f), a certified copy of the document, but no other kind of secondary evidence, is admissible. In case (g), evidence may be given as to the general result of the documents by any person who has examined them, and who is skilled in the exa
+   C. The opinions of experts on the question whether the two documents were written by the same person or by different persons, are relevant.1. Ins. by Act 5 of 1899, s. 3 For discussion in Council as to whether "finger impressions" include "thumb impressions" see Gazette of India, 1898, pt VI, p. 24. 2. Ins. by Act 18 of 1872, s. 4.
+   D. (e) A is accused of a crime. The facts that, either before, or at the time of, or after the alleged crime, A provided evidence which would tend to give to the facts of the case an appearance favourable to himself, or that he destroyed or concealed evidence, or prevented the presence or procured the absence of persons who might have been witnesses, or suborned persons to give false evidence respect
+
+68. When a person is arrested on a charge of committing an offence of rape or an attempt to commit rape and there are reasonable grounds for believing that an examination of his person will afford evidence as to the commission of such offence, it shall be lawful for a registered medical practitioner employed in a hospital run by the Government or by a local authority and in the absence of such a practitioner within the radius of sixteen kilometres from the place where the offence has been committed, by any other registered medical practitioner, acting at the request of any police officer, and for any person acting in good faith in his aid and under his direction, to make such an examination of the arrested person and to use such force as is reasonably necessary for that purpose. (2) The registered medical practitioner conducting such examination shall, without any delay, examine such person
+   A. (iv) if the appeal is under section 418 or section 419, to the accused, and shall also furnish such officer, complainant and accused with a copy of the grounds of appeal. (2) The Appellate Court shall then send for the record of the case, if such record is not already available in that Court, and hear the parties: Provided that if the appeal is only as to the extent or the legality of the sentence
+   B. (iv) the description of material taken from the person of the accused for DNA profiling; and (v) other material particulars in reasonable detail. (3) The report shall state precisely the reasons for each conclusion arrived at. (4) The exact time of commencement and completion of the examination shall also be noted in the report. (5) The registered medical practitioner shall, without any delay, for
+   C. (2) A Magistrate shall not take cognizance on a complaint against a public servant for any offence alleged to have been committed in course of the discharge of his official functions or duties unless— (a) such public servant is given an opportunity to make assertions as to the situation that led to the incident so alleged; and (b) a report containing facts and circumstances of the incident from th
+   D. (a) A is charged, under sub-section (3) of section 316 of the Bharatiya Nyaya Sanhita, 2023, with criminal breach of trust in respect of property entrusted to him as a carrier. It appears, that he did commit criminal breach of trust under sub-section (2) of section 316 of that Sanhita in respect of the property, but that it was not entrusted to him as a carrier. He may be convicted of criminal bre
+
+69. Whoever, being within 1 [India] abets the counterfeiting of coin out of 1 [India] shall be punished in the same manner as if he abetted the counterfeiting of such coin within 1 [India].1. The words 'British India" have successively been subs. by the A. O. 1948, the A. O. 1950 and Act 3 of 1951, s. 3 and the Sch., to read as above. The provision set out above is from the
+   A. Bharatiya Nagarik Suraksha Sanhita, 2023
+   B. Indian Penal Code, 1860
+   C. Indian Evidence Act, 1872
+   D. Bharatiya Nyaya Sanhita, 2023
+
+70. The offences punishable under the sections of the Bharatiya Nyaya Sanhita, 2023 (45 of 2023) specified in the first two columns of the Table next following may be compounded by the persons mentioned in the third column of that Table: — TABLE Offence Section of the Bharatiya Nyaya Person by whom offence Sanhita, 2023 applicable may be compounded 1 2 3 Enticing or taking away or 84 The husband of the woman detaining with criminal intent a and the woman. married woman. Voluntarily causing hurt. 115(2) The person to whom the hurt is caused. Voluntarily causing hurt on 122(1) The person to whom the hurt provocation. is caused. Voluntarily causing grievous hurt 122(2) The person to whom the hurt on grave and sudden provocation. is caused. Wrongfully restraining or 126(2), 127(2) The person restrained or confining any person. confined. Wrongfully confining a person for 127(3) The person confine
+   A. (2) Any such allowance for the maintenance or interim maintenance and expenses of proceeding shall be payable from the date of the order, or, if so ordered, from the date of the application for maintenance or interim maintenance and expenses of proceeding, as the case may be. (3) If any person so ordered fails without sufficient cause to comply with the order, any such Magistrate may, for every br
+   B. (3) After receiving the application under sub-section (1), the Court shall issue notice to the Public Prosecutor or the complainant of the case and to the accused to appear on the date fixed for the case. (4) When the Public Prosecutor or the complainant of the case and the accused appear on the date fixed under sub-section (3), the Court shall examine the accused in camera, where the other party
+   C. (2) If the accused puts in any written statement, the Judge shall file it with the record. (3) If the accused applies for the issue of any process for compelling the attendance of any witness or the production of any document or thing, the Judge shall issue such process unless he considers, for reasons to be recorded, that such application should be refused on the ground that it is made for the pu
+   D. Using a false trade or property mark. 345(3) The person to whom loss or injury is caused by such use. Counterfeiting a property mark used by another. 347(1) The person to whom loss or injury is caused by such use. 1 2 3 Selling goods marked with a counterfeit property 349 The person to whom loss or injury is mark. caused by such use. Criminal intimidation. 351(2), 351(3) The person intimidated. In
+
+71. A Magistrate may refuse to accept any surety offered, or may reject any surety previously accepted by him or his predecessor under this Chapter on the ground that such surety is an unfit person for the purposes of the bail bond: Provided that before so refusing to accept or rejecting any such surety, he shall either himself hold an inquiry on oath into the fitness of the surety, or cause such inquiry to be held and a report to be made thereon by a Magistrate subordinate to him. (2) Such Magistrate shall, before holding the inquiry, give reasonable notice to the surety and to the person by whom the surety was offered and shall, in making the inquiry, record the substance of the evidence adduc The marginal heading of this provision is
+   A. Power to reject sureties
+   B. Power to examine accused
+   C. Evidence for prosecution
+   D. Order to pay compensation
+
+72. “relevant”.—A fact is said to be relevant to another when it is connected with the other in any of the ways referred to in the provisions of this Adhiniyam relating to the relevancy of facts; These facts illustrate the provision headed
+   A. What evidence to be given when statement forms part of a conversation, document,
+   B. Proof of execution of document required by law to be attested
+   C. Definitions
+   D. Facts which are occasion, cause or effect of facts in issue or relevant facts
+
+73. A says—“I think Z’s evidence on that trial is so contradictory that he must be stupid or dishonest”. A is within this exception if he says this in good faith, in as much as the opinion which he expresses respects Z’s character as it appears in Z’s conduct as a witness, and no further. These facts illustrate the provision headed
+   A. Petty organised crime
+   B. Defamation
+   C. When right of private defence of body extends to causing death
+   D. Rape
+
+74. In any case submitted under section 366, the High Court-- (a) may confirm the sentence, or pass any other sentence warranted by law, or (b) may annul the conviction and convict the accused of any offence of which the Court of Session might have convicted him, or order a new trial on the same or an amended charge, or (c) may acquit the accused person: Provided that no order of confirmation shall be made under this section until the period allowed for preferring an appeal has expired, or, if an appeal is presented within such period, until such appeal is disposed of. The marginal heading of this provision is
+   A. Report how submitted
+   B. Power to declare certain publications forfeited and to issue search-warrants for the same
+   C. Directorate of Prosecution
+   D. Power of High Court to confirm sentence or annul conviction
+
+75. A member of a panchayat which has power, under 1Regulation VII, 1816, of the Madras Code, to try and determine suits, suits, is a Judge. These facts illustrate the provision headed
+   A. Dishonest misappropriation of property possessed by deceased person at the time of his death
+   B. Exclusion of acts which are offences independently of harm caused
+   C. Causing hurt by means of poison, etc
+   D. ''Judge''
+
+76. Whoever commits, or attempts to commit, by fire or any explosive substance, such mischief as is described in the last preceding section, shall be punished with 1 [imprisonment for life]. or with imprisonment of either description for a term which may extend to ten years, and shall also be liable to fine.1. Subs.
+   A. Here, A may not have intended to cause death; and may even be sorry that death has been caused by his act; yet, if he knew that he was likely to cause death, he has caused death voluntarily.
+   B. by Act 26 of 1955, s. 117 and the Sch., for "transportation for life" (w.e.f. 1-1-1956).
+   C. (d) A, intending to cause a theft to be committed, instigates B to take property belonging to Z out of Z's possession. A induces B to believe that the property belongs to A. B takes the property out of Z's possession, in good faith, believing it to be A's property. B, acting under this misconception, does not take dishonestly, and therefore does not commit theft. But A is guilty of abetting theft,
+   D. Both A and B are guilty of the murder of Z. (c) A, a jailor, has the charge of Z, a prisoner. A, intending to cause Z's death, illegally omits to supply Z with food; in consequence of which Z is much reduced in strength, but the starvation is not sufficient to cause his death. A is dismissed from his office, and B succeeds him. B, without collusion or co-operation with A, illegally omits to supply
+
+77. Under the Bharatiya Nyaya Sanhita, 2023, a person guilty of the offence of negligent conduct with respect to animal
+   A. shall be punished with imprisonment of either description for a term which may extend to six months, or with fine which may extend to five thousand rupees, or with both.
+   B. shall be punished with imprisonment of either description for a term which may extend to one year, or with fine, or with both.
+   C. shall be punished with imprisonment of either description for a term which may extend to three years, or with fine, or with both.
+   D. shall be punished with imprisonment of either description for a term which may extend to one year, or with fine which may extend to five thousand rupees, or with both.
+
+78. A finds a cheque payable to bearer. He can form no conjecture as to the person who has lost the cheque. But the name of the person, who has drawn the cheque, appears. A knows that this person can direct him to the person in whose favour the cheque was drawn. A appropriates the cheque without attempting to discover the owner. He is guilty of an offence under this section. These facts illustrate the provision headed
+   A. Harbouring deserter
+   B. Punishment for murder
+   C. Dishonest misappropriation of property
+   D. Abetment of such assault, if assault committed
+
+79. No Court shall take cognizance of an offence punishable under Chapter XX of the Indian Penal Code (45 of 1860) except upon a complaint made by some person aggrieved by the offence: Provided that-- (a) where such person is under the age of eighteen years, or is an idiot or a lunatic, or is from sickness or infirmity unable to make a complaint, or is a woman who, according to the local customs and manners, ought not to be compelled to appear in public, some other person may, with the leave of the Court, make a complaint on his or her behalf; (b) where such person is the husband and he is serving in any of the Armed Forces of the Union under conditions which are certified by his Commanding Officer as precluding him from obtaining leave of absence to enable him to make a complaint in person, some other person authorised by the husband in accordance with the provisions of sub-section (4) may
+   A. 29, for certain words (w.e.f. 18-12-1978). 3. Subs. by Act 25 of 2005, s. 31, for "the High Court" (w.e.f. 23-6-2006). 4. Ins. by Act 22 of 2018, s. 21 (w.e.f. 21-4-2018).
+   B. 18-12-1978). 2. Ins. by s. 17, ibid. (w.e.f. 18-12-1978). 3. Subs. by Act 5 of 2009, s. 18, for "fifteen years of age" (w.e.f. 31-12-2009)
+   C. (3) Any person attending the Court, although not under arrest or upon a summons, may be detained by such Court for the purpose of the inquiry into, or trial of, the offence which he appears to have committed. (4) Where the Court proceeds against any person under sub-section (1), then (a) the proceedings in respect of such person shall be commenced afresh, and the witnesses re-heard; (b) subject to
+   D. It appears that he committed the offence of criminal breach of trust, or that of receiving stolen goods. He may be convicted of criminal breach of trust or of receiving stolen goods (as the case may be), though he was not charged with such offence. (c) A states on oath before the Magistrate that he saw B hit C with a club. Before the Sessions Court A states on oath that B never hit C. A may be cha
+
+80. A is accused of a crime committed by him at Kolkata. He produces a letter written by himself and dated at Chennai on that day, and bearing the Chennai post-mark of that day. The statement in the date of the letter is admissible, because, if A were dead, it would be admissible under clause These facts illustrate the provision headed
+   A. Presumption as to certain offences
+   B. Admission defined
+   C. Proof of admissions against persons making them, and by or on their behalf
+   D. Relevancy and effect of judgments, orders or decrees, other than those mentioned in
+
+81. No communication made in good faith is an offence by reason of any harm to the person to whom it is made, if it is made for the benefit of that person. Illustration.
+   A. A, a surgeon, in good faith, communicates to a patient his opinion that he cannot live. The patient dies in consequence of the shock. A has committed no offence, though he knew it to be likely that the communication might cause the patient’s death.
+   B. Explanation.—It is immaterial whether the illegal act is the ultimate object of such agreement, or is merely incidental to that object. (2) Whoever is a party to a criminal conspiracy,— (a) to commit an offence punishable with death, imprisonment for life or rigorous imprisonment for a term of two years or upwards, shall, where no express provision is made in this Sanhita for the punishment of suc
+   C. (2) If any person, whose name appears on a document the making of which is an offence under sub-section (1), refuses, without lawful excuse, to disclose to a police officer on being so required the name and address of the person by whom it was printed or otherwise made, he shall be punished with fine which may extend to six hundred rupees. (3) Where the name of any person appears on any document i
+   D. (2) Whoever marks any movable property or goods or any case, package or other receptacle containing movable property or goods, or uses any case, package or other receptacle having any mark thereon, in a manner reasonably calculated to cause it to be believed that the property or goods so marked, or any property or goods contained in any such receptacle so marked, belong to a person to whom they do
+
+82. When an act is an offence by reason of anything which has been done and of a consequence which has ensued, the offence may be inquired into or tried by a Court within whose local jurisdiction such thing has been done or such consequence has ensued. The marginal heading of this provision is
+   A. Search of place suspected to contain stolen property, forged documents, etc
+   B. Power to stop proceedings in certain cases
+   C. Offence triable where act is done or consequence ensues
+   D. Making over or withdrawal of cases by Executive Magistrates
+
+83. Except murder, and offences against the State punishable with death, nothing is an offence which is done by a person who is compelled to do it by threats, which, at the time of doing it, reasonably cause the apprehension that instant death to that person will otherwise be the consequence: Provided the person doing the act did not of his own accord, or from a reasonable apprehension of harm to himself short of instant death, place himself in the situation by which he became subject to such constraint. Explanation 1.—A person who, of his own accord, or by reason of a threat of being beaten, joins a gang of dacoits, knowing their character, is not entitled to the benefit of this exception, on t The marginal heading of this provision is
+   A. Threatening any person to give false evidence
+   B. Punishment for criminal trespass
+   C. Assault of criminal force to woman with intent to outrage her modesty
+   D. Act to which a person is compelled by threats
+
+84. A, being legally bound to appear before a High Court, in obedience to a subpoena issuing from that Court, intentionally omits to appear. A has committed the offence defined in this section. These facts illustrate the provision headed
+   A. Non-attendance in obedience to an order from public servant
+   B. Offence requiring a particular intent or knowledge committed by one who is intoxicated
+   C. Terrorist act
+   D. Unlawful compulsory labour
+
+85. Any document purporting to be a report of identification under the hand of an Executive Magistrate in respect of a person or property may be used as evidence in any inquiry, trial or other proceeding under this Act, although such Magistrate is not called as a witness: Provided that where such report contains a statement of any suspect or witness to which the provisions of section 19, section 26, section 27, section 158 or section 160 of this Act, apply, such statement shall not be used under this sub-section except in accordance with the provisions of those sections. (2) The Court may, if it thinks fit, and shall, on the application of the prosecution or of the accused, summon and examine su The marginal heading of this provision is
+   A. Finding or sentence when reversible by reason of error, omission or irregularity
+   B. Order for disposal of property at conclusion of trial
+   C. Entering upon defence
+   D. Identification report of Magistrate
+
+86. If the accused refuses to plead or does not plead, or claims to be tried or the Magistrate does not convict the accused under section 264, the Magistrate shall fix a date for the examination of witnesses: Provided that the Magistrate shall supply in advance to the accused, the statement of witnesses recorded during investigation by the police.
+   A. (d) no member of the armed forces doing any act in obedience to any order which he was bound to obey, shall be deemed to have thereby committed an offence. (3) In this section and in the preceding sections of this Chapter,— (a) the expression “armed forces” means the army, naval and air forces, operating as land forces and includes any other armed forces of the Union so operating; (b) “officer”, i
+   B. (2) The Magistrate may, on the application of the prosecution, issue a summons to any of its witnesses directing him to attend or to produce any document or other thing. (3) On the date so fixed, the Magistrate shall proceed to take all such evidence as may be produced in support of the prosecution: Provided that the Magistrate may permit the cross-examination of any witness to be deferred until a
+   C. (2) The letter of request shall be transmitted in such manner as the Central Government may specify in this behalf. (3) Every statement recorded or document or thing received under sub-section (1) shall be deemed to be the evidence collected during the course of investigation under this Sanhita.
+   D. (2) When a case is transferred under the provisions of this Sanhita from one Judge to another Judge or from one Magistrate to another Magistrate, the former shall be deemed to cease to exercise jurisdiction therein, and to be succeeded by the latter, within the meaning of sub-section (1). (3) Nothing in this section applies to summary trials or to cases in which proceedings have been stayed under
+
+87. Under the Bharatiya Nyaya Sanhita, 2023, a person guilty of the offence of making or possession of any instrument for counterfeiting a property mark
+   A. shall be punished with imprisonment of either description for a term which may extend to one month, or with fine which may extend to one thousand rupees, or with both.
+   B. shall be punished with imprisonment of either description for a term which may extend to three years, or with fine, or with both.
+   C. shall be punished with imprisonment of either description for a term which may extend to one year, or with fine, or with both.
+   D. shall be punished with imprisonment of either description for a term which shall not be less than six months but which may extend to two years and with fine.
+
+88. Whoever does any act with the intent to threaten or likely to threaten the unity, integrity, sovereignty, security, or economic security of India or with the intent to strike terror or likely to strike terror in the people or any section of the people in India or in any foreign country,— (a) by using bombs, dynamite or other explosive substance or inflammable substance or firearms or other lethal weapons or poisonous or noxious gases or other chemicals or by any other substance (whether biological, radioactive, nuclear or otherwise) of a hazardous nature or by any other means of whatever nature to cause or likely to cause,— (i) death of, or injury to, any person or persons; or (ii) loss of, or damage to, or destruction of, property; or (iii) disruption of any supplies or services essential to the life of the community in India or in any foreign country; or (iv) damage to, the monetary s
+   A. Z dies in possession of furniture and money. His servant A, before the money comes into the possession of any person entitled to such possession, dishonestly misappropriates it. A has committed the offence defined in this section.
+   B. (2) Whoever commits a terrorist act shall,— (a) if such offence has resulted in the death of any person, be punished with death or imprisonment for life, and shall also be liable to fine; (b) in any other case, be punished with imprisonment for a term which shall not be less than five years but which may extend to imprisonment for life, and shall also be liable to fine. (3) Whoever conspires or at
+   C. Here, if B does not give false evidence, A has nevertheless committed the offence defined in this section, and is punishable accordingly. (b) A, a police officer, whose duty it is to prevent robbery, abets the commission of robbery. Here, though the robbery be not committed, A is liable to one-half of the longest term of imprisonment provided for that offence, and also to fine. (c) B abets the com
+   D. A is guilty of criminal intimidation. (2) Whoever commits the offence of criminal intimidation shall be punished with imprisonment of either description for a term which may extend to two years, or with fine, or with both. (3) Whoever commits the offence of criminal intimidation by threatening to cause death or grievous hurt, or to cause the destruction of any property by fire, or to cause an offe
+
+89. A finds a cheque payable to bearer. He can form no conjecture as to the person who has lost the cheque. But the name of the person, who has drawn the cheque, appears. A knows that this person can direct him to the person in whose favour the cheque was drawn. A appropriates the cheque without attempting to discover the owner. He is guilty of an offence under this section. These facts illustrate the provision headed
+   A. Dishonest misappropriation of property
+   B. Penalty for harbouring robbers or dacoits
+   C. Grievous hurt
+   D. Repealed
+
+90. If, from information received or otherwise, an officer in charge of a police station has reason to suspect the commission of an offence which he is empowered under section 175 to investigate, he shall forthwith send a report of the same to a Magistrate empowered to take cognizance of such offence upon a police report and shall proceed in person, or shall depute one of his subordinate officers not being below such rank as the State Government may, by general or special order, prescribe in this behalf, to proceed, to the spot, to investigate the facts and circumstances of the case, and, if necessary, to take measures for the discovery and arrest of the offender: Provided that— (a) when inform The marginal heading of this provision is
+   A. Procedure for investigation
+   B. Arrest by Magistrate
+   C. Conditional order for removal of nuisance
+   D. Receipt of evidence relating to offences committed outside India
+
+91. Under the Bharatiya Nyaya Sanhita, 2023, a person guilty of the offence of petty organised crime
+   A. shall be punished with imprisonment of either description for a term which may extend to six months, or with fine, or with both.
+   B. shall be punished with imprisonment for a term which shall not be less than one year but which may extend to seven years, and shall also be liable to fine.
+   C. shall be punished with imprisonment of either description for a term which may extend to one year, or with fine, or with both.
+   D. shall be punished with imprisonment of either description for a term which may extend to one year or with fine, or with both.
+
+92. Whoever, except in the cases provided for in sub-section (2), commits rape, shall be punished with rigorous imprisonment of either description for a term which shall not be less than ten years, but which may extend to imprisonment for life, and shall also be liable to fine. (2) Whoever,— (a) being a police officer, commits rape,— (i) within the limits of the police station to which such police officer is appointed; or (ii) in the premises of any station house; or (iii) on a woman in such police officer’s custody or in the custody of a police officer subordinate to such police officer; or (b) being a public servant, commits rape on a woman in such public servant’s custody or in the custody of The marginal heading of this provision is
+   A. Obstructing sale of property offered for sale by authority of public servant
+   B. Right of private defence against deadly assault when there is risk of harm to innocent person
+   C. Resistance to taking of property by lawful authority of a public servant
+   D. Punishment for rape
+
+93. If, upon taking all the evidence referred to in section 267, the Magistrate considers, for reasons to be recorded, that no case against the accused has been made out which, if unrebutted, would warrant his conviction, the Magistrate shall discharge him. (2) Nothing in this section shall be deemed to prevent a Magistrate from discharging the accused at any previous stage of the case if, for reasons to be recorded by such Magistrate, he considers the charge to be groundless. The provision set out above is from the
+   A. Bharatiya Nyaya Sanhita, 2023
+   B. Code of Criminal Procedure, 1973
+   C. Indian Penal Code, 1860
+   D. Bharatiya Nagarik Suraksha Sanhita, 2023
+
+94. Z is standing in his doorway. A forces a passage by knocking Z down, and commits house- trespass by entering the house. This is house-breaking. These facts illustrate the provision headed
+   A. Person employed in mint causing coin to be of different weight or composition from that
+   B. Printing or publishing any matter relating to Court proceedings without permission
+   C. Offering gift or restoration of property in consideration of screening offender
+   D. House-trespass and house-breaking
+
+95. [85A. Presumption as to electronic agreements. -- The Court shall presume that every electronic record purporting to be an agreement containing the 2[electronic signature] of the parties was so concluded by affixing the 2[electronic signature] of the parties.1. Ins by Act 21 of 2000, s. 92, and the Second Schedule (w.e.f. 17-10-2000). 2. Subs by Act 10 of 2009, s. 52(e), for "digital signature" (w.e.f. 27-10-2009). The provision set out above is from the
+   A. Bharatiya Sakshya Adhiniyam, 2023
+   B. Indian Penal Code, 1860
+   C. Code of Criminal Procedure, 1973
+   D. Indian Evidence Act, 1872
+
+96. Whoever commits the offence defined in the last preceding section without the consent of the woman, whether the woman is quick with child or not, shall be punished with 1 [imprisonment for life], or with imprisonment of either description for a term which may extend to ten years, and shall also be liable to fine.1. Subs.
+   A. (h) A sees a ring belonging to Z lying on a table in Z's house. Not venturing to misappropriate the ring immediately for fear of search and detection, A hides the ring in a place where it is highly improbable that it will ever be found by Z, with the intention of taking the ring from the hiding place and selling it when the loss is forgotten. Here A, at the time of first moving the ring, commits t
+   B. by Act 26 of 1955, s. 117 and the Sch., for "transportation for life" (w.e.f. 1-1-1956).
+   C. Secondly.—By disposing any substance in such a manner that the motion or change or cessation of motion takes place without any further act on his part, or on the part of any other person. Thirdly.—By inducing any animal to move, to change its motion, or to cease to move.
+   D. B, in consequence of the instigation, commits that offence. A is guilty of abetting that offence, and is liable to the same punishment as B. (c) A and B conspire to poison Z. A, in pursuance of the conspiracy, procures the poison and delivers it to B in order that he may administer it to Z. B, in pursuance of the conspiracy, administers the poison to Z in A's absence and thereby causes Z's death.
+
+97. If the Magistrate, upon taking the evidence referred to in section 277 and such further evidence, if any, as he may, of his own motion, cause to be produced, finds the accused not guilty, he shall record an order of acquittal.
+   A. (2) Where the Magistrate does not proceed in accordance with the provisions of section 364 or section 401, he shall, if he finds the accused guilty, pass sentence upon him according to law. (3) A Magistrate may, under section 275 or section 278, convict the accused of any offence triable under this Chapter, which from the facts admitted or proved he appears to have committed, whatever may be the n
+   B. (b) In the case mentioned, A is only charged with theft. It appears that he committed the offence of criminal breach of trust, or that of receiving stolen goods. He may be convicted of criminal breach of trust or of receiving stolen goods (as the case may be), though he was not charged with such offence. (c) A states on oath before the Magistrate that he saw B hit C with a club. Before the Session
+   C. (2) Such person shall acknowledge in writing the receipt of the warrant, and shall execute it if the person for whose arrest it was issued, is in, or enters on, any land or other property under his charge. (3) When the person against whom such warrant is issued is arrested, he shall be made over with the warrant to the nearest police officer, who shall cause him to be taken before a Magistrate hav
+   D. and every other Judicial Magistrate shall, subject to the general control of the Sessions Judge, be subordinate to the Chief Judicial Magistrate. (2) The Chief Judicial Magistrate may, from time to time, make rules or give special orders, consistent with this Sanhita, as to the distribution of business among the Judicial Magistrates subordinate to him.
+
+98. Under the Bharatiya Nyaya Sanhita, 2023, a person guilty of the offence of making atmosphere noxious to health
+   A. shall be punished with imprisonment for life which shall mean imprisonment for the remainder of that person’s natural life, or with death.
+   B. shall be punished with imprisonment of either description for a term which may extend to seven years, and shall also be liable to fine.
+   C. shall be punished with imprisonment of either description for a term which may extend to three months, or with fine which may extend to two thousand rupees, or with both.
+   D. shall be punished with fine which may extend to one thousand rupees.
+
+99. Whoever wrongfully confines any person for the purpose of extorting from the person confined, or from any person interested in the person confined, any property or valuable security or of constraining the person confined or any person interested in such person to do anything illegal or to give any information which may facilitate the commission of an offence, shall be punished with imprisonment of either description for a term which may extend to three years, and shall also be liable to fine. The marginal heading of this provision is
+   A. Commencement and continuance of the right of private defence of property
+   B. Wrongful confinement to extort property, or constrain to illegal act
+   C. Assisting in concealment of stolen property
+   D. Wrongful confinement
+
+100. Whoever dishonestly or fraudulently conceals or removes any property of himself or any other person, or dishonestly or fraudulently assists in the concealment or removal thereof, or dishonestly releases any demand or claim to which he is entitled, shall be punished with imprisonment of either description for a term which may extend to three years, or with fine, or with both. Of mischief The marginal heading of this provision is
+   A. Sexual harassment
+   B. Commencement and continuance of right of private defence of body
+   C. Refusing oath or affirmation when duly required by public servant to make it
+   D. Dishonest or fraudulent removal or concealment of property
+
+101. An admission is a statement, 1[oral or documentary or contained in electronic form], which suggests any inference as to any fact in issue or relevant fact, and which is made by any of the persons, and under the circumstances, hereinafter mentioned.1. Subs.
+   A. by Act 21 of 2000, s. 92 and the Second Schedule, for "oral or documentary", (w.e.f. 17-10-2000).
+   B. A has land at X, but not in the occupation of Y, and he has land in the occupation of Y but it is not at X. Evidence may be given of facts showing which he meant to sell.
+   C. The burden of proving the good faith of the transaction is on the attorney. (b) The good faith of a sale by a son just come of age to a father is in question in a suit brought by the son. The burden of proving the good faith of the transaction is on the father.
+   D. This is a reasonable ground for asking the witness whether he is a dakait. (c) A witness, of whom nothing whatever is known is asked at random whether he is a dakait. There are here no reasonable ground for the question. (d) A witness, of whom nothing whatever is known, being questioned as to his mode of life and means of living, gives unsatisfactory answers. This may be a reasonable ground for as
+
+102. If, at the time of the committing of lurking house-trespass by night or house-breaking by night, any person guilty of such offence shall voluntarily cause or attempt to cause death or grievous hurt to any person, every person jointly concerned in committing such lurkking house-trespass by night or house-breaking by night, shall be punished with 1 [imprisonment for life], or with imprisonment of either description for a term which may extend to ten years, and shall also be liable to fine.1. Subs.
+   A. [Vide Arunachal Pradesh Act 3 of 2019, s. 8] Insertion of section 376DA.--After section 376D of the principal Act, the following section shall be inserted namely:-- "376D.Punishment for gang rape on a woman twelve years of age.--Where a woman up to twelve years of age, is raped by one or more persons constituting a group of action in furtherance of a common intention, each of those persons shall b
+   B. O. 1950, for the second paragraph. 3. Subs., ibid., for "the Queens coin". 4. Added by Act 6 of 1896, s. 1(2). 5. Subs. by the A. O. 1950, for "Queens coin".
+   C. by Act 26 of 1955, s. 117 and the Sch., for "transportation for life" (w.e.f. 1-1-1956)
+   D. 1948, the A. O. 1950 and Act 3 of 1951, s. 3 and the Sch., to read as above
+
+103. When the terms of any such contract, grant or other disposition of property, or any matter required by law to be reduced to the form of a document, have been proved according to section 94, no evidence of any oral agreement or statement shall be admitted, as between the parties to any such instrument or their representatives in interest, for the purpose of contradicting, varying, adding to, or subtracting from, its terms: Provided that any fact may be proved which would invalidate any document, or which would entitle any person to any decree or order relating thereto; such as fraud, intimidation, illegality, want of due execution, want of capacity in any contracting party, want or failure of consideration, or mistake in fact or law: Provided further that the existence of any separate oral agreement as to any matter on which a document is silent, and which is not inconsistent with its ter
+   A. (a) A and B are jointly tried for the murder of C. It is proved that A said—“B and I murdered C”. The Court may consider the effect of this confession as against B. (b) A is on his trial for the murder of C. There is evidence to show that C was murdered by A and B, and that B said— “A and I murdered C”. This statement may not be taken into consideration by the Court against A, as B is not being jo
+   B. (h) A is accused of the dishonest misappropriation of property which he had found, and the question is whether, when he appropriated it, he believed in good faith that the real owner could not be found. The fact that public notice of the loss of the property had been given in the place where A was, is relevant, as showing that A did not in good faith believe that the real owner of the property cou
+   C. Evidence cannot be given to show which price was to be given. (b) A deed contains blanks. Evidence cannot be given of facts which would show how they were meant to be filled.
+   D. (f) A orders goods of B by a letter in which nothing is said as to the time of payment, and accepts the goods on delivery. B sues A for the price. A may show that the goods were supplied on credit for a term still unexpired. (g) A sells B a horse and verbally warrants him sound. A gives B a paper in these words— “Bought of A a horse for thirty thousand rupees”. B may prove the verbal warranty. (h)
+
+104. When one person has, by his declaration, act or omission, intentionally caused or representative shall be allowed, in any suit or proceeding between himself and such person or his representative, to deny the truth of that thing. Illustration.
+   A. Explanation 1.—The acceptor of a bill of exchange may deny that the bill was really drawn by the person by whom it purports to have been drawn. Explanation 2.—If a bailee delivers the goods bailed to a person other than the bailor, he may prove that such person had a right to them as against the bailor.
+   B. (ii) any legal character, to which it declares any such person to be entitled, accrued to that person at the time when such judgment, order or decree declares it to have accrued to that person; (iii) any legal character which it takes away from any such person ceased at the time from which such judgment, order or decree declared that it had ceased or should cease; and (iv) anything to which it dec
+   C. A intentionally and falsely leads B to believe that certain land belongs to A, and thereby induces B to buy and pay for it. The land afterwards becomes the property of A, and A seeks to set aside the sale on the ground that, at the time of the sale, he had no title. He must not be allowed to prove his want of title.
+   D. The question is, whether a horse sold by A to B is sound. A says to B— “Go and ask C, C knows all about it”. C's statement is an admission.
+
+105. Whoever, by words either spoken or written or by signs or by visible representations or through electronic communication or otherwise,— (a) makes or publishes any imputation that any class of persons cannot, by reason of their being members of any religious, racial, language or regional group or caste or community, bear true faith and allegiance to the Constitution of India as by law established or uphold the sovereignty and integrity of India; or (b) asserts, counsels, advises, propagates or publishes that any class of persons shall, by reason of their being members of any religious, racial, language or regional group or caste or community, be denied, or deprived of their rights as citizen The marginal heading of this provision is
+   A. Fouling water of public spring or reservoir
+   B. Imputations, assertions prejudicial to national integration
+   C. Abetment of a thing
+   D. Using evidence known to be false
+
+106. Notwithstanding anything contained in the foregoing provisions of this Chapter, any Court may take cognizance of an offence after the expiry of the period of limitation, if it is satisfied on the facts and in the circumstances of the case that the delay has been properly explained or that it is necessary so to do in the interests of justice. STATE AMENDMENTS Andhra Pradesh and Telangana.-- Chapter XXXVI of Code of Criminal Procedure, 1973 not to apply to certain offences.--Nothing in Chapter XXXVI of the Code of Criminal Procedure, 1973, shall apply to-- (i) any offences punishable under any of the enactments specified in the Schedule;
+   A. or (d) by all or any two of such methods, as the Court thinks fit. (4) If the property ordered to be attached is immovable, the attachment under this section shall, in the case of land paying revenue to the State Government, be made through the Collector of the district in which the land is situate, and in all other cases-- (a) by taking possession; or (b) by the appointment of a receiver; or (c)
+   B. (2) The State Government may make rules regulating the manner in which warrants under clause (a) of subsection (1) are to be executed, and for the summary determination of any claims made by any person other than the offender in respect of any property attached in execution of such warrant. (3) Where the Court issues a warrant to the Collector under clause (b) of sub-section (1), the Collector sha
+   C. or (ii) any other offences, which under the provisions of that Code, may be tried along with such offences, and every offence referred to in clause (i) or clause (ii), may be taken cognizance of by the court having jurisdiction as if the provisions of that Chapter were not enacted. [Vide the Andhra Pradesh Act 17 of 1982, s. 2]
+   D. (3) On the hearing of any such application with reference to any newspaper, any copy of such newspaper may be given in evidence in aid of the proof of the nature or tendency of the words, signs or visible representations contained in such newspaper, in respect of which the declaration of forfeiture was made. (4) The High Court shall, if it is not satisfied that the issue of the newspaper, or the b
+
+107. Where— (a) any Court has reason to believe that a person to whom a summons order under section 94 or a requisition under sub-section (1) of section 95 has been, or might be, addressed, will not or would not produce the document or thing as required by such summons or requisition; or (b) such document or thing is not known to the Court to be in the possession of any person; or (c) the Court considers that the purposes of any inquiry, trial or other proceeding under this Sanhita will be served by a general search or inspection, it may issue a search-warrant;
+   A. or (f) who obstructs a police officer while in the execution of his duty, or who has escaped, or attempts to escape, from lawful custody; or (g) who is reasonably suspected of being a deserter from any of the Armed Forces of the Union; or (h) who has been concerned in, or against whom a reasonable complaint has been made, or credible information has been received, or a reasonable suspicion exists,
+   B. and the commission, the return thereto and the deposition shall be open at all reasonable times to inspection of the parties, and may, subject to all just exceptions, be read in evidence in the case by either party, and shall form part of the record. (2) Any deposition so taken, if it satisfies the conditions specified by section 27 of the Bharatiya Sakshya Adhiniyam, 2023, may also be received in
+   C. (3) Whenever there is reason to believe that the delay occasioned by requiring an officer in charge of another police station to cause a search to be made under sub-section (1) might result in evidence of the commission of an offence being concealed or destroyed, it shall be lawful for an officer in charge of a police station or a police officer making any investigation under this Chapter to searc
+   D. and the person to whom such warrant is directed, may search or inspect in accordance therewith and the provisions hereinafter contained. (2) The Court may, if it thinks fit, specify in the warrant the particular place or part thereof to which only the search or inspection shall extend; and the person charged with the execution of such warrant shall then search or inspect only the place or part so
+
+108. [124ASedition.--Whoever by words, either spoken or written, or by signs, or by visible representation, or otherwise, brings or attempts to bring into hatred or contempt, or excites or attempts to excite disaffection towards, 2*** the Government established by law in 3[India], 4*** shall be punished with 5[imprisonment for life], to which fine may be added, or with imprisonment which may extend to three years, to which fine may be added, or with fine. Explanation 1.-- The expression "disaffection" includes disloyalty and all feelings of enmity. Explanation 2.--Comments expressing disapprobation of the measures of the Government with a view to obtain their alteration by lawful means, without e The provision set out above is from the
+   A. Bharatiya Nyaya Sanhita, 2023
+   B. Indian Evidence Act, 1872
+   C. Bharatiya Sakshya Adhiniyam, 2023
+   D. Indian Penal Code, 1860
+
+109. Any officer in charge of a police station may, without a warrant, enter any place within the limits of such station for the purpose of inspecting or searching for any weights or measures or instruments for weighing, used or kept therein, whenever he has reason to believe that there are in such place any weights, measures or instruments for weighing which are false. (2) If he finds in such place any weights, measures or instruments for weighing which are false, he may seize the same, and shall forthwith give information of such seizure to a Magistrate having jurisdiction. The provision set out above is from the
+   A. Indian Evidence Act, 1872
+   B. Code of Criminal Procedure, 1973
+   C. Bharatiya Nagarik Suraksha Sanhita, 2023
+   D. Bharatiya Nyaya Sanhita, 2023
+
+110. —a crime is committed by several persons. A, B and C, three of the criminals, are captured on the spot and kept apart from each other. Each gives an account of the crime implicating D, and the accounts corroborate each other in such a manner as to render previous concert highly improbable; (iv) as to Illustration (c)—A, the drawer of a bill of exchange, was a man of business. B, the acceptor, was a young and ignorant person, completely under A's influence; These facts illustrate the provision headed
+   A. Opinion as to usages, tenets, etc., when relevant
+   B. Court may presume existence of certain facts
+   C. Opinion as to existence of general custom or right, when relevant
+   D. Procedure of Court in case of question being asked without reasonable
+
+111. Whoever with intent to affect the result of an election makes or publishes any statement purporting to be a statement of fact which is false and which he either knows or believes to be false or does not believe to be true, in relation to the personal character or conduct of any candidate shall be punished with fine. The marginal heading of this provision is
+   A. Possession of instrument or material for the purpose of using the same for counterfeiting coin: if Indian coin
+   B. Negligent conduct with respect to machinery
+   C. False statement made in declaration which is by law receivable as evidence
+   D. False statement in connection with an election
+
+112. A produces deeds relating to landed property of which he is the mortgagee. The mortgagor is in possession. The custody shall be proper. These facts illustrate the provision headed
+   A. Presumption as to documents thirty years old
+   B. Presumption as to maps or plans made by authority of Government
+   C. Question not to be asked without reasonable grounds
+   D. Court to decide when question shall be asked and when witness compelled to
+
+113. A, with the intention of causing Z to be convicted of a criminal conspiracy, writes a letter in imitation of Z's handwriting, purporting to be addressed to an accomplice in such criminal conspiracy, and puts the letter in a place which he knows that the officers of the police are likely to search. A has fabricated false evidence.1. Subs. by Act 21 of 2000, s. 91 and the First Sch., for certain words (w.e.f. 17-10-2000). These facts illustrate the provision headed
+   A. Attempt to commit culpable homicide
+   B. Fabricating false evidence
+   C. Making or possession of any instrument for counterfeiting a property mark
+   D. Undue influence at elections
+
+114. Whoever— (i) gives a gratification to any person with the object of inducing him or any other person to exercise any electoral right or of rewarding any person for having exercised any such right; or (ii) accepts either for himself or for any other person any gratification as a reward for exercising any such right or for inducing or attempting to induce any other person to exercise any such right, commits the offence of bribery: Provided that a declaration of public policy or a promise of public action shall not be an offence under this section.
+   A. by Act 43 of 1983, s. 2. 2. Subs. by Act 13 of 2013, s. 4, for "offence under section 376, section 376A, section 376B, section 376C or section 376D" (w.e.f. 3-2-2013). 3. Subs. by Act 22 of 2018, s. 3, for "section 376A, section 376B, section 376C, section 376D" (w.e.f. 21-4-2018).
+   B. (2) A person who offers, or agrees to give, or offers or attempts to procure, a gratification shall be deemed to give a gratification. (3) A person who obtains or agrees to accept or attempts to obtain a gratification shall be deemed to accept a gratification, and a person who accepts a gratification as a motive for doing what he does not intend to do, or as a reward for doing what he has not done
+   C. (c) A member of a panchayat which has power, under 1Regulation VII, 1816, of the Madras Code, to try and determine suits, suits, is a Judge. (d) A Magistrate exercising jurisdiction in respect of a charge on which he has power only to commit for trial to another Court, is not a Judge.1. Rep. by the Madras Civil Courts Act, 1873 (3 of 1873).
+   D. by Act 26 of 1955, s. 117 and the Sch., for "transportation for life" (w.e.f. 1-1-1956).
+
+115. Provided that the presiding Judge or Magistrate may, if he thinks fit, order at any stage of any inquiry into, or trial of, any particular case, that the public generally, or any particular person, shall not have access to, or be or remain in, the room or building used by the Court. 2[(2) Notwithstanding anything contained in sub- section (1), the inquiry into and trial of rape or an offence under section 376, 3[section 376A, section 376AB, section 376B, section 376C, section 376D, section 376DA, section 376DB] section 376E of this Act (45 of 1860)] shall be conducted in camera : 4[Provided further that in camera trial shall be conducted as far as practicable by a woman Judge or Magistrate.] The marginal heading of this provision is
+   A. Public Prosecutors
+   B. Summary procedure for trial for giving false evidence
+   C. No inducement to be offered
+   D. Court to be open
+
+116. Whoever wrongfully restrains any person in such a manner as to prevent that person from proceedings beyond certain circumscribing limits, is said "wrongfully to confine" that person. Illustrations (a) A causes Z to go within a walled space, and locks Z in Z is thus prevented from proceeding in any direction beyond the circumscribing line of wall.
+   A. by Act 26 of 1955, s. 117 and the Sch., for "transportation for life" (w.e.f. 1-1-1956).
+   B. Here, A may not have intended to cause death; and may even be sorry that death has been caused by his act; yet, if he knew that he was likely to cause death, he has caused death voluntarily.
+   C. A wrongfully confines Z. (b) A places men with firearms at the outlets of a building, and tells Z that they will fire at Z if Z attempts leave the building. A wrongfully confines Z.
+   D. 4. 2. Subs. by Act 21 of 2000, s. 91 and the First Sch., for "book, paper, writing" (w.e.f. 17-10-2000).
+
+117. A, a zamindar, tortures a raiyat in order to compel him to pay his rent. A is guilty of an offence under this section. These facts illustrate the provision headed
+   A. Voluntarily causing hurt to extort confession, or to compel restoration of property
+   B. Mischief
+   C. Furnishing false information
+   D. Right of private defence against the act of a person of unsound mind
+
+118. appears to the officer in charge of the police station that there is not sufficient evidence or reasonable round of suspicion to justify the forwarding of the accused to a Magistrate, such officer shall, if such person is in custody, release him on his executing a bond or bail bond, as such officer may direct, to appear, if and when so required, before a Magistrate empowered to take cognizance of the offence on a police report, and to try the accused or commit him for trial. The marginal heading of this provision is
+   A. Release of accused when evidence deficient
+   B. Letter of request from a country or place outside India to a Court or an authority for
+   C. Police to report apprehensions
+   D. Withdrawal of cases and appeals by Sessions Judges
+
+119. The charge shall contain such particulars as to the time and place of the alleged offence, and the person (if any) against whom, or the thing (if any) in respect of which, it was committed, as are reasonably sufficient to give the accused notice of the matter with which he is charged. (2) When the accused is charged with criminal breach of trust or dishonest misappropriation of money or other movable property, it shall be sufficient to specify the gross sum or, as the case may be, describe the movable property in respect of which the offence is alleged to have been committed, and the dates between which the offence is alleged to have been committed, without specifying particular items or exa The marginal heading of this provision is
+   A. Letter of request from a country or place outside India to a Court or an authority for investigation in India
+   B. Particulars as to time, place and person
+   C. Procedure as to letters and telegrams
+   D. Accused person to be competent witness
+
+120. A commits house-trespass by entering Z’s house through the door, having lifted a latch by putting a wire through a hole in the door. This is house-breaking. These facts illustrate the provision headed
+   A. House-trespass and house-breaking
+   B. Mischief by injury, inundation, fire or explosive substance, etc
+   C. Fraudulently obtaining decree for sum not due
+   D. Penalty for harbouring robbers or dacoits
