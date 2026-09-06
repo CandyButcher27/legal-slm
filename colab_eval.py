@@ -144,6 +144,17 @@ def main():
     ap.add_argument("--skip-generation", action="store_true")
     ap.add_argument("--skip-bpb", action="store_true")
     ap.add_argument("--skip-scenario", action="store_true")
+    ap.add_argument("--upload", default=None, metavar="REPO",
+                    help="HF dataset repo to upload both result files to, e.g. "
+                         "legalslm/legal-slm-eval-results. Needs HF_TOKEN in "
+                         "the environment or a prior huggingface-cli login. "
+                         "Without it the files live only in the Colab VM and "
+                         "vanish when the runtime ends.")
+    ap.add_argument("--scenario-limit", type=int, default=None,
+                    help="cap scenarios for a smoke run. The full set is 22 "
+                         "fact patterns x 2 prompt forms = 44 generations, "
+                         "which is the slowest stage; 1 or 2 is enough to "
+                         "prove the stage works before committing to it.")
     ap.add_argument("--k", type=int, default=0,
                     help="few-shot exemplars prepended to each ranking item, "
                          "drawn from the SAME task and never the item being "
@@ -318,7 +329,9 @@ def main():
         for form, tmpl in (("completion", scen["completion_template"]),
                            ("instruction", scen["instruction_template"])):
             tot = collections.Counter()
-            for it in scen["items"]:
+            sc_items = (scen["items"][:a.scenario_limit]
+                        if a.scenario_limit else scen["items"])
+            for it in sc_items:
                 prompt = tmpl.format(facts=it["facts"])
                 ids = tk(prompt, return_tensors="pt").to(md.device)
                 with torch.no_grad():
@@ -346,7 +359,7 @@ def main():
                                  "sections": sorted(secs),
                                  "correct_section": bool(corr),
                                  "punishment_right": bool(pun)})
-            N = len(scen["items"])
+            N = len(sc_items)
             scen_res[form] = {
                 "n": N,
                 "correct_section_pct": round(100 * tot["correct_section"] / N, 1),
