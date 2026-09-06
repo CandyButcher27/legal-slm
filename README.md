@@ -44,7 +44,30 @@ what is irreplaceable, and the delete order when space runs short.
 promises the trainer, what the trainer assumes, and which assumptions cannot be
 checked automatically.
 
-## Quick start for collaborators
+## Quick start
+
+**Running the benchmark kit? Stop here and use these three cells instead.**
+Most people cloning this repo are doing that, not rebuilding the corpus. The
+kit needs three packages and nothing from `requirements.txt`:
+
+```python
+!git clone https://github.com/CandyButcher27/legal-slm.git
+%cd legal-slm
+!pip -q install transformers accelerate bitsandbytes
+```
+
+`colab_eval.py` imports exactly `torch`, `transformers` and `bitsandbytes`;
+everything else it uses is the standard library. Full instructions are in
+[`docs/Colab_Benchmark_Kit.pdf`](docs/Colab_Benchmark_Kit.pdf).
+
+DO NOT `pip install -r requirements.txt` on Colab or any Linux box. That file
+is a `pip freeze` of the Windows build machine: it is UTF-16 encoded so pip on
+Linux cannot parse it at all, it pins `torch==2.13.0` (a Windows CUDA 13.0
+build) over the one the runtime already has, and it contains no
+`bitsandbytes`, so every `--load-4bit` model would fail anyway. The line below
+is Windows-only for the same reason — note the `.venv/Scripts/pip` path.
+
+### Rebuilding the pipeline, on this Windows machine
 
 ```bash
 git clone https://github.com/CandyButcher27/legal-slm.git && cd legal-slm
