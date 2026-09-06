@@ -196,6 +196,24 @@ def main():
     dev = a.device or ("cuda:0" if torch.cuda.is_available() else "cpu")
     kw = {}
     if a.load_4bit or a.load_8bit:
+        # CHECK BEFORE THE DOWNLOAD, NOT AFTER. BitsAndBytesConfig imports
+        # cleanly from transformers whether or not bitsandbytes is installed,
+        # so the real failure surfaced inside from_pretrained -- after a 7-13 GB
+        # model had been pulled over the Colab link, and as a transformers
+        # ImportError that does not name the package to install. Ten to twenty
+        # minutes to reach an error we can raise in a millisecond.
+        try:
+            import bitsandbytes  # noqa: F401
+        except ImportError:
+            sys.exit(
+                "bitsandbytes is not installed, so --load-4bit/--load-8bit "
+                "cannot work.\n"
+                "  Install it BEFORE the model downloads:\n"
+                "    !pip -q install transformers accelerate bitsandbytes\n"
+                "  Do NOT use requirements.txt -- it is the Windows build "
+                "machine's environment, is UTF-16 encoded (pip on Linux cannot "
+                "read it), pins a Windows CUDA build of torch, and does not "
+                "contain bitsandbytes.")
         from transformers import BitsAndBytesConfig
         kw["quantization_config"] = BitsAndBytesConfig(
             load_in_4bit=a.load_4bit, load_in_8bit=a.load_8bit,

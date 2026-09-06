@@ -917,3 +917,32 @@ shim AND the base interpreter it re-execs, but a surviving `bash` driving a
 chain script simply starts the NEXT step -- which is how a GPU run reappeared
 90 seconds after being killed. Kill the bash too, then verify with
 `nvidia-smi --query-compute-apps` that nothing holds GPU memory.
+
+## The Colab kit's install line — corrected 2026-09-06
+
+`requirements.txt` is a `pip freeze` of THIS Windows machine and must never be
+offered to anyone running the kit on Colab or Linux. It fails three ways, and
+the first one stops the install before it starts:
+
+- UTF-16 with CRLF, because PowerShell wrote it. pip on Linux cannot parse it.
+  (`requirements-gpu.txt` already documented this for the H200 box; the same
+  trap applies to Colab.)
+- pins `torch==2.13.0`, the local CUDA 13.0 Windows build, which would replace
+  the working GPU torch in the Colab image.
+- contains no `bitsandbytes`, so every `--load-4bit` run — that is every 7B and
+  13B model in the team assignment — would fail anyway.
+
+The correct install is the handout's own three cells:
+`!pip -q install transformers accelerate bitsandbytes`, now also available as
+`requirements-colab.txt`.
+
+`colab_eval.py` used to discover the missing package INSIDE
+`from_pretrained`, because `BitsAndBytesConfig` imports cleanly from
+transformers whether or not bitsandbytes is present. The error therefore
+arrived after a 7-13 GB download and did not name the package. It now imports
+bitsandbytes eagerly when `--load-4bit`/`--load-8bit` is passed and exits with
+the pip line before the tokenizer is fetched.
+
+LESSON: when a project ships a handout with exact commands, quote it rather
+than reconstructing a plausible-looking install line. The handout was right;
+the paraphrase was not.

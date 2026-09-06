@@ -1,0 +1,26 @@
+# Dependencies for running colab_eval.py on Google Colab.
+#
+# USE THIS FILE, OR THE THREE CELLS IN docs/Colab_Benchmark_Kit.pdf. Do not use
+# requirements.txt. That file is a `pip freeze` of the Windows build machine and
+# it fails on Colab in three separate ways:
+#
+#   - it is UTF-16 with CRLF, because PowerShell wrote it. pip on Linux cannot
+#     parse it at all, so the install dies before it starts;
+#   - it pins torch==2.13.0, the local CUDA 13.0 Windows build. Installing that
+#     over the Colab image replaces a working GPU torch with one that does not
+#     match the driver;
+#   - it does not contain bitsandbytes, so every --load-4bit run -- which is
+#     every 7B and 13B model in the assignment -- would fail anyway.
+#
+# requirements-gpu.txt is for the leased H100/H200 box and is equally wrong
+# here: it deliberately omits torch and transformers because that image already
+# ships them, and it has no bitsandbytes either.
+#
+# Colab already provides torch, numpy and pandas, so they are not pinned here.
+# Nothing below is version-pinned on purpose: the kit is verified against
+# whatever Colab currently ships, and pinning would age badly against an image
+# that moves under us.
+
+transformers
+accelerate
+bitsandbytes
