@@ -68,7 +68,12 @@ def sha(obj):
 
 def load_shared(d):
     man = json.load(io.open(os.path.join(d, "MANIFEST.json"), encoding="utf-8"))
-    items = json.load(io.open(os.path.join(d, "code_probe.json"), encoding="utf-8"))
+    # hash the file TEXT, not the parsed object: this is the identity the
+    # collator matches on, and it must be computable by anyone holding the
+    # clone without re-serialising and hoping the key order agrees.
+    _raw = io.open(os.path.join(d, "code_probe.json"), encoding="utf-8").read()
+    items_sha = hashlib.sha256(_raw.encode()).hexdigest()[:16]
+    items = json.loads(_raw)
     sc_path = os.path.join(d, "scenarios.json")
     scen = (json.load(io.open(sc_path, encoding="utf-8"))
             if os.path.exists(sc_path) else None)
@@ -96,7 +101,7 @@ def load_shared(d):
         if sha(scen) != man["files"]["scenarios.json"]["sha256_16"]:
             sys.exit("scenarios.json does not match MANIFEST. Re-clone.")
     print(f"  item sets verified against MANIFEST (seed {man['seed']})")
-    return items, gen, idx, bpb, scen, cases
+    return items, gen, idx, bpb, scen, cases, items_sha
 
 
 def check_citations(text, idx, prompt=""):
@@ -176,7 +181,7 @@ def main():
     import torch.nn.functional as F
     from transformers import AutoModelForCausalLM, AutoTokenizer
 
-    items, gen, idx, bpb, scen, cases = load_shared(a.shared)
+    items, gen, idx, bpb, scen, cases, items_sha = load_shared(a.shared)
     if a.limit:
         keep = {}
         items = [i for i in items
@@ -410,6 +415,11 @@ def main():
     doc = {"model": a.model, "run_at": datetime.now().isoformat(timespec="seconds"),
            "device": str(md.device), "quantised": bool(a.load_4bit or a.load_8bit),
            "shared_eval_seed": 20260905, "k": a.k,
+           # WHICH QUESTIONS THESE ANSWER. Without it the collator cannot tell
+           # a run on this kit from a run on any other, and a returned file was
+           # dropped in silence rather than compared or refused.
+           "kit": "shared_eval", "items_sha256_16": items_sha,
+           "n_items": len(items),
            "random_baseline": 0.25,
            "code_probe": probe, "generation": gres,
            "bpb_statutes": bpb_res,
