@@ -132,20 +132,25 @@ print(f"    -> {p}")
 PY
 }
 
-HAVE=$(ls "$SHARDS"/*.bin 2>/dev/null | wc -l)
+# COUNT WITH find, NOT ls. `ls *.bin` on an empty directory exits 2, and
+# under `set -o pipefail` the assignment takes that status, so `set -e`
+# killed the script here -- silently, right after printing the paths, on
+# every FRESH box. Round 1 never saw it because the directory already had
+# files. find succeeds on no matches, which is the behaviour wanted.
+HAVE=$(find "$SHARDS" -maxdepth 1 -name "*.bin" 2>/dev/null | wc -l)
 if [ "$HAVE" -ge 121 ] && [ -f "$SHARDS/bpe_32768_v2.json" ]; then
   echo "  $HAVE shards already present — skipping the 24 GB download"
 else
   echo "  $HAVE/121 shards present — downloading"
   hf_get "$REPO_DATA" "$SHARDS"
 fi
-ls "$SHARDS"/*.bin | wc -l
+find "$SHARDS" -maxdepth 1 -name "*.bin" | wc -l
 du -sh "$SHARDS"
 # WITHOUT THESE THE RUN IS BLIND TO FORGETTING. train.py prints "no per-slice
 # sets found" and trains anyway, so a missing eval directory costs the one
 # measurement the anneal phase makes most necessary — and costs it silently.
 hf_get "$REPO_EVAL" "$EVAL"
-ls "$EVAL"/ppl_*.json | wc -l
+find "$EVAL" -maxdepth 1 -name "ppl_*.json" | wc -l
 
 echo "=== 3. verify what arrived, before spending GPU time on it ==="
 # SHARDS is passed through the environment, not interpolated: the verification
