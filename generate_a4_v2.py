@@ -1,0 +1,194 @@
+#!/usr/bin/env python3
+"""
+generate_a4_v2.py — more grounded surface forms per fact.            [A4b, v2]
+
+    python generate_a4_v2.py --kg data/r2/kg.json --clean data/r2/clean \
+                             --out data/r2/a4_v2.jsonl
+
+v1 produced 8,652 items over 1,059 sections -- 8.2 each, about 330K tokens.
+That is a good SFT set and far too little to matter in pretraining, and the
+gap was in my estimate rather than in the plan: the graph holds roughly eight
+distinct facts per section, and reaching 150 would have meant paraphrasing the
+same sentence, which teaches a model to recognise a phrasing rather than to
+bind an offence to a number.
+
+v2 adds forms that are genuinely DIFFERENT rather than reworded, and keeps the
+rule that every sentence renders a triple:
+
+  bare act      the section's own text, tagged as statute. Grounded by
+                definition, and the thing the model most needs to have seen.
+  brief         heading + chapter + punishment + IPC ancestor in one passage,
+                which is the shape a real question arrives in -- v1 emitted
+                each of those facts in isolation and never together.
+  contrast      "Section N is not the provision dealing with X", where X is
+                another section's heading. Grounded, because the graph knows
+                which section X belongs to, and it is the specific error the
+                model makes: a real section number bound to the wrong offence.
+  neighbours    the sections adjacent in the same chapter, which is how the
+                codes are actually organised and how a reader navigates them.
+  ancestor      the IPC->BNS mapping stated from the BNS side as well.
+
+WHAT IS DELIBERATELY NOT HERE: fact patterns that engage a section, and
+near-miss patterns that do not. Both need judgement about what conduct falls
+inside an offence, which is exactly the judgement the graph cannot supply and
+a generator would have to invent. They belong in the API expansion, where the
+output can be checked against the graph before it is kept.
+"""
+from __future__ import annotations
+
+import argparse
+import glob
+import io
+import json
+import os
+import random
+import sys
+
+sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from generate_a4 import (ACT, OLD, SHORT, DISCRETION,          # noqa: E402
+                         punish_prose, items_for_section, ABSTAIN)
+
+
+def load_bodies(clean_dir):
+    import pyarrow.parquet as pq
+    out = {}
+    for p in sorted(glob.glob(os.path.join(clean_dir, "*__sections.parquet"))):
+        code = os.path.basename(p).split("__")[0]
+        d = pq.read_table(p).to_pydict()
+        for i, t in zip(d["id"], d["text"]):
+            lines = t.split("\n")
+            out[f"{code}:{i.split(':')[-1]}"] = "\n".join(lines[3:]).strip()
+    return out
+
+
+def extra_items(key, e, rel, bodies, by_chapter, headings, rnd):
+    code, sec = e["code"], e["section"]
+    act, sh = ACT[code], SHORT[code]
+    head = e["heading"].rstrip(".")
+    out = []
+
+    def add(text, kind):
+        if text and text.strip():
+            out.append({"text": text.strip(), "kind": kind, "source": key})
+
+    # --- the section's own text, which is the ground truth itself ----------
+    body = bodies.get(key, "")
+    if len(body) > 60:
+        add(f"{act}\nSection {sec}. {head}.\n{body}", "bare_act")
+
+    # --- one passage carrying every fact the graph holds -------------------
+    p = rel["punished_by"].get(key)
+    ipc = rel["replaced_by_rev"].get(key, [])
+    parts = [f"Section {sec} of the {act} is headed “{head}”."]
+    if e.get("chapter"):
+        parts.append(f"It sits in {e['chapter'].title()}.")
+    if ipc:
+        parts.append(f"It replaces Section {ipc[0]} of the {OLD[code]}, which "
+                     f"stands repealed.")
+    if p:
+        parts.append(f"The section provides {punish_prose(p)}.")
+        parts.append(rnd.choice(DISCRETION))
+    if len(parts) >= 3:
+        add(" ".join(parts), "brief")
+
+    # --- contrast: a real number bound to the WRONG offence is the error ---
+    # the model actually makes, so state the negative explicitly rather than
+    # hoping it is inferred from the positive.
+    # NEVER CONTRAST TWO OVERLAPPING HEADINGS. "Section 116 deals with
+    # grievous hurt, not with hurt" is false: grievous hurt IS hurt, and the
+    # denial teaches the model a distinction the law does not draw. Seven of
+    # 1,059 pairs were like this -- rare, but the point of generating from a
+    # graph is that nothing false gets in, so reject rather than accept a
+    # 0.7% error rate.
+    def disjoint(x, y):
+        a_, b_ = set(x.lower().split()), set(y.lower().split())
+        return not (a_ & b_) or len(a_ & b_) / max(1, min(len(a_), len(b_))) < 0.34
+
+    pool = [h for h in headings
+            if h[0] != key and h[1] == code and disjoint(head, h[2])]
+    if pool and len(pool) > 4:
+        other_key, _, other_head = rnd.choice(pool)
+        add(f"Section {sec} of the {act} deals with {head.lower()}, not with "
+            f"{other_head.lower()}; that is Section "
+            f"{other_key.split(':')[-1]}.", "contrast")
+        add(f"Q: Does Section {sec} of the {sh} deal with "
+            f"{other_head.lower()}?\nA: No. Section {sec} is headed “{head}”. "
+            f"{other_head} is Section {other_key.split(':')[-1]}.",
+            "qa_contrast")
+
+    # --- neighbours in the chapter, which is how the codes are navigated ---
+    fam = by_chapter.get((code, e.get("chapter", "")), [])
+    if len(fam) >= 3:
+        i = fam.index(key) if key in fam else -1
+        if 0 < i < len(fam) - 1:
+            a_, b_ = fam[i - 1].split(":")[-1], fam[i + 1].split(":")[-1]
+            add(f"In {e['chapter'].title()} of the {act}, Section {sec} "
+                f"({head}) falls between Section {a_} and Section {b_}.",
+                "neighbours")
+
+    # --- the mapping stated from the BNS side too ---------------------------
+    for old_sec in ipc:
+        add(f"Q: Which provision of the {OLD[code]} did Section {sec} of the "
+            f"{sh} replace?\nA: Section {old_sec}.", "qa_ancestor")
+    return out
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--kg", default=os.path.join("data", "r2", "kg.json"))
+    ap.add_argument("--clean", default=os.path.join("data", "r2", "clean"))
+    ap.add_argument("--out", default=os.path.join("data", "r2", "a4_v2.jsonl"))
+    ap.add_argument("--seed", type=int, default=20260907)
+    a = ap.parse_args()
+
+    kg = json.load(io.open(a.kg, encoding="utf-8"))
+    ents = kg["entities"]
+    rel = {"punished_by": {}, "cross_references": {}, "replaced_by_rev": {}}
+    for r in kg["relations"]:
+        p = r["predicate"]
+        if p == "punished_by":
+            rel["punished_by"][r["subject"]] = r["object"]
+        elif p == "cross_references":
+            rel["cross_references"].setdefault(r["subject"], []).append(r["object"])
+        elif p == "replaced_by":
+            rel["replaced_by_rev"].setdefault(r["object"], []).append(
+                r["subject"].split(":")[-1])
+
+    bodies = load_bodies(a.clean)
+    by_chapter, headings = {}, []
+    for k, e in ents.items():
+        by_chapter.setdefault((e["code"], e.get("chapter", "")), []).append(k)
+        headings.append((k, e["code"], e["heading"].rstrip(".")))
+
+    rnd = random.Random(a.seed)
+    n_kind, total, chars = {}, 0, 0
+    os.makedirs(os.path.dirname(a.out) or ".", exist_ok=True)
+    with io.open(a.out, "w", encoding="utf-8") as fh:
+        for key, e in ents.items():
+            rows = items_for_section(key, e, rel, rnd)
+            p = rel["punished_by"].get(key)
+            if p:
+                pr = punish_prose(p)
+                for tmpl, kind in ABSTAIN:
+                    rows.append({"text": tmpl.format(
+                        sh=SHORT[e["code"]], head=e["heading"].rstrip(".").lower(),
+                        sec=e["section"], pr=pr), "kind": kind, "source": key})
+            rows += extra_items(key, e, rel, bodies, by_chapter, headings, rnd)
+            for r in rows:
+                fh.write(json.dumps(r, ensure_ascii=False) + "\n")
+                n_kind[r["kind"]] = n_kind.get(r["kind"], 0) + 1
+                chars += len(r["text"])
+                total += 1
+
+    print(f"  {total:,} items over {len(ents):,} sections "
+          f"({total/len(ents):.1f} each)\n")
+    for k, n in sorted(n_kind.items(), key=lambda x: -x[1]):
+        print(f"    {k:26s} {n:>7,}")
+    print(f"\n  {chars:,} characters ~= {chars//4:,} tokens (rough)")
+    print(f"  wrote {a.out}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
