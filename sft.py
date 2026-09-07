@@ -236,8 +236,19 @@ def main():
                    for j in sorted(idx[k:k + win], key=lambda z: len(ds[z][0]))]
         else:
             idx = sorted(idx, key=lambda z: len(ds[z][0]))
-        for i in range(0, len(idx), bs):
-            chunk = [ds[j] for j in idx[i:i + bs]]
+        # FORM batches from the sorted order, then SHUFFLE THE BATCH ORDER.
+        # Bucketing alone made batches homogeneous by length, and length
+        # correlates with kind here -- bare_act and brief are long, the Q&A
+        # forms are short. So every optimizer step pushed toward one item type,
+        # and the short-to-long sweep repeated inside each window became a
+        # curriculum nobody designed. Worse, under a cosine schedule it hands
+        # systematically different learning rates to different kinds.
+        # Shuffling the batches keeps the padding win and removes the ordering.
+        groups = [idx[i:i + bs] for i in range(0, len(idx), bs)]
+        if shuffle:
+            rnd.shuffle(groups)
+        for group in groups:
+            chunk = [ds[j] for j in group]
             L = max(len(c[0]) for c in chunk)
             x = torch.zeros(len(chunk), L, dtype=torch.long)
             m = torch.zeros(len(chunk), L, dtype=torch.float)
