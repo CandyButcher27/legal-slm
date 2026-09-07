@@ -617,6 +617,13 @@ def main():
                    help="read vocab size from this tokenizer json")
     p.add_argument("--out", default="ckpt")
     p.add_argument("--resume", default=None)
+    p.add_argument("--reset-data-position", action="store_true",
+                   help="resume the WEIGHTS but restart the data stream at 0. "
+                        "Needed for a second epoch: data_progress is a "
+                        "FRACTION, so resuming a checkpoint saved at 90%% of "
+                        "the corpus walks 0.90->1.00 over the whole new run "
+                        "and trains many epochs on the last tenth of the "
+                        "data instead of one pass over all of it.")
     p.add_argument("--hf-repo", default=None, help="push checkpoints here")
     # schedule
     p.add_argument("--end-by", default=None,
@@ -815,6 +822,18 @@ def main():
     data_offset = 0.0
     if resumed_rt:
         data_offset = float(resumed_rt.get("data_progress", 0.0))
+        # A SECOND EPOCH NEEDS THE STREAM BACK AT THE START. data_progress is a
+        # fraction of the corpus and the loader walks it linearly, so resuming
+        # a checkpoint saved late in a run confines the ENTIRE next run to
+        # whatever fraction remains -- ten epochs over the last tenth rather
+        # than one pass over everything, which is far past the point where
+        # repeats stop paying. It is also a fraction of the CURRENT shard set,
+        # so appending new shards moves what that fraction points at.
+        if a.reset_data_position:
+            print(f"  [resume] data_progress {data_offset:.1%} -> 0.0% "
+                  f"(--reset-data-position): weights continue, the corpus "
+                  f"restarts")
+            data_offset = 0.0
         # RNG STATES MUST BE CPU uint8 TENSORS. torch.load(map_location=dev)
         # moves every tensor in the checkpoint to the GPU, including these, and
         # both set_rng_state calls then raise TypeError. The failure was
