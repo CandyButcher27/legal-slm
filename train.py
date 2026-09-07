@@ -630,6 +630,18 @@ def main():
                    help="ISO local time the process must be finished by")
     p.add_argument("--max-minutes", type=float, default=None)
     p.add_argument("--decay-frac", type=float, default=0.10)
+    p.add_argument("--decay-now-file", default="DECAY_NOW",
+                   help="a path the loop watches. Create it and the decay "
+                        "begins at once, finishing --decay-minutes later. "
+                        "HOURS is guessed before the run and cannot be "
+                        "corrected inside it: too long and the process is "
+                        "killed still at peak LR, holding an undecayed "
+                        "checkpoint -- Round 1 measured that at 0.5885 vs "
+                        "0.5029 statutes BPB. This turns an irreversible "
+                        "up-front guess into a decision made with information.")
+    p.add_argument("--decay-minutes", type=float, default=30.0,
+                   help="how long the decay takes once --decay-now-file "
+                        "appears")
     p.add_argument("--lr", type=float, default=6e-4)
     p.add_argument("--lr-floor-frac", type=float, default=0.02)
     p.add_argument("--warmup-steps", type=int, default=2000)
@@ -893,6 +905,7 @@ def main():
     else:
         raise SystemExit("give --end-by or --max-minutes")
     t_decay = t_end - (t_end - t0) * a.decay_frac
+    decay_forced = False
     print(f"clock  now {human(0)} | decay starts at +{human(t_decay-t0)} | "
           f"end at +{human(t_end-t0)}")
 
@@ -935,6 +948,17 @@ def main():
           f"{'MFU':>6}{'mem':>8}{'tokens':>9}{'elapsed':>10}")
 
     while time.time() < t_end:
+        # DECAY ON DEMAND. Checked once a step; os.path.exists on a local
+        # path is microseconds against a step measured in hundreds of
+        # milliseconds, and it is only checked until it fires.
+        if (not decay_forced and a.decay_now_file
+                and os.path.exists(a.decay_now_file)):
+            decay_forced = True
+            t_decay = time.time()
+            t_end = t_decay + a.decay_minutes * 60
+            ends = datetime.fromtimestamp(t_end).isoformat(timespec="minutes")
+            print(f"\n  DECAY_NOW seen at step {step:,} — decaying over "
+                  f"{a.decay_minutes:.0f} min, ending {ends}\n", flush=True)
         lr = wsd_lr(time.time(), t0, t_decay, t_end, step, a.warmup_steps,
                     a.lr, a.lr_floor_frac)
         for g in opt.param_groups:

@@ -82,6 +82,14 @@ PREFIX=${PREFIX:-r2_}
 CKPT_MIN=${CKPT_MIN:-15}
 FULL_HOURS=${FULL_HOURS:-1.5}
 DECAY_FRAC=${DECAY_FRAC:-}
+# DECAY ON DEMAND. HOURS is a guess made before the run and cannot be corrected
+# inside it, so a window that closes early leaves an UNDECAYED checkpoint --
+# Round 1 measured that at 0.5885 against 0.5029 statutes BPB. Create the file
+# and the trainer starts decaying at once:
+#     touch $TEAMDIR/DECAY_NOW
+# It finishes DECAY_MINUTES later and saves normally.
+DECAY_NOW_FILE=${DECAY_NOW_FILE:-$TEAMDIR/DECAY_NOW}
+DECAY_MINUTES=${DECAY_MINUTES:-30}
 COMPILE=${COMPILE:-1}
 HOURS=${HOURS:-19.5}          # leave 30 min of the 20-hour block as headroom
 MICRO=${MICRO:-24}            # per-GPU micro-batch (auto-sized below unless MICRO_SET=1)
@@ -243,6 +251,7 @@ if [ -n "$RESUME" ]; then
   echo "  RESUMING from $RESUME"
   if [ "$RESET_DATA" = 1 ]; then
     echo "  data stream RESTARTS at 0 (--reset-data-position)"
+    echo "  end the run early and cleanly:  touch $DECAY_NOW_FILE"
   else
     echo "  data stream CONTINUES from the checkpoint's position — for a"
     echo "  second epoch you almost certainly want RESET_DATA=1"
@@ -266,7 +275,7 @@ tmux new-session -d -s "$SESSION" "
     --hf-repo $REPO_MODEL \
     --arch modern $( [ "$COMPILE" = 1 ] && echo --compile ) $( [ -n "$RESUME" ] && echo --resume $RESUME ) $( [ "$RESET_DATA" = 1 ] && echo --reset-data-position ) \
     --micro-batch $MICRO --grad-accum $ACCUM --seq-len 1024 \
-    --ckpt-prefix $PREFIX --ckpt-minutes $CKPT_MIN --ckpt-full-hours $FULL_HOURS $( [ -n "$DECAY_FRAC" ] && echo --decay-frac $DECAY_FRAC ) --val-every 500 \
+    --decay-now-file $DECAY_NOW_FILE --decay-minutes $DECAY_MINUTES --ckpt-prefix $PREFIX --ckpt-minutes $CKPT_MIN --ckpt-full-hours $FULL_HOURS $( [ -n "$DECAY_FRAC" ] && echo --decay-frac $DECAY_FRAC ) --val-every 500 \
     2>&1 | tee $LOG
 "
 sleep 25
