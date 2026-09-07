@@ -62,6 +62,18 @@ RESUME=${RESUME:-}
 # the shard set, so a checkpoint saved late in Round 1 would confine the whole
 # of Round 2 to the tail of the data.
 RESET_DATA=${RESET_DATA:-0}
+# CHECKPOINT CADENCE, sized against the 100 GB private quota. The Hub keeps
+# every version, so cadence is a storage decision as much as a safety one:
+#   model_bf16 0.66 GB every CKPT_MIN, latest.pt 4 GB every FULL_HOURS
+#   15 min + 1.5 h over a 13-hour run = 34 + 32 = 66 GB, with margin
+# FULL_HOURS matters more than it looks. latest.pt is the ONLY file carrying
+# optimizer state, so it is what a decay phase run elsewhere -- on Colab, after
+# this window closes -- must resume from. model_bf16.pt is weights only, and
+# resuming from that restarts Adam and eats a loss spike. train.py's stock
+# default of 4 hours would put up to four hours of work at risk of exactly that.
+CKPT_MIN=${CKPT_MIN:-15}
+FULL_HOURS=${FULL_HOURS:-1.5}
+DECAY_FRAC=${DECAY_FRAC:-}
 COMPILE=${COMPILE:-1}
 HOURS=${HOURS:-19.5}          # leave 30 min of the 20-hour block as headroom
 MICRO=${MICRO:-24}            # per-GPU micro-batch (auto-sized below unless MICRO_SET=1)
@@ -246,7 +258,7 @@ tmux new-session -d -s "$SESSION" "
     --hf-repo $REPO_MODEL \
     --arch modern $( [ "$COMPILE" = 1 ] && echo --compile ) $( [ -n "$RESUME" ] && echo --resume $RESUME ) $( [ "$RESET_DATA" = 1 ] && echo --reset-data-position ) \
     --micro-batch $MICRO --grad-accum $ACCUM --seq-len 1024 \
-    --ckpt-minutes 20 --val-every 500 \
+    --ckpt-minutes $CKPT_MIN --ckpt-full-hours $FULL_HOURS $( [ -n "$DECAY_FRAC" ] && echo --decay-frac $DECAY_FRAC ) --val-every 500 \
     2>&1 | tee $LOG
 "
 sleep 25
