@@ -1,0 +1,289 @@
+#!/usr/bin/env python3
+"""
+sft.py — supervised fine-tuning of the legal SLM on grounded A4 items.
+
+    python sft.py --items data/r2/a4_v2.jsonl --ckpt data/r1/ckpt/model_bf16.pt \
+                  --out data/r2/ckpt/sft.pt --epochs 3
+    python sft.py ... --lora --lora-rank 16          # adapter-only variant
+    python sft.py ... --device cpu --limit 200       # smoke test on a laptop
+
+WHY FULL FINE-TUNING IS THE DEFAULT, WITH --lora AS THE ALTERNATIVE
+
+The Day 7 lab uses LoRA and the Day 8 notebook adds QLoRA, both because their
+base models are large enough to need them. Ours is 332M -- 0.66 GB in fp16 --
+so the arithmetic is different:
+
+    params fp32 1.3 GB + grads 1.3 + Adam 2.6 + activations ~2-4  =  7-9 GB
+
+which fits a free T4's 15.6 GB with room to spare. QLoRA would quantise a
+0.66 GB base down to 0.20 GB, saving 3% of the card in exchange for 4-bit
+error and dequant overhead on every forward pass. That trade is made for 7B
+models, not for one that fits twenty times over.
+
+LoRA is a closer call and is kept behind a flag, because the choice is not
+about memory but about what SFT has to teach. LoRA adapts STYLE well; its
+update is confined to a low-rank subspace, which makes it weaker at injecting
+KNOWLEDGE. Half this dataset is format -- answer in answer-shape -- and half is
+binding an offence to its section, which is what `punishment` at 28.3% and
+correct-section at 4.5% are actually measuring. Full FT serves the second half
+better. Run both and compare; the flag exists so that is one command apart.
+
+LOSS ON THE ANSWER ONLY, FOR Q&A ITEMS
+
+An item shaped "Q: ...\\nA: ..." teaches nothing useful if the model is scored
+on predicting the question. --mask-prompt (default on) zeroes the loss up to
+and including the "A:" marker, so the gradient comes from the answer. Statement
+items have no marker and are trained whole, which is correct: they are
+statute-shaped text and the whole sentence is the lesson.
+
+THE BASE CHECKPOINT IS NEVER TOUCHED. Round 1 showed BPB and downstream
+accuracy moving in opposite directions, so the SFT model is an addition to the
+family, not a replacement: model_bf16.pt stays, sft.pt is written beside it.
+Same discipline as --ckpt-prefix on the training side.
+"""
+from __future__ import annotations
+
+import argparse
+import io
+import json
+import math
+import os
+import random
+import sys
+import time
+
+sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+ROOT = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, ROOT)
+
+TAGS = "<|jur:in|><|doc:statute|><|court:na|><|era:bns|><|decade:2020|>"
+TAGS_QA = "<|jur:in|><|doc:commentary|><|court:na|><|era:bns|><|decade:2020|>"
+QA_KINDS = {"qa_offence_to_section", "qa_section_to_offence", "qa_punishment",
+            "qa_offence_punishment", "qa_mapping", "qa_repealed",
+            "qa_contrast", "qa_ancestor", "abstain_sentence", "abstain_served"}
+ANSWER_MARK = "\nA:"
+
+
+class LoRALinear:
+    """Wraps an nn.Linear with a rank-r update, freezing the original.
+
+    Deliberately minimal and applied only to the attention and FFN projections,
+    which is where the published recipes put it. Kept in this file rather than
+    pulling in peft: the model is a local nn.Module, not a transformers model,
+    so peft's automatic target discovery does not apply to it anyway.
+    """
+
+    @staticmethod
+    def patch(model, rank, alpha, torch, nn):
+        targets, n = [], 0
+        for mod in model.modules():
+            for name, child in list(mod.named_children()):
+                if isinstance(child, nn.Linear) and name in (
+                        "attn", "proj", "gate", "up", "down", "fc", "out"):
+                    targets.append((mod, name, child))
+        for parent, name, lin in targets:
+            lin.weight.requires_grad_(False)
+            a = nn.Linear(lin.in_features, rank, bias=False)
+            b = nn.Linear(rank, lin.out_features, bias=False)
+            nn.init.kaiming_uniform_(a.weight, a=math.sqrt(5))
+            nn.init.zeros_(b.weight)          # starts as an identity update
+            scale = alpha / rank
+            orig = lin.forward
+
+            def fwd(x, orig=orig, a=a, b=b, scale=scale):
+                return orig(x) + b(a(x)) * scale
+            lin.forward = fwd
+            lin.add_module("lora_a", a)
+            lin.add_module("lora_b", b)
+            n += 1
+        return n
+
+
+def build(items, tok, seq_len, mask_prompt):
+    """Tokenise each item, returning ids and a per-token loss mask."""
+    out = []
+    for it in items:
+        qa = it.get("kind") in QA_KINDS
+        text = (TAGS_QA if qa else TAGS) + it["text"]
+        ids = tok.encode(text, add_special_tokens=False).ids
+        if len(ids) > seq_len:
+            continue                       # skip rather than truncate an answer
+        mask = [1] * len(ids)
+        if mask_prompt and ANSWER_MARK in it["text"]:
+            head = (TAGS_QA if qa else TAGS) + \
+                it["text"].split(ANSWER_MARK)[0] + ANSWER_MARK
+            cut = len(tok.encode(head, add_special_tokens=False).ids)
+            mask = [0] * min(cut, len(ids)) + [1] * max(0, len(ids) - cut)
+        out.append((ids, mask))
+    return out
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--items", default=os.path.join("data", "r2", "a4_v2.jsonl"))
+    ap.add_argument("--ckpt", default=os.path.join("data", "r1", "ckpt",
+                                                   "model_bf16.pt"))
+    ap.add_argument("--tokenizer", default=os.path.join(
+        "data", "base", "tokenizer_v2", "bpe_32768_v2.json"))
+    ap.add_argument("--out", default=os.path.join("data", "r2", "ckpt", "sft.pt"))
+    ap.add_argument("--epochs", type=float, default=3.0)
+    ap.add_argument("--lr", type=float, default=3e-5)
+    ap.add_argument("--batch", type=int, default=8)
+    ap.add_argument("--seq-len", type=int, default=512)
+    ap.add_argument("--warmup", type=int, default=50)
+    ap.add_argument("--lora", action="store_true")
+    ap.add_argument("--lora-rank", type=int, default=16)
+    ap.add_argument("--lora-alpha", type=int, default=32)
+    ap.add_argument("--lora-train-embed", action="store_true",
+                    help="also train the token embedding under --lora. With "
+                         "tied weights that is the output head as well, so it "
+                         "adds 33.5M trainable parameters and stops being LoRA "
+                         "in any meaningful sense.")
+    ap.add_argument("--mask-prompt", action="store_true", default=True)
+    ap.add_argument("--no-mask-prompt", dest="mask_prompt", action="store_false")
+    ap.add_argument("--device", default=None)
+    ap.add_argument("--limit", type=int, default=None)
+    ap.add_argument("--seed", type=int, default=20260907)
+    ap.add_argument("--holdout", type=int, default=256,
+                    help="items never trained on, for a before/after number")
+    a = ap.parse_args()
+
+    import torch
+    import torch.nn as nn
+    from tokenizers import Tokenizer
+    from train import GPT, Config
+
+    dev = a.device or ("cuda" if torch.cuda.is_available() else "cpu")
+    tok = Tokenizer.from_file(a.tokenizer)
+    ck = torch.load(a.ckpt, map_location="cpu", weights_only=False)
+    known = set(Config.__dataclass_fields__)
+    cfg = Config(**{k: v for k, v in ck["config"].items() if k in known})
+    model = GPT(cfg)
+    sd = {(k[len("_orig_mod."):] if k.startswith("_orig_mod.") else k): v.float()
+          for k, v in ck["model"].items()}
+    model.load_state_dict(sd, strict=True)
+    model.to(dev)
+
+    if a.lora:
+        # FREEZE EVERYTHING FIRST. patch() only froze the Linears it wrapped,
+        # which left the token embedding trainable -- 33.55M of the 40.24M that
+        # a first run reported as "LoRA", and with tied weights that is the
+        # output head too. That is not LoRA, it is LoRA plus a full embedding
+        # finetune, and it would have made the memory story and the
+        # full-FT-vs-LoRA comparison both meaningless.
+        for p in model.parameters():
+            p.requires_grad_(False)
+        n = LoRALinear.patch(model, a.lora_rank, a.lora_alpha, torch, nn)
+        for nm, p in model.named_parameters():
+            if "lora_a" in nm or "lora_b" in nm:
+                p.requires_grad_(True)
+        if a.lora_train_embed:
+            model.tok.weight.requires_grad_(True)
+        model.to(dev)
+    trainable = [p for p in model.parameters() if p.requires_grad]
+    n_train = sum(p.numel() for p in trainable)
+    n_all = sum(p.numel() for p in model.parameters())
+    print(f"  {os.path.basename(a.ckpt)} -> {n_all/1e6:.1f}M params, {dev}")
+    if a.lora:
+        print(f"  LoRA rank {a.lora_rank} on {n} projections: "
+              f"{n_train/1e6:.2f}M trainable ({100*n_train/n_all:.2f}%)")
+    else:
+        print(f"  full fine-tuning: {n_train/1e6:.1f}M trainable (100%)")
+
+    rows = [json.loads(l) for l in io.open(a.items, encoding="utf-8")]
+    rnd = random.Random(a.seed)
+    rnd.shuffle(rows)
+    if a.limit:
+        rows = rows[:a.limit]
+    held, rows = rows[:a.holdout], rows[a.holdout:]
+    data = build(rows, tok, a.seq_len, a.mask_prompt)
+    hold = build(held, tok, a.seq_len, a.mask_prompt)
+    print(f"  {len(data):,} training items, {len(hold):,} held out "
+          f"({'answer-only loss' if a.mask_prompt else 'whole-sequence loss'})")
+
+    def batches(ds, bs, shuffle=True):
+        idx = list(range(len(ds)))
+        if shuffle:
+            rnd.shuffle(idx)
+        for i in range(0, len(idx), bs):
+            chunk = [ds[j] for j in idx[i:i + bs]]
+            L = max(len(c[0]) for c in chunk)
+            x = torch.zeros(len(chunk), L, dtype=torch.long)
+            m = torch.zeros(len(chunk), L, dtype=torch.float)
+            for k, (ids, msk) in enumerate(chunk):
+                x[k, :len(ids)] = torch.tensor(ids)
+                m[k, :len(msk)] = torch.tensor(msk, dtype=torch.float)
+            yield x.to(dev), m.to(dev)
+
+    @torch.no_grad()
+    def heldout_loss():
+        model.eval()
+        tot = cnt = 0.0
+        for x, m in batches(hold, a.batch, shuffle=False):
+            logits, _ = model(x[:, :-1])
+            tgt, mm = x[:, 1:], m[:, 1:]
+            ls = nn.functional.cross_entropy(
+                logits.reshape(-1, logits.size(-1)), tgt.reshape(-1),
+                reduction="none").reshape(tgt.shape)
+            tot += float((ls * mm).sum())
+            cnt += float(mm.sum())
+        model.train()
+        return tot / max(1e-9, cnt)
+
+    opt = torch.optim.AdamW(trainable, lr=a.lr, weight_decay=0.0,
+                            betas=(0.9, 0.95))
+    steps_total = max(1, int(a.epochs * math.ceil(len(data) / a.batch)))
+    print(f"  {steps_total:,} steps, lr {a.lr}, batch {a.batch}\n")
+
+    before = heldout_loss()
+    print(f"  held-out loss BEFORE: {before:.4f}")
+
+    step, t0 = 0, time.time()
+    model.train()
+    done = False
+    while not done:
+        for x, m in batches(data, a.batch):
+            lr = a.lr * min(1.0, (step + 1) / max(1, a.warmup))
+            lr *= 0.5 * (1 + math.cos(math.pi * min(1.0, step / steps_total)))
+            for g in opt.param_groups:
+                g["lr"] = lr
+            logits, _ = model(x[:, :-1])
+            tgt, mm = x[:, 1:], m[:, 1:]
+            ls = nn.functional.cross_entropy(
+                logits.reshape(-1, logits.size(-1)), tgt.reshape(-1),
+                reduction="none").reshape(tgt.shape)
+            loss = (ls * mm).sum() / mm.sum().clamp(min=1)
+            loss.backward()
+            torch.nn.utils.clip_grad_norm_(trainable, 1.0)
+            opt.step()
+            opt.zero_grad(set_to_none=True)
+            step += 1
+            if step % 50 == 0:
+                print(f"    step {step:>5}/{steps_total}  loss {float(loss):.4f}"
+                      f"  lr {lr:.2e}  {(time.time()-t0)/step:.2f}s/step",
+                      flush=True)
+            if step >= steps_total:
+                done = True
+                break
+
+    after = heldout_loss()
+    print(f"\n  held-out loss AFTER : {after:.4f}  "
+          f"({after - before:+.4f})")
+
+    os.makedirs(os.path.dirname(a.out) or ".", exist_ok=True)
+    torch.save({"model": {k: v.to(torch.bfloat16)
+                          for k, v in model.state_dict().items()},
+                "config": ck["config"], "sft": {
+                    "items": a.items, "n_train": len(data), "epochs": a.epochs,
+                    "lr": a.lr, "lora": bool(a.lora),
+                    "lora_rank": a.lora_rank if a.lora else None,
+                    "mask_prompt": a.mask_prompt, "steps": steps_total,
+                    "heldout_loss_before": before, "heldout_loss_after": after,
+                    "base": a.ckpt}}, a.out)
+    print(f"  wrote {a.out} ({os.path.getsize(a.out)/1e9:.2f} GB)")
+    print(f"  base checkpoint untouched: {a.ckpt}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
