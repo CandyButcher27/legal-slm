@@ -57,6 +57,11 @@ SESSION=${SESSION:-slm-train}
 # predecay.pt, continue the stable phase and decay at the end.
 DOWNLOAD_ONLY=${DOWNLOAD_ONLY:-0}
 RESUME=${RESUME:-}
+# RESET_DATA=1, with RESUME, continues the WEIGHTS while restarting the corpus
+# from the beginning. A second epoch needs it: data_progress is a fraction of
+# the shard set, so a checkpoint saved late in Round 1 would confine the whole
+# of Round 2 to the tail of the data.
+RESET_DATA=${RESET_DATA:-0}
 COMPILE=${COMPILE:-1}
 HOURS=${HOURS:-19.5}          # leave 30 min of the 20-hour block as headroom
 MICRO=${MICRO:-24}            # per-GPU micro-batch (auto-sized below unless MICRO_SET=1)
@@ -216,6 +221,12 @@ END=$(python -c "import datetime;print((datetime.datetime.now()+datetime.timedel
 echo "  will decay and stop by $END"
 if [ -n "$RESUME" ]; then
   echo "  RESUMING from $RESUME"
+  if [ "$RESET_DATA" = 1 ]; then
+    echo "  data stream RESTARTS at 0 (--reset-data-position)"
+  else
+    echo "  data stream CONTINUES from the checkpoint's position — for a"
+    echo "  second epoch you almost certainly want RESET_DATA=1"
+  fi
   [ -f "$RESUME" ] || { echo "  ERROR: $RESUME does not exist"; exit 1; }
 else
   echo "  starting from RANDOM WEIGHTS (no RESUME set) — intended?"
@@ -233,7 +244,7 @@ tmux new-session -d -s "$SESSION" "
     --out $CKPT \
     --end-by $END \
     --hf-repo $REPO_MODEL \
-    --arch modern $( [ "$COMPILE" = 1 ] && echo --compile )     $( [ -n "$RESUME" ] && echo --resume $RESUME ) \
+    --arch modern $( [ "$COMPILE" = 1 ] && echo --compile ) $( [ -n "$RESUME" ] && echo --resume $RESUME ) $( [ "$RESET_DATA" = 1 ] && echo --reset-data-position ) \
     --micro-batch $MICRO --grad-accum $ACCUM --seq-len 1024 \
     --ckpt-minutes 20 --val-every 500 \
     2>&1 | tee $LOG
