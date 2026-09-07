@@ -44,6 +44,19 @@ SESSION=${SESSION:-slm-train}
 # the run is bandwidth- and launch-bound, so fusing RMSNorm and the elementwise
 # work is worth far more than a bigger batch: MICRO 48 -> 64 gained 1%.
 # Costs 2-4 min of compilation at startup. COMPILE=0 to disable.
+# ROUND 2 KNOBS.
+#
+# DOWNLOAD_ONLY=1 fetches the corpus and checkpoints and stops before launching.
+# Round 2's new shards are built on the laptop while this download runs, so
+# starting a run here first would burn the window on the old mixture and have
+# to be killed. Fetch is the long pole; launching is seconds.
+#
+# RESUME=<path> continues an existing checkpoint instead of starting over.
+# Without it train.py begins from random weights, which for Round 2 would throw
+# away the 17h43m already spent -- WSD exists precisely so slot 2 can pick up
+# predecay.pt, continue the stable phase and decay at the end.
+DOWNLOAD_ONLY=${DOWNLOAD_ONLY:-0}
+RESUME=${RESUME:-}
 COMPILE=${COMPILE:-1}
 HOURS=${HOURS:-19.5}          # leave 30 min of the 20-hour block as headroom
 MICRO=${MICRO:-24}            # per-GPU micro-batch (auto-sized below unless MICRO_SET=1)
@@ -175,9 +188,33 @@ login(token=os.environ["HF_TOKEN"], add_to_git_credential=False)
 print(f"  token persisted; whoami = {HfApi().whoami()['name']}")
 PY
 
+if [ "$DOWNLOAD_ONLY" = 1 ]; then
+  cat <<EOF
+
+=== DOWNLOAD_ONLY: stopping before launch ===
+
+  shards     $SHARDS
+  eval       $EVAL
+  ckpt       $CKPT
+
+  Add the Round 2 shards to \$SHARDS (the loader globs *.bin and never reads
+  manifest.json, so new files are picked up without a repack), then launch:
+
+    RESUME=$CKPT/predecay.pt bash bootstrap_gpu.sh
+
+EOF
+  exit 0
+fi
+
 echo "=== 4. launch under tmux so an SSH drop does not kill 20 hours ==="
 END=$(python -c "import datetime;print((datetime.datetime.now()+datetime.timedelta(hours=$HOURS)).isoformat(timespec='minutes'))")
 echo "  will decay and stop by $END"
+if [ -n "$RESUME" ]; then
+  echo "  RESUMING from $RESUME"
+  [ -f "$RESUME" ] || { echo "  ERROR: $RESUME does not exist"; exit 1; }
+else
+  echo "  starting from RANDOM WEIGHTS (no RESUME set) — intended?"
+fi
 echo "  batch: $MICRO x $ACCUM x 1024 = $((MICRO*ACCUM*1024)) tokens/step"
 # THE TOKEN GOES THROUGH THE ENVIRONMENT, NOT THE COMMAND LINE. tmux keeps the
 # command string, and `ps` shows it to every other user on a shared box.
@@ -191,7 +228,7 @@ tmux new-session -d -s "$SESSION" "
     --out $CKPT \
     --end-by $END \
     --hf-repo $REPO_MODEL \
-    --arch modern $( [ "$COMPILE" = 1 ] && echo --compile ) \
+    --arch modern $( [ "$COMPILE" = 1 ] && echo --compile )     $( [ -n "$RESUME" ] && echo --resume $RESUME ) \
     --micro-batch $MICRO --grad-accum $ACCUM --seq-len 1024 \
     --ckpt-minutes 20 --val-every 500 \
     2>&1 | tee $LOG
