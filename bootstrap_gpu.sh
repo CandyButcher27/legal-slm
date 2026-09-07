@@ -71,6 +71,14 @@ RESET_DATA=${RESET_DATA:-0}
 # this window closes -- must resume from. model_bf16.pt is weights only, and
 # resuming from that restarts Adam and eats a loss spike. train.py's stock
 # default of 4 hours would put up to four hours of work at risk of exactly that.
+# CHECKPOINT NAMES MUST NOT COLLIDE ACROSS RUNS. push() uses the basename as
+# the path in the Hub repo, so a second run writing the stock names overwrites
+# the first run's predecay.pt, latest.pt, model_bf16.pt and final.pt -- the
+# files every published benchmark number refers to. The Hub keeps history, so
+# they would be recoverable by revision, but nothing would say they had gone.
+# One prefix covers both the local directory and the repo path, so Round 1's
+# files stay readable side by side with Round 2's rather than under a revision.
+PREFIX=${PREFIX:-r2_}
 CKPT_MIN=${CKPT_MIN:-15}
 FULL_HOURS=${FULL_HOURS:-1.5}
 DECAY_FRAC=${DECAY_FRAC:-}
@@ -258,7 +266,7 @@ tmux new-session -d -s "$SESSION" "
     --hf-repo $REPO_MODEL \
     --arch modern $( [ "$COMPILE" = 1 ] && echo --compile ) $( [ -n "$RESUME" ] && echo --resume $RESUME ) $( [ "$RESET_DATA" = 1 ] && echo --reset-data-position ) \
     --micro-batch $MICRO --grad-accum $ACCUM --seq-len 1024 \
-    --ckpt-minutes $CKPT_MIN --ckpt-full-hours $FULL_HOURS $( [ -n "$DECAY_FRAC" ] && echo --decay-frac $DECAY_FRAC ) --val-every 500 \
+    --ckpt-prefix $PREFIX --ckpt-minutes $CKPT_MIN --ckpt-full-hours $FULL_HOURS $( [ -n "$DECAY_FRAC" ] && echo --decay-frac $DECAY_FRAC ) --val-every 500 \
     2>&1 | tee $LOG
 "
 sleep 25

@@ -648,6 +648,14 @@ def main():
                    help="pre-flight: train on ONE batch for N steps and "
                         "exit. Loss must collapse or the model is broken.")
     # cadence
+    p.add_argument("--ckpt-prefix", default="",
+                   help="prepended to every checkpoint filename, LOCALLY AND "
+                        "IN THE HUB REPO. push() uses the basename as the "
+                        "path in the repo, so a second run writing the stock "
+                        "names would overwrite the first run's predecay.pt, "
+                        "latest.pt, model_bf16.pt and final.pt -- the files "
+                        "every published number refers to. Set it per run, "
+                        "e.g. --ckpt-prefix r2_.")
     p.add_argument("--ckpt-minutes", type=float, default=30)
     p.add_argument("--ckpt-full-hours", type=float, default=4.0,
                    help="how often to push a RESUMABLE checkpoint (with "
@@ -1029,7 +1037,7 @@ def main():
 
         # ---- the pre-decay checkpoint: slot 2 resumes from this
         if not predecay_saved and time.time() >= t_decay:
-            pth = os.path.join(a.out, "predecay.pt")
+            pth = os.path.join(a.out, a.ckpt_prefix + "predecay.pt")
             sz = save(pth, model, opt, step, tokens_done, cfg,
                       extra=runtime_state(data, prog))
             print(f"\n  PRE-DECAY checkpoint -> {pth} ({sz/1e9:.2f} GB). "
@@ -1039,10 +1047,10 @@ def main():
             predecay_saved = True
 
         if (time.time() - last_ckpt) / 60 >= a.ckpt_minutes:
-            pth = os.path.join(a.out, "latest.pt")
+            pth = os.path.join(a.out, a.ckpt_prefix + "latest.pt")
             save(pth, model, opt, step, tokens_done, cfg,
                  extra=runtime_state(data, prog))
-            bf = os.path.join(a.out, "model_bf16.pt")
+            bf = os.path.join(a.out, a.ckpt_prefix + "model_bf16.pt")
             save(bf, model, opt, step, tokens_done, cfg, bf16_only=True)
             print(f"  checkpoint at step {step:,} ({tokens_done/1e9:.2f}B tokens)",
                   flush=True)
@@ -1061,7 +1069,7 @@ def main():
         # history against a 100 GB private quota.
         if a.hf_repo and a.ckpt_full_hours > 0 and \
                 (time.time() - last_full) / 3600 >= a.ckpt_full_hours:
-            pth = os.path.join(a.out, "latest.pt")
+            pth = os.path.join(a.out, a.ckpt_prefix + "latest.pt")
             if not os.path.exists(pth):
                 save(pth, model, opt, step, tokens_done, cfg)
             print(f"  full resumable checkpoint -> {a.hf_repo}", flush=True)
@@ -1069,10 +1077,10 @@ def main():
             last_full = time.time()
 
     # ---- final
-    fin = os.path.join(a.out, "final.pt")
+    fin = os.path.join(a.out, a.ckpt_prefix + "final.pt")
     save(fin, model, opt, step, tokens_done, cfg,
          extra=runtime_state(data, 1.0))
-    bf = os.path.join(a.out, "model_bf16.pt")
+    bf = os.path.join(a.out, a.ckpt_prefix + "model_bf16.pt")
     save(bf, model, opt, step, tokens_done, cfg, bf16_only=True)
     if a.hf_repo:
         push(a.hf_repo, bf)
@@ -1087,7 +1095,7 @@ def main():
                "params": np_all, "params_non_embedding": np_body,
                "final_loss": sum(losses[-50:])/min(50, len(losses)),
                "config": asdict(cfg)},
-              open(os.path.join(a.out, "run.json"), "w"), indent=1)
+              open(os.path.join(a.out, a.ckpt_prefix + "run.json"), "w"), indent=1)
     return 0
 
 
