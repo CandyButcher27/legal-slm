@@ -127,14 +127,26 @@ class Checker:
             self.valid[c].add(s)
 
     def code_of(self, text, pos):
-        """Nearest code mention after the citation, else before it."""
+        """NEAREST code mention after the citation, else nearest before it.
+
+        Nearest by POSITION, not first by list order. A sentence like
+        "Section 420 IPC corresponds to Section 318(4) BNS" contains both
+        codes in the window after 420; taking the first pattern that matched
+        attributed 420 to the BNS and reported a correct statement as an
+        invented section. In a mapping sentence -- which is most of what we
+        want to check -- both codes are always present, so this was not an
+        edge case but the common one.
+        """
         after, before = text[pos:pos + 90], text[max(0, pos - 90):pos]
-        for rx, code in CODE_HINT:
-            if rx.search(after):
-                return code
-        for rx, code in CODE_HINT:
-            if rx.search(before):
-                return code
+        hits = [(m.start(), code) for rx, code in CODE_HINT
+                for m in [rx.search(after)] if m]
+        if hits:
+            return min(hits)[1]
+        hits = [(m.start(), code) for rx, code in CODE_HINT
+                for m in [list(rx.finditer(before))[-1:]] if m
+                for m in m]
+        if hits:
+            return max(hits)[1]
         return None
 
     def check(self, text, supplied=None, era="bns"):
@@ -147,8 +159,17 @@ class Checker:
             if code is None:
                 continue
             t["citation"] += 1
+            # A SUB-CLAUSE IS A REAL CITATION. The graph holds section-level
+            # entities (bns:1..358), but "Section 2(9) BNS" cites clause 9 of
+            # section 2 and is perfectly proper -- 138 of the 523 verified
+            # mappings target one, so testing the full string would accuse a
+            # QUARTER of all correct mapping statements. Found by running the
+            # baseline: the model wrote "Section 25 IPC now appears as Section
+            # 2(9) BNS", which our own table confirms, and the checker called
+            # it invented. Strip the parenthetical, keep it for display.
+            base = sec.split("(")[0]
             if code in self.valid:
-                if sec not in self.valid[code]:
+                if base not in self.valid[code]:
                     v.append(("exists", f"{code}:{sec} is not a section of "
                                         f"that code"))
             if supplied is not None and f"{code}:{sec}" not in supplied:

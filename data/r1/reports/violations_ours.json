@@ -1,0 +1,14 @@
+{
+ "generated": "2026-09-07T09:38:16",
+ "checked": 44,
+ "violations_by_rule": {},
+ "rule_fired": {
+  "citation": 23,
+  "mapping": 1,
+  "envelope": 1
+ },
+ "items_with_violation": 0,
+ "kept": 44,
+ "sound_not_complete": "bounds and identity only. A term inside the statutory range is lawful and unverifiable from the section, so it is never flagged; whether a fact pattern engages the offence is not checked at all.",
+ "examples": []
+}
