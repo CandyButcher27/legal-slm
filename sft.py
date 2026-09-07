@@ -128,7 +128,14 @@ def main():
     ap.add_argument("--out", default=os.path.join("data", "r2", "ckpt", "sft.pt"))
     ap.add_argument("--epochs", type=float, default=3.0)
     ap.add_argument("--lr", type=float, default=3e-5)
-    ap.add_argument("--batch", type=int, default=8)
+    ap.add_argument("--batch", type=int, default=4,
+                    help="MICRO batch. Padding is the real memory driver: "
+                         "batches are padded to their longest member, so one "
+                         "512-token bare_act row makes the whole batch 8x512 "
+                         "and a 14.5 GB T4 runs out.")
+    ap.add_argument("--grad-accum", type=int, default=2,
+                    help="steps accumulated before an optimizer step, so a "
+                         "small micro batch keeps the same effective batch")
     ap.add_argument("--seq-len", type=int, default=512)
     ap.add_argument("--warmup", type=int, default=50)
     ap.add_argument("--lora", action="store_true")
@@ -215,10 +222,20 @@ def main():
     print(f"  {len(data):,} training items, {len(hold):,} held out "
           f"({'answer-only loss' if a.mask_prompt else 'whole-sequence loss'})")
 
-    def batches(ds, bs, shuffle=True):
+    def batches(ds, bs, shuffle=True, bucket=64):
+        """Length-bucketed. Items vary from ~30 to 512 tokens, and a batch is
+        padded to its longest member, so random batching spends most of its
+        memory and compute on padding -- and one long row is enough to OOM.
+        Shuffling in windows and sorting inside each window keeps the order
+        random at the scale that matters while making batches homogeneous."""
         idx = list(range(len(ds)))
         if shuffle:
             rnd.shuffle(idx)
+            win = bs * bucket
+            idx = [j for k in range(0, len(idx), win)
+                   for j in sorted(idx[k:k + win], key=lambda z: len(ds[z][0]))]
+        else:
+            idx = sorted(idx, key=lambda z: len(ds[z][0]))
         for i in range(0, len(idx), bs):
             chunk = [ds[j] for j in idx[i:i + bs]]
             L = max(len(c[0]) for c in chunk)
@@ -246,8 +263,11 @@ def main():
 
     opt = torch.optim.AdamW(trainable, lr=a.lr, weight_decay=0.0,
                             betas=(0.9, 0.95))
-    steps_total = max(1, int(a.epochs * math.ceil(len(data) / a.batch)))
-    print(f"  {steps_total:,} steps, lr {a.lr}, batch {a.batch}\n")
+    steps_total = max(1, int(a.epochs * math.ceil(
+        len(data) / (a.batch * a.grad_accum))))
+    print(f"  {steps_total:,} optimizer steps, lr {a.lr}, micro-batch "
+          f"{a.batch} x accum {a.grad_accum} = {a.batch * a.grad_accum} "
+          f"effective\n")
 
     def save(path, note=None):
         os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
@@ -264,7 +284,7 @@ def main():
     before = heldout_loss()
     print(f"  held-out loss BEFORE: {before:.4f}")
 
-    step, t0 = 0, time.time()
+    step, micro, t0 = 0, 0, time.time()
     model.train()
     done = False
     while not done:
@@ -279,7 +299,10 @@ def main():
                 logits.reshape(-1, logits.size(-1)), tgt.reshape(-1),
                 reduction="none").reshape(tgt.shape)
             loss = (ls * mm).sum() / mm.sum().clamp(min=1)
-            loss.backward()
+            (loss / a.grad_accum).backward()
+            micro += 1
+            if micro % a.grad_accum:
+                continue
             torch.nn.utils.clip_grad_norm_(trainable, 1.0)
             opt.step()
             opt.zero_grad(set_to_none=True)
