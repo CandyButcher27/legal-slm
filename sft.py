@@ -144,6 +144,16 @@ def main():
     ap.add_argument("--device", default=None)
     ap.add_argument("--limit", type=int, default=None)
     ap.add_argument("--seed", type=int, default=20260907)
+    ap.add_argument("--hf-repo", default=None,
+                    help="push the checkpoint here as it is produced. A COLAB "
+                         "RUNTIME IS DELETED WITH NO WARNING, so a local-only "
+                         "--out is a file that may not exist in an hour. The "
+                         "target is write-probed before training starts, not "
+                         "after: a misconfigured repo is knowable at second "
+                         "zero, and discovering it at the end means the run "
+                         "happened and nothing was kept.")
+    ap.add_argument("--push-every", type=int, default=0,
+                    help="also push every N steps, not only at the end")
     ap.add_argument("--holdout", type=int, default=256,
                     help="items never trained on, for a before/after number")
     a = ap.parse_args()
@@ -190,6 +200,10 @@ def main():
     else:
         print(f"  full fine-tuning: {n_train/1e6:.1f}M trainable (100%)")
 
+    if a.hf_repo:
+        from train import ensure_repo, push as hf_push
+        ensure_repo(a.hf_repo)
+
     rows = [json.loads(l) for l in io.open(a.items, encoding="utf-8")]
     rnd = random.Random(a.seed)
     rnd.shuffle(rows)
@@ -235,6 +249,18 @@ def main():
     steps_total = max(1, int(a.epochs * math.ceil(len(data) / a.batch)))
     print(f"  {steps_total:,} steps, lr {a.lr}, batch {a.batch}\n")
 
+    def save(path, note=None):
+        os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
+        torch.save({"model": {k: v.to(torch.bfloat16)
+                              for k, v in model.state_dict().items()},
+                    "config": ck["config"], "sft": dict(
+                        items=a.items, n_train=len(data), epochs=a.epochs,
+                        lr=a.lr, lora=bool(a.lora),
+                        lora_rank=a.lora_rank if a.lora else None,
+                        mask_prompt=a.mask_prompt, base=a.ckpt,
+                        note=note or "")}, path)
+        return path
+
     before = heldout_loss()
     print(f"  held-out loss BEFORE: {before:.4f}")
 
@@ -262,6 +288,10 @@ def main():
                 print(f"    step {step:>5}/{steps_total}  loss {float(loss):.4f}"
                       f"  lr {lr:.2e}  {(time.time()-t0)/step:.2f}s/step",
                       flush=True)
+            if a.push_every and step % a.push_every == 0 and a.hf_repo:
+                save(a.out, note=f"in progress, step {step}")
+                hf_push(a.hf_repo, a.out)
+                print(f"    pushed at step {step}", flush=True)
             if step >= steps_total:
                 done = True
                 break
@@ -270,17 +300,12 @@ def main():
     print(f"\n  held-out loss AFTER : {after:.4f}  "
           f"({after - before:+.4f})")
 
-    os.makedirs(os.path.dirname(a.out) or ".", exist_ok=True)
-    torch.save({"model": {k: v.to(torch.bfloat16)
-                          for k, v in model.state_dict().items()},
-                "config": ck["config"], "sft": {
-                    "items": a.items, "n_train": len(data), "epochs": a.epochs,
-                    "lr": a.lr, "lora": bool(a.lora),
-                    "lora_rank": a.lora_rank if a.lora else None,
-                    "mask_prompt": a.mask_prompt, "steps": steps_total,
-                    "heldout_loss_before": before, "heldout_loss_after": after,
-                    "base": a.ckpt}}, a.out)
+    save(a.out, note=f"complete: {before:.4f} -> {after:.4f}")
     print(f"  wrote {a.out} ({os.path.getsize(a.out)/1e9:.2f} GB)")
+    if a.hf_repo:
+        ok = hf_push(a.hf_repo, a.out)
+        print(f"  pushed to {a.hf_repo}: {'OK' if ok else 'FAILED — the file '
+              'is still on local disk, copy it off before the runtime ends'}")
     print(f"  base checkpoint untouched: {a.ckpt}")
     return 0
 
