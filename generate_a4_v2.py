@@ -161,8 +161,23 @@ def main():
         by_chapter.setdefault((e["code"], e.get("chapter", "")), []).append(k)
         headings.append((k, e["code"], e["heading"].rstrip(".")))
 
+    # OFFENCE-SHAPED PHRASING NEEDS AN OFFENCE. "What is the punishment for
+    # sentence may be (in certain cases of imprisonment) wholly or partly
+    # rigorous or simple under the BNS?" is gibberish: the template assumes
+    # every heading names an offence, and headings in the preliminary,
+    # punishments and general-exceptions chapters do not. Four sections, 16
+    # items, 0.12% -- small, but a malformed question teaches a malformed
+    # question, and the point of generating from a graph is that the graph
+    # knows which chapter a section is in.
+    NON_OFFENCE_CH = ("PRELIMINARY", "OF PUNISHMENTS", "GENERAL EXCEPTIONS")
+    non_offence = {k for k, e in ents.items()
+                   if any(x in e.get("chapter", "").upper()
+                          for x in NON_OFFENCE_CH)}
+    OFFENCE_KINDS = {"offence_to_section", "qa_offence_to_section",
+                     "qa_offence_punishment", "abstain_sentence"}
+
     rnd = random.Random(a.seed)
-    n_kind, total, chars = {}, 0, 0
+    n_kind, total, chars, dropped = {}, 0, 0, 0
     os.makedirs(os.path.dirname(a.out) or ".", exist_ok=True)
     with io.open(a.out, "w", encoding="utf-8") as fh:
         for key, e in ents.items():
@@ -176,6 +191,9 @@ def main():
                         sec=e["section"], pr=pr), "kind": kind, "source": key})
             rows += extra_items(key, e, rel, bodies, by_chapter, headings, rnd)
             for r in rows:
+                if key in non_offence and r["kind"] in OFFENCE_KINDS:
+                    dropped += 1
+                    continue
                 fh.write(json.dumps(r, ensure_ascii=False) + "\n")
                 n_kind[r["kind"]] = n_kind.get(r["kind"], 0) + 1
                 chars += len(r["text"])
