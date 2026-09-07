@@ -350,6 +350,7 @@ def main():
     print(f"  held-out loss BEFORE: {before:.4f}")
 
     step, micro, t0 = 0, 0, time.time()
+    acc_loss, ema, step_loss = 0.0, None, float("nan")
     model.train()
     done = False
     while not done:
@@ -365,17 +366,30 @@ def main():
                 reduction="none").reshape(tgt.shape)
             loss = (ls * mm).sum() / mm.sum().clamp(min=1)
             (loss / a.grad_accum).backward()
+            acc_loss += loss.detach().item()
             micro += 1
             if micro % a.grad_accum:
                 continue
+            # REPORT THE OPTIMIZER STEP, NOT THE LAST MICRO-BATCH. Printing the
+            # final micro-batch made the trace swing 0.15 to 1.53 between
+            # adjacent logged steps, which reads as instability and is nothing
+            # of the kind: length bucketing puts similar items together, so one
+            # micro-batch is all short identity lines and the next all bare_act
+            # statute. The gradient that actually moved the weights came from
+            # grad_accum batches, and that average is far steadier. An EMA is
+            # printed beside it because even the step average is noisy on a
+            # dataset with this much per-kind difficulty spread.
+            step_loss = acc_loss / a.grad_accum
+            acc_loss = 0.0
+            ema = step_loss if ema is None else 0.95 * ema + 0.05 * step_loss
             torch.nn.utils.clip_grad_norm_(trainable, 1.0)
             opt.step()
             opt.zero_grad(set_to_none=True)
             step += 1
             if step % 50 == 0:
-                print(f"    step {step:>5}/{steps_total}  loss {loss.detach().item():.4f}"
-                      f"  lr {lr:.2e}  {(time.time()-t0)/step:.2f}s/step",
-                      flush=True)
+                print(f"    step {step:>5}/{steps_total}  loss {step_loss:.4f}"
+                      f"  ema {ema:.4f}  lr {lr:.2e}  "
+                      f"{(time.time()-t0)/step:.2f}s/step", flush=True)
             if a.push_every and step % a.push_every == 0 and a.hf_repo:
                 save(a.out, note=f"in progress, step {step}")
                 hf_push(a.hf_repo, a.out)
