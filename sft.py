@@ -44,6 +44,7 @@ Same discipline as --ckpt-prefix on the training side.
 from __future__ import annotations
 
 import argparse
+import collections
 import io
 import json
 import math
@@ -99,22 +100,72 @@ class LoRALinear:
         return n
 
 
-def build(items, tok, seq_len, mask_prompt):
-    """Tokenise each item, returning ids and a per-token loss mask."""
-    out = []
+def build(items, tok, seq_len, mask_prompt, strict=True):
+    """Tokenise each item, returning ids and a per-token loss mask.
+
+    THE MARKER IS A STRING CONVENTION, NOT A TOKEN, so it can drift without
+    anything failing. An item typed as Q&A but written with "Answer:" or a
+    different newline style would simply train whole: no error, no warning,
+    just a weaker signal on the half of the dataset that exists to teach
+    answering. That is the same shape as the tag-fragmentation defect, where
+    <|era:both|> silently became seven text tokens across 693 documents and
+    was invisible in the shards.
+
+    So the two directions are checked and disagreements are fatal by default:
+      - a QA_KINDS item WITHOUT the marker cannot be masked
+      - a non-QA item WITH the marker is mistyped, and would be masked
+        against its own intent
+    """
+    out, no_mark, unexpected, too_long = [], [], [], 0
     for it in items:
-        qa = it.get("kind") in QA_KINDS
+        kind = it.get("kind")
+        qa = kind in QA_KINDS
+        has = ANSWER_MARK in it["text"]
+        if qa and not has:
+            no_mark.append(kind)
+        elif has and not qa:
+            unexpected.append(kind)
         text = (TAGS_QA if qa else TAGS) + it["text"]
         ids = tok.encode(text, add_special_tokens=False).ids
         if len(ids) > seq_len:
+            too_long += 1
             continue                       # skip rather than truncate an answer
         mask = [1] * len(ids)
-        if mask_prompt and ANSWER_MARK in it["text"]:
+        if mask_prompt and has:
             head = (TAGS_QA if qa else TAGS) + \
                 it["text"].split(ANSWER_MARK)[0] + ANSWER_MARK
             cut = len(tok.encode(head, add_special_tokens=False).ids)
-            mask = [0] * min(cut, len(ids)) + [1] * max(0, len(ids) - cut)
+            # a cut at or past the end would mask the whole item, training on
+            # nothing at all -- silently contributing zero gradient
+            if cut >= len(ids):
+                no_mark.append(f"{kind}(cut>=len)")
+            else:
+                mask = [0] * cut + [1] * (len(ids) - cut)
         out.append((ids, mask))
+
+    def summarise(bad):
+        c = collections.Counter(bad)
+        return ", ".join(f"{k} x{n}" for k, n in c.most_common(6))
+
+    if no_mark or unexpected:
+        msg = ["ANSWER MASK MISMATCH — the loss mask would be wrong:"]
+        if no_mark:
+            msg.append(f"  {len(no_mark)} items typed Q&A but lacking "
+                       f"{ANSWER_MARK!r}, so they would train WHOLE and the "
+                       f"question would be a target: {summarise(no_mark)}")
+        if unexpected:
+            msg.append(f"  {len(unexpected)} items NOT typed Q&A but carrying "
+                       f"the marker, so they would be masked against their "
+                       f"intent: {summarise(unexpected)}")
+        msg.append("  Fix the generator or QA_KINDS, or pass --no-strict-mask "
+                   "to proceed deliberately.")
+        text = "\n".join(msg)
+        if strict:
+            raise SystemExit(text)
+        print("  WARNING: " + text)
+    if too_long:
+        print(f"  {too_long} items skipped as longer than --seq-len "
+              f"{seq_len} (not truncated)")
     return out
 
 
@@ -148,6 +199,9 @@ def main():
                          "in any meaningful sense.")
     ap.add_argument("--mask-prompt", action="store_true", default=True)
     ap.add_argument("--no-mask-prompt", dest="mask_prompt", action="store_false")
+    ap.add_argument("--no-strict-mask", dest="strict_mask",
+                    action="store_false", default=True,
+                    help="downgrade the answer-mask mismatch check from fatal to a warning")
     ap.add_argument("--device", default=None)
     ap.add_argument("--limit", type=int, default=None)
     ap.add_argument("--seed", type=int, default=20260907)
@@ -217,8 +271,8 @@ def main():
     if a.limit:
         rows = rows[:a.limit]
     held, rows = rows[:a.holdout], rows[a.holdout:]
-    data = build(rows, tok, a.seq_len, a.mask_prompt)
-    hold = build(held, tok, a.seq_len, a.mask_prompt)
+    data = build(rows, tok, a.seq_len, a.mask_prompt, a.strict_mask)
+    hold = build(held, tok, a.seq_len, a.mask_prompt, a.strict_mask)
     print(f"  {len(data):,} training items, {len(hold):,} held out "
           f"({'answer-only loss' if a.mask_prompt else 'whole-sequence loss'})")
 
