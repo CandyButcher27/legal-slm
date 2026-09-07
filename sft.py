@@ -373,7 +373,7 @@ def main():
             opt.zero_grad(set_to_none=True)
             step += 1
             if step % 50 == 0:
-                print(f"    step {step:>5}/{steps_total}  loss {float(loss):.4f}"
+                print(f"    step {step:>5}/{steps_total}  loss {loss.detach().item():.4f}"
                       f"  lr {lr:.2e}  {(time.time()-t0)/step:.2f}s/step",
                       flush=True)
             if a.push_every and step % a.push_every == 0 and a.hf_repo:
