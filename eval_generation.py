@@ -332,7 +332,7 @@ def check_citations(text, idx, prompt=""):
 
 # ------------------------------------------------------------- generation
 
-def generate_ours(ckpt, tok_path, prompts, max_new=180):
+def generate_ours(ckpt, tok_path, prompts, max_new=180, temp=0.8):
     import torch
     from tokenizers import Tokenizer
     sys.path.insert(0, ROOT)
@@ -362,13 +362,13 @@ def generate_ours(ckpt, tok_path, prompts, max_new=180):
             for _ in range(max_new):
                 logits, _ = model(x[:, -cfg.seq_len:])
                 nxt = torch.multinomial(
-                    torch.softmax(logits[0, -1] / 0.8, -1), 1)
+                    torch.softmax(logits[0, -1] / max(temp, 1e-5), -1), 1)
                 x = torch.cat([x, nxt.view(1, 1)], 1)
         out.append(tok.decode(x[0, len(ids):].tolist()))
     return out
 
 
-def generate_hf(model_id, prompts, max_new=180):
+def generate_hf(model_id, prompts, max_new=180, temp=0.8):
     import torch
     from transformers import AutoTokenizer, AutoModelForCausalLM
     tk = AutoTokenizer.from_pretrained(model_id)
@@ -385,7 +385,8 @@ def generate_hf(model_id, prompts, max_new=180):
         ids = tk(clean, return_tensors="pt").to(dev)
         with torch.no_grad():
             g = md.generate(**ids, max_new_tokens=max_new, do_sample=True,
-                            temperature=0.8, pad_token_id=tk.eos_token_id)
+                            temperature=max(temp, 1e-5),
+                            pad_token_id=tk.eos_token_id)
         out.append(tk.decode(g[0][ids["input_ids"].shape[1]:],
                              skip_special_tokens=True))
     return out

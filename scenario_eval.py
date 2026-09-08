@@ -164,6 +164,23 @@ def main():
     p.add_argument("--form", default="completion",
                    choices=["completion", "instruction", "both"])
     p.add_argument("--max-new", type=int, default=140)
+    # TEMPERATURE AND SEED WERE BOTH HARDCODED, which made every number this
+    # script has ever produced a single unmeasured draw. At 22 scenarios one
+    # item is 4.5 points, so the 4.5% vs 9.1% gap between the two prompt forms
+    # is well inside the range a different seed could produce -- and nothing
+    # could establish that while the seed was a literal.
+    #
+    # The two settings answer different questions and both are worth running.
+    # Greedy (0.0) is reproducible and is an upper bound on what the model can
+    # do: for a task scored on naming the right section, sampling can only move
+    # the answer off the argmax. 0.8 shows what a user would actually see,
+    # including fabrications a greedy decode hides -- the invented "Sopan
+    # Sukhdeo Sable" citation was a 0.8 sample.
+    p.add_argument("--temperature", type=float, default=0.8,
+                   help="0 = greedy. Kept at 0.8 by default so existing "
+                        "results stay comparable; pass 0 for a reproducible "
+                        "accuracy number.")
+    p.add_argument("--seed", type=int, default=20260906)
     p.add_argument("--device", default=None)
     p.add_argument("--load-4bit", action="store_true")
     p.add_argument("--out", default=os.path.join(
@@ -201,7 +218,9 @@ def main():
             x = torch.tensor([ids], device=dev)
             for _ in range(a.max_new):
                 lg = m(x[:, -cfg.seq_len:])[0][0, -1]
-                nxt = torch.multinomial(torch.softmax(lg / 0.8, -1), 1)
+                nxt = (torch.argmax(lg).view(1, 1) if a.temperature <= 0
+                       else torch.multinomial(
+                           torch.softmax(lg / a.temperature, -1), 1))
                 x = torch.cat([x, nxt.view(1, 1)], 1)
             return tk.decode(x[0, len(ids):].tolist())
     else:
@@ -222,12 +241,14 @@ def main():
         @torch.no_grad()
         def gen(prompt):
             ids = tk(prompt, return_tensors="pt").to(md.device)
-            g = md.generate(**ids, max_new_tokens=a.max_new, do_sample=True,
-                            temperature=0.8, pad_token_id=tk.eos_token_id)
+            g = md.generate(**ids, max_new_tokens=a.max_new,
+                            do_sample=a.temperature > 0,
+                            temperature=max(a.temperature, 1e-5),
+                            pad_token_id=tk.eos_token_id)
             return tk.decode(g[0][ids["input_ids"].shape[1]:],
                              skip_special_tokens=True)
 
-    torch.manual_seed(20260906)
+    torch.manual_seed(a.seed)
     forms = (["completion", "instruction"] if a.form == "both" else [a.form])
     recs, agg = [], {}
     for form in forms:

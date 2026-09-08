@@ -145,6 +145,12 @@ def main():
                     help="bitsandbytes NF4 — needed for 7B+ on a free T4")
     ap.add_argument("--load-8bit", action="store_true")
     ap.add_argument("--max-new", type=int, default=180)
+    # ONE KNOB, TWO QUESTIONS. 0.8 samples what a user would actually see,
+    # including fabrications a greedy decode never produces; 0.0 is
+    # reproducible and is an upper bound, since for a task scored on naming the
+    # right section sampling can only move the answer off the argmax. Default
+    # unchanged so results already returned stay comparable.
+    ap.add_argument("--temperature", type=float, default=0.8)
     ap.add_argument("--limit", type=int, default=None,
                     help="cap probe items, for a quick smoke test")
     ap.add_argument("--skip-generation", action="store_true")
@@ -299,7 +305,8 @@ def main():
                 ids = tk(clean, return_tensors="pt").to(md.device)
                 with torch.no_grad():
                     g = md.generate(**ids, max_new_tokens=a.max_new,
-                                    do_sample=True, temperature=0.8,
+                                    do_sample=a.temperature > 0,
+                                    temperature=max(a.temperature, 1e-5),
                                     pad_token_id=tk.eos_token_id)
                 out = tk.decode(g[0][ids["input_ids"].shape[1]:],
                                 skip_special_tokens=True)
@@ -370,7 +377,8 @@ def main():
                 ids = tk(prompt, return_tensors="pt").to(md.device)
                 with torch.no_grad():
                     g = md.generate(**ids, max_new_tokens=140, do_sample=True,
-                                    temperature=0.8, pad_token_id=tk.eos_token_id)
+                                    temperature=max(a.temperature, 1e-5),
+                                    pad_token_id=tk.eos_token_id)
                 out = tk.decode(g[0][ids["input_ids"].shape[1]:],
                                 skip_special_tokens=True)
                 secs = {m.group(1) for m in SECRX.finditer(out)}
