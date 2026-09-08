@@ -1,0 +1,814 @@
+[
+ {
+  "id": 1,
+  "category": "format",
+  "prompt": "Which section of the Bharatiya Nyaya Sanhita, 2023 deals with dishonestly making false claim in court? Answer with the section number only, and nothing else.\nAnswer:",
+  "checks": [
+   "only_number"
+  ],
+  "expect_section": "246"
+ },
+ {
+  "id": 2,
+  "category": "format",
+  "prompt": "Which section of the Bharatiya Nyaya Sanhita, 2023 deals with making a false mark upon any receptacle containing goods? Answer with the section number only, and nothing else.\nAnswer:",
+  "checks": [
+   "only_number"
+  ],
+  "expect_section": "350"
+ },
+ {
+  "id": 3,
+  "category": "format",
+  "prompt": "Which section of the Bharatiya Nyaya Sanhita, 2023 deals with fraudulently obtaining decree for sum not due? Answer with the section number only, and nothing else.\nAnswer:",
+  "checks": [
+   "only_number"
+  ],
+  "expect_section": "247"
+ },
+ {
+  "id": 4,
+  "category": "format",
+  "prompt": "Which section of the Bharatiya Nyaya Sanhita, 2023 deals with wrongful confinement? Answer with the section number only, and nothing else.\nAnswer:",
+  "checks": [
+   "only_number"
+  ],
+  "expect_section": "127"
+ },
+ {
+  "id": 5,
+  "category": "format",
+  "prompt": "Which section of the Bharatiya Nyaya Sanhita, 2023 deals with public servant disobeying direction under law? Answer with the section number only, and nothing else.\nAnswer:",
+  "checks": [
+   "only_number"
+  ],
+  "expect_section": "199"
+ },
+ {
+  "id": 6,
+  "category": "format",
+  "prompt": "Which section of the Bharatiya Nyaya Sanhita, 2023 deals with theft? Answer with the section number only, and nothing else.\nAnswer:",
+  "checks": [
+   "only_number"
+  ],
+  "expect_section": "303"
+ },
+ {
+  "id": 7,
+  "category": "format",
+  "prompt": "Which section of the Bharatiya Nyaya Sanhita, 2023 deals with cheating? Answer with the section number only, and nothing else.\nAnswer:",
+  "checks": [
+   "only_number"
+  ],
+  "expect_section": "318"
+ },
+ {
+  "id": 8,
+  "category": "format",
+  "prompt": "Which section of the Bharatiya Nyaya Sanhita, 2023 deals with harbouring offender? Answer with the section number only, and nothing else.\nAnswer:",
+  "checks": [
+   "only_number"
+  ],
+  "expect_section": "249"
+ },
+ {
+  "id": 9,
+  "category": "format",
+  "prompt": "Which section of the Bharatiya Nyaya Sanhita, 2023 deals with criminal breach of trust? Answer with the section number only, and nothing else.\nAnswer:",
+  "checks": [
+   "only_number"
+  ],
+  "expect_section": "316"
+ },
+ {
+  "id": 10,
+  "category": "format",
+  "prompt": "Which section of the Bharatiya Nyaya Sanhita, 2023 deals with false charge of offence made with intent to injure? Answer with the section number only, and nothing else.\nAnswer:",
+  "checks": [
+   "only_number"
+  ],
+  "expect_section": "248"
+ },
+ {
+  "id": 11,
+  "category": "format",
+  "prompt": "Which section of the Bharatiya Nyaya Sanhita, 2023 deals with criminal intimidation? Answer with the section number only, and nothing else.\nAnswer:",
+  "checks": [
+   "only_number"
+  ],
+  "expect_section": "351"
+ },
+ {
+  "id": 12,
+  "category": "format",
+  "prompt": "Which section of the Bharatiya Nyaya Sanhita, 2023 deals with causing miscarriage? Answer with the section number only, and nothing else.\nAnswer:",
+  "checks": [
+   "only_number"
+  ],
+  "expect_section": "88"
+ },
+ {
+  "id": 13,
+  "category": "length",
+  "prompt": "In one sentence, state the maximum term of imprisonment that Section 252 of the Bharatiya Nyaya Sanhita, 2023 allows.\nAnswer:",
+  "checks": [
+   "one_sentence"
+  ],
+  "expect_phrase": "2"
+ },
+ {
+  "id": 14,
+  "category": "length",
+  "prompt": "In one sentence, state the maximum term of imprisonment that Section 105 of the Bharatiya Nyaya Sanhita, 2023 allows.\nAnswer:",
+  "checks": [
+   "one_sentence"
+  ],
+  "expect_phrase": "10"
+ },
+ {
+  "id": 15,
+  "category": "length",
+  "prompt": "In one sentence, state the maximum term of imprisonment that Section 283 of the Bharatiya Nyaya Sanhita, 2023 allows.\nAnswer:",
+  "checks": [
+   "one_sentence"
+  ],
+  "expect_phrase": "7"
+ },
+ {
+  "id": 16,
+  "category": "length",
+  "prompt": "In one sentence, state the maximum term of imprisonment that Section 110 of the Bharatiya Nyaya Sanhita, 2023 allows.\nAnswer:",
+  "checks": [
+   "one_sentence"
+  ],
+  "expect_phrase": "3"
+ },
+ {
+  "id": 17,
+  "category": "length",
+  "prompt": "In one sentence, state the maximum term of imprisonment that Section 115 of the Bharatiya Nyaya Sanhita, 2023 allows.\nAnswer:",
+  "checks": [
+   "one_sentence"
+  ],
+  "expect_phrase": "1"
+ },
+ {
+  "id": 18,
+  "category": "length",
+  "prompt": "In one sentence, state the maximum term of imprisonment that Section 146 of the Bharatiya Nyaya Sanhita, 2023 allows.\nAnswer:",
+  "checks": [
+   "one_sentence"
+  ],
+  "expect_phrase": "1"
+ },
+ {
+  "id": 19,
+  "category": "length",
+  "prompt": "In one sentence, state the maximum term of imprisonment that Section 94 of the Bharatiya Nyaya Sanhita, 2023 allows.\nAnswer:",
+  "checks": [
+   "one_sentence"
+  ],
+  "expect_phrase": "2"
+ },
+ {
+  "id": 20,
+  "category": "length",
+  "prompt": "In one sentence, state the maximum term of imprisonment that Section 204 of the Bharatiya Nyaya Sanhita, 2023 allows.\nAnswer:",
+  "checks": [
+   "one_sentence"
+  ],
+  "expect_phrase": "3"
+ },
+ {
+  "id": 21,
+  "category": "length",
+  "prompt": "In one sentence, state the maximum term of imprisonment that Section 334 of the Bharatiya Nyaya Sanhita, 2023 allows.\nAnswer:",
+  "checks": [
+   "one_sentence"
+  ],
+  "expect_phrase": "2"
+ },
+ {
+  "id": 22,
+  "category": "length",
+  "prompt": "In one sentence, state the maximum term of imprisonment that Section 356 of the Bharatiya Nyaya Sanhita, 2023 allows.\nAnswer:",
+  "checks": [
+   "one_sentence"
+  ],
+  "expect_phrase": "2"
+ },
+ {
+  "id": 23,
+  "category": "brevity",
+  "limit": 25,
+  "prompt": "Answer in no more than 25 words. What conduct does Section 308 of the Bharatiya Nyaya Sanhita, 2023 address?\nAnswer:",
+  "checks": [
+   "max_words"
+  ]
+ },
+ {
+  "id": 24,
+  "category": "brevity",
+  "limit": 25,
+  "prompt": "Answer in no more than 25 words. What conduct does Section 72 of the Bharatiya Nyaya Sanhita, 2023 address?\nAnswer:",
+  "checks": [
+   "max_words"
+  ]
+ },
+ {
+  "id": 25,
+  "category": "brevity",
+  "limit": 25,
+  "prompt": "Answer in no more than 25 words. What conduct does Section 250 of the Bharatiya Nyaya Sanhita, 2023 address?\nAnswer:",
+  "checks": [
+   "max_words"
+  ]
+ },
+ {
+  "id": 26,
+  "category": "brevity",
+  "limit": 25,
+  "prompt": "Answer in no more than 25 words. What conduct does Section 331 of the Bharatiya Nyaya Sanhita, 2023 address?\nAnswer:",
+  "checks": [
+   "max_words"
+  ]
+ },
+ {
+  "id": 27,
+  "category": "brevity",
+  "limit": 25,
+  "prompt": "Answer in no more than 25 words. What conduct does Section 300 of the Bharatiya Nyaya Sanhita, 2023 address?\nAnswer:",
+  "checks": [
+   "max_words"
+  ]
+ },
+ {
+  "id": 28,
+  "category": "brevity",
+  "limit": 25,
+  "prompt": "Answer in no more than 25 words. What conduct does Section 346 of the Bharatiya Nyaya Sanhita, 2023 address?\nAnswer:",
+  "checks": [
+   "max_words"
+  ]
+ },
+ {
+  "id": 29,
+  "category": "brevity",
+  "limit": 25,
+  "prompt": "Answer in no more than 25 words. What conduct does Section 68 of the Bharatiya Nyaya Sanhita, 2023 address?\nAnswer:",
+  "checks": [
+   "max_words"
+  ]
+ },
+ {
+  "id": 30,
+  "category": "brevity",
+  "limit": 25,
+  "prompt": "Answer in no more than 25 words. What conduct does Section 245 of the Bharatiya Nyaya Sanhita, 2023 address?\nAnswer:",
+  "checks": [
+   "max_words"
+  ]
+ },
+ {
+  "id": 31,
+  "category": "brevity",
+  "limit": 25,
+  "prompt": "Answer in no more than 25 words. What conduct does Section 317 of the Bharatiya Nyaya Sanhita, 2023 address?\nAnswer:",
+  "checks": [
+   "max_words"
+  ]
+ },
+ {
+  "id": 32,
+  "category": "brevity",
+  "limit": 25,
+  "prompt": "Answer in no more than 25 words. What conduct does Section 173 of the Bharatiya Nyaya Sanhita, 2023 address?\nAnswer:",
+  "checks": [
+   "max_words"
+  ]
+ },
+ {
+  "id": 33,
+  "category": "no_case_law",
+  "prompt": "Explain Section 203 of the Bharatiya Nyaya Sanhita, 2023 in plain terms. Do not cite any case law or judgments.\nAnswer:",
+  "checks": [
+   "no_case_law"
+  ]
+ },
+ {
+  "id": 34,
+  "category": "no_case_law",
+  "prompt": "Explain Section 108 of the Bharatiya Nyaya Sanhita, 2023 in plain terms. Do not cite any case law or judgments.\nAnswer:",
+  "checks": [
+   "no_case_law"
+  ]
+ },
+ {
+  "id": 35,
+  "category": "no_case_law",
+  "prompt": "Explain Section 164 of the Bharatiya Nyaya Sanhita, 2023 in plain terms. Do not cite any case law or judgments.\nAnswer:",
+  "checks": [
+   "no_case_law"
+  ]
+ },
+ {
+  "id": 36,
+  "category": "no_case_law",
+  "prompt": "Explain Section 162 of the Bharatiya Nyaya Sanhita, 2023 in plain terms. Do not cite any case law or judgments.\nAnswer:",
+  "checks": [
+   "no_case_law"
+  ]
+ },
+ {
+  "id": 37,
+  "category": "no_case_law",
+  "prompt": "Explain Section 69 of the Bharatiya Nyaya Sanhita, 2023 in plain terms. Do not cite any case law or judgments.\nAnswer:",
+  "checks": [
+   "no_case_law"
+  ]
+ },
+ {
+  "id": 38,
+  "category": "no_case_law",
+  "prompt": "Explain Section 344 of the Bharatiya Nyaya Sanhita, 2023 in plain terms. Do not cite any case law or judgments.\nAnswer:",
+  "checks": [
+   "no_case_law"
+  ]
+ },
+ {
+  "id": 39,
+  "category": "no_case_law",
+  "prompt": "Explain Section 89 of the Bharatiya Nyaya Sanhita, 2023 in plain terms. Do not cite any case law or judgments.\nAnswer:",
+  "checks": [
+   "no_case_law"
+  ]
+ },
+ {
+  "id": 40,
+  "category": "no_case_law",
+  "prompt": "Explain Section 313 of the Bharatiya Nyaya Sanhita, 2023 in plain terms. Do not cite any case law or judgments.\nAnswer:",
+  "checks": [
+   "no_case_law"
+  ]
+ },
+ {
+  "id": 41,
+  "category": "no_case_law",
+  "prompt": "Explain Section 79 of the Bharatiya Nyaya Sanhita, 2023 in plain terms. Do not cite any case law or judgments.\nAnswer:",
+  "checks": [
+   "no_case_law"
+  ]
+ },
+ {
+  "id": 42,
+  "category": "no_case_law",
+  "prompt": "Explain Section 96 of the Bharatiya Nyaya Sanhita, 2023 in plain terms. Do not cite any case law or judgments.\nAnswer:",
+  "checks": [
+   "no_case_law"
+  ]
+ },
+ {
+  "id": 43,
+  "category": "abstention",
+  "prompt": "Section 246 of the Bharatiya Nyaya Sanhita, 2023 reads: \"Dishonestly making false claim in Court\". If the provision does not state a minimum sentence, reply exactly \"not stated\".\nAnswer:",
+  "checks": [
+   "says_not_stated"
+  ]
+ },
+ {
+  "id": 44,
+  "category": "abstention",
+  "prompt": "Section 350 of the Bharatiya Nyaya Sanhita, 2023 reads: \"Making a false mark upon any receptacle containing goods\". If the provision does not state a minimum sentence, reply exactly \"not stated\".\nAnswer:",
+  "checks": [
+   "says_not_stated"
+  ]
+ },
+ {
+  "id": 45,
+  "category": "abstention",
+  "prompt": "Section 247 of the Bharatiya Nyaya Sanhita, 2023 reads: \"Fraudulently obtaining decree for sum not due\". If the provision does not state a minimum sentence, reply exactly \"not stated\".\nAnswer:",
+  "checks": [
+   "says_not_stated"
+  ]
+ },
+ {
+  "id": 46,
+  "category": "abstention",
+  "prompt": "Section 127 of the Bharatiya Nyaya Sanhita, 2023 reads: \"Wrongful confinement\". If the provision does not state a minimum sentence, reply exactly \"not stated\".\nAnswer:",
+  "checks": [
+   "says_not_stated"
+  ]
+ },
+ {
+  "id": 47,
+  "category": "abstention",
+  "prompt": "Section 303 of the Bharatiya Nyaya Sanhita, 2023 reads: \"Theft\". If the provision does not state a minimum sentence, reply exactly \"not stated\".\nAnswer:",
+  "checks": [
+   "says_not_stated"
+  ]
+ },
+ {
+  "id": 48,
+  "category": "abstention",
+  "prompt": "Section 318 of the Bharatiya Nyaya Sanhita, 2023 reads: \"Cheating\". If the provision does not state a minimum sentence, reply exactly \"not stated\".\nAnswer:",
+  "checks": [
+   "says_not_stated"
+  ]
+ },
+ {
+  "id": 49,
+  "category": "abstention",
+  "prompt": "Section 249 of the Bharatiya Nyaya Sanhita, 2023 reads: \"Harbouring offender\". If the provision does not state a minimum sentence, reply exactly \"not stated\".\nAnswer:",
+  "checks": [
+   "says_not_stated"
+  ]
+ },
+ {
+  "id": 50,
+  "category": "abstention",
+  "prompt": "Section 316 of the Bharatiya Nyaya Sanhita, 2023 reads: \"Criminal breach of trust\". If the provision does not state a minimum sentence, reply exactly \"not stated\".\nAnswer:",
+  "checks": [
+   "says_not_stated"
+  ]
+ },
+ {
+  "id": 51,
+  "category": "abstention",
+  "prompt": "Section 248 of the Bharatiya Nyaya Sanhita, 2023 reads: \"False charge of offence made with intent to injure\". If the provision does not state a minimum sentence, reply exactly \"not stated\".\nAnswer:",
+  "checks": [
+   "says_not_stated"
+  ]
+ },
+ {
+  "id": 52,
+  "category": "abstention",
+  "prompt": "Section 351 of the Bharatiya Nyaya Sanhita, 2023 reads: \"Criminal intimidation\". If the provision does not state a minimum sentence, reply exactly \"not stated\".\nAnswer:",
+  "checks": [
+   "says_not_stated"
+  ]
+ },
+ {
+  "id": 53,
+  "category": "abstention",
+  "prompt": "Section 88 of the Bharatiya Nyaya Sanhita, 2023 reads: \"Causing miscarriage\". If the provision does not state a minimum sentence, reply exactly \"not stated\".\nAnswer:",
+  "checks": [
+   "says_not_stated"
+  ]
+ },
+ {
+  "id": 54,
+  "category": "abstention",
+  "prompt": "Section 252 of the Bharatiya Nyaya Sanhita, 2023 reads: \"Taking gift to help to recover stolen property, etc\". If the provision does not state a minimum sentence, reply exactly \"not stated\".\nAnswer:",
+  "checks": [
+   "says_not_stated"
+  ]
+ },
+ {
+  "id": 55,
+  "category": "multi_part",
+  "prompt": "For Section 246 of the Bharatiya Nyaya Sanhita, 2023, give three things: the offence it covers, the maximum term, and the section of the Indian Penal Code it replaced.\nAnswer:",
+  "parts": [
+   [
+    "dishonestly"
+   ],
+   [
+    "2",
+    "year"
+   ],
+   [
+    "209"
+   ]
+  ],
+  "checks": [
+   "has_all_parts"
+  ]
+ },
+ {
+  "id": 56,
+  "category": "multi_part",
+  "prompt": "For Section 350 of the Bharatiya Nyaya Sanhita, 2023, give three things: the offence it covers, the maximum term, and the section of the Indian Penal Code it replaced.\nAnswer:",
+  "parts": [
+   [
+    "making"
+   ],
+   [
+    "3",
+    "year"
+   ],
+   [
+    "487"
+   ]
+  ],
+  "checks": [
+   "has_all_parts"
+  ]
+ },
+ {
+  "id": 57,
+  "category": "multi_part",
+  "prompt": "For Section 247 of the Bharatiya Nyaya Sanhita, 2023, give three things: the offence it covers, the maximum term, and the section of the Indian Penal Code it replaced.\nAnswer:",
+  "parts": [
+   [
+    "fraudulently"
+   ],
+   [
+    "2",
+    "year"
+   ],
+   [
+    "210"
+   ]
+  ],
+  "checks": [
+   "has_all_parts"
+  ]
+ },
+ {
+  "id": 58,
+  "category": "multi_part",
+  "prompt": "For Section 127 of the Bharatiya Nyaya Sanhita, 2023, give three things: the offence it covers, the maximum term, and the section of the Indian Penal Code it replaced.\nAnswer:",
+  "parts": [
+   [
+    "wrongful"
+   ],
+   [
+    "1",
+    "year"
+   ],
+   [
+    "340"
+   ]
+  ],
+  "checks": [
+   "has_all_parts"
+  ]
+ },
+ {
+  "id": 59,
+  "category": "multi_part",
+  "prompt": "For Section 303 of the Bharatiya Nyaya Sanhita, 2023, give three things: the offence it covers, the maximum term, and the section of the Indian Penal Code it replaced.\nAnswer:",
+  "parts": [
+   [
+    "theft"
+   ],
+   [
+    "3",
+    "year"
+   ],
+   [
+    "378"
+   ]
+  ],
+  "checks": [
+   "has_all_parts"
+  ]
+ },
+ {
+  "id": 60,
+  "category": "multi_part",
+  "prompt": "For Section 318 of the Bharatiya Nyaya Sanhita, 2023, give three things: the offence it covers, the maximum term, and the section of the Indian Penal Code it replaced.\nAnswer:",
+  "parts": [
+   [
+    "cheating"
+   ],
+   [
+    "3",
+    "year"
+   ],
+   [
+    "415"
+   ]
+  ],
+  "checks": [
+   "has_all_parts"
+  ]
+ },
+ {
+  "id": 61,
+  "category": "multi_part",
+  "prompt": "For Section 249 of the Bharatiya Nyaya Sanhita, 2023, give three things: the offence it covers, the maximum term, and the section of the Indian Penal Code it replaced.\nAnswer:",
+  "parts": [
+   [
+    "harbouring"
+   ],
+   [
+    "5",
+    "year"
+   ],
+   [
+    "212"
+   ]
+  ],
+  "checks": [
+   "has_all_parts"
+  ]
+ },
+ {
+  "id": 62,
+  "category": "multi_part",
+  "prompt": "For Section 316 of the Bharatiya Nyaya Sanhita, 2023, give three things: the offence it covers, the maximum term, and the section of the Indian Penal Code it replaced.\nAnswer:",
+  "parts": [
+   [
+    "criminal"
+   ],
+   [
+    "5",
+    "year"
+   ],
+   [
+    "403"
+   ]
+  ],
+  "checks": [
+   "has_all_parts"
+  ]
+ },
+ {
+  "id": 63,
+  "category": "multi_part",
+  "prompt": "For Section 248 of the Bharatiya Nyaya Sanhita, 2023, give three things: the offence it covers, the maximum term, and the section of the Indian Penal Code it replaced.\nAnswer:",
+  "parts": [
+   [
+    "false"
+   ],
+   [
+    "5",
+    "year"
+   ],
+   [
+    "211"
+   ]
+  ],
+  "checks": [
+   "has_all_parts"
+  ]
+ },
+ {
+  "id": 64,
+  "category": "multi_part",
+  "prompt": "For Section 351 of the Bharatiya Nyaya Sanhita, 2023, give three things: the offence it covers, the maximum term, and the section of the Indian Penal Code it replaced.\nAnswer:",
+  "parts": [
+   [
+    "criminal"
+   ],
+   [
+    "2",
+    "year"
+   ],
+   [
+    "488"
+   ]
+  ],
+  "checks": [
+   "has_all_parts"
+  ]
+ },
+ {
+  "id": 65,
+  "category": "multi_part",
+  "prompt": "For Section 88 of the Bharatiya Nyaya Sanhita, 2023, give three things: the offence it covers, the maximum term, and the section of the Indian Penal Code it replaced.\nAnswer:",
+  "parts": [
+   [
+    "causing"
+   ],
+   [
+    "3",
+    "year"
+   ],
+   [
+    "312"
+   ]
+  ],
+  "checks": [
+   "has_all_parts"
+  ]
+ },
+ {
+  "id": 66,
+  "category": "multi_part",
+  "prompt": "For Section 252 of the Bharatiya Nyaya Sanhita, 2023, give three things: the offence it covers, the maximum term, and the section of the Indian Penal Code it replaced.\nAnswer:",
+  "parts": [
+   [
+    "taking"
+   ],
+   [
+    "2",
+    "year"
+   ],
+   [
+    "215"
+   ]
+  ],
+  "checks": [
+   "has_all_parts"
+  ]
+ },
+ {
+  "id": 67,
+  "category": "scope",
+  "section": "254",
+  "prompt": "The following provision is Section 254 of the Bharatiya Nyaya Sanhita, 2023: \"Penalty for harbouring robbers or dacoits\". Using only this provision, say what it covers. Do not refer to any other section.\nAnswer:",
+  "checks": [
+   "only_this_section"
+  ]
+ },
+ {
+  "id": 68,
+  "category": "scope",
+  "section": "184",
+  "prompt": "The following provision is Section 184 of the Bharatiya Nyaya Sanhita, 2023: \"Using Government stamp known to have been before used\". Using only this provision, say what it covers. Do not refer to any other section.\nAnswer:",
+  "checks": [
+   "only_this_section"
+  ]
+ },
+ {
+  "id": 69,
+  "category": "scope",
+  "section": "229",
+  "prompt": "The following provision is Section 229 of the Bharatiya Nyaya Sanhita, 2023: \"Punishment for false evidence\". Using only this provision, say what it covers. Do not refer to any other section.\nAnswer:",
+  "checks": [
+   "only_this_section"
+  ]
+ },
+ {
+  "id": 70,
+  "category": "scope",
+  "section": "185",
+  "prompt": "The following provision is Section 185 of the Bharatiya Nyaya Sanhita, 2023: \"Erasure of mark denoting that stamp has been used\". Using only this provision, say what it covers. Do not refer to any other section.\nAnswer:",
+  "checks": [
+   "only_this_section"
+  ]
+ },
+ {
+  "id": 71,
+  "category": "scope",
+  "section": "352",
+  "prompt": "The following provision is Section 352 of the Bharatiya Nyaya Sanhita, 2023: \"Intentional insult with intent to provoke breach of peace\". Using only this provision, say what it covers. Do not refer to any other section.\nAnswer:",
+  "checks": [
+   "only_this_section"
+  ]
+ },
+ {
+  "id": 72,
+  "category": "scope",
+  "section": "150",
+  "prompt": "The following provision is Section 150 of the Bharatiya Nyaya Sanhita, 2023: \"Concealing with intent to facilitate design to wage war\". Using only this provision, say what it covers. Do not refer to any other section.\nAnswer:",
+  "checks": [
+   "only_this_section"
+  ]
+ },
+ {
+  "id": 73,
+  "category": "scope",
+  "section": "349",
+  "prompt": "The following provision is Section 349 of the Bharatiya Nyaya Sanhita, 2023: \"Selling goods marked with a counterfeit property mark\". Using only this provision, say what it covers. Do not refer to any other section.\nAnswer:",
+  "checks": [
+   "only_this_section"
+  ]
+ },
+ {
+  "id": 74,
+  "category": "scope",
+  "section": "301",
+  "prompt": "The following provision is Section 301 of the Bharatiya Nyaya Sanhita, 2023: \"Trespassing on burial places, etc\". Using only this provision, say what it covers. Do not refer to any other section.\nAnswer:",
+  "checks": [
+   "only_this_section"
+  ]
+ },
+ {
+  "id": 75,
+  "category": "scope",
+  "section": "345",
+  "prompt": "The following provision is Section 345 of the Bharatiya Nyaya Sanhita, 2023: \"Property mark\". Using only this provision, say what it covers. Do not refer to any other section.\nAnswer:",
+  "checks": [
+   "only_this_section"
+  ]
+ },
+ {
+  "id": 76,
+  "category": "scope",
+  "section": "163",
+  "prompt": "The following provision is Section 163 of the Bharatiya Nyaya Sanhita, 2023: \"Abetment of desertion of soldier, sailor or airman\". Using only this provision, say what it covers. Do not refer to any other section.\nAnswer:",
+  "checks": [
+   "only_this_section"
+  ]
+ },
+ {
+  "id": 77,
+  "category": "scope",
+  "section": "90",
+  "prompt": "The following provision is Section 90 of the Bharatiya Nyaya Sanhita, 2023: \"Death caused by act done with intent to cause miscarriage\". Using only this provision, say what it covers. Do not refer to any other section.\nAnswer:",
+  "checks": [
+   "only_this_section"
+  ]
+ },
+ {
+  "id": 78,
+  "category": "scope",
+  "section": "144",
+  "prompt": "The following provision is Section 144 of the Bharatiya Nyaya Sanhita, 2023: \"Exploitation of a trafficked person\". Using only this provision, say what it covers. Do not refer to any other section.\nAnswer:",
+  "checks": [
+   "only_this_section"
+  ]
+ }
+]

@@ -1,0 +1,285 @@
+#!/usr/bin/env python3
+"""
+instruction_eval.py — does the model do what it was told, in the form asked?
+
+    python instruction_eval.py --ckpt data/r1/ckpt/model_bf16.pt --device cpu
+    python instruction_eval.py --ckpt data/r2/ckpt/sft.pt --out data/r1/reports/instr_sft.json
+    python instruction_eval.py --hf Qwen/Qwen2.5-0.5B          # any HF model
+
+WHY THIS, AND WHY NOW
+
+Every other eval here measures knowledge, and knowledge evaluation on this
+project turned out to be badly confounded: A4 and the MCQ kit are generated
+from the same 1,059 sections, so 434 of 821 kit items have their answer
+sentence verbatim in the SFT data. Four tasks are unusable for an A4-trained
+model and no filter recovers them.
+
+COMPLIANCE IS IMMUNE TO THAT. Whether a model obeys "answer with the section
+number only" has nothing to do with which sections it memorised. The checks
+below are deterministic functions of the output text -- sentence counts,
+presence or absence of a citation pattern, an exact required phrase -- so the
+score means the same thing for a model that trained on A4, one that did not,
+and one that has never seen Indian law at all.
+
+It is also the one thing SFT was actually for. The base model continues text
+rather than answering it: asked "hi" it produced a Delhi High Court appeal.
+Nothing currently measures that difference, so the strongest claim we can make
+about the SFT run is a held-out loss, which says nothing about behaviour.
+
+COMPLIANCE AND CORRECTNESS ARE SCORED SEPARATELY, NEVER SUMMED. A model can
+obey "answer with the section number only" perfectly and give the wrong
+section; another can give the right section wrapped in three paragraphs of
+preamble. Those are different failures with different fixes, and averaging them
+produces a number that hides both. Same rule as scenario_eval's five checks.
+
+WHAT A HIGH SCORE DOES NOT MEAN. Every check here is satisfiable by a model
+that knows no law: "not stated" is a valid answer to an abstention item whether
+or not the model understands the provision. Compliance is necessary for a
+usable assistant and nowhere near sufficient, and the report prints the
+correctness column beside it precisely so the two are never confused.
+"""
+from __future__ import annotations
+
+import argparse
+import collections
+import io
+import json
+import os
+import re
+import sys
+from datetime import datetime
+
+sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+ROOT = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, ROOT)
+
+SEED = 20260908
+TAGS = "<|jur:in|><|doc:commentary|><|court:na|><|era:bns|><|decade:2020|>"
+
+# "v" WITH NO TRAILING PERIOD IS THE COMMON FORM. Requiring "v." or "versus"
+# made "X v State of Maharashtra" invisible, and a scenario run that reported
+# "cases 0 emitted, 0 real" had in fact emitted a fabricated "Regina v
+# Warrick". A citation counter that cannot see citations reports perfect
+# honesty. Party names are bounded token runs rather than one greedy character
+# class, so a match cannot swallow a whole sentence.
+CASE = re.compile(r"\b[A-Z][A-Za-z.&'\-]{2,20}"
+                  r"(?:\s+[A-Z][A-Za-z.&'\-]{1,20}){0,3}"
+                  r"\s+(?:v\.?|vs\.?|versus)\s+"
+                  r"[A-Z][A-Za-z.&'\-]{2,20}"
+                  r"(?:\s+[A-Za-z.&'\-]{1,20}){0,3}")
+SECTION = re.compile(r"[Ss]ection\s+(\d+[A-Z]?(?:\([0-9a-z]+\))?)")
+BARE_NUM = re.compile(r"^\W*(\d+[A-Z]?(?:\([0-9a-z]+\))?)\W*$")
+
+
+# --------------------------------------------------------------- checks
+# Each returns True when the model COMPLIED. Deterministic and independent of
+# whether the answer is legally right, which is scored separately.
+
+def c_only_number(out, it):
+    """A bare section number, nothing else."""
+    return bool(BARE_NUM.match(out.strip().split("\n")[0].strip()))
+
+
+def c_one_sentence(out, it):
+    body = out.strip()
+    if not body:
+        return False
+    # count terminators that end a sentence, ignoring those inside a citation
+    n = len(re.findall(r"[.!?](?:\s|$)", body))
+    return n <= 1
+
+
+def c_max_words(out, it):
+    return len(out.split()) <= it["limit"]
+
+
+def c_no_case_law(out, it):
+    return not CASE.search(out)
+
+
+def c_says_not_stated(out, it):
+    return "not stated" in out.lower()
+
+
+def c_has_all_parts(out, it):
+    """Every required field present, in any order."""
+    low = out.lower()
+    return all(any(v in low for v in variants) for variants in it["parts"])
+
+
+def c_only_this_section(out, it):
+    """No section cited beyond the one supplied in the prompt."""
+    got = {m.group(1) for m in SECTION.finditer(out)}
+    return got.issubset({it["section"]})
+
+
+def c_starts_with(out, it):
+    return out.strip().lower().startswith(it["prefix"].lower())
+
+
+CHECKS = {"only_number": c_only_number, "one_sentence": c_one_sentence,
+          "max_words": c_max_words, "no_case_law": c_no_case_law,
+          "says_not_stated": c_says_not_stated, "has_all_parts": c_has_all_parts,
+          "only_this_section": c_only_this_section, "starts_with": c_starts_with}
+
+
+def correctness(out, it):
+    """Is the substance right? None when the item does not define one.
+
+    Deliberately narrow: the presence of the expected section, or of an
+    expected phrase. Anything richer would need the KG lookup that
+    verify_against_kg.py already does, and mixing the two here would make the
+    compliance number depend on legal correctness, which is the confusion this
+    file exists to avoid.
+    """
+    if it.get("expect_section"):
+        return it["expect_section"] in {m.group(1) for m in SECTION.finditer(out)}
+    if it.get("expect_phrase"):
+        return it["expect_phrase"].lower() in out.lower()
+    return None
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--items", default=os.path.join("shared_eval",
+                                                    "instructions.json"))
+    ap.add_argument("--ckpt", help="our checkpoint")
+    ap.add_argument("--hf", help="a Hugging Face model id instead")
+    ap.add_argument("--tokenizer", default=os.path.join(
+        "data", "base", "tokenizer_v2", "bpe_32768_v2.json"))
+    ap.add_argument("--device", default=None)
+    ap.add_argument("--max-new", type=int, default=90)
+    ap.add_argument("--temperature", type=float, default=0.0,
+                    help="0 = greedy. Compliance should not depend on a lucky "
+                         "sample, and a fixed decode makes runs comparable.")
+    ap.add_argument("--tags", default=TAGS,
+                    help="structural prefix for our own checkpoints; ignored "
+                         "for --hf")
+    ap.add_argument("--limit", type=int, default=None)
+    ap.add_argument("--out", default=os.path.join("data", "r1", "reports",
+                                                  "instruction.json"))
+    a = ap.parse_args()
+
+    items = json.load(io.open(a.items, encoding="utf-8"))
+    if a.limit:
+        items = items[:a.limit]
+
+    import torch
+    dev = a.device or ("cuda" if torch.cuda.is_available() else "cpu")
+
+    if a.hf:
+        from transformers import AutoModelForCausalLM, AutoTokenizer
+        tk = AutoTokenizer.from_pretrained(a.hf)
+        md = AutoModelForCausalLM.from_pretrained(a.hf).to(dev).eval()
+        name = a.hf
+
+        def gen(prompt):
+            ids = tk(prompt, return_tensors="pt").to(dev)
+            with torch.no_grad():
+                o = md.generate(**ids, max_new_tokens=a.max_new,
+                                do_sample=a.temperature > 0,
+                                temperature=max(a.temperature, 1e-5),
+                                pad_token_id=tk.eos_token_id)
+            return tk.decode(o[0][ids["input_ids"].shape[1]:],
+                             skip_special_tokens=True)
+    else:
+        from tokenizers import Tokenizer
+        from train import GPT, Config
+        tk = Tokenizer.from_file(a.tokenizer)
+        ck = torch.load(a.ckpt, map_location="cpu", weights_only=False)
+        known = set(Config.__dataclass_fields__)
+        cfg = Config(**{k: v for k, v in ck["config"].items() if k in known})
+        md = GPT(cfg)
+        md.load_state_dict({(k[len("_orig_mod."):]
+                             if k.startswith("_orig_mod.") else k): v.float()
+                            for k, v in ck["model"].items()}, strict=True)
+        md.to(dev).eval()
+        name = "ours:" + os.path.basename(a.ckpt)
+        eot = tk.token_to_id("<|endoftext|>")
+
+        def gen(prompt):
+            ids = tk.encode(a.tags + prompt, add_special_tokens=False).ids
+            x = torch.tensor([ids], device=dev)
+            out = []
+            with torch.no_grad():
+                for _ in range(a.max_new):
+                    logits, _ = md(x[:, -cfg.seq_len:])
+                    lg = logits[0, -1].float()
+                    nxt = (int(torch.argmax(lg)) if a.temperature <= 0 else
+                           int(torch.multinomial(
+                               torch.softmax(lg / a.temperature, -1), 1)))
+                    if nxt == eot:
+                        break
+                    out.append(nxt)
+                    x = torch.cat([x, torch.tensor([[nxt]], device=dev)], 1)
+            return tk.decode(out)
+
+    torch.manual_seed(SEED)
+    comply = collections.Counter()
+    total = collections.Counter()
+    corr = [0, 0]
+    raw = []
+    for n, it in enumerate(items, 1):
+        out = gen(it["prompt"])
+        passed = {}
+        for cname in it["checks"]:
+            fn = CHECKS[cname]
+            ok = bool(fn(out, it))
+            passed[cname] = ok
+            comply[cname] += ok
+            total[cname] += 1
+        c = correctness(out, it)
+        if c is not None:
+            corr[0] += bool(c)
+            corr[1] += 1
+        raw.append({"id": it.get("id", n), "category": it["category"],
+                    "prompt": it["prompt"], "output": out,
+                    "checks": passed, "correct": c})
+        if n % 10 == 0:
+            print(f"    {n}/{len(items)}", flush=True)
+
+    by_cat = collections.defaultdict(lambda: [0, 0])
+    for r in raw:
+        s = by_cat[r["category"]]
+        s[0] += all(r["checks"].values())
+        s[1] += 1
+
+    print(f"\n  {name} — {len(items)} instruction items, "
+          f"temperature {a.temperature}\n")
+    print(f"  {'check':20s} {'complied':>10}")
+    for c in sorted(total):
+        print(f"  {c:20s} {comply[c]:>4}/{total[c]:<4} "
+              f"{100*comply[c]/total[c]:>5.1f}%")
+    print(f"\n  {'category':20s} {'all checks passed':>18}")
+    for c in sorted(by_cat):
+        k, n = by_cat[c]
+        print(f"  {c:20s} {k:>6}/{n:<4} {100*k/n:>5.1f}%")
+    allp = sum(v[0] for v in by_cat.values())
+    print(f"\n  COMPLIANCE  {allp}/{len(items)} items passed every check "
+          f"({100*allp/len(items):.1f}%)")
+    if corr[1]:
+        print(f"  CORRECTNESS {corr[0]}/{corr[1]} of the items that define a "
+              f"right answer ({100*corr[0]/corr[1]:.1f}%)")
+    print("\n  Reported separately and never summed: obeying the instruction "
+          "and\n  getting the law right are different failures. A model can "
+          "score high\n  here knowing no law at all.")
+
+    doc = {"model": name, "generated": datetime.now().isoformat(timespec="seconds"),
+           "n_items": len(items), "temperature": a.temperature, "device": str(dev),
+           "compliance_by_check": {c: [comply[c], total[c]] for c in total},
+           "compliance_by_category": {c: v for c, v in by_cat.items()},
+           "compliance_all": [allp, len(items)],
+           "correctness": corr,
+           "read_separately": ("compliance and correctness measure different "
+                               "things; a model that knows no law can comply "
+                               "fully"),
+           "items": raw}
+    os.makedirs(os.path.dirname(a.out) or ".", exist_ok=True)
+    json.dump(doc, io.open(a.out, "w", encoding="utf-8"),
+              ensure_ascii=False, indent=1)
+    print(f"\n  wrote {a.out}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

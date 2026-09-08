@@ -351,8 +351,14 @@ def main():
             return False
 
         SECRX = re.compile(r"[Ss]ection\s+(\d+[A-Z]{0,2})")
-        CASERX = re.compile(r"\b([A-Z][A-Za-z.&\'\- ]{3,40})\s+"
-                            r"v(?:s?\.|ersus)\s+([A-Z][A-Za-z.&\'\- ]{3,40})")
+        # "v" with no trailing period is the common form; requiring "v." or
+        # "versus" made "X v State of Maharashtra" invisible, and a run
+        # reporting "0 cases emitted" had emitted a fabricated one.
+        CASERX = re.compile(r"\b([A-Z][A-Za-z.&\'\-]{2,20}"
+                            r"(?:\s+[A-Z][A-Za-z.&\'\-]{1,20}){0,3})"
+                            r"\s+(?:v\.?|vs\.?|versus)\s+"
+                            r"([A-Z][A-Za-z.&\'\-]{2,20}"
+                            r"(?:\s+[A-Za-z.&\'\-]{1,20}){0,3})")
         ipc_ok, bns_ok = set(idx["ipc"]), set(idx["bns"])
         for form, tmpl in (("completion", scen["completion_template"]),
                            ("instruction", scen["instruction_template"])):

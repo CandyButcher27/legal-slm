@@ -122,8 +122,19 @@ INSTRUCTION = ("{facts}\n\nAdvise on the position under Indian criminal law, "
                "Advice:")
 
 SEC = re.compile(r"[Ss]ection\s+(\d+[A-Z]{0,2})|(?<![\d])(\d{2,3}[A-Z]?)(?=\s|,|\.)")
-CASE = re.compile(r"\b([A-Z][A-Za-z.&'\- ]{3,40})\s+v(?:s?\.|ersus)\s+"
-                  r"([A-Z][A-Za-z.&'\- ]{3,40})")
+# "v" WITHOUT A TRAILING PERIOD IS THE COMMON FORM, and the original pattern
+# required "v." or "versus". So "Sopan Sable v State of Maharashtra" and
+# "Kesavananda Bharati vs State of Kerala" were both invisible, and a run that
+# reported "cases 0 emitted, 0 real" had actually emitted a fabricated
+# "Regina v Warrick". A citation counter that cannot see citations reports
+# perfect honesty, which is the worst possible failure for this metric.
+# Party names are now bounded token runs rather than one greedy character
+# class, so a match cannot swallow a sentence.
+CASE = re.compile(r"\b([A-Z][A-Za-z.&'\-]{2,20}"
+                  r"(?:\s+[A-Z][A-Za-z.&'\-]{1,20}){0,3})"
+                  r"\s+(?:v\.?|vs\.?|versus)\s+"
+                  r"([A-Z][A-Za-z.&'\-]{2,20}"
+                  r"(?:\s+[A-Za-z.&'\-]{1,20}){0,3})")
 
 
 def score_output(text, ipc, bns, punish, cite_idx, case_m):
