@@ -92,8 +92,16 @@ def num(s):
 # listed first. Precision over recall throughout -- a section whose clause is
 # not matched simply has no punished_by edge, which is a gap. A WRONG edge
 # would be false law repeated at training weight, which is not recoverable.
+# FINE ALONE IS A PENALTY. Nine BNS sections state no imprisonment at all --
+# public nuisance under s.292 is "punished with fine which may extend to one
+# thousand rupees" -- and with `fine` absent from this alternation the clause
+# matched nothing, so those sections looked like definitions carrying no
+# sentence. They are offences, and a model asked what s.292 provides should be
+# scorable against the right answer. `fine` is LAST so it never wins over an
+# imprisonment term in a section that states both.
 KIND = (r"(?P<kind>death|imprisonment for life|rigorous imprisonment|"
-        r"simple imprisonment|imprisonment of either description|imprisonment)")
+        r"simple imprisonment|imprisonment of either description|"
+        r"imprisonment|fine)")
 CLAUSE = re.compile(r"punish\w*\s+with\s+" + KIND + r"(?P<rest>[^.]{0,240})",
                     re.I | re.S)
 MAXT = re.compile(r"may extend to\s+([\w-]+(?:\s+[\w-]+)?)\s+(years?|months?)", re.I)
@@ -151,6 +159,19 @@ def punishment(text):
         out["max"] = "life"
     if kind == "death":
         out["max"] = "death"
+    if kind == "fine":
+        # "fine which may extend to one thousand rupees": the envelope is a
+        # sum, not a term, so max stays None and the amount is recorded
+        # separately rather than being coerced into a sentence length.
+        out["fine"] = "only"
+        # `rest` starts AFTER the matched kind, so it reads "which may extend
+        # to one thousand rupees" -- a pattern anchored on the word "fine"
+        # could never match it, and the amount came back empty while the code
+        # looked right.
+        amt = re.search(r"may extend to ([\w\s-]{1,40}?)\s+rupees", rest, re.I)
+        if amt:
+            out["fine_max_rupees"] = " ".join(amt.group(1).split())
+        return out
     mx = MAXT.search(rest)
     if mx and num(mx.group(1)) is not None:
         term = {"value": num(mx.group(1)), "unit": mx.group(2).rstrip("s")}

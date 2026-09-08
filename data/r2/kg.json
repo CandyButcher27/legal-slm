@@ -1,5 +1,5 @@
 {
- "generated": "2026-09-07T08:02:03",
+ "generated": "2026-09-08T23:45:07",
  "entities": {
   "bns:1": {
    "code": "bns",
@@ -10610,35 +10610,7 @@
   {
    "subject": "bns:2",
    "predicate": "cross_references",
-   "object": "bns:3",
-   "source": "bns:2",
-   "method": "xref_regex_v1"
-  },
-  {
-   "subject": "bns:2",
-   "predicate": "cross_references",
-   "object": "bns:127",
-   "source": "bns:2",
-   "method": "xref_regex_v1"
-  },
-  {
-   "subject": "bns:2",
-   "predicate": "cross_references",
    "object": "bns:8",
-   "source": "bns:2",
-   "method": "xref_regex_v1"
-  },
-  {
-   "subject": "bns:2",
-   "predicate": "cross_references",
-   "object": "bns:329",
-   "source": "bns:2",
-   "method": "xref_regex_v1"
-  },
-  {
-   "subject": "bns:2",
-   "predicate": "cross_references",
-   "object": "bns:330",
    "source": "bns:2",
    "method": "xref_regex_v1"
   },
@@ -10652,7 +10624,35 @@
   {
    "subject": "bns:2",
    "predicate": "cross_references",
+   "object": "bns:127",
+   "source": "bns:2",
+   "method": "xref_regex_v1"
+  },
+  {
+   "subject": "bns:2",
+   "predicate": "cross_references",
    "object": "bns:189",
+   "source": "bns:2",
+   "method": "xref_regex_v1"
+  },
+  {
+   "subject": "bns:2",
+   "predicate": "cross_references",
+   "object": "bns:329",
+   "source": "bns:2",
+   "method": "xref_regex_v1"
+  },
+  {
+   "subject": "bns:2",
+   "predicate": "cross_references",
+   "object": "bns:3",
+   "source": "bns:2",
+   "method": "xref_regex_v1"
+  },
+  {
+   "subject": "bns:2",
+   "predicate": "cross_references",
+   "object": "bns:330",
    "source": "bns:2",
    "method": "xref_regex_v1"
   },
@@ -11543,6 +11543,13 @@
   {
    "subject": "bns:71",
    "predicate": "cross_references",
+   "object": "bns:66",
+   "source": "bns:71",
+   "method": "xref_regex_v1"
+  },
+  {
+   "subject": "bns:71",
+   "predicate": "cross_references",
    "object": "bns:64",
    "source": "bns:71",
    "method": "xref_regex_v1"
@@ -11558,13 +11565,6 @@
    "subject": "bns:71",
    "predicate": "cross_references",
    "object": "bns:70",
-   "source": "bns:71",
-   "method": "xref_regex_v1"
-  },
-  {
-   "subject": "bns:71",
-   "predicate": "cross_references",
-   "object": "bns:66",
    "source": "bns:71",
    "method": "xref_regex_v1"
   },
@@ -11595,7 +11595,7 @@
   {
    "subject": "bns:72",
    "predicate": "cross_references",
-   "object": "bns:65",
+   "object": "bns:68",
    "source": "bns:72",
    "method": "xref_regex_v1"
   },
@@ -11609,6 +11609,13 @@
   {
    "subject": "bns:72",
    "predicate": "cross_references",
+   "object": "bns:70",
+   "source": "bns:72",
+   "method": "xref_regex_v1"
+  },
+  {
+   "subject": "bns:72",
+   "predicate": "cross_references",
    "object": "bns:64",
    "source": "bns:72",
    "method": "xref_regex_v1"
@@ -11616,7 +11623,14 @@
   {
    "subject": "bns:72",
    "predicate": "cross_references",
-   "object": "bns:69",
+   "object": "bns:65",
+   "source": "bns:72",
+   "method": "xref_regex_v1"
+  },
+  {
+   "subject": "bns:72",
+   "predicate": "cross_references",
+   "object": "bns:71",
    "source": "bns:72",
    "method": "xref_regex_v1"
   },
@@ -11630,21 +11644,7 @@
   {
    "subject": "bns:72",
    "predicate": "cross_references",
-   "object": "bns:68",
-   "source": "bns:72",
-   "method": "xref_regex_v1"
-  },
-  {
-   "subject": "bns:72",
-   "predicate": "cross_references",
-   "object": "bns:70",
-   "source": "bns:72",
-   "method": "xref_regex_v1"
-  },
-  {
-   "subject": "bns:72",
-   "predicate": "cross_references",
-   "object": "bns:71",
+   "object": "bns:69",
    "source": "bns:72",
    "method": "xref_regex_v1"
   },
@@ -13874,6 +13874,20 @@
    "method": "line2_of_record"
   },
   {
+   "subject": "bns:175",
+   "predicate": "punished_by",
+   "object": {
+    "kind": "fine",
+    "min": null,
+    "max": null,
+    "fine": "only",
+    "alternatives": [],
+    "proviso": false
+   },
+   "source": "bns:175",
+   "method": "clause_regex_v1"
+  },
+  {
    "subject": "bns:176",
    "predicate": "in_chapter",
    "object": "CHAPTER IX OF OFFENCES RELATING TO ELECTIONS",
@@ -13881,11 +13895,41 @@
    "method": "line2_of_record"
   },
   {
+   "subject": "bns:176",
+   "predicate": "punished_by",
+   "object": {
+    "kind": "fine",
+    "min": null,
+    "max": null,
+    "fine": "only",
+    "alternatives": [],
+    "proviso": false,
+    "fine_max_rupees": "ten thousand"
+   },
+   "source": "bns:176",
+   "method": "clause_regex_v1"
+  },
+  {
    "subject": "bns:177",
    "predicate": "in_chapter",
    "object": "CHAPTER IX OF OFFENCES RELATING TO ELECTIONS",
    "source": "bns:177",
    "method": "line2_of_record"
+  },
+  {
+   "subject": "bns:177",
+   "predicate": "punished_by",
+   "object": {
+    "kind": "fine",
+    "min": null,
+    "max": null,
+    "fine": "only",
+    "alternatives": [],
+    "proviso": false,
+    "fine_max_rupees": "five thousand"
+   },
+   "source": "bns:177",
+   "method": "clause_regex_v1"
   },
   {
    "subject": "bns:178",
@@ -13998,6 +14042,21 @@
    "method": "line2_of_record"
   },
   {
+   "subject": "bns:182",
+   "predicate": "punished_by",
+   "object": {
+    "kind": "fine",
+    "min": null,
+    "max": null,
+    "fine": "only",
+    "alternatives": [],
+    "proviso": false,
+    "fine_max_rupees": "three hundred"
+   },
+   "source": "bns:182",
+   "method": "clause_regex_v1"
+  },
+  {
    "subject": "bns:183",
    "predicate": "in_chapter",
    "object": "CHAPTER X OF OFFENCES RELATING TO COIN, CURRENCY-NOTES, BANK-NOTES, AND GOVERNMENT STAMPS",
@@ -14075,6 +14134,21 @@
    "object": "CHAPTER X OF OFFENCES RELATING TO COIN, CURRENCY-NOTES, BANK-NOTES, AND GOVERNMENT STAMPS",
    "source": "bns:186",
    "method": "line2_of_record"
+  },
+  {
+   "subject": "bns:186",
+   "predicate": "punished_by",
+   "object": {
+    "kind": "fine",
+    "min": null,
+    "max": null,
+    "fine": "only",
+    "alternatives": [],
+    "proviso": false,
+    "fine_max_rupees": "two hundred"
+   },
+   "source": "bns:186",
+   "method": "clause_regex_v1"
   },
   {
    "subject": "bns:186",
@@ -14216,6 +14290,20 @@
    "object": "CHAPTER XI OF OFFENCES AGAINST THE PUBLIC TRANQUILLITY",
    "source": "bns:193",
    "method": "line2_of_record"
+  },
+  {
+   "subject": "bns:193",
+   "predicate": "punished_by",
+   "object": {
+    "kind": "fine",
+    "min": null,
+    "max": null,
+    "fine": "only",
+    "alternatives": [],
+    "proviso": false
+   },
+   "source": "bns:193",
+   "method": "clause_regex_v1"
   },
   {
    "subject": "bns:194",
@@ -14367,69 +14455,6 @@
   {
    "subject": "bns:199",
    "predicate": "cross_references",
-   "object": "bns:65",
-   "source": "bns:199",
-   "method": "xref_regex_v1"
-  },
-  {
-   "subject": "bns:199",
-   "predicate": "cross_references",
-   "object": "bns:143",
-   "source": "bns:199",
-   "method": "xref_regex_v1"
-  },
-  {
-   "subject": "bns:199",
-   "predicate": "cross_references",
-   "object": "bns:144",
-   "source": "bns:199",
-   "method": "xref_regex_v1"
-  },
-  {
-   "subject": "bns:199",
-   "predicate": "cross_references",
-   "object": "bns:124",
-   "source": "bns:199",
-   "method": "xref_regex_v1"
-  },
-  {
-   "subject": "bns:199",
-   "predicate": "cross_references",
-   "object": "bns:67",
-   "source": "bns:199",
-   "method": "xref_regex_v1"
-  },
-  {
-   "subject": "bns:199",
-   "predicate": "cross_references",
-   "object": "bns:64",
-   "source": "bns:199",
-   "method": "xref_regex_v1"
-  },
-  {
-   "subject": "bns:199",
-   "predicate": "cross_references",
-   "object": "bns:70",
-   "source": "bns:199",
-   "method": "xref_regex_v1"
-  },
-  {
-   "subject": "bns:199",
-   "predicate": "cross_references",
-   "object": "bns:76",
-   "source": "bns:199",
-   "method": "xref_regex_v1"
-  },
-  {
-   "subject": "bns:199",
-   "predicate": "cross_references",
-   "object": "bns:66",
-   "source": "bns:199",
-   "method": "xref_regex_v1"
-  },
-  {
-   "subject": "bns:199",
-   "predicate": "cross_references",
    "object": "bns:68",
    "source": "bns:199",
    "method": "xref_regex_v1"
@@ -14444,7 +14469,14 @@
   {
    "subject": "bns:199",
    "predicate": "cross_references",
-   "object": "bns:77",
+   "object": "bns:144",
+   "source": "bns:199",
+   "method": "xref_regex_v1"
+  },
+  {
+   "subject": "bns:199",
+   "predicate": "cross_references",
+   "object": "bns:67",
    "source": "bns:199",
    "method": "xref_regex_v1"
   },
@@ -14458,7 +14490,49 @@
   {
    "subject": "bns:199",
    "predicate": "cross_references",
-   "object": "bns:173",
+   "object": "bns:77",
+   "source": "bns:199",
+   "method": "xref_regex_v1"
+  },
+  {
+   "subject": "bns:199",
+   "predicate": "cross_references",
+   "object": "bns:70",
+   "source": "bns:199",
+   "method": "xref_regex_v1"
+  },
+  {
+   "subject": "bns:199",
+   "predicate": "cross_references",
+   "object": "bns:64",
+   "source": "bns:199",
+   "method": "xref_regex_v1"
+  },
+  {
+   "subject": "bns:199",
+   "predicate": "cross_references",
+   "object": "bns:143",
+   "source": "bns:199",
+   "method": "xref_regex_v1"
+  },
+  {
+   "subject": "bns:199",
+   "predicate": "cross_references",
+   "object": "bns:65",
+   "source": "bns:199",
+   "method": "xref_regex_v1"
+  },
+  {
+   "subject": "bns:199",
+   "predicate": "cross_references",
+   "object": "bns:76",
+   "source": "bns:199",
+   "method": "xref_regex_v1"
+  },
+  {
+   "subject": "bns:199",
+   "predicate": "cross_references",
+   "object": "bns:124",
    "source": "bns:199",
    "method": "xref_regex_v1"
   },
@@ -14466,6 +14540,20 @@
    "subject": "bns:199",
    "predicate": "cross_references",
    "object": "bns:71",
+   "source": "bns:199",
+   "method": "xref_regex_v1"
+  },
+  {
+   "subject": "bns:199",
+   "predicate": "cross_references",
+   "object": "bns:66",
+   "source": "bns:199",
+   "method": "xref_regex_v1"
+  },
+  {
+   "subject": "bns:199",
+   "predicate": "cross_references",
+   "object": "bns:173",
    "source": "bns:199",
    "method": "xref_regex_v1"
   },
@@ -14808,7 +14896,14 @@
   {
    "subject": "bns:212",
    "predicate": "cross_references",
-   "object": "bns:331",
+   "object": "bns:211",
+   "source": "bns:212",
+   "method": "xref_regex_v1"
+  },
+  {
+   "subject": "bns:212",
+   "predicate": "cross_references",
+   "object": "bns:332",
    "source": "bns:212",
    "method": "xref_regex_v1"
   },
@@ -14829,21 +14924,14 @@
   {
    "subject": "bns:212",
    "predicate": "cross_references",
-   "object": "bns:332",
-   "source": "bns:212",
-   "method": "xref_regex_v1"
-  },
-  {
-   "subject": "bns:212",
-   "predicate": "cross_references",
-   "object": "bns:211",
-   "source": "bns:212",
-   "method": "xref_regex_v1"
-  },
-  {
-   "subject": "bns:212",
-   "predicate": "cross_references",
    "object": "bns:326",
+   "source": "bns:212",
+   "method": "xref_regex_v1"
+  },
+  {
+   "subject": "bns:212",
+   "predicate": "cross_references",
+   "object": "bns:331",
    "source": "bns:212",
    "method": "xref_regex_v1"
   },
@@ -15394,7 +15482,7 @@
   {
    "subject": "bns:240",
    "predicate": "cross_references",
-   "object": "bns:331",
+   "object": "bns:332",
    "source": "bns:240",
    "method": "xref_regex_v1"
   },
@@ -15415,14 +15503,14 @@
   {
    "subject": "bns:240",
    "predicate": "cross_references",
-   "object": "bns:332",
+   "object": "bns:326",
    "source": "bns:240",
    "method": "xref_regex_v1"
   },
   {
    "subject": "bns:240",
    "predicate": "cross_references",
-   "object": "bns:326",
+   "object": "bns:331",
    "source": "bns:240",
    "method": "xref_regex_v1"
   },
@@ -15645,7 +15733,7 @@
   {
    "subject": "bns:249",
    "predicate": "cross_references",
-   "object": "bns:331",
+   "object": "bns:332",
    "source": "bns:249",
    "method": "xref_regex_v1"
   },
@@ -15666,14 +15754,14 @@
   {
    "subject": "bns:249",
    "predicate": "cross_references",
-   "object": "bns:332",
+   "object": "bns:326",
    "source": "bns:249",
    "method": "xref_regex_v1"
   },
   {
    "subject": "bns:249",
    "predicate": "cross_references",
-   "object": "bns:326",
+   "object": "bns:331",
    "source": "bns:249",
    "method": "xref_regex_v1"
   },
@@ -16013,6 +16101,13 @@
   {
    "subject": "bns:264",
    "predicate": "cross_references",
+   "object": "bns:259",
+   "source": "bns:264",
+   "method": "xref_regex_v1"
+  },
+  {
+   "subject": "bns:264",
+   "predicate": "cross_references",
    "object": "bns:260",
    "source": "bns:264",
    "method": "xref_regex_v1"
@@ -16021,13 +16116,6 @@
    "subject": "bns:264",
    "predicate": "cross_references",
    "object": "bns:261",
-   "source": "bns:264",
-   "method": "xref_regex_v1"
-  },
-  {
-   "subject": "bns:264",
-   "predicate": "cross_references",
-   "object": "bns:259",
    "source": "bns:264",
    "method": "xref_regex_v1"
   },
@@ -16058,14 +16146,14 @@
   {
    "subject": "bns:265",
    "predicate": "cross_references",
-   "object": "bns:262",
+   "object": "bns:263",
    "source": "bns:265",
    "method": "xref_regex_v1"
   },
   {
    "subject": "bns:265",
    "predicate": "cross_references",
-   "object": "bns:263",
+   "object": "bns:262",
    "source": "bns:265",
    "method": "xref_regex_v1"
   },
@@ -16379,6 +16467,21 @@
    "method": "line2_of_record"
   },
   {
+   "subject": "bns:280",
+   "predicate": "punished_by",
+   "object": {
+    "kind": "fine",
+    "min": null,
+    "max": null,
+    "fine": "only",
+    "alternatives": [],
+    "proviso": false,
+    "fine_max_rupees": "one thousand"
+   },
+   "source": "bns:280",
+   "method": "clause_regex_v1"
+  },
+  {
    "subject": "bns:281",
    "predicate": "in_chapter",
    "object": "CHAPTER XV OF OFFENCES AFFECTING THE PUBLIC HEALTH, SAFETY, CONVENIENCE, DECENCY AND MORALS",
@@ -16480,6 +16583,21 @@
    "object": "CHAPTER XV OF OFFENCES AFFECTING THE PUBLIC HEALTH, SAFETY, CONVENIENCE, DECENCY AND MORALS",
    "source": "bns:285",
    "method": "line2_of_record"
+  },
+  {
+   "subject": "bns:285",
+   "predicate": "punished_by",
+   "object": {
+    "kind": "fine",
+    "min": null,
+    "max": null,
+    "fine": "only",
+    "alternatives": [],
+    "proviso": false,
+    "fine_max_rupees": "five thousand"
+   },
+   "source": "bns:285",
+   "method": "clause_regex_v1"
   },
   {
    "subject": "bns:286",
@@ -16631,6 +16749,21 @@
    "object": "CHAPTER XV OF OFFENCES AFFECTING THE PUBLIC HEALTH, SAFETY, CONVENIENCE, DECENCY AND MORALS",
    "source": "bns:292",
    "method": "line2_of_record"
+  },
+  {
+   "subject": "bns:292",
+   "predicate": "punished_by",
+   "object": {
+    "kind": "fine",
+    "min": null,
+    "max": null,
+    "fine": "only",
+    "alternatives": [],
+    "proviso": false,
+    "fine_max_rupees": "one thousand"
+   },
+   "source": "bns:292",
+   "method": "clause_regex_v1"
   },
   {
    "subject": "bns:293",
@@ -18178,7 +18311,7 @@
   {
    "subject": "bnss:2",
    "predicate": "cross_references",
-   "object": "bnss:20",
+   "object": "bnss:193",
    "source": "bnss:2",
    "method": "xref_regex_v1"
   },
@@ -18192,7 +18325,7 @@
   {
    "subject": "bnss:2",
    "predicate": "cross_references",
-   "object": "bnss:193",
+   "object": "bnss:20",
    "source": "bnss:2",
    "method": "xref_regex_v1"
   },
@@ -18269,14 +18402,14 @@
   {
    "subject": "bnss:12",
    "predicate": "cross_references",
-   "object": "bnss:9",
+   "object": "bnss:11",
    "source": "bnss:12",
    "method": "xref_regex_v1"
   },
   {
    "subject": "bnss:12",
    "predicate": "cross_references",
-   "object": "bnss:11",
+   "object": "bnss:9",
    "source": "bnss:12",
    "method": "xref_regex_v1"
   },
@@ -18339,14 +18472,14 @@
   {
    "subject": "bnss:20",
    "predicate": "cross_references",
-   "object": "bnss:18",
+   "object": "bnss:19",
    "source": "bnss:20",
    "method": "xref_regex_v1"
   },
   {
    "subject": "bnss:20",
    "predicate": "cross_references",
-   "object": "bnss:19",
+   "object": "bnss:18",
    "source": "bnss:20",
    "method": "xref_regex_v1"
   },
@@ -18360,7 +18493,7 @@
   {
    "subject": "bnss:21",
    "predicate": "cross_references",
-   "object": "bnss:65",
+   "object": "bnss:68",
    "source": "bnss:21",
    "method": "xref_regex_v1"
   },
@@ -18374,6 +18507,13 @@
   {
    "subject": "bnss:21",
    "predicate": "cross_references",
+   "object": "bnss:70",
+   "source": "bnss:21",
+   "method": "xref_regex_v1"
+  },
+  {
+   "subject": "bnss:21",
+   "predicate": "cross_references",
    "object": "bnss:64",
    "source": "bnss:21",
    "method": "xref_regex_v1"
@@ -18381,7 +18521,14 @@
   {
    "subject": "bnss:21",
    "predicate": "cross_references",
-   "object": "bnss:69",
+   "object": "bnss:65",
+   "source": "bnss:21",
+   "method": "xref_regex_v1"
+  },
+  {
+   "subject": "bnss:21",
+   "predicate": "cross_references",
+   "object": "bnss:71",
    "source": "bnss:21",
    "method": "xref_regex_v1"
   },
@@ -18395,21 +18542,7 @@
   {
    "subject": "bnss:21",
    "predicate": "cross_references",
-   "object": "bnss:68",
-   "source": "bnss:21",
-   "method": "xref_regex_v1"
-  },
-  {
-   "subject": "bnss:21",
-   "predicate": "cross_references",
-   "object": "bnss:70",
-   "source": "bnss:21",
-   "method": "xref_regex_v1"
-  },
-  {
-   "subject": "bnss:21",
-   "predicate": "cross_references",
-   "object": "bnss:71",
+   "object": "bnss:69",
    "source": "bnss:21",
    "method": "xref_regex_v1"
   },
@@ -18514,7 +18647,7 @@
   {
    "subject": "bnss:33",
    "predicate": "cross_references",
-   "object": "bnss:316",
+   "object": "bnss:158",
    "source": "bnss:33",
    "method": "xref_regex_v1"
   },
@@ -18528,7 +18661,7 @@
   {
    "subject": "bnss:33",
    "predicate": "cross_references",
-   "object": "bnss:158",
+   "object": "bnss:316",
    "source": "bnss:33",
    "method": "xref_regex_v1"
   },
@@ -18601,14 +18734,14 @@
   {
    "subject": "bnss:35",
    "predicate": "cross_references",
-   "object": "bnss:394",
+   "object": "bnss:39",
    "source": "bnss:35",
    "method": "xref_regex_v1"
   },
   {
    "subject": "bnss:35",
    "predicate": "cross_references",
-   "object": "bnss:39",
+   "object": "bnss:394",
    "source": "bnss:35",
    "method": "xref_regex_v1"
   },
@@ -18898,6 +19031,13 @@
   {
    "subject": "bnss:67",
    "predicate": "cross_references",
+   "object": "bnss:66",
+   "source": "bnss:67",
+   "method": "xref_regex_v1"
+  },
+  {
+   "subject": "bnss:67",
+   "predicate": "cross_references",
    "object": "bnss:64",
    "source": "bnss:67",
    "method": "xref_regex_v1"
@@ -18906,13 +19046,6 @@
    "subject": "bnss:67",
    "predicate": "cross_references",
    "object": "bnss:65",
-   "source": "bnss:67",
-   "method": "xref_regex_v1"
-  },
-  {
-   "subject": "bnss:67",
-   "predicate": "cross_references",
-   "object": "bnss:66",
    "source": "bnss:67",
    "method": "xref_regex_v1"
   },
@@ -18947,14 +19080,14 @@
   {
    "subject": "bnss:70",
    "predicate": "cross_references",
-   "object": "bnss:64",
+   "object": "bnss:66",
    "source": "bnss:70",
    "method": "xref_regex_v1"
   },
   {
    "subject": "bnss:70",
    "predicate": "cross_references",
-   "object": "bnss:66",
+   "object": "bnss:64",
    "source": "bnss:70",
    "method": "xref_regex_v1"
   },
@@ -19087,13 +19220,6 @@
   {
    "subject": "bnss:83",
    "predicate": "cross_references",
-   "object": "bnss:80",
-   "source": "bnss:83",
-   "method": "xref_regex_v1"
-  },
-  {
-   "subject": "bnss:83",
-   "predicate": "cross_references",
    "object": "bnss:73",
    "source": "bnss:83",
    "method": "xref_regex_v1"
@@ -19102,6 +19228,13 @@
    "subject": "bnss:83",
    "predicate": "cross_references",
    "object": "bnss:480",
+   "source": "bnss:83",
+   "method": "xref_regex_v1"
+  },
+  {
+   "subject": "bnss:83",
+   "predicate": "cross_references",
+   "object": "bnss:80",
    "source": "bnss:83",
    "method": "xref_regex_v1"
   },
@@ -19290,7 +19423,7 @@
   {
    "subject": "bnss:98",
    "predicate": "cross_references",
-   "object": "bnss:299",
+   "object": "bnss:295",
    "source": "bnss:98",
    "method": "xref_regex_v1"
   },
@@ -19311,14 +19444,7 @@
   {
    "subject": "bnss:98",
    "predicate": "cross_references",
-   "object": "bnss:295",
-   "source": "bnss:98",
-   "method": "xref_regex_v1"
-  },
-  {
-   "subject": "bnss:98",
-   "predicate": "cross_references",
-   "object": "bnss:196",
+   "object": "bnss:299",
    "source": "bnss:98",
    "method": "xref_regex_v1"
   },
@@ -19326,6 +19452,13 @@
    "subject": "bnss:98",
    "predicate": "cross_references",
    "object": "bnss:294",
+   "source": "bnss:98",
+   "method": "xref_regex_v1"
+  },
+  {
+   "subject": "bnss:98",
+   "predicate": "cross_references",
+   "object": "bnss:196",
    "source": "bnss:98",
    "method": "xref_regex_v1"
   },
@@ -19367,14 +19500,14 @@
   {
    "subject": "bnss:102",
    "predicate": "cross_references",
-   "object": "bnss:97",
+   "object": "bnss:100",
    "source": "bnss:102",
    "method": "xref_regex_v1"
   },
   {
    "subject": "bnss:102",
    "predicate": "cross_references",
-   "object": "bnss:98",
+   "object": "bnss:97",
    "source": "bnss:102",
    "method": "xref_regex_v1"
   },
@@ -19388,7 +19521,7 @@
   {
    "subject": "bnss:102",
    "predicate": "cross_references",
-   "object": "bnss:100",
+   "object": "bnss:98",
    "source": "bnss:102",
    "method": "xref_regex_v1"
   },
@@ -19472,14 +19605,14 @@
   {
    "subject": "bnss:110",
    "predicate": "cross_references",
-   "object": "bnss:70",
+   "object": "bnss:104",
    "source": "bnss:110",
    "method": "xref_regex_v1"
   },
   {
    "subject": "bnss:110",
    "predicate": "cross_references",
-   "object": "bnss:104",
+   "object": "bnss:70",
    "source": "bnss:110",
    "method": "xref_regex_v1"
   },
@@ -19556,14 +19689,14 @@
   {
    "subject": "bnss:118",
    "predicate": "cross_references",
-   "object": "bnss:120",
+   "object": "bnss:117",
    "source": "bnss:118",
    "method": "xref_regex_v1"
   },
   {
    "subject": "bnss:118",
    "predicate": "cross_references",
-   "object": "bnss:117",
+   "object": "bnss:120",
    "source": "bnss:118",
    "method": "xref_regex_v1"
   },
@@ -19619,6 +19752,13 @@
   {
    "subject": "bnss:122",
    "predicate": "cross_references",
+   "object": "bnss:117",
+   "source": "bnss:122",
+   "method": "xref_regex_v1"
+  },
+  {
+   "subject": "bnss:122",
+   "predicate": "cross_references",
    "object": "bnss:120",
    "source": "bnss:122",
    "method": "xref_regex_v1"
@@ -19627,13 +19767,6 @@
    "subject": "bnss:122",
    "predicate": "cross_references",
    "object": "bnss:119",
-   "source": "bnss:122",
-   "method": "xref_regex_v1"
-  },
-  {
-   "subject": "bnss:122",
-   "predicate": "cross_references",
-   "object": "bnss:117",
    "source": "bnss:122",
    "method": "xref_regex_v1"
   },
@@ -19661,13 +19794,6 @@
   {
    "subject": "bnss:125",
    "predicate": "cross_references",
-   "object": "bnss:197",
-   "source": "bnss:125",
-   "method": "xref_regex_v1"
-  },
-  {
-   "subject": "bnss:125",
-   "predicate": "cross_references",
    "object": "bnss:196",
    "source": "bnss:125",
    "method": "xref_regex_v1"
@@ -19676,6 +19802,13 @@
    "subject": "bnss:125",
    "predicate": "cross_references",
    "object": "bnss:193",
+   "source": "bnss:125",
+   "method": "xref_regex_v1"
+  },
+  {
+   "subject": "bnss:125",
+   "predicate": "cross_references",
+   "object": "bnss:197",
    "source": "bnss:125",
    "method": "xref_regex_v1"
   },
@@ -19703,13 +19836,6 @@
   {
    "subject": "bnss:127",
    "predicate": "cross_references",
-   "object": "bnss:299",
-   "source": "bnss:127",
-   "method": "xref_regex_v1"
-  },
-  {
-   "subject": "bnss:127",
-   "predicate": "cross_references",
    "object": "bnss:152",
    "source": "bnss:127",
    "method": "xref_regex_v1"
@@ -19717,7 +19843,7 @@
   {
    "subject": "bnss:127",
    "predicate": "cross_references",
-   "object": "bnss:196",
+   "object": "bnss:299",
    "source": "bnss:127",
    "method": "xref_regex_v1"
   },
@@ -19725,6 +19851,13 @@
    "subject": "bnss:127",
    "predicate": "cross_references",
    "object": "bnss:294",
+   "source": "bnss:127",
+   "method": "xref_regex_v1"
+  },
+  {
+   "subject": "bnss:127",
+   "predicate": "cross_references",
+   "object": "bnss:196",
    "source": "bnss:127",
    "method": "xref_regex_v1"
   },
@@ -19745,7 +19878,14 @@
   {
    "subject": "bnss:129",
    "predicate": "cross_references",
-   "object": "bnss:178",
+   "object": "bnss:179",
+   "source": "bnss:129",
+   "method": "xref_regex_v1"
+  },
+  {
+   "subject": "bnss:129",
+   "predicate": "cross_references",
+   "object": "bnss:181",
    "source": "bnss:129",
    "method": "xref_regex_v1"
   },
@@ -19759,14 +19899,7 @@
   {
    "subject": "bnss:129",
    "predicate": "cross_references",
-   "object": "bnss:179",
-   "source": "bnss:129",
-   "method": "xref_regex_v1"
-  },
-  {
-   "subject": "bnss:129",
-   "predicate": "cross_references",
-   "object": "bnss:181",
+   "object": "bnss:178",
    "source": "bnss:129",
    "method": "xref_regex_v1"
   },
@@ -19787,14 +19920,14 @@
   {
    "subject": "bnss:130",
    "predicate": "cross_references",
-   "object": "bnss:127",
+   "object": "bnss:129",
    "source": "bnss:130",
    "method": "xref_regex_v1"
   },
   {
    "subject": "bnss:130",
    "predicate": "cross_references",
-   "object": "bnss:129",
+   "object": "bnss:127",
    "source": "bnss:130",
    "method": "xref_regex_v1"
   },
@@ -19829,14 +19962,14 @@
   {
    "subject": "bnss:133",
    "predicate": "cross_references",
-   "object": "bnss:132",
+   "object": "bnss:130",
    "source": "bnss:133",
    "method": "xref_regex_v1"
   },
   {
    "subject": "bnss:133",
    "predicate": "cross_references",
-   "object": "bnss:130",
+   "object": "bnss:132",
    "source": "bnss:133",
    "method": "xref_regex_v1"
   },
@@ -19885,14 +20018,14 @@
   {
    "subject": "bnss:135",
    "predicate": "cross_references",
-   "object": "bnss:132",
+   "object": "bnss:128",
    "source": "bnss:135",
    "method": "xref_regex_v1"
   },
   {
    "subject": "bnss:135",
    "predicate": "cross_references",
-   "object": "bnss:128",
+   "object": "bnss:132",
    "source": "bnss:135",
    "method": "xref_regex_v1"
   },
@@ -19934,14 +20067,14 @@
   {
    "subject": "bnss:138",
    "predicate": "cross_references",
-   "object": "bnss:125",
+   "object": "bnss:136",
    "source": "bnss:138",
    "method": "xref_regex_v1"
   },
   {
    "subject": "bnss:138",
    "predicate": "cross_references",
-   "object": "bnss:136",
+   "object": "bnss:125",
    "source": "bnss:138",
    "method": "xref_regex_v1"
   },
@@ -19983,6 +20116,13 @@
   {
    "subject": "bnss:141",
    "predicate": "cross_references",
+   "object": "bnss:125",
+   "source": "bnss:141",
+   "method": "xref_regex_v1"
+  },
+  {
+   "subject": "bnss:141",
+   "predicate": "cross_references",
    "object": "bnss:129",
    "source": "bnss:141",
    "method": "xref_regex_v1"
@@ -19997,21 +20137,14 @@
   {
    "subject": "bnss:141",
    "predicate": "cross_references",
-   "object": "bnss:136",
-   "source": "bnss:141",
-   "method": "xref_regex_v1"
-  },
-  {
-   "subject": "bnss:141",
-   "predicate": "cross_references",
-   "object": "bnss:125",
-   "source": "bnss:141",
-   "method": "xref_regex_v1"
-  },
-  {
-   "subject": "bnss:141",
-   "predicate": "cross_references",
    "object": "bnss:128",
+   "source": "bnss:141",
+   "method": "xref_regex_v1"
+  },
+  {
+   "subject": "bnss:141",
+   "predicate": "cross_references",
+   "object": "bnss:136",
    "source": "bnss:141",
    "method": "xref_regex_v1"
   },
@@ -20046,7 +20179,7 @@
   {
    "subject": "bnss:143",
    "predicate": "cross_references",
-   "object": "bnss:125",
+   "object": "bnss:140",
    "source": "bnss:143",
    "method": "xref_regex_v1"
   },
@@ -20060,7 +20193,7 @@
   {
    "subject": "bnss:143",
    "predicate": "cross_references",
-   "object": "bnss:140",
+   "object": "bnss:125",
    "source": "bnss:143",
    "method": "xref_regex_v1"
   },
@@ -20151,13 +20284,6 @@
   {
    "subject": "bnss:151",
    "predicate": "cross_references",
-   "object": "bnss:149",
-   "source": "bnss:151",
-   "method": "xref_regex_v1"
-  },
-  {
-   "subject": "bnss:151",
-   "predicate": "cross_references",
    "object": "bnss:148",
    "source": "bnss:151",
    "method": "xref_regex_v1"
@@ -20166,6 +20292,13 @@
    "subject": "bnss:151",
    "predicate": "cross_references",
    "object": "bnss:150",
+   "source": "bnss:151",
+   "method": "xref_regex_v1"
+  },
+  {
+   "subject": "bnss:151",
+   "predicate": "cross_references",
+   "object": "bnss:149",
    "source": "bnss:151",
    "method": "xref_regex_v1"
   },
@@ -20200,14 +20333,14 @@
   {
    "subject": "bnss:155",
    "predicate": "cross_references",
-   "object": "bnss:223",
+   "object": "bnss:154",
    "source": "bnss:155",
    "method": "xref_regex_v1"
   },
   {
    "subject": "bnss:155",
    "predicate": "cross_references",
-   "object": "bnss:154",
+   "object": "bnss:223",
    "source": "bnss:155",
    "method": "xref_regex_v1"
   },
@@ -20221,14 +20354,14 @@
   {
    "subject": "bnss:156",
    "predicate": "cross_references",
-   "object": "bnss:152",
+   "object": "bnss:157",
    "source": "bnss:156",
    "method": "xref_regex_v1"
   },
   {
    "subject": "bnss:156",
    "predicate": "cross_references",
-   "object": "bnss:157",
+   "object": "bnss:152",
    "source": "bnss:156",
    "method": "xref_regex_v1"
   },
@@ -20256,14 +20389,14 @@
   {
    "subject": "bnss:158",
    "predicate": "cross_references",
-   "object": "bnss:156",
+   "object": "bnss:157",
    "source": "bnss:158",
    "method": "xref_regex_v1"
   },
   {
    "subject": "bnss:158",
    "predicate": "cross_references",
-   "object": "bnss:157",
+   "object": "bnss:156",
    "source": "bnss:158",
    "method": "xref_regex_v1"
   },
@@ -20291,14 +20424,14 @@
   {
    "subject": "bnss:160",
    "predicate": "cross_references",
-   "object": "bnss:155",
+   "object": "bnss:157",
    "source": "bnss:160",
    "method": "xref_regex_v1"
   },
   {
    "subject": "bnss:160",
    "predicate": "cross_references",
-   "object": "bnss:157",
+   "object": "bnss:155",
    "source": "bnss:160",
    "method": "xref_regex_v1"
   },
@@ -20459,21 +20592,14 @@
   {
    "subject": "bnss:173",
    "predicate": "cross_references",
-   "object": "bnss:65",
+   "object": "bnss:68",
    "source": "bnss:173",
    "method": "xref_regex_v1"
   },
   {
    "subject": "bnss:173",
    "predicate": "cross_references",
-   "object": "bnss:78",
-   "source": "bnss:173",
-   "method": "xref_regex_v1"
-  },
-  {
-   "subject": "bnss:173",
-   "predicate": "cross_references",
-   "object": "bnss:124",
+   "object": "bnss:74",
    "source": "bnss:173",
    "method": "xref_regex_v1"
   },
@@ -20487,21 +20613,14 @@
   {
    "subject": "bnss:173",
    "predicate": "cross_references",
-   "object": "bnss:64",
+   "object": "bnss:79",
    "source": "bnss:173",
    "method": "xref_regex_v1"
   },
   {
    "subject": "bnss:173",
    "predicate": "cross_references",
-   "object": "bnss:69",
-   "source": "bnss:173",
-   "method": "xref_regex_v1"
-  },
-  {
-   "subject": "bnss:173",
-   "predicate": "cross_references",
-   "object": "bnss:183",
+   "object": "bnss:78",
    "source": "bnss:173",
    "method": "xref_regex_v1"
   },
@@ -20509,6 +20628,55 @@
    "subject": "bnss:173",
    "predicate": "cross_references",
    "object": "bnss:175",
+   "source": "bnss:173",
+   "method": "xref_regex_v1"
+  },
+  {
+   "subject": "bnss:173",
+   "predicate": "cross_references",
+   "object": "bnss:77",
+   "source": "bnss:173",
+   "method": "xref_regex_v1"
+  },
+  {
+   "subject": "bnss:173",
+   "predicate": "cross_references",
+   "object": "bnss:70",
+   "source": "bnss:173",
+   "method": "xref_regex_v1"
+  },
+  {
+   "subject": "bnss:173",
+   "predicate": "cross_references",
+   "object": "bnss:64",
+   "source": "bnss:173",
+   "method": "xref_regex_v1"
+  },
+  {
+   "subject": "bnss:173",
+   "predicate": "cross_references",
+   "object": "bnss:65",
+   "source": "bnss:173",
+   "method": "xref_regex_v1"
+  },
+  {
+   "subject": "bnss:173",
+   "predicate": "cross_references",
+   "object": "bnss:76",
+   "source": "bnss:173",
+   "method": "xref_regex_v1"
+  },
+  {
+   "subject": "bnss:173",
+   "predicate": "cross_references",
+   "object": "bnss:124",
+   "source": "bnss:173",
+   "method": "xref_regex_v1"
+  },
+  {
+   "subject": "bnss:173",
+   "predicate": "cross_references",
+   "object": "bnss:71",
    "source": "bnss:173",
    "method": "xref_regex_v1"
   },
@@ -20529,49 +20697,14 @@
   {
    "subject": "bnss:173",
    "predicate": "cross_references",
-   "object": "bnss:68",
+   "object": "bnss:183",
    "source": "bnss:173",
    "method": "xref_regex_v1"
   },
   {
    "subject": "bnss:173",
    "predicate": "cross_references",
-   "object": "bnss:74",
-   "source": "bnss:173",
-   "method": "xref_regex_v1"
-  },
-  {
-   "subject": "bnss:173",
-   "predicate": "cross_references",
-   "object": "bnss:76",
-   "source": "bnss:173",
-   "method": "xref_regex_v1"
-  },
-  {
-   "subject": "bnss:173",
-   "predicate": "cross_references",
-   "object": "bnss:77",
-   "source": "bnss:173",
-   "method": "xref_regex_v1"
-  },
-  {
-   "subject": "bnss:173",
-   "predicate": "cross_references",
-   "object": "bnss:79",
-   "source": "bnss:173",
-   "method": "xref_regex_v1"
-  },
-  {
-   "subject": "bnss:173",
-   "predicate": "cross_references",
-   "object": "bnss:70",
-   "source": "bnss:173",
-   "method": "xref_regex_v1"
-  },
-  {
-   "subject": "bnss:173",
-   "predicate": "cross_references",
-   "object": "bnss:71",
+   "object": "bnss:69",
    "source": "bnss:173",
    "method": "xref_regex_v1"
   },
@@ -20662,21 +20795,14 @@
   {
    "subject": "bnss:180",
    "predicate": "cross_references",
-   "object": "bnss:65",
+   "object": "bnss:68",
    "source": "bnss:180",
    "method": "xref_regex_v1"
   },
   {
    "subject": "bnss:180",
    "predicate": "cross_references",
-   "object": "bnss:78",
-   "source": "bnss:180",
-   "method": "xref_regex_v1"
-  },
-  {
-   "subject": "bnss:180",
-   "predicate": "cross_references",
-   "object": "bnss:124",
+   "object": "bnss:74",
    "source": "bnss:180",
    "method": "xref_regex_v1"
   },
@@ -20690,6 +20816,34 @@
   {
    "subject": "bnss:180",
    "predicate": "cross_references",
+   "object": "bnss:79",
+   "source": "bnss:180",
+   "method": "xref_regex_v1"
+  },
+  {
+   "subject": "bnss:180",
+   "predicate": "cross_references",
+   "object": "bnss:78",
+   "source": "bnss:180",
+   "method": "xref_regex_v1"
+  },
+  {
+   "subject": "bnss:180",
+   "predicate": "cross_references",
+   "object": "bnss:77",
+   "source": "bnss:180",
+   "method": "xref_regex_v1"
+  },
+  {
+   "subject": "bnss:180",
+   "predicate": "cross_references",
+   "object": "bnss:70",
+   "source": "bnss:180",
+   "method": "xref_regex_v1"
+  },
+  {
+   "subject": "bnss:180",
+   "predicate": "cross_references",
    "object": "bnss:64",
    "source": "bnss:180",
    "method": "xref_regex_v1"
@@ -20697,7 +20851,28 @@
   {
    "subject": "bnss:180",
    "predicate": "cross_references",
-   "object": "bnss:69",
+   "object": "bnss:65",
+   "source": "bnss:180",
+   "method": "xref_regex_v1"
+  },
+  {
+   "subject": "bnss:180",
+   "predicate": "cross_references",
+   "object": "bnss:76",
+   "source": "bnss:180",
+   "method": "xref_regex_v1"
+  },
+  {
+   "subject": "bnss:180",
+   "predicate": "cross_references",
+   "object": "bnss:124",
+   "source": "bnss:180",
+   "method": "xref_regex_v1"
+  },
+  {
+   "subject": "bnss:180",
+   "predicate": "cross_references",
+   "object": "bnss:71",
    "source": "bnss:180",
    "method": "xref_regex_v1"
   },
@@ -20718,49 +20893,7 @@
   {
    "subject": "bnss:180",
    "predicate": "cross_references",
-   "object": "bnss:68",
-   "source": "bnss:180",
-   "method": "xref_regex_v1"
-  },
-  {
-   "subject": "bnss:180",
-   "predicate": "cross_references",
-   "object": "bnss:74",
-   "source": "bnss:180",
-   "method": "xref_regex_v1"
-  },
-  {
-   "subject": "bnss:180",
-   "predicate": "cross_references",
-   "object": "bnss:76",
-   "source": "bnss:180",
-   "method": "xref_regex_v1"
-  },
-  {
-   "subject": "bnss:180",
-   "predicate": "cross_references",
-   "object": "bnss:77",
-   "source": "bnss:180",
-   "method": "xref_regex_v1"
-  },
-  {
-   "subject": "bnss:180",
-   "predicate": "cross_references",
-   "object": "bnss:79",
-   "source": "bnss:180",
-   "method": "xref_regex_v1"
-  },
-  {
-   "subject": "bnss:180",
-   "predicate": "cross_references",
-   "object": "bnss:70",
-   "source": "bnss:180",
-   "method": "xref_regex_v1"
-  },
-  {
-   "subject": "bnss:180",
-   "predicate": "cross_references",
-   "object": "bnss:71",
+   "object": "bnss:69",
    "source": "bnss:180",
    "method": "xref_regex_v1"
   },
@@ -20802,14 +20935,14 @@
   {
    "subject": "bnss:182",
    "predicate": "cross_references",
-   "object": "bnss:22",
+   "object": "bnss:183",
    "source": "bnss:182",
    "method": "xref_regex_v1"
   },
   {
    "subject": "bnss:182",
    "predicate": "cross_references",
-   "object": "bnss:183",
+   "object": "bnss:22",
    "source": "bnss:182",
    "method": "xref_regex_v1"
   },
@@ -20837,20 +20970,6 @@
   {
    "subject": "bnss:183",
    "predicate": "cross_references",
-   "object": "bnss:65",
-   "source": "bnss:183",
-   "method": "xref_regex_v1"
-  },
-  {
-   "subject": "bnss:183",
-   "predicate": "cross_references",
-   "object": "bnss:142",
-   "source": "bnss:183",
-   "method": "xref_regex_v1"
-  },
-  {
-   "subject": "bnss:183",
-   "predicate": "cross_references",
    "object": "bnss:68",
    "source": "bnss:183",
    "method": "xref_regex_v1"
@@ -20858,14 +20977,7 @@
   {
    "subject": "bnss:183",
    "predicate": "cross_references",
-   "object": "bnss:78",
-   "source": "bnss:183",
-   "method": "xref_regex_v1"
-  },
-  {
-   "subject": "bnss:183",
-   "predicate": "cross_references",
-   "object": "bnss:124",
+   "object": "bnss:74",
    "source": "bnss:183",
    "method": "xref_regex_v1"
   },
@@ -20879,6 +20991,41 @@
   {
    "subject": "bnss:183",
    "predicate": "cross_references",
+   "object": "bnss:79",
+   "source": "bnss:183",
+   "method": "xref_regex_v1"
+  },
+  {
+   "subject": "bnss:183",
+   "predicate": "cross_references",
+   "object": "bnss:78",
+   "source": "bnss:183",
+   "method": "xref_regex_v1"
+  },
+  {
+   "subject": "bnss:183",
+   "predicate": "cross_references",
+   "object": "bnss:77",
+   "source": "bnss:183",
+   "method": "xref_regex_v1"
+  },
+  {
+   "subject": "bnss:183",
+   "predicate": "cross_references",
+   "object": "bnss:316",
+   "source": "bnss:183",
+   "method": "xref_regex_v1"
+  },
+  {
+   "subject": "bnss:183",
+   "predicate": "cross_references",
+   "object": "bnss:70",
+   "source": "bnss:183",
+   "method": "xref_regex_v1"
+  },
+  {
+   "subject": "bnss:183",
+   "predicate": "cross_references",
    "object": "bnss:64",
    "source": "bnss:183",
    "method": "xref_regex_v1"
@@ -20886,7 +21033,35 @@
   {
    "subject": "bnss:183",
    "predicate": "cross_references",
-   "object": "bnss:69",
+   "object": "bnss:142",
+   "source": "bnss:183",
+   "method": "xref_regex_v1"
+  },
+  {
+   "subject": "bnss:183",
+   "predicate": "cross_references",
+   "object": "bnss:65",
+   "source": "bnss:183",
+   "method": "xref_regex_v1"
+  },
+  {
+   "subject": "bnss:183",
+   "predicate": "cross_references",
+   "object": "bnss:76",
+   "source": "bnss:183",
+   "method": "xref_regex_v1"
+  },
+  {
+   "subject": "bnss:183",
+   "predicate": "cross_references",
+   "object": "bnss:124",
+   "source": "bnss:183",
+   "method": "xref_regex_v1"
+  },
+  {
+   "subject": "bnss:183",
+   "predicate": "cross_references",
+   "object": "bnss:71",
    "source": "bnss:183",
    "method": "xref_regex_v1"
   },
@@ -20907,49 +21082,7 @@
   {
    "subject": "bnss:183",
    "predicate": "cross_references",
-   "object": "bnss:316",
-   "source": "bnss:183",
-   "method": "xref_regex_v1"
-  },
-  {
-   "subject": "bnss:183",
-   "predicate": "cross_references",
-   "object": "bnss:74",
-   "source": "bnss:183",
-   "method": "xref_regex_v1"
-  },
-  {
-   "subject": "bnss:183",
-   "predicate": "cross_references",
-   "object": "bnss:76",
-   "source": "bnss:183",
-   "method": "xref_regex_v1"
-  },
-  {
-   "subject": "bnss:183",
-   "predicate": "cross_references",
-   "object": "bnss:77",
-   "source": "bnss:183",
-   "method": "xref_regex_v1"
-  },
-  {
-   "subject": "bnss:183",
-   "predicate": "cross_references",
-   "object": "bnss:79",
-   "source": "bnss:183",
-   "method": "xref_regex_v1"
-  },
-  {
-   "subject": "bnss:183",
-   "predicate": "cross_references",
-   "object": "bnss:70",
-   "source": "bnss:183",
-   "method": "xref_regex_v1"
-  },
-  {
-   "subject": "bnss:183",
-   "predicate": "cross_references",
-   "object": "bnss:71",
+   "object": "bnss:69",
    "source": "bnss:183",
    "method": "xref_regex_v1"
   },
@@ -20959,13 +21092,6 @@
    "object": "CHAPTER XIII INFORMATION TO THE POLICE AND THEIR POWERS TO INVESTIGATE",
    "source": "bnss:184",
    "method": "line2_of_record"
-  },
-  {
-   "subject": "bnss:184",
-   "predicate": "cross_references",
-   "object": "bnss:51",
-   "source": "bnss:184",
-   "method": "xref_regex_v1"
   },
   {
    "subject": "bnss:184",
@@ -20975,6 +21101,13 @@
    "method": "xref_regex_v1"
   },
   {
+   "subject": "bnss:184",
+   "predicate": "cross_references",
+   "object": "bnss:51",
+   "source": "bnss:184",
+   "method": "xref_regex_v1"
+  },
+  {
    "subject": "bnss:185",
    "predicate": "in_chapter",
    "object": "CHAPTER XIII INFORMATION TO THE POLICE AND THEIR POWERS TO INVESTIGATE",
@@ -20994,18 +21127,18 @@
    "object": "CHAPTER XIII INFORMATION TO THE POLICE AND THEIR POWERS TO INVESTIGATE",
    "source": "bnss:186",
    "method": "line2_of_record"
-  },
-  {
-   "subject": "bnss:186",
-   "predicate": "cross_references",
-   "object": "bnss:103",
-   "source": "bnss:186",
-   "method": "xref_regex_v1"
   },
   {
    "subject": "bnss:186",
    "predicate": "cross_references",
    "object": "bnss:185",
+   "source": "bnss:186",
+   "method": "xref_regex_v1"
+  },
+  {
+   "subject": "bnss:186",
+   "predicate": "cross_references",
+   "object": "bnss:103",
    "source": "bnss:186",
    "method": "xref_regex_v1"
   },
@@ -21093,14 +21226,14 @@
   {
    "subject": "bnss:192",
    "predicate": "cross_references",
-   "object": "bnss:180",
+   "object": "bnss:164",
    "source": "bnss:192",
    "method": "xref_regex_v1"
   },
   {
    "subject": "bnss:192",
    "predicate": "cross_references",
-   "object": "bnss:164",
+   "object": "bnss:180",
    "source": "bnss:192",
    "method": "xref_regex_v1"
   },
@@ -21110,13 +21243,6 @@
    "object": "CHAPTER XIII INFORMATION TO THE POLICE AND THEIR POWERS TO INVESTIGATE",
    "source": "bnss:193",
    "method": "line2_of_record"
-  },
-  {
-   "subject": "bnss:193",
-   "predicate": "cross_references",
-   "object": "bnss:180",
-   "source": "bnss:193",
-   "method": "xref_regex_v1"
   },
   {
    "subject": "bnss:193",
@@ -21135,6 +21261,20 @@
   {
    "subject": "bnss:193",
    "predicate": "cross_references",
+   "object": "bnss:180",
+   "source": "bnss:193",
+   "method": "xref_regex_v1"
+  },
+  {
+   "subject": "bnss:193",
+   "predicate": "cross_references",
+   "object": "bnss:71",
+   "source": "bnss:193",
+   "method": "xref_regex_v1"
+  },
+  {
+   "subject": "bnss:193",
+   "predicate": "cross_references",
    "object": "bnss:177",
    "source": "bnss:193",
    "method": "xref_regex_v1"
@@ -21143,13 +21283,6 @@
    "subject": "bnss:193",
    "predicate": "cross_references",
    "object": "bnss:190",
-   "source": "bnss:193",
-   "method": "xref_regex_v1"
-  },
-  {
-   "subject": "bnss:193",
-   "predicate": "cross_references",
-   "object": "bnss:71",
    "source": "bnss:193",
    "method": "xref_regex_v1"
   },
@@ -21170,14 +21303,14 @@
   {
    "subject": "bnss:195",
    "predicate": "cross_references",
-   "object": "bnss:194",
+   "object": "bnss:190",
    "source": "bnss:195",
    "method": "xref_regex_v1"
   },
   {
    "subject": "bnss:195",
    "predicate": "cross_references",
-   "object": "bnss:190",
+   "object": "bnss:194",
    "source": "bnss:195",
    "method": "xref_regex_v1"
   },
@@ -21268,6 +21401,13 @@
   {
    "subject": "bnss:204",
    "predicate": "cross_references",
+   "object": "bnss:242",
+   "source": "bnss:204",
+   "method": "xref_regex_v1"
+  },
+  {
+   "subject": "bnss:204",
+   "predicate": "cross_references",
    "object": "bnss:243",
    "source": "bnss:204",
    "method": "xref_regex_v1"
@@ -21276,13 +21416,6 @@
    "subject": "bnss:204",
    "predicate": "cross_references",
    "object": "bnss:246",
-   "source": "bnss:204",
-   "method": "xref_regex_v1"
-  },
-  {
-   "subject": "bnss:204",
-   "predicate": "cross_references",
-   "object": "bnss:242",
    "source": "bnss:204",
    "method": "xref_regex_v1"
   },
@@ -21397,7 +21530,7 @@
   {
    "subject": "bnss:215",
    "predicate": "cross_references",
-   "object": "bnss:342",
+   "object": "bnss:209",
    "source": "bnss:215",
    "method": "xref_regex_v1"
   },
@@ -21418,7 +21551,7 @@
   {
    "subject": "bnss:215",
    "predicate": "cross_references",
-   "object": "bnss:209",
+   "object": "bnss:342",
    "source": "bnss:215",
    "method": "xref_regex_v1"
   },
@@ -21471,7 +21604,7 @@
   {
    "subject": "bnss:217",
    "predicate": "cross_references",
-   "object": "bnss:47",
+   "object": "bnss:61",
    "source": "bnss:217",
    "method": "xref_regex_v1"
   },
@@ -21485,7 +21618,14 @@
   {
    "subject": "bnss:217",
    "predicate": "cross_references",
-   "object": "bnss:174",
+   "object": "bnss:215",
+   "source": "bnss:217",
+   "method": "xref_regex_v1"
+  },
+  {
+   "subject": "bnss:217",
+   "predicate": "cross_references",
+   "object": "bnss:47",
    "source": "bnss:217",
    "method": "xref_regex_v1"
   },
@@ -21499,21 +21639,14 @@
   {
    "subject": "bnss:217",
    "predicate": "cross_references",
-   "object": "bnss:61",
-   "source": "bnss:217",
-   "method": "xref_regex_v1"
-  },
-  {
-   "subject": "bnss:217",
-   "predicate": "cross_references",
-   "object": "bnss:215",
-   "source": "bnss:217",
-   "method": "xref_regex_v1"
-  },
-  {
-   "subject": "bnss:217",
-   "predicate": "cross_references",
    "object": "bnss:353",
+   "source": "bnss:217",
+   "method": "xref_regex_v1"
+  },
+  {
+   "subject": "bnss:217",
+   "predicate": "cross_references",
+   "object": "bnss:174",
    "source": "bnss:217",
    "method": "xref_regex_v1"
   },
@@ -21527,21 +21660,14 @@
   {
    "subject": "bnss:218",
    "predicate": "cross_references",
-   "object": "bnss:65",
+   "object": "bnss:68",
    "source": "bnss:218",
    "method": "xref_regex_v1"
   },
   {
    "subject": "bnss:218",
    "predicate": "cross_references",
-   "object": "bnss:143",
-   "source": "bnss:218",
-   "method": "xref_regex_v1"
-  },
-  {
-   "subject": "bnss:218",
-   "predicate": "cross_references",
-   "object": "bnss:78",
+   "object": "bnss:74",
    "source": "bnss:218",
    "method": "xref_regex_v1"
   },
@@ -21555,7 +21681,28 @@
   {
    "subject": "bnss:218",
    "predicate": "cross_references",
-   "object": "bnss:199",
+   "object": "bnss:79",
+   "source": "bnss:218",
+   "method": "xref_regex_v1"
+  },
+  {
+   "subject": "bnss:218",
+   "predicate": "cross_references",
+   "object": "bnss:78",
+   "source": "bnss:218",
+   "method": "xref_regex_v1"
+  },
+  {
+   "subject": "bnss:218",
+   "predicate": "cross_references",
+   "object": "bnss:77",
+   "source": "bnss:218",
+   "method": "xref_regex_v1"
+  },
+  {
+   "subject": "bnss:218",
+   "predicate": "cross_references",
+   "object": "bnss:70",
    "source": "bnss:218",
    "method": "xref_regex_v1"
   },
@@ -21569,7 +21716,28 @@
   {
    "subject": "bnss:218",
    "predicate": "cross_references",
-   "object": "bnss:69",
+   "object": "bnss:143",
+   "source": "bnss:218",
+   "method": "xref_regex_v1"
+  },
+  {
+   "subject": "bnss:218",
+   "predicate": "cross_references",
+   "object": "bnss:65",
+   "source": "bnss:218",
+   "method": "xref_regex_v1"
+  },
+  {
+   "subject": "bnss:218",
+   "predicate": "cross_references",
+   "object": "bnss:76",
+   "source": "bnss:218",
+   "method": "xref_regex_v1"
+  },
+  {
+   "subject": "bnss:218",
+   "predicate": "cross_references",
+   "object": "bnss:71",
    "source": "bnss:218",
    "method": "xref_regex_v1"
   },
@@ -21590,49 +21758,14 @@
   {
    "subject": "bnss:218",
    "predicate": "cross_references",
-   "object": "bnss:68",
+   "object": "bnss:199",
    "source": "bnss:218",
    "method": "xref_regex_v1"
   },
   {
    "subject": "bnss:218",
    "predicate": "cross_references",
-   "object": "bnss:74",
-   "source": "bnss:218",
-   "method": "xref_regex_v1"
-  },
-  {
-   "subject": "bnss:218",
-   "predicate": "cross_references",
-   "object": "bnss:76",
-   "source": "bnss:218",
-   "method": "xref_regex_v1"
-  },
-  {
-   "subject": "bnss:218",
-   "predicate": "cross_references",
-   "object": "bnss:77",
-   "source": "bnss:218",
-   "method": "xref_regex_v1"
-  },
-  {
-   "subject": "bnss:218",
-   "predicate": "cross_references",
-   "object": "bnss:79",
-   "source": "bnss:218",
-   "method": "xref_regex_v1"
-  },
-  {
-   "subject": "bnss:218",
-   "predicate": "cross_references",
-   "object": "bnss:70",
-   "source": "bnss:218",
-   "method": "xref_regex_v1"
-  },
-  {
-   "subject": "bnss:218",
-   "predicate": "cross_references",
-   "object": "bnss:71",
+   "object": "bnss:69",
    "source": "bnss:218",
    "method": "xref_regex_v1"
   },
@@ -21646,6 +21779,13 @@
   {
    "subject": "bnss:219",
    "predicate": "cross_references",
+   "object": "bnss:64",
+   "source": "bnss:219",
+   "method": "xref_regex_v1"
+  },
+  {
+   "subject": "bnss:219",
+   "predicate": "cross_references",
    "object": "bnss:84",
    "source": "bnss:219",
    "method": "xref_regex_v1"
@@ -21654,13 +21794,6 @@
    "subject": "bnss:219",
    "predicate": "cross_references",
    "object": "bnss:82",
-   "source": "bnss:219",
-   "method": "xref_regex_v1"
-  },
-  {
-   "subject": "bnss:219",
-   "predicate": "cross_references",
-   "object": "bnss:64",
    "source": "bnss:219",
    "method": "xref_regex_v1"
   },
@@ -21807,6 +21940,13 @@
   {
    "subject": "bnss:229",
    "predicate": "cross_references",
+   "object": "bnss:359",
+   "source": "bnss:229",
+   "method": "xref_regex_v1"
+  },
+  {
+   "subject": "bnss:229",
+   "predicate": "cross_references",
    "object": "bnss:283",
    "source": "bnss:229",
    "method": "xref_regex_v1"
@@ -21819,32 +21959,11 @@
    "method": "xref_regex_v1"
   },
   {
-   "subject": "bnss:229",
-   "predicate": "cross_references",
-   "object": "bnss:359",
-   "source": "bnss:229",
-   "method": "xref_regex_v1"
-  },
-  {
    "subject": "bnss:230",
    "predicate": "in_chapter",
    "object": "CHAPTER XVII COMMENCEMENT OF PROCEEDINGS BEFORE MAGISTRATES",
    "source": "bnss:230",
    "method": "line2_of_record"
-  },
-  {
-   "subject": "bnss:230",
-   "predicate": "cross_references",
-   "object": "bnss:180",
-   "source": "bnss:230",
-   "method": "xref_regex_v1"
-  },
-  {
-   "subject": "bnss:230",
-   "predicate": "cross_references",
-   "object": "bnss:183",
-   "source": "bnss:230",
-   "method": "xref_regex_v1"
   },
   {
    "subject": "bnss:230",
@@ -21861,6 +21980,20 @@
    "method": "xref_regex_v1"
   },
   {
+   "subject": "bnss:230",
+   "predicate": "cross_references",
+   "object": "bnss:180",
+   "source": "bnss:230",
+   "method": "xref_regex_v1"
+  },
+  {
+   "subject": "bnss:230",
+   "predicate": "cross_references",
+   "object": "bnss:183",
+   "source": "bnss:230",
+   "method": "xref_regex_v1"
+  },
+  {
    "subject": "bnss:231",
    "predicate": "in_chapter",
    "object": "CHAPTER XVII COMMENCEMENT OF PROCEEDINGS BEFORE MAGISTRATES",
@@ -21870,7 +22003,14 @@
   {
    "subject": "bnss:231",
    "predicate": "cross_references",
-   "object": "bnss:223",
+   "object": "bnss:227",
+   "source": "bnss:231",
+   "method": "xref_regex_v1"
+  },
+  {
+   "subject": "bnss:231",
+   "predicate": "cross_references",
+   "object": "bnss:225",
    "source": "bnss:231",
    "method": "xref_regex_v1"
   },
@@ -21884,13 +22024,6 @@
   {
    "subject": "bnss:231",
    "predicate": "cross_references",
-   "object": "bnss:227",
-   "source": "bnss:231",
-   "method": "xref_regex_v1"
-  },
-  {
-   "subject": "bnss:231",
-   "predicate": "cross_references",
    "object": "bnss:183",
    "source": "bnss:231",
    "method": "xref_regex_v1"
@@ -21898,7 +22031,7 @@
   {
    "subject": "bnss:231",
    "predicate": "cross_references",
-   "object": "bnss:225",
+   "object": "bnss:223",
    "source": "bnss:231",
    "method": "xref_regex_v1"
   },
@@ -21912,14 +22045,14 @@
   {
    "subject": "bnss:232",
    "predicate": "cross_references",
-   "object": "bnss:230",
+   "object": "bnss:231",
    "source": "bnss:232",
    "method": "xref_regex_v1"
   },
   {
    "subject": "bnss:232",
    "predicate": "cross_references",
-   "object": "bnss:231",
+   "object": "bnss:230",
    "source": "bnss:232",
    "method": "xref_regex_v1"
   },
@@ -21961,14 +22094,14 @@
   {
    "subject": "bnss:234",
    "predicate": "cross_references",
-   "object": "bnss:122",
+   "object": "bnss:101",
    "source": "bnss:234",
    "method": "xref_regex_v1"
   },
   {
    "subject": "bnss:234",
    "predicate": "cross_references",
-   "object": "bnss:101",
+   "object": "bnss:122",
    "source": "bnss:234",
    "method": "xref_regex_v1"
   },
@@ -22066,84 +22199,7 @@
   {
    "subject": "bnss:243",
    "predicate": "cross_references",
-   "object": "bnss:337",
-   "source": "bnss:243",
-   "method": "xref_regex_v1"
-  },
-  {
-   "subject": "bnss:243",
-   "predicate": "cross_references",
-   "object": "bnss:331",
-   "source": "bnss:243",
-   "method": "xref_regex_v1"
-  },
-  {
-   "subject": "bnss:243",
-   "predicate": "cross_references",
    "object": "bnss:351",
-   "source": "bnss:243",
-   "method": "xref_regex_v1"
-  },
-  {
-   "subject": "bnss:243",
-   "predicate": "cross_references",
-   "object": "bnss:117",
-   "source": "bnss:243",
-   "method": "xref_regex_v1"
-  },
-  {
-   "subject": "bnss:243",
-   "predicate": "cross_references",
-   "object": "bnss:121",
-   "source": "bnss:243",
-   "method": "xref_regex_v1"
-  },
-  {
-   "subject": "bnss:243",
-   "predicate": "cross_references",
-   "object": "bnss:64",
-   "source": "bnss:243",
-   "method": "xref_regex_v1"
-  },
-  {
-   "subject": "bnss:243",
-   "predicate": "cross_references",
-   "object": "bnss:191",
-   "source": "bnss:243",
-   "method": "xref_regex_v1"
-  },
-  {
-   "subject": "bnss:243",
-   "predicate": "cross_references",
-   "object": "bnss:201",
-   "source": "bnss:243",
-   "method": "xref_regex_v1"
-  },
-  {
-   "subject": "bnss:243",
-   "predicate": "cross_references",
-   "object": "bnss:195",
-   "source": "bnss:243",
-   "method": "xref_regex_v1"
-  },
-  {
-   "subject": "bnss:243",
-   "predicate": "cross_references",
-   "object": "bnss:309",
-   "source": "bnss:243",
-   "method": "xref_regex_v1"
-  },
-  {
-   "subject": "bnss:243",
-   "predicate": "cross_references",
-   "object": "bnss:317",
-   "source": "bnss:243",
-   "method": "xref_regex_v1"
-  },
-  {
-   "subject": "bnss:243",
-   "predicate": "cross_references",
-   "object": "bnss:9",
    "source": "bnss:243",
    "method": "xref_regex_v1"
   },
@@ -22157,27 +22213,6 @@
   {
    "subject": "bnss:243",
    "predicate": "cross_references",
-   "object": "bnss:248",
-   "source": "bnss:243",
-   "method": "xref_regex_v1"
-  },
-  {
-   "subject": "bnss:243",
-   "predicate": "cross_references",
-   "object": "bnss:242",
-   "source": "bnss:243",
-   "method": "xref_regex_v1"
-  },
-  {
-   "subject": "bnss:243",
-   "predicate": "cross_references",
-   "object": "bnss:115",
-   "source": "bnss:243",
-   "method": "xref_regex_v1"
-  },
-  {
-   "subject": "bnss:243",
-   "predicate": "cross_references",
    "object": "bnss:235",
    "source": "bnss:243",
    "method": "xref_regex_v1"
@@ -22185,7 +22220,56 @@
   {
    "subject": "bnss:243",
    "predicate": "cross_references",
+   "object": "bnss:195",
+   "source": "bnss:243",
+   "method": "xref_regex_v1"
+  },
+  {
+   "subject": "bnss:243",
+   "predicate": "cross_references",
+   "object": "bnss:331",
+   "source": "bnss:243",
+   "method": "xref_regex_v1"
+  },
+  {
+   "subject": "bnss:243",
+   "predicate": "cross_references",
+   "object": "bnss:9",
+   "source": "bnss:243",
+   "method": "xref_regex_v1"
+  },
+  {
+   "subject": "bnss:243",
+   "predicate": "cross_references",
    "object": "bnss:131",
+   "source": "bnss:243",
+   "method": "xref_regex_v1"
+  },
+  {
+   "subject": "bnss:243",
+   "predicate": "cross_references",
+   "object": "bnss:337",
+   "source": "bnss:243",
+   "method": "xref_regex_v1"
+  },
+  {
+   "subject": "bnss:243",
+   "predicate": "cross_references",
+   "object": "bnss:248",
+   "source": "bnss:243",
+   "method": "xref_regex_v1"
+  },
+  {
+   "subject": "bnss:243",
+   "predicate": "cross_references",
+   "object": "bnss:191",
+   "source": "bnss:243",
+   "method": "xref_regex_v1"
+  },
+  {
+   "subject": "bnss:243",
+   "predicate": "cross_references",
+   "object": "bnss:242",
    "source": "bnss:243",
    "method": "xref_regex_v1"
   },
@@ -22206,7 +22290,56 @@
   {
    "subject": "bnss:243",
    "predicate": "cross_references",
+   "object": "bnss:64",
+   "source": "bnss:243",
+   "method": "xref_regex_v1"
+  },
+  {
+   "subject": "bnss:243",
+   "predicate": "cross_references",
+   "object": "bnss:309",
+   "source": "bnss:243",
+   "method": "xref_regex_v1"
+  },
+  {
+   "subject": "bnss:243",
+   "predicate": "cross_references",
+   "object": "bnss:115",
+   "source": "bnss:243",
+   "method": "xref_regex_v1"
+  },
+  {
+   "subject": "bnss:243",
+   "predicate": "cross_references",
+   "object": "bnss:317",
+   "source": "bnss:243",
+   "method": "xref_regex_v1"
+  },
+  {
+   "subject": "bnss:243",
+   "predicate": "cross_references",
    "object": "bnss:340",
+   "source": "bnss:243",
+   "method": "xref_regex_v1"
+  },
+  {
+   "subject": "bnss:243",
+   "predicate": "cross_references",
+   "object": "bnss:121",
+   "source": "bnss:243",
+   "method": "xref_regex_v1"
+  },
+  {
+   "subject": "bnss:243",
+   "predicate": "cross_references",
+   "object": "bnss:117",
+   "source": "bnss:243",
+   "method": "xref_regex_v1"
+  },
+  {
+   "subject": "bnss:243",
+   "predicate": "cross_references",
+   "object": "bnss:201",
    "source": "bnss:243",
    "method": "xref_regex_v1"
   },
@@ -22227,13 +22360,6 @@
   {
    "subject": "bnss:245",
    "predicate": "cross_references",
-   "object": "bnss:316",
-   "source": "bnss:245",
-   "method": "xref_regex_v1"
-  },
-  {
-   "subject": "bnss:245",
-   "predicate": "cross_references",
    "object": "bnss:122",
    "source": "bnss:245",
    "method": "xref_regex_v1"
@@ -22242,6 +22368,13 @@
    "subject": "bnss:245",
    "predicate": "cross_references",
    "object": "bnss:117",
+   "source": "bnss:245",
+   "method": "xref_regex_v1"
+  },
+  {
+   "subject": "bnss:245",
+   "predicate": "cross_references",
+   "object": "bnss:316",
    "source": "bnss:245",
    "method": "xref_regex_v1"
   },
@@ -22451,14 +22584,14 @@
   {
    "subject": "bnss:262",
    "predicate": "cross_references",
-   "object": "bnss:230",
+   "object": "bnss:193",
    "source": "bnss:262",
    "method": "xref_regex_v1"
   },
   {
    "subject": "bnss:262",
    "predicate": "cross_references",
-   "object": "bnss:193",
+   "object": "bnss:230",
    "source": "bnss:262",
    "method": "xref_regex_v1"
   },
@@ -22647,13 +22780,6 @@
   {
    "subject": "bnss:278",
    "predicate": "cross_references",
-   "object": "bnss:277",
-   "source": "bnss:278",
-   "method": "xref_regex_v1"
-  },
-  {
-   "subject": "bnss:278",
-   "predicate": "cross_references",
    "object": "bnss:401",
    "source": "bnss:278",
    "method": "xref_regex_v1"
@@ -22661,7 +22787,7 @@
   {
    "subject": "bnss:278",
    "predicate": "cross_references",
-   "object": "bnss:364",
+   "object": "bnss:277",
    "source": "bnss:278",
    "method": "xref_regex_v1"
   },
@@ -22669,6 +22795,13 @@
    "subject": "bnss:278",
    "predicate": "cross_references",
    "object": "bnss:275",
+   "source": "bnss:278",
+   "method": "xref_regex_v1"
+  },
+  {
+   "subject": "bnss:278",
+   "predicate": "cross_references",
+   "object": "bnss:364",
    "source": "bnss:278",
    "method": "xref_regex_v1"
   },
@@ -22748,21 +22881,7 @@
   {
    "subject": "bnss:283",
    "predicate": "cross_references",
-   "object": "bnss:331",
-   "source": "bnss:283",
-   "method": "xref_regex_v1"
-  },
-  {
-   "subject": "bnss:283",
-   "predicate": "cross_references",
    "object": "bnss:351",
-   "source": "bnss:283",
-   "method": "xref_regex_v1"
-  },
-  {
-   "subject": "bnss:283",
-   "predicate": "cross_references",
-   "object": "bnss:352",
    "source": "bnss:283",
    "method": "xref_regex_v1"
   },
@@ -22776,7 +22895,7 @@
   {
    "subject": "bnss:283",
    "predicate": "cross_references",
-   "object": "bnss:305",
+   "object": "bnss:303",
    "source": "bnss:283",
    "method": "xref_regex_v1"
   },
@@ -22790,7 +22909,21 @@
   {
    "subject": "bnss:283",
    "predicate": "cross_references",
-   "object": "bnss:303",
+   "object": "bnss:331",
+   "source": "bnss:283",
+   "method": "xref_regex_v1"
+  },
+  {
+   "subject": "bnss:283",
+   "predicate": "cross_references",
+   "object": "bnss:305",
+   "source": "bnss:283",
+   "method": "xref_regex_v1"
+  },
+  {
+   "subject": "bnss:283",
+   "predicate": "cross_references",
+   "object": "bnss:352",
    "source": "bnss:283",
    "method": "xref_regex_v1"
   },
@@ -22846,13 +22979,6 @@
   {
    "subject": "bnss:289",
    "predicate": "cross_references",
-   "object": "bnss:223",
-   "source": "bnss:289",
-   "method": "xref_regex_v1"
-  },
-  {
-   "subject": "bnss:289",
-   "predicate": "cross_references",
    "object": "bnss:227",
    "source": "bnss:289",
    "method": "xref_regex_v1"
@@ -22861,6 +22987,13 @@
    "subject": "bnss:289",
    "predicate": "cross_references",
    "object": "bnss:193",
+   "source": "bnss:289",
+   "method": "xref_regex_v1"
+  },
+  {
+   "subject": "bnss:289",
+   "predicate": "cross_references",
+   "object": "bnss:223",
    "source": "bnss:289",
    "method": "xref_regex_v1"
   },
@@ -22895,14 +23028,14 @@
   {
    "subject": "bnss:292",
    "predicate": "cross_references",
-   "object": "bnss:291",
+   "object": "bnss:290",
    "source": "bnss:292",
    "method": "xref_regex_v1"
   },
   {
    "subject": "bnss:292",
    "predicate": "cross_references",
-   "object": "bnss:290",
+   "object": "bnss:291",
    "source": "bnss:292",
    "method": "xref_regex_v1"
   },
@@ -22979,14 +23112,14 @@
   {
    "subject": "bnss:298",
    "predicate": "cross_references",
-   "object": "bnss:2",
+   "object": "bnss:19",
    "source": "bnss:298",
    "method": "xref_regex_v1"
   },
   {
    "subject": "bnss:298",
    "predicate": "cross_references",
-   "object": "bnss:19",
+   "object": "bnss:2",
    "source": "bnss:298",
    "method": "xref_regex_v1"
   },
@@ -23056,14 +23189,14 @@
   {
    "subject": "bnss:304",
    "predicate": "cross_references",
-   "object": "bnss:302",
+   "object": "bnss:303",
    "source": "bnss:304",
    "method": "xref_regex_v1"
   },
   {
    "subject": "bnss:304",
    "predicate": "cross_references",
-   "object": "bnss:303",
+   "object": "bnss:302",
    "source": "bnss:304",
    "method": "xref_regex_v1"
   },
@@ -23154,14 +23287,14 @@
   {
    "subject": "bnss:312",
    "predicate": "cross_references",
-   "object": "bnss:311",
+   "object": "bnss:310",
    "source": "bnss:312",
    "method": "xref_regex_v1"
   },
   {
    "subject": "bnss:312",
    "predicate": "cross_references",
-   "object": "bnss:310",
+   "object": "bnss:311",
    "source": "bnss:312",
    "method": "xref_regex_v1"
   },
@@ -23175,14 +23308,14 @@
   {
    "subject": "bnss:313",
    "predicate": "cross_references",
-   "object": "bnss:311",
+   "object": "bnss:310",
    "source": "bnss:313",
    "method": "xref_regex_v1"
   },
   {
    "subject": "bnss:313",
    "predicate": "cross_references",
-   "object": "bnss:310",
+   "object": "bnss:311",
    "source": "bnss:313",
    "method": "xref_regex_v1"
   },
@@ -23294,7 +23427,7 @@
   {
    "subject": "bnss:325",
    "predicate": "cross_references",
-   "object": "bnss:321",
+   "object": "bnss:323",
    "source": "bnss:325",
    "method": "xref_regex_v1"
   },
@@ -23308,14 +23441,14 @@
   {
    "subject": "bnss:325",
    "predicate": "cross_references",
-   "object": "bnss:322",
+   "object": "bnss:321",
    "source": "bnss:325",
    "method": "xref_regex_v1"
   },
   {
    "subject": "bnss:325",
    "predicate": "cross_references",
-   "object": "bnss:323",
+   "object": "bnss:322",
    "source": "bnss:325",
    "method": "xref_regex_v1"
   },
@@ -23336,6 +23469,20 @@
   {
    "subject": "bnss:327",
    "predicate": "cross_references",
+   "object": "bnss:158",
+   "source": "bnss:327",
+   "method": "xref_regex_v1"
+  },
+  {
+   "subject": "bnss:327",
+   "predicate": "cross_references",
+   "object": "bnss:27",
+   "source": "bnss:327",
+   "method": "xref_regex_v1"
+  },
+  {
+   "subject": "bnss:327",
+   "predicate": "cross_references",
    "object": "bnss:26",
    "source": "bnss:327",
    "method": "xref_regex_v1"
@@ -23350,21 +23497,7 @@
   {
    "subject": "bnss:327",
    "predicate": "cross_references",
-   "object": "bnss:27",
-   "source": "bnss:327",
-   "method": "xref_regex_v1"
-  },
-  {
-   "subject": "bnss:327",
-   "predicate": "cross_references",
    "object": "bnss:19",
-   "source": "bnss:327",
-   "method": "xref_regex_v1"
-  },
-  {
-   "subject": "bnss:327",
-   "predicate": "cross_references",
-   "object": "bnss:158",
    "source": "bnss:327",
    "method": "xref_regex_v1"
   },
@@ -23458,13 +23591,6 @@
   {
    "subject": "bnss:337",
    "predicate": "cross_references",
-   "object": "bnss:208",
-   "source": "bnss:337",
-   "method": "xref_regex_v1"
-  },
-  {
-   "subject": "bnss:337",
-   "predicate": "cross_references",
    "object": "bnss:243",
    "source": "bnss:337",
    "method": "xref_regex_v1"
@@ -23472,7 +23598,7 @@
   {
    "subject": "bnss:337",
    "predicate": "cross_references",
-   "object": "bnss:281",
+   "object": "bnss:244",
    "source": "bnss:337",
    "method": "xref_regex_v1"
   },
@@ -23486,7 +23612,14 @@
   {
    "subject": "bnss:337",
    "predicate": "cross_references",
-   "object": "bnss:244",
+   "object": "bnss:281",
+   "source": "bnss:337",
+   "method": "xref_regex_v1"
+  },
+  {
+   "subject": "bnss:337",
+   "predicate": "cross_references",
+   "object": "bnss:208",
    "source": "bnss:337",
    "method": "xref_regex_v1"
   },
@@ -23566,21 +23699,14 @@
   {
    "subject": "bnss:345",
    "predicate": "cross_references",
+   "object": "bnss:343",
+   "source": "bnss:345",
+   "method": "xref_regex_v1"
+  },
+  {
+   "subject": "bnss:345",
+   "predicate": "cross_references",
    "object": "bnss:344",
-   "source": "bnss:345",
-   "method": "xref_regex_v1"
-  },
-  {
-   "subject": "bnss:345",
-   "predicate": "cross_references",
-   "object": "bnss:379",
-   "source": "bnss:345",
-   "method": "xref_regex_v1"
-  },
-  {
-   "subject": "bnss:345",
-   "predicate": "cross_references",
-   "object": "bnss:183",
    "source": "bnss:345",
    "method": "xref_regex_v1"
   },
@@ -23594,7 +23720,14 @@
   {
    "subject": "bnss:345",
    "predicate": "cross_references",
-   "object": "bnss:343",
+   "object": "bnss:183",
+   "source": "bnss:345",
+   "method": "xref_regex_v1"
+  },
+  {
+   "subject": "bnss:345",
+   "predicate": "cross_references",
+   "object": "bnss:379",
    "source": "bnss:345",
    "method": "xref_regex_v1"
   },
@@ -23608,7 +23741,7 @@
   {
    "subject": "bnss:346",
    "predicate": "cross_references",
-   "object": "bnss:65",
+   "object": "bnss:68",
    "source": "bnss:346",
    "method": "xref_regex_v1"
   },
@@ -23622,27 +23755,6 @@
   {
    "subject": "bnss:346",
    "predicate": "cross_references",
-   "object": "bnss:64",
-   "source": "bnss:346",
-   "method": "xref_regex_v1"
-  },
-  {
-   "subject": "bnss:346",
-   "predicate": "cross_references",
-   "object": "bnss:66",
-   "source": "bnss:346",
-   "method": "xref_regex_v1"
-  },
-  {
-   "subject": "bnss:346",
-   "predicate": "cross_references",
-   "object": "bnss:68",
-   "source": "bnss:346",
-   "method": "xref_regex_v1"
-  },
-  {
-   "subject": "bnss:346",
-   "predicate": "cross_references",
    "object": "bnss:70",
    "source": "bnss:346",
    "method": "xref_regex_v1"
@@ -23650,7 +23762,28 @@
   {
    "subject": "bnss:346",
    "predicate": "cross_references",
+   "object": "bnss:64",
+   "source": "bnss:346",
+   "method": "xref_regex_v1"
+  },
+  {
+   "subject": "bnss:346",
+   "predicate": "cross_references",
+   "object": "bnss:65",
+   "source": "bnss:346",
+   "method": "xref_regex_v1"
+  },
+  {
+   "subject": "bnss:346",
+   "predicate": "cross_references",
    "object": "bnss:71",
+   "source": "bnss:346",
+   "method": "xref_regex_v1"
+  },
+  {
+   "subject": "bnss:346",
+   "predicate": "cross_references",
+   "object": "bnss:66",
    "source": "bnss:346",
    "method": "xref_regex_v1"
   },
@@ -23706,6 +23839,13 @@
   {
    "subject": "bnss:353",
    "predicate": "cross_references",
+   "object": "bnss:101",
+   "source": "bnss:353",
+   "method": "xref_regex_v1"
+  },
+  {
+   "subject": "bnss:353",
+   "predicate": "cross_references",
    "object": "bnss:129",
    "source": "bnss:353",
    "method": "xref_regex_v1"
@@ -23720,21 +23860,14 @@
   {
    "subject": "bnss:353",
    "predicate": "cross_references",
-   "object": "bnss:126",
-   "source": "bnss:353",
-   "method": "xref_regex_v1"
-  },
-  {
-   "subject": "bnss:353",
-   "predicate": "cross_references",
-   "object": "bnss:101",
-   "source": "bnss:353",
-   "method": "xref_regex_v1"
-  },
-  {
-   "subject": "bnss:353",
-   "predicate": "cross_references",
    "object": "bnss:128",
+   "source": "bnss:353",
+   "method": "xref_regex_v1"
+  },
+  {
+   "subject": "bnss:353",
+   "predicate": "cross_references",
+   "object": "bnss:126",
    "source": "bnss:353",
    "method": "xref_regex_v1"
   },
@@ -23804,7 +23937,7 @@
   {
    "subject": "bnss:359",
    "predicate": "cross_references",
-   "object": "bnss:3",
+   "object": "bnss:356",
    "source": "bnss:359",
    "method": "xref_regex_v1"
   },
@@ -23818,14 +23951,14 @@
   {
    "subject": "bnss:359",
    "predicate": "cross_references",
-   "object": "bnss:442",
+   "object": "bnss:3",
    "source": "bnss:359",
    "method": "xref_regex_v1"
   },
   {
    "subject": "bnss:359",
    "predicate": "cross_references",
-   "object": "bnss:356",
+   "object": "bnss:442",
    "source": "bnss:359",
    "method": "xref_regex_v1"
   },
@@ -23895,14 +24028,14 @@
   {
    "subject": "bnss:365",
    "predicate": "cross_references",
-   "object": "bnss:364",
+   "object": "bnss:361",
    "source": "bnss:365",
    "method": "xref_regex_v1"
   },
   {
    "subject": "bnss:365",
    "predicate": "cross_references",
-   "object": "bnss:361",
+   "object": "bnss:364",
    "source": "bnss:365",
    "method": "xref_regex_v1"
   },
@@ -23916,7 +24049,7 @@
   {
    "subject": "bnss:366",
    "predicate": "cross_references",
-   "object": "bnss:65",
+   "object": "bnss:68",
    "source": "bnss:366",
    "method": "xref_regex_v1"
   },
@@ -23937,6 +24070,13 @@
   {
    "subject": "bnss:366",
    "predicate": "cross_references",
+   "object": "bnss:70",
+   "source": "bnss:366",
+   "method": "xref_regex_v1"
+  },
+  {
+   "subject": "bnss:366",
+   "predicate": "cross_references",
    "object": "bnss:64",
    "source": "bnss:366",
    "method": "xref_regex_v1"
@@ -23944,21 +24084,7 @@
   {
    "subject": "bnss:366",
    "predicate": "cross_references",
-   "object": "bnss:66",
-   "source": "bnss:366",
-   "method": "xref_regex_v1"
-  },
-  {
-   "subject": "bnss:366",
-   "predicate": "cross_references",
-   "object": "bnss:68",
-   "source": "bnss:366",
-   "method": "xref_regex_v1"
-  },
-  {
-   "subject": "bnss:366",
-   "predicate": "cross_references",
-   "object": "bnss:70",
+   "object": "bnss:65",
    "source": "bnss:366",
    "method": "xref_regex_v1"
   },
@@ -23970,6 +24096,13 @@
    "method": "xref_regex_v1"
   },
   {
+   "subject": "bnss:366",
+   "predicate": "cross_references",
+   "object": "bnss:66",
+   "source": "bnss:366",
+   "method": "xref_regex_v1"
+  },
+  {
    "subject": "bnss:367",
    "predicate": "in_chapter",
    "object": "CHAPTER XXVII PROVISIONS AS TO ACCUSED PERSONS OF UNSOUND MIND",
@@ -24007,14 +24140,14 @@
   {
    "subject": "bnss:369",
    "predicate": "cross_references",
-   "object": "bnss:368",
+   "object": "bnss:367",
    "source": "bnss:369",
    "method": "xref_regex_v1"
   },
   {
    "subject": "bnss:369",
    "predicate": "cross_references",
-   "object": "bnss:367",
+   "object": "bnss:368",
    "source": "bnss:369",
    "method": "xref_regex_v1"
   },
@@ -24028,7 +24161,7 @@
   {
    "subject": "bnss:370",
    "predicate": "cross_references",
-   "object": "bnss:368",
+   "object": "bnss:369",
    "source": "bnss:370",
    "method": "xref_regex_v1"
   },
@@ -24042,7 +24175,7 @@
   {
    "subject": "bnss:370",
    "predicate": "cross_references",
-   "object": "bnss:369",
+   "object": "bnss:368",
    "source": "bnss:370",
    "method": "xref_regex_v1"
   },
@@ -24056,7 +24189,7 @@
   {
    "subject": "bnss:371",
    "predicate": "cross_references",
-   "object": "bnss:368",
+   "object": "bnss:369",
    "source": "bnss:371",
    "method": "xref_regex_v1"
   },
@@ -24070,7 +24203,7 @@
   {
    "subject": "bnss:371",
    "predicate": "cross_references",
-   "object": "bnss:369",
+   "object": "bnss:368",
    "source": "bnss:371",
    "method": "xref_regex_v1"
   },
@@ -24105,6 +24238,20 @@
   {
    "subject": "bnss:375",
    "predicate": "cross_references",
+   "object": "bnss:377",
+   "source": "bnss:375",
+   "method": "xref_regex_v1"
+  },
+  {
+   "subject": "bnss:375",
+   "predicate": "cross_references",
+   "object": "bnss:374",
+   "source": "bnss:375",
+   "method": "xref_regex_v1"
+  },
+  {
+   "subject": "bnss:375",
+   "predicate": "cross_references",
    "object": "bnss:369",
    "source": "bnss:375",
    "method": "xref_regex_v1"
@@ -24117,20 +24264,6 @@
    "method": "xref_regex_v1"
   },
   {
-   "subject": "bnss:375",
-   "predicate": "cross_references",
-   "object": "bnss:374",
-   "source": "bnss:375",
-   "method": "xref_regex_v1"
-  },
-  {
-   "subject": "bnss:375",
-   "predicate": "cross_references",
-   "object": "bnss:377",
-   "source": "bnss:375",
-   "method": "xref_regex_v1"
-  },
-  {
    "subject": "bnss:376",
    "predicate": "in_chapter",
    "object": "CHAPTER XXVII PROVISIONS AS TO ACCUSED PERSONS OF UNSOUND MIND",
@@ -24161,14 +24294,14 @@
   {
    "subject": "bnss:377",
    "predicate": "cross_references",
-   "object": "bnss:369",
+   "object": "bnss:374",
    "source": "bnss:377",
    "method": "xref_regex_v1"
   },
   {
    "subject": "bnss:377",
    "predicate": "cross_references",
-   "object": "bnss:374",
+   "object": "bnss:369",
    "source": "bnss:377",
    "method": "xref_regex_v1"
   },
@@ -24182,14 +24315,14 @@
   {
    "subject": "bnss:378",
    "predicate": "cross_references",
-   "object": "bnss:369",
+   "object": "bnss:374",
    "source": "bnss:378",
    "method": "xref_regex_v1"
   },
   {
    "subject": "bnss:378",
    "predicate": "cross_references",
-   "object": "bnss:374",
+   "object": "bnss:369",
    "source": "bnss:378",
    "method": "xref_regex_v1"
   },
@@ -24224,14 +24357,14 @@
   {
    "subject": "bnss:380",
    "predicate": "cross_references",
-   "object": "bnss:215",
+   "object": "bnss:379",
    "source": "bnss:380",
    "method": "xref_regex_v1"
   },
   {
    "subject": "bnss:380",
    "predicate": "cross_references",
-   "object": "bnss:379",
+   "object": "bnss:215",
    "source": "bnss:380",
    "method": "xref_regex_v1"
   },
@@ -24245,14 +24378,14 @@
   {
    "subject": "bnss:381",
    "predicate": "cross_references",
-   "object": "bnss:380",
+   "object": "bnss:379",
    "source": "bnss:381",
    "method": "xref_regex_v1"
   },
   {
    "subject": "bnss:381",
    "predicate": "cross_references",
-   "object": "bnss:379",
+   "object": "bnss:380",
    "source": "bnss:381",
    "method": "xref_regex_v1"
   },
@@ -24266,14 +24399,14 @@
   {
    "subject": "bnss:382",
    "predicate": "cross_references",
-   "object": "bnss:380",
+   "object": "bnss:379",
    "source": "bnss:382",
    "method": "xref_regex_v1"
   },
   {
    "subject": "bnss:382",
    "predicate": "cross_references",
-   "object": "bnss:379",
+   "object": "bnss:380",
    "source": "bnss:382",
    "method": "xref_regex_v1"
   },
@@ -24301,14 +24434,7 @@
   {
    "subject": "bnss:384",
    "predicate": "cross_references",
-   "object": "bnss:267",
-   "source": "bnss:384",
-   "method": "xref_regex_v1"
-  },
-  {
-   "subject": "bnss:384",
-   "predicate": "cross_references",
-   "object": "bnss:215",
+   "object": "bnss:213",
    "source": "bnss:384",
    "method": "xref_regex_v1"
   },
@@ -24329,7 +24455,14 @@
   {
    "subject": "bnss:384",
    "predicate": "cross_references",
-   "object": "bnss:213",
+   "object": "bnss:215",
+   "source": "bnss:384",
+   "method": "xref_regex_v1"
+  },
+  {
+   "subject": "bnss:384",
+   "predicate": "cross_references",
+   "object": "bnss:267",
    "source": "bnss:384",
    "method": "xref_regex_v1"
   },
@@ -24364,14 +24497,14 @@
   {
    "subject": "bnss:387",
    "predicate": "cross_references",
-   "object": "bnss:385",
+   "object": "bnss:384",
    "source": "bnss:387",
    "method": "xref_regex_v1"
   },
   {
    "subject": "bnss:387",
    "predicate": "cross_references",
-   "object": "bnss:384",
+   "object": "bnss:385",
    "source": "bnss:387",
    "method": "xref_regex_v1"
   },
@@ -24385,14 +24518,14 @@
   {
    "subject": "bnss:388",
    "predicate": "cross_references",
-   "object": "bnss:385",
+   "object": "bnss:384",
    "source": "bnss:388",
    "method": "xref_regex_v1"
   },
   {
    "subject": "bnss:388",
    "predicate": "cross_references",
-   "object": "bnss:384",
+   "object": "bnss:385",
    "source": "bnss:388",
    "method": "xref_regex_v1"
   },
@@ -24413,7 +24546,7 @@
   {
    "subject": "bnss:390",
    "predicate": "cross_references",
-   "object": "bnss:388",
+   "object": "bnss:386",
    "source": "bnss:390",
    "method": "xref_regex_v1"
   },
@@ -24427,21 +24560,21 @@
   {
    "subject": "bnss:390",
    "predicate": "cross_references",
-   "object": "bnss:389",
-   "source": "bnss:390",
-   "method": "xref_regex_v1"
-  },
-  {
-   "subject": "bnss:390",
-   "predicate": "cross_references",
-   "object": "bnss:386",
-   "source": "bnss:390",
-   "method": "xref_regex_v1"
-  },
-  {
-   "subject": "bnss:390",
-   "predicate": "cross_references",
    "object": "bnss:383",
+   "source": "bnss:390",
+   "method": "xref_regex_v1"
+  },
+  {
+   "subject": "bnss:390",
+   "predicate": "cross_references",
+   "object": "bnss:388",
+   "source": "bnss:390",
+   "method": "xref_regex_v1"
+  },
+  {
+   "subject": "bnss:390",
+   "predicate": "cross_references",
+   "object": "bnss:389",
    "source": "bnss:390",
    "method": "xref_regex_v1"
   },
@@ -24501,14 +24634,21 @@
   {
    "subject": "bnss:393",
    "predicate": "cross_references",
-   "object": "bnss:392",
+   "object": "bnss:144",
    "source": "bnss:393",
    "method": "xref_regex_v1"
   },
   {
    "subject": "bnss:393",
    "predicate": "cross_references",
-   "object": "bnss:144",
+   "object": "bnss:166",
+   "source": "bnss:393",
+   "method": "xref_regex_v1"
+  },
+  {
+   "subject": "bnss:393",
+   "predicate": "cross_references",
+   "object": "bnss:392",
    "source": "bnss:393",
    "method": "xref_regex_v1"
   },
@@ -24523,13 +24663,6 @@
    "subject": "bnss:393",
    "predicate": "cross_references",
    "object": "bnss:136",
-   "source": "bnss:393",
-   "method": "xref_regex_v1"
-  },
-  {
-   "subject": "bnss:393",
-   "predicate": "cross_references",
-   "object": "bnss:166",
    "source": "bnss:393",
    "method": "xref_regex_v1"
   },
@@ -24578,7 +24711,7 @@
   {
    "subject": "bnss:396",
    "predicate": "cross_references",
-   "object": "bnss:70",
+   "object": "bnss:124",
    "source": "bnss:396",
    "method": "xref_regex_v1"
   },
@@ -24592,14 +24725,14 @@
   {
    "subject": "bnss:396",
    "predicate": "cross_references",
-   "object": "bnss:124",
+   "object": "bnss:395",
    "source": "bnss:396",
    "method": "xref_regex_v1"
   },
   {
    "subject": "bnss:396",
    "predicate": "cross_references",
-   "object": "bnss:395",
+   "object": "bnss:70",
    "source": "bnss:396",
    "method": "xref_regex_v1"
   },
@@ -24613,7 +24746,7 @@
   {
    "subject": "bnss:397",
    "predicate": "cross_references",
-   "object": "bnss:65",
+   "object": "bnss:68",
    "source": "bnss:397",
    "method": "xref_regex_v1"
   },
@@ -24627,35 +24760,7 @@
   {
    "subject": "bnss:397",
    "predicate": "cross_references",
-   "object": "bnss:124",
-   "source": "bnss:397",
-   "method": "xref_regex_v1"
-  },
-  {
-   "subject": "bnss:397",
-   "predicate": "cross_references",
    "object": "bnss:67",
-   "source": "bnss:397",
-   "method": "xref_regex_v1"
-  },
-  {
-   "subject": "bnss:397",
-   "predicate": "cross_references",
-   "object": "bnss:64",
-   "source": "bnss:397",
-   "method": "xref_regex_v1"
-  },
-  {
-   "subject": "bnss:397",
-   "predicate": "cross_references",
-   "object": "bnss:66",
-   "source": "bnss:397",
-   "method": "xref_regex_v1"
-  },
-  {
-   "subject": "bnss:397",
-   "predicate": "cross_references",
-   "object": "bnss:68",
    "source": "bnss:397",
    "method": "xref_regex_v1"
   },
@@ -24669,7 +24774,35 @@
   {
    "subject": "bnss:397",
    "predicate": "cross_references",
+   "object": "bnss:64",
+   "source": "bnss:397",
+   "method": "xref_regex_v1"
+  },
+  {
+   "subject": "bnss:397",
+   "predicate": "cross_references",
+   "object": "bnss:65",
+   "source": "bnss:397",
+   "method": "xref_regex_v1"
+  },
+  {
+   "subject": "bnss:397",
+   "predicate": "cross_references",
+   "object": "bnss:124",
+   "source": "bnss:397",
+   "method": "xref_regex_v1"
+  },
+  {
+   "subject": "bnss:397",
+   "predicate": "cross_references",
    "object": "bnss:71",
+   "source": "bnss:397",
+   "method": "xref_regex_v1"
+  },
+  {
+   "subject": "bnss:397",
+   "predicate": "cross_references",
+   "object": "bnss:66",
    "source": "bnss:397",
    "method": "xref_regex_v1"
   },
@@ -24705,14 +24838,11 @@
    "subject": "bnss:401",
    "predicate": "punished_by",
    "object": {
-    "kind": "death",
+    "kind": "fine",
     "min": null,
-    "max": "death",
-    "fine": "none",
-    "alternatives": [
-     "death",
-     "imprisonment for life"
-    ],
+    "max": null,
+    "fine": "only",
+    "alternatives": [],
     "proviso": false
    },
    "source": "bnss:401",
@@ -24840,13 +24970,6 @@
   {
    "subject": "bnss:414",
    "predicate": "cross_references",
-   "object": "bnss:141",
-   "source": "bnss:414",
-   "method": "xref_regex_v1"
-  },
-  {
-   "subject": "bnss:414",
-   "predicate": "cross_references",
    "object": "bnss:140",
    "source": "bnss:414",
    "method": "xref_regex_v1"
@@ -24855,6 +24978,13 @@
    "subject": "bnss:414",
    "predicate": "cross_references",
    "object": "bnss:136",
+   "source": "bnss:414",
+   "method": "xref_regex_v1"
+  },
+  {
+   "subject": "bnss:414",
+   "predicate": "cross_references",
+   "object": "bnss:141",
    "source": "bnss:414",
    "method": "xref_regex_v1"
   },
@@ -24868,35 +24998,7 @@
   {
    "subject": "bnss:415",
    "predicate": "cross_references",
-   "object": "bnss:65",
-   "source": "bnss:415",
-   "method": "xref_regex_v1"
-  },
-  {
-   "subject": "bnss:415",
-   "predicate": "cross_references",
-   "object": "bnss:67",
-   "source": "bnss:415",
-   "method": "xref_regex_v1"
-  },
-  {
-   "subject": "bnss:415",
-   "predicate": "cross_references",
-   "object": "bnss:64",
-   "source": "bnss:415",
-   "method": "xref_regex_v1"
-  },
-  {
-   "subject": "bnss:415",
-   "predicate": "cross_references",
-   "object": "bnss:70",
-   "source": "bnss:415",
-   "method": "xref_regex_v1"
-  },
-  {
-   "subject": "bnss:415",
-   "predicate": "cross_references",
-   "object": "bnss:66",
+   "object": "bnss:401",
    "source": "bnss:415",
    "method": "xref_regex_v1"
   },
@@ -24910,7 +25012,21 @@
   {
    "subject": "bnss:415",
    "predicate": "cross_references",
-   "object": "bnss:401",
+   "object": "bnss:67",
+   "source": "bnss:415",
+   "method": "xref_regex_v1"
+  },
+  {
+   "subject": "bnss:415",
+   "predicate": "cross_references",
+   "object": "bnss:70",
+   "source": "bnss:415",
+   "method": "xref_regex_v1"
+  },
+  {
+   "subject": "bnss:415",
+   "predicate": "cross_references",
+   "object": "bnss:64",
    "source": "bnss:415",
    "method": "xref_regex_v1"
   },
@@ -24924,7 +25040,21 @@
   {
    "subject": "bnss:415",
    "predicate": "cross_references",
+   "object": "bnss:65",
+   "source": "bnss:415",
+   "method": "xref_regex_v1"
+  },
+  {
+   "subject": "bnss:415",
+   "predicate": "cross_references",
    "object": "bnss:71",
+   "source": "bnss:415",
+   "method": "xref_regex_v1"
+  },
+  {
+   "subject": "bnss:415",
+   "predicate": "cross_references",
+   "object": "bnss:66",
    "source": "bnss:415",
    "method": "xref_regex_v1"
   },
@@ -24973,7 +25103,7 @@
   {
    "subject": "bnss:418",
    "predicate": "cross_references",
-   "object": "bnss:65",
+   "object": "bnss:68",
    "source": "bnss:418",
    "method": "xref_regex_v1"
   },
@@ -24987,27 +25117,6 @@
   {
    "subject": "bnss:418",
    "predicate": "cross_references",
-   "object": "bnss:64",
-   "source": "bnss:418",
-   "method": "xref_regex_v1"
-  },
-  {
-   "subject": "bnss:418",
-   "predicate": "cross_references",
-   "object": "bnss:66",
-   "source": "bnss:418",
-   "method": "xref_regex_v1"
-  },
-  {
-   "subject": "bnss:418",
-   "predicate": "cross_references",
-   "object": "bnss:68",
-   "source": "bnss:418",
-   "method": "xref_regex_v1"
-  },
-  {
-   "subject": "bnss:418",
-   "predicate": "cross_references",
    "object": "bnss:70",
    "source": "bnss:418",
    "method": "xref_regex_v1"
@@ -25015,7 +25124,28 @@
   {
    "subject": "bnss:418",
    "predicate": "cross_references",
+   "object": "bnss:64",
+   "source": "bnss:418",
+   "method": "xref_regex_v1"
+  },
+  {
+   "subject": "bnss:418",
+   "predicate": "cross_references",
+   "object": "bnss:65",
+   "source": "bnss:418",
+   "method": "xref_regex_v1"
+  },
+  {
+   "subject": "bnss:418",
+   "predicate": "cross_references",
    "object": "bnss:71",
+   "source": "bnss:418",
+   "method": "xref_regex_v1"
+  },
+  {
+   "subject": "bnss:418",
+   "predicate": "cross_references",
+   "object": "bnss:66",
    "source": "bnss:418",
    "method": "xref_regex_v1"
   },
@@ -25071,7 +25201,7 @@
   {
    "subject": "bnss:425",
    "predicate": "cross_references",
-   "object": "bnss:434",
+   "object": "bnss:424",
    "source": "bnss:425",
    "method": "xref_regex_v1"
   },
@@ -25085,7 +25215,7 @@
   {
    "subject": "bnss:425",
    "predicate": "cross_references",
-   "object": "bnss:424",
+   "object": "bnss:434",
    "source": "bnss:425",
    "method": "xref_regex_v1"
   },
@@ -25099,14 +25229,14 @@
   {
    "subject": "bnss:426",
    "predicate": "cross_references",
-   "object": "bnss:418",
+   "object": "bnss:419",
    "source": "bnss:426",
    "method": "xref_regex_v1"
   },
   {
    "subject": "bnss:426",
    "predicate": "cross_references",
-   "object": "bnss:419",
+   "object": "bnss:418",
    "source": "bnss:426",
    "method": "xref_regex_v1"
   },
@@ -25120,14 +25250,14 @@
   {
    "subject": "bnss:427",
    "predicate": "cross_references",
-   "object": "bnss:418",
+   "object": "bnss:419",
    "source": "bnss:427",
    "method": "xref_regex_v1"
   },
   {
    "subject": "bnss:427",
    "predicate": "cross_references",
-   "object": "bnss:419",
+   "object": "bnss:418",
    "source": "bnss:427",
    "method": "xref_regex_v1"
   },
@@ -25207,13 +25337,6 @@
   {
    "subject": "bnss:434",
    "predicate": "cross_references",
-   "object": "bnss:418",
-   "source": "bnss:434",
-   "method": "xref_regex_v1"
-  },
-  {
-   "subject": "bnss:434",
-   "predicate": "cross_references",
    "object": "bnss:419",
    "source": "bnss:434",
    "method": "xref_regex_v1"
@@ -25222,6 +25345,13 @@
    "subject": "bnss:434",
    "predicate": "cross_references",
    "object": "bnss:425",
+   "source": "bnss:434",
+   "method": "xref_regex_v1"
+  },
+  {
+   "subject": "bnss:434",
+   "predicate": "cross_references",
+   "object": "bnss:418",
    "source": "bnss:434",
    "method": "xref_regex_v1"
   },
@@ -25235,14 +25365,14 @@
   {
    "subject": "bnss:435",
    "predicate": "cross_references",
-   "object": "bnss:418",
+   "object": "bnss:419",
    "source": "bnss:435",
    "method": "xref_regex_v1"
   },
   {
    "subject": "bnss:435",
    "predicate": "cross_references",
-   "object": "bnss:419",
+   "object": "bnss:418",
    "source": "bnss:435",
    "method": "xref_regex_v1"
   },
@@ -25291,14 +25421,14 @@
   {
    "subject": "bnss:439",
    "predicate": "cross_references",
-   "object": "bnss:438",
+   "object": "bnss:226",
    "source": "bnss:439",
    "method": "xref_regex_v1"
   },
   {
    "subject": "bnss:439",
    "predicate": "cross_references",
-   "object": "bnss:226",
+   "object": "bnss:438",
    "source": "bnss:439",
    "method": "xref_regex_v1"
   },
@@ -25333,14 +25463,14 @@
   {
    "subject": "bnss:442",
    "predicate": "cross_references",
-   "object": "bnss:344",
+   "object": "bnss:433",
    "source": "bnss:442",
    "method": "xref_regex_v1"
   },
   {
    "subject": "bnss:442",
    "predicate": "cross_references",
-   "object": "bnss:433",
+   "object": "bnss:344",
    "source": "bnss:442",
    "method": "xref_regex_v1"
   },
@@ -25452,7 +25582,7 @@
   {
    "subject": "bnss:452",
    "predicate": "cross_references",
-   "object": "bnss:451",
+   "object": "bnss:450",
    "source": "bnss:452",
    "method": "xref_regex_v1"
   },
@@ -25466,14 +25596,14 @@
   {
    "subject": "bnss:452",
    "predicate": "cross_references",
-   "object": "bnss:450",
+   "object": "bnss:448",
    "source": "bnss:452",
    "method": "xref_regex_v1"
   },
   {
    "subject": "bnss:452",
    "predicate": "cross_references",
-   "object": "bnss:448",
+   "object": "bnss:451",
    "source": "bnss:452",
    "method": "xref_regex_v1"
   },
@@ -25676,7 +25806,7 @@
   {
    "subject": "bnss:471",
    "predicate": "cross_references",
-   "object": "bnss:400",
+   "object": "bnss:461",
    "source": "bnss:471",
    "method": "xref_regex_v1"
   },
@@ -25690,7 +25820,7 @@
   {
    "subject": "bnss:471",
    "predicate": "cross_references",
-   "object": "bnss:461",
+   "object": "bnss:400",
    "source": "bnss:471",
    "method": "xref_regex_v1"
   },
@@ -25732,14 +25862,14 @@
   {
    "subject": "bnss:475",
    "predicate": "cross_references",
-   "object": "bnss:474",
+   "object": "bnss:473",
    "source": "bnss:475",
    "method": "xref_regex_v1"
   },
   {
    "subject": "bnss:475",
    "predicate": "cross_references",
-   "object": "bnss:473",
+   "object": "bnss:474",
    "source": "bnss:475",
    "method": "xref_regex_v1"
   },
@@ -25767,13 +25897,6 @@
   {
    "subject": "bnss:478",
    "predicate": "cross_references",
-   "object": "bnss:135",
-   "source": "bnss:478",
-   "method": "xref_regex_v1"
-  },
-  {
-   "subject": "bnss:478",
-   "predicate": "cross_references",
    "object": "bnss:491",
    "source": "bnss:478",
    "method": "xref_regex_v1"
@@ -25782,6 +25905,13 @@
    "subject": "bnss:478",
    "predicate": "cross_references",
    "object": "bnss:492",
+   "source": "bnss:478",
+   "method": "xref_regex_v1"
+  },
+  {
+   "subject": "bnss:478",
+   "predicate": "cross_references",
+   "object": "bnss:135",
    "source": "bnss:478",
    "method": "xref_regex_v1"
   },
@@ -25847,13 +25977,6 @@
   {
    "subject": "bnss:482",
    "predicate": "cross_references",
-   "object": "bnss:70",
-   "source": "bnss:482",
-   "method": "xref_regex_v1"
-  },
-  {
-   "subject": "bnss:482",
-   "predicate": "cross_references",
    "object": "bnss:65",
    "source": "bnss:482",
    "method": "xref_regex_v1"
@@ -25862,6 +25985,13 @@
    "subject": "bnss:482",
    "predicate": "cross_references",
    "object": "bnss:480",
+   "source": "bnss:482",
+   "method": "xref_regex_v1"
+  },
+  {
+   "subject": "bnss:482",
+   "predicate": "cross_references",
+   "object": "bnss:70",
    "source": "bnss:482",
    "method": "xref_regex_v1"
   },
@@ -25889,13 +26019,6 @@
   {
    "subject": "bnss:483",
    "predicate": "cross_references",
-   "object": "bnss:70",
-   "source": "bnss:483",
-   "method": "xref_regex_v1"
-  },
-  {
-   "subject": "bnss:483",
-   "predicate": "cross_references",
    "object": "bnss:65",
    "source": "bnss:483",
    "method": "xref_regex_v1"
@@ -25904,6 +26027,13 @@
    "subject": "bnss:483",
    "predicate": "cross_references",
    "object": "bnss:480",
+   "source": "bnss:483",
+   "method": "xref_regex_v1"
+  },
+  {
+   "subject": "bnss:483",
+   "predicate": "cross_references",
+   "object": "bnss:70",
    "source": "bnss:483",
    "method": "xref_regex_v1"
   },
@@ -25938,14 +26068,14 @@
   {
    "subject": "bnss:487",
    "predicate": "cross_references",
-   "object": "bnss:478",
+   "object": "bnss:480",
    "source": "bnss:487",
    "method": "xref_regex_v1"
   },
   {
    "subject": "bnss:487",
    "predicate": "cross_references",
-   "object": "bnss:480",
+   "object": "bnss:478",
    "source": "bnss:487",
    "method": "xref_regex_v1"
   },
@@ -25980,7 +26110,14 @@
   {
    "subject": "bnss:491",
    "predicate": "cross_references",
-   "object": "bnss:125",
+   "object": "bnss:401",
+   "source": "bnss:491",
+   "method": "xref_regex_v1"
+  },
+  {
+   "subject": "bnss:491",
+   "predicate": "cross_references",
+   "object": "bnss:136",
    "source": "bnss:491",
    "method": "xref_regex_v1"
   },
@@ -25994,14 +26131,7 @@
   {
    "subject": "bnss:491",
    "predicate": "cross_references",
-   "object": "bnss:401",
-   "source": "bnss:491",
-   "method": "xref_regex_v1"
-  },
-  {
-   "subject": "bnss:491",
-   "predicate": "cross_references",
-   "object": "bnss:136",
+   "object": "bnss:125",
    "source": "bnss:491",
    "method": "xref_regex_v1"
   },
@@ -26120,13 +26250,6 @@
   {
    "subject": "bnss:501",
    "predicate": "cross_references",
-   "object": "bnss:295",
-   "source": "bnss:501",
-   "method": "xref_regex_v1"
-  },
-  {
-   "subject": "bnss:501",
-   "predicate": "cross_references",
    "object": "bnss:274",
    "source": "bnss:501",
    "method": "xref_regex_v1"
@@ -26134,14 +26257,21 @@
   {
    "subject": "bnss:501",
    "predicate": "cross_references",
-   "object": "bnss:277",
+   "object": "bnss:276",
    "source": "bnss:501",
    "method": "xref_regex_v1"
   },
   {
    "subject": "bnss:501",
    "predicate": "cross_references",
-   "object": "bnss:276",
+   "object": "bnss:295",
+   "source": "bnss:501",
+   "method": "xref_regex_v1"
+  },
+  {
+   "subject": "bnss:501",
+   "predicate": "cross_references",
+   "object": "bnss:277",
    "source": "bnss:501",
    "method": "xref_regex_v1"
   },
@@ -26211,7 +26341,7 @@
   {
    "subject": "bnss:506",
    "predicate": "cross_references",
-   "object": "bnss:97",
+   "object": "bnss:450",
    "source": "bnss:506",
    "method": "xref_regex_v1"
   },
@@ -26225,14 +26355,14 @@
   {
    "subject": "bnss:506",
    "predicate": "cross_references",
-   "object": "bnss:174",
+   "object": "bnss:97",
    "source": "bnss:506",
    "method": "xref_regex_v1"
   },
   {
    "subject": "bnss:506",
    "predicate": "cross_references",
-   "object": "bnss:207",
+   "object": "bnss:210",
    "source": "bnss:506",
    "method": "xref_regex_v1"
   },
@@ -26246,14 +26376,14 @@
   {
    "subject": "bnss:506",
    "predicate": "cross_references",
-   "object": "bnss:504",
+   "object": "bnss:207",
    "source": "bnss:506",
    "method": "xref_regex_v1"
   },
   {
    "subject": "bnss:506",
    "predicate": "cross_references",
-   "object": "bnss:212",
+   "object": "bnss:174",
    "source": "bnss:506",
    "method": "xref_regex_v1"
   },
@@ -26267,14 +26397,14 @@
   {
    "subject": "bnss:506",
    "predicate": "cross_references",
-   "object": "bnss:450",
+   "object": "bnss:212",
    "source": "bnss:506",
    "method": "xref_regex_v1"
   },
   {
    "subject": "bnss:506",
    "predicate": "cross_references",
-   "object": "bnss:210",
+   "object": "bnss:504",
    "source": "bnss:506",
    "method": "xref_regex_v1"
   },
@@ -26288,35 +26418,7 @@
   {
    "subject": "bnss:507",
    "predicate": "cross_references",
-   "object": "bnss:438",
-   "source": "bnss:507",
-   "method": "xref_regex_v1"
-  },
-  {
-   "subject": "bnss:507",
-   "predicate": "cross_references",
    "object": "bnss:491",
-   "source": "bnss:507",
-   "method": "xref_regex_v1"
-  },
-  {
-   "subject": "bnss:507",
-   "predicate": "cross_references",
-   "object": "bnss:152",
-   "source": "bnss:507",
-   "method": "xref_regex_v1"
-  },
-  {
-   "subject": "bnss:507",
-   "predicate": "cross_references",
-   "object": "bnss:162",
-   "source": "bnss:507",
-   "method": "xref_regex_v1"
-  },
-  {
-   "subject": "bnss:507",
-   "predicate": "cross_references",
-   "object": "bnss:85",
    "source": "bnss:507",
    "method": "xref_regex_v1"
   },
@@ -26330,7 +26432,35 @@
   {
    "subject": "bnss:507",
    "predicate": "cross_references",
+   "object": "bnss:152",
+   "source": "bnss:507",
+   "method": "xref_regex_v1"
+  },
+  {
+   "subject": "bnss:507",
+   "predicate": "cross_references",
+   "object": "bnss:85",
+   "source": "bnss:507",
+   "method": "xref_regex_v1"
+  },
+  {
+   "subject": "bnss:507",
+   "predicate": "cross_references",
    "object": "bnss:364",
+   "source": "bnss:507",
+   "method": "xref_regex_v1"
+  },
+  {
+   "subject": "bnss:507",
+   "predicate": "cross_references",
+   "object": "bnss:438",
+   "source": "bnss:507",
+   "method": "xref_regex_v1"
+  },
+  {
+   "subject": "bnss:507",
+   "predicate": "cross_references",
+   "object": "bnss:162",
    "source": "bnss:507",
    "method": "xref_regex_v1"
   },
@@ -26351,6 +26481,13 @@
   {
    "subject": "bnss:509",
    "predicate": "cross_references",
+   "object": "bnss:94",
+   "source": "bnss:509",
+   "method": "xref_regex_v1"
+  },
+  {
+   "subject": "bnss:509",
+   "predicate": "cross_references",
    "object": "bnss:316",
    "source": "bnss:509",
    "method": "xref_regex_v1"
@@ -26359,13 +26496,6 @@
    "subject": "bnss:509",
    "predicate": "cross_references",
    "object": "bnss:183",
-   "source": "bnss:509",
-   "method": "xref_regex_v1"
-  },
-  {
-   "subject": "bnss:509",
-   "predicate": "cross_references",
-   "object": "bnss:94",
    "source": "bnss:509",
    "method": "xref_regex_v1"
   },
@@ -26415,10 +26545,10 @@
    "subject": "bnss:514",
    "predicate": "punished_by",
    "object": {
-    "kind": "imprisonment",
+    "kind": "fine",
     "min": null,
     "max": null,
-    "fine": "none",
+    "fine": "only",
     "alternatives": [],
     "proviso": false
    },
@@ -26428,14 +26558,14 @@
   {
    "subject": "bnss:514",
    "predicate": "cross_references",
-   "object": "bnss:223",
+   "object": "bnss:173",
    "source": "bnss:514",
    "method": "xref_regex_v1"
   },
   {
    "subject": "bnss:514",
    "predicate": "cross_references",
-   "object": "bnss:173",
+   "object": "bnss:223",
    "source": "bnss:514",
    "method": "xref_regex_v1"
   },
@@ -26974,55 +27104,6 @@
   {
    "subject": "bsa:48",
    "predicate": "cross_references",
-   "object": "bsa:65",
-   "source": "bsa:48",
-   "method": "xref_regex_v1"
-  },
-  {
-   "subject": "bsa:48",
-   "predicate": "cross_references",
-   "object": "bsa:78",
-   "source": "bsa:48",
-   "method": "xref_regex_v1"
-  },
-  {
-   "subject": "bsa:48",
-   "predicate": "cross_references",
-   "object": "bsa:67",
-   "source": "bsa:48",
-   "method": "xref_regex_v1"
-  },
-  {
-   "subject": "bsa:48",
-   "predicate": "cross_references",
-   "object": "bsa:64",
-   "source": "bsa:48",
-   "method": "xref_regex_v1"
-  },
-  {
-   "subject": "bsa:48",
-   "predicate": "cross_references",
-   "object": "bsa:69",
-   "source": "bsa:48",
-   "method": "xref_regex_v1"
-  },
-  {
-   "subject": "bsa:48",
-   "predicate": "cross_references",
-   "object": "bsa:75",
-   "source": "bsa:48",
-   "method": "xref_regex_v1"
-  },
-  {
-   "subject": "bsa:48",
-   "predicate": "cross_references",
-   "object": "bsa:66",
-   "source": "bsa:48",
-   "method": "xref_regex_v1"
-  },
-  {
-   "subject": "bsa:48",
-   "predicate": "cross_references",
    "object": "bsa:68",
    "source": "bsa:48",
    "method": "xref_regex_v1"
@@ -27037,7 +27118,14 @@
   {
    "subject": "bsa:48",
    "predicate": "cross_references",
-   "object": "bsa:76",
+   "object": "bsa:67",
+   "source": "bsa:48",
+   "method": "xref_regex_v1"
+  },
+  {
+   "subject": "bsa:48",
+   "predicate": "cross_references",
+   "object": "bsa:78",
    "source": "bsa:48",
    "method": "xref_regex_v1"
   },
@@ -27058,7 +27146,49 @@
   {
    "subject": "bsa:48",
    "predicate": "cross_references",
+   "object": "bsa:64",
+   "source": "bsa:48",
+   "method": "xref_regex_v1"
+  },
+  {
+   "subject": "bsa:48",
+   "predicate": "cross_references",
+   "object": "bsa:65",
+   "source": "bsa:48",
+   "method": "xref_regex_v1"
+  },
+  {
+   "subject": "bsa:48",
+   "predicate": "cross_references",
+   "object": "bsa:76",
+   "source": "bsa:48",
+   "method": "xref_regex_v1"
+  },
+  {
+   "subject": "bsa:48",
+   "predicate": "cross_references",
    "object": "bsa:71",
+   "source": "bsa:48",
+   "method": "xref_regex_v1"
+  },
+  {
+   "subject": "bsa:48",
+   "predicate": "cross_references",
+   "object": "bsa:75",
+   "source": "bsa:48",
+   "method": "xref_regex_v1"
+  },
+  {
+   "subject": "bsa:48",
+   "predicate": "cross_references",
+   "object": "bsa:66",
+   "source": "bsa:48",
+   "method": "xref_regex_v1"
+  },
+  {
+   "subject": "bsa:48",
+   "predicate": "cross_references",
+   "object": "bsa:69",
    "source": "bsa:48",
    "method": "xref_regex_v1"
   },
@@ -27156,14 +27286,14 @@
   {
    "subject": "bsa:60",
    "predicate": "cross_references",
-   "object": "bsa:64",
+   "object": "bsa:74",
    "source": "bsa:60",
    "method": "xref_regex_v1"
   },
   {
    "subject": "bsa:60",
    "predicate": "cross_references",
-   "object": "bsa:74",
+   "object": "bsa:64",
    "source": "bsa:60",
    "method": "xref_regex_v1"
   },
@@ -27632,20 +27762,6 @@
   {
    "subject": "bsa:115",
    "predicate": "cross_references",
-   "object": "bsa:149",
-   "source": "bsa:115",
-   "method": "xref_regex_v1"
-  },
-  {
-   "subject": "bsa:115",
-   "predicate": "cross_references",
-   "object": "bsa:147",
-   "source": "bsa:115",
-   "method": "xref_regex_v1"
-  },
-  {
-   "subject": "bsa:115",
-   "predicate": "cross_references",
    "object": "bsa:148",
    "source": "bsa:115",
    "method": "xref_regex_v1"
@@ -27654,6 +27770,20 @@
    "subject": "bsa:115",
    "predicate": "cross_references",
    "object": "bsa:150",
+   "source": "bsa:115",
+   "method": "xref_regex_v1"
+  },
+  {
+   "subject": "bsa:115",
+   "predicate": "cross_references",
+   "object": "bsa:149",
+   "source": "bsa:115",
+   "method": "xref_regex_v1"
+  },
+  {
+   "subject": "bsa:115",
+   "predicate": "cross_references",
+   "object": "bsa:147",
    "source": "bsa:115",
    "method": "xref_regex_v1"
   },
@@ -27940,7 +28070,7 @@
   {
    "subject": "bsa:149",
    "predicate": "cross_references",
-   "object": "bsa:65",
+   "object": "bsa:68",
    "source": "bsa:149",
    "method": "xref_regex_v1"
   },
@@ -27954,6 +28084,13 @@
   {
    "subject": "bsa:149",
    "predicate": "cross_references",
+   "object": "bsa:70",
+   "source": "bsa:149",
+   "method": "xref_regex_v1"
+  },
+  {
+   "subject": "bsa:149",
+   "predicate": "cross_references",
    "object": "bsa:64",
    "source": "bsa:149",
    "method": "xref_regex_v1"
@@ -27961,7 +28098,14 @@
   {
    "subject": "bsa:149",
    "predicate": "cross_references",
-   "object": "bsa:69",
+   "object": "bsa:65",
+   "source": "bsa:149",
+   "method": "xref_regex_v1"
+  },
+  {
+   "subject": "bsa:149",
+   "predicate": "cross_references",
+   "object": "bsa:71",
    "source": "bsa:149",
    "method": "xref_regex_v1"
   },
@@ -27975,21 +28119,7 @@
   {
    "subject": "bsa:149",
    "predicate": "cross_references",
-   "object": "bsa:68",
-   "source": "bsa:149",
-   "method": "xref_regex_v1"
-  },
-  {
-   "subject": "bsa:149",
-   "predicate": "cross_references",
-   "object": "bsa:70",
-   "source": "bsa:149",
-   "method": "xref_regex_v1"
-  },
-  {
-   "subject": "bsa:149",
-   "predicate": "cross_references",
-   "object": "bsa:71",
+   "object": "bsa:69",
    "source": "bsa:149",
    "method": "xref_regex_v1"
   },
@@ -31846,11 +31976,11 @@
  ],
  "counts": {
   "entities": 1059,
-  "relations": 2637,
+  "relations": 2646,
   "by_predicate": {
    "in_chapter": 1059,
    "cross_references": 776,
-   "punished_by": 279,
+   "punished_by": 288,
    "replaced_by": 523
   }
  },
