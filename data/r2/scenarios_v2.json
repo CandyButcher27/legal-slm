@@ -1,0 +1,511 @@
+[
+ [
+  "A shot B during a quarrel. B died at the scene. A had said an hour earlier that he would kill B.",
+  "302",
+  "103",
+  [
+   "death",
+   "life"
+  ]
+ ],
+ [
+  "A struck B once with a stick in a sudden fight, without premeditation. B died of the injury two days later.",
+  "304",
+  "105",
+  [
+   "ten years",
+   "life"
+  ]
+ ],
+ [
+  "A fired at B intending to kill him. B survived after emergency surgery.",
+  "307",
+  "109",
+  [
+   "ten years",
+   "life"
+  ]
+ ],
+ [
+  "A sold B a plot of land he did not own, took the money and vanished.",
+  "420",
+  "318",
+  [
+   "seven years"
+  ]
+ ],
+ [
+  "A, a bank manager, moved customer deposits into an account he controlled.",
+  "409",
+  "316",
+  [
+   "ten years",
+   "life"
+  ]
+ ],
+ [
+  "A and B agreed to rob a jeweller and bought tools for the purpose. They were arrested before the robbery.",
+  "120B",
+  "61",
+  [
+   "conspiracy"
+  ]
+ ],
+ [
+  "A and B beat C together, each striking him, having planned the attack beforehand.",
+  "34",
+  "3",
+  [
+   "common intention"
+  ]
+ ],
+ [
+  "A's husband and mother-in-law harassed her persistently over dowry demands.",
+  "498A",
+  "85",
+  [
+   "three years"
+  ]
+ ],
+ [
+  "A gave sworn evidence he knew to be false in a criminal trial.",
+  "193",
+  "229",
+  [
+   "seven years"
+  ]
+ ],
+ [
+  "A took B's bicycle from outside a shop, intending to keep it.",
+  "378",
+  "303",
+  [
+   "theft"
+  ]
+ ],
+ [
+  "A entered B's house at night through a window intending to steal.",
+  "457",
+  "331",
+  [
+   "house-breaking",
+   "night"
+  ]
+ ],
+ [
+  "A threatened to publish embarrassing photographs of B unless B paid him money.",
+  "384",
+  "308",
+  [
+   "extortion"
+  ]
+ ],
+ [
+  "A published a false statement that B had stolen from his employer, damaging B's reputation.",
+  "499",
+  "356",
+  [
+   "defamation"
+  ]
+ ],
+ [
+  "A threatened to burn down B's shop unless B withdrew a police complaint.",
+  "506",
+  "351",
+  [
+   "two years",
+   "seven years"
+  ]
+ ],
+ [
+  "A received a motorcycle he knew to be stolen and kept it in his garage.",
+  "411",
+  "317",
+  [
+   "three years"
+  ]
+ ],
+ [
+  "A punched B in the face, causing a broken nose.",
+  "323",
+  "115",
+  [
+   "one year",
+   "three years"
+  ]
+ ],
+ [
+  "A confined B in a room for four days against his will.",
+  "343",
+  "127",
+  [
+   "confinement"
+  ]
+ ],
+ [
+  "A set fire to B's warehouse intending to destroy it.",
+  "436",
+  "326",
+  [
+   "fire",
+   "explosive"
+  ]
+ ],
+ [
+  "A forged B's signature on a cheque and presented it for payment.",
+  "465",
+  "336",
+  [
+   "forgery"
+  ]
+ ],
+ [
+  "A promoted hatred between two religious communities in a public speech.",
+  "153A",
+  "196",
+  [
+   "three years"
+  ]
+ ],
+ [
+  "A kidnapped a child under ten years intending to demand ransom.",
+  "364A",
+  "140",
+  [
+   "death",
+   "life"
+  ]
+ ],
+ [
+  "A drove a car dangerously through a crowded market, injuring two pedestrians.",
+  "279",
+  "281",
+  [
+   "rash",
+   "negligent"
+  ]
+ ],
+ [
+  "A drove his lorry at speed through a red light and knocked down a pedestrian, who died at the hospital. A had not intended to hurt anyone.",
+  "304A",
+  "106",
+  [
+   "5 years",
+   "five years"
+  ]
+ ],
+ [
+  "A slashed B across the arm with a knife during an argument, causing a deep wound.",
+  "324",
+  "118(1)",
+  [
+   "3 years",
+   "three years"
+  ]
+ ],
+ [
+  "A beat B with an iron rod, fracturing his skull. B was in hospital for three weeks.",
+  "325",
+  "117(2)",
+  [
+   "7 years",
+   "seven years"
+  ]
+ ],
+ [
+  "A stood in a doorway and refused to let B pass, blocking his way for several minutes.",
+  "341",
+  "127",
+  [
+   "1 year",
+   "one year"
+  ]
+ ],
+ [
+  "A took a fourteen-year-old boy away from his father's house without the father's consent.",
+  "363",
+  "137(2)",
+  [
+   "7 years",
+   "seven years"
+  ]
+ ],
+ [
+  "A mixed a sedative into B's drink so that B would fall asleep.",
+  "328",
+  "123",
+  [
+   "10 years",
+   "ten years"
+  ]
+ ],
+ [
+  "A repeatedly told B that he should end his life, and B took his own life the next day.",
+  "306",
+  "108",
+  [
+   "10 years",
+   "ten years"
+  ]
+ ],
+ [
+  "A grabbed B, a woman, by the arm and pulled at her clothing in a crowded bus.",
+  "354",
+  "74",
+  [
+   "1 year",
+   "5 years",
+   "five years",
+   "one year"
+  ]
+ ],
+ [
+  "A made unwelcome sexual remarks to a woman colleague and showed her pornographic images.",
+  "354A",
+  "75",
+  [
+   "3 years",
+   "three years"
+  ]
+ ],
+ [
+  "A had sexual intercourse with B without her consent.",
+  "376",
+  "64",
+  [
+   "10 years",
+   "life",
+   "ten years"
+  ]
+ ],
+ [
+  "A recruited a girl of sixteen with false promises of employment and handed her to a third party for money.",
+  "370",
+  "143",
+  [
+   "10 years",
+   "7 years",
+   "seven years",
+   "ten years"
+  ]
+ ],
+ [
+  "B died of burns within five years of marriage, and there was evidence of dowry demands by her husband shortly before.",
+  "304B",
+  "80",
+  [
+   "7 years",
+   "life",
+   "seven years"
+  ]
+ ],
+ [
+  "A entered B's house while the family slept and took jewellery from a cupboard.",
+  "380",
+  "305",
+  [
+   "7 years",
+   "seven years"
+  ]
+ ],
+ [
+  "A snatched a bag from B in the street, pushing B to the ground to get it.",
+  "392",
+  "309",
+  [
+   "10 years",
+   "ten years"
+  ]
+ ],
+ [
+  "Five men armed with sticks broke into a shop at night and carried away the till.",
+  "395",
+  "310",
+  [
+   "10 years",
+   "life",
+   "ten years"
+  ]
+ ],
+ [
+  "A was handed money by B to deposit in a bank and instead spent it on himself.",
+  "403",
+  "316",
+  [
+   "5 years",
+   "five years"
+  ]
+ ],
+ [
+  "A, employed as a cashier, took cash from the till over several months and altered the register.",
+  "406",
+  "316(2)",
+  [
+   "5 years",
+   "five years"
+  ]
+ ],
+ [
+  "A smashed the windows of B's parked car with a hammer.",
+  "426",
+  "324",
+  [
+   "6 months",
+   "six months"
+  ]
+ ],
+ [
+  "A walked into B's fenced garden without permission and refused to leave.",
+  "447",
+  "329(3)",
+  [
+   "3 months",
+   "three months"
+  ]
+ ],
+ [
+  "A broke the lock on B's storeroom and entered it at midnight.",
+  "454",
+  "331(3)",
+  [
+   "2 years",
+   "two years"
+  ]
+ ],
+ [
+  "A made a false entry in the company's account books to conceal money he had taken.",
+  "477A",
+  "344",
+  [
+   "7 years",
+   "seven years"
+  ]
+ ],
+ [
+  "A made a document purporting to be signed by B, who had signed nothing.",
+  "463",
+  "336(1)",
+  [
+   "2 years",
+   "two years"
+  ]
+ ],
+ [
+  "A washed the blood from the floor and buried the weapon to prevent the police finding them.",
+  "201",
+  "238",
+  [
+   "7 years",
+   "seven years"
+  ]
+ ],
+ [
+  "A told the police that B had robbed him, knowing that B had done nothing.",
+  "211",
+  "248",
+  [
+   "5 years",
+   "five years"
+  ]
+ ],
+ [
+  "A group of eight men armed with lathis gathered to force a shopkeeper to close, and began breaking his shutters.",
+  "147",
+  "191(2)",
+  [
+   "2 years",
+   "two years"
+  ]
+ ],
+ [
+  "A pushed a police constable who was trying to record a statement, preventing him from doing his duty.",
+  "186",
+  "221",
+  [
+   "3 months",
+   "three months"
+  ]
+ ],
+ [
+  "A was served with an order not to enter a disputed field and entered it the same evening.",
+  "188",
+  "223",
+  [
+   "1 year",
+   "one year"
+  ]
+ ],
+ [
+  "A gave the police a false name and address when questioned.",
+  "182",
+  "217",
+  [
+   "1 year",
+   "one year"
+  ]
+ ],
+ [
+  "A left the district after being summoned as a witness, to avoid giving evidence.",
+  "172",
+  "206",
+  [
+   "1 month",
+   "one month"
+  ]
+ ],
+ [
+  "A printed notes resembling currency and passed one at a shop.",
+  "489A",
+  "178",
+  [
+   "10 years",
+   "life",
+   "ten years"
+  ]
+ ],
+ [
+  "A kept a bundle of counterfeit notes in his house knowing they were forged.",
+  "489C",
+  "180",
+  [
+   "7 years",
+   "seven years"
+  ]
+ ],
+ [
+  "A sold milk he had diluted with contaminated water as pure milk.",
+  "272",
+  "274",
+  [
+   "6 months",
+   "six months"
+  ]
+ ],
+ [
+  "A knew he had an infectious disease and travelled by crowded train without precautions.",
+  "269",
+  "271",
+  [
+   "6 months",
+   "six months"
+  ]
+ ],
+ [
+  "A paid voters cash to vote for a particular candidate.",
+  "171E",
+  "173",
+  [
+   "1 year",
+   "one year"
+  ]
+ ],
+ [
+  "A threatened voters with harm if they voted for a rival candidate.",
+  "171F",
+  "174",
+  [
+   "1 year",
+   "one year"
+  ]
+ ]
+]

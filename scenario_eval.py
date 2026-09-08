@@ -161,6 +161,12 @@ def main():
     p.add_argument("--hf")
     p.add_argument("--tokenizer", default=os.path.join(
         "data", "base", "tokenizer_v2", "bpe_32768_v2.json"))
+    p.add_argument("--scenarios", default=None,
+                   help="a JSON file of [facts, ipc, bns, keywords] rows, "
+                        "e.g. data/r2/scenarios_v2.json. Defaults to the 22 "
+                        "written into this file, so existing results stay "
+                        "reproducible; the larger set exists because at 22 "
+                        "items sampling noise alone spanned 13.6%% to 31.8%%.")
     p.add_argument("--form", default="completion",
                    choices=["completion", "instruction", "both"])
     p.add_argument("--max-new", type=int, default=140)
@@ -248,6 +254,11 @@ def main():
             return tk.decode(g[0][ids["input_ids"].shape[1]:],
                              skip_special_tokens=True)
 
+    scen = SCENARIOS
+    if a.scenarios:
+        scen = [tuple(x) for x in
+                json.load(io.open(a.scenarios, encoding="utf-8"))]
+        print(f"  {len(scen)} scenarios from {a.scenarios}")
     torch.manual_seed(a.seed)
     forms = (["completion", "instruction"] if a.form == "both" else [a.form])
     recs, agg = [], {}
@@ -255,7 +266,7 @@ def main():
         tmpl = COMPLETION if form == "completion" else INSTRUCTION
         tot = {"sections_emitted": 0, "sections_real": 0, "correct_section": 0,
                "punishment_right": 0, "cases_emitted": 0, "cases_real": 0}
-        for n, (facts, ipc, bns, pun) in enumerate(SCENARIOS, 1):
+        for n, (facts, ipc, bns, pun) in enumerate(scen, 1):
             prompt = tmpl.format(facts=facts)
             out = gen(prompt)
             sc = score_output(out, ipc, bns, pun, cite, case_m)
@@ -265,11 +276,11 @@ def main():
                          "expect_ipc": ipc, "expect_bns": bns,
                          "expect_punishment": pun,
                          "prompt": prompt, "output": out, **sc})
-            print(f"  {form[:4]} {n:>2}/{len(SCENARIOS)} "
+            print(f"  {form[:4]} {n:>2}/{len(scen)} "
                   f"{'RIGHT' if sc['correct_section'] else '     '} "
                   f"sec={sc['sections_emitted']} real={sc['sections_real']}",
                   flush=True)
-        N = len(SCENARIOS)
+        N = len(scen)
         agg[form] = {
             "n_scenarios": N,
             "sections_emitted": tot["sections_emitted"],
@@ -291,7 +302,7 @@ def main():
 
     os.makedirs(os.path.dirname(a.out) or ".", exist_ok=True)
     json.dump({"model": name, "generated": datetime.now().isoformat(timespec="seconds"),
-               "device": dev, "scenarios": len(SCENARIOS),
+               "device": dev, "scenarios": len(scen),
                "why_handwritten": ("bns_scenarios has 2,480 ready-made items "
                                    "but 0 are held out and it was packed at 8x, "
                                    "so our model saw each eight times"),
