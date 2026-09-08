@@ -431,6 +431,11 @@ def main():
     # depend on a lucky sample.
     instr_res = {}
     if instr and not a.skip_instruction:
+        # --limit CAPS THIS TOO. It documents a one-minute smoke run, and this
+        # stage is 78 full generations -- several minutes on a quantised 7B --
+        # so ignoring the flag silently broke the promise the handout makes.
+        if a.limit:
+            instr = instr[:max(a.limit, 2)]
         import importlib
         IE = importlib.import_module("instruction_eval")
         comply, tot = collections.Counter(), collections.Counter()
