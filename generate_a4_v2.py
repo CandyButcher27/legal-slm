@@ -215,8 +215,19 @@ def main():
     for k, n in sorted(n_kind.items(), key=lambda x: -x[1]):
         print(f"    {k:26s} {n:>7,}")
     print(f"\n  {chars:,} characters ~= {chars//4:,} tokens (rough)")
-    print(f"  wrote {a.out}")
-    return 0
+    print(f"  wrote {a.out}\n")
+
+    # REFUSE TO LEAVE A CONTAMINATED SET UNFLAGGED. A4 v1 was generated from
+    # the same 1,059 sections as the MCQ kit, put 473 of its 821 answers into
+    # the training data, and that was found only after a fine-tune had been
+    # trained and scored on it. The guard runs here so the next build cannot
+    # repeat it silently.
+    import subprocess
+    rc = subprocess.run([sys.executable, "guard_eval_overlap.py",
+                         "--train", a.out]).returncode
+    if rc:
+        print("\n  the file is written but MUST NOT be trained on as-is.")
+    return rc
 
 
 if __name__ == "__main__":

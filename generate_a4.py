@@ -73,6 +73,15 @@ def term(t):
 def punish_prose(p):
     """One sentence stating the ENVELOPE, never a sentence to be served."""
     bits = []
+    # FINE-ONLY OFFENCES STATE NO TERM. Eleven BNS sections are punished by a
+    # fine alone -- s.292 public nuisance, s.285 obstruction of a public way --
+    # and when the graph gained them this function raised KeyError: 'only' on
+    # its fine lookup, killing the whole A4 build. Adding a value to the graph
+    # broke a consumer that had enumerated the old ones exhaustively.
+    if p.get("fine") == "only":
+        amt = p.get("fine_max_rupees")
+        return ("a fine" + (f" which may extend to {amt} rupees" if amt else "")
+                + ", with no term of imprisonment")
     if p.get("alternatives"):
         a, b = p["alternatives"][0], p["alternatives"][1]
         s = f"either {a} or {b}"
