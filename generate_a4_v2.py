@@ -84,7 +84,8 @@ def extra_items(key, e, rel, bodies, by_chapter, headings, rnd):
     if e.get("chapter"):
         parts.append(f"It sits in {e['chapter'].title()}.")
     if ipc:
-        parts.append(f"It replaces Section {ipc[0]} of the {OLD[code]}, which "
+        first = ipc[0][0] if isinstance(ipc[0], (tuple, list)) else ipc[0]
+        parts.append(f"It replaces Section {first} of the {OLD[code]}, which "
                      f"stands repealed.")
     if p:
         parts.append(f"The section provides {punish_prose(p)}.")
@@ -152,8 +153,18 @@ def main():
         elif p == "cross_references":
             rel["cross_references"].setdefault(r["subject"], []).append(r["object"])
         elif p == "replaced_by":
-            rel["replaced_by_rev"].setdefault(r["object"], []).append(
-                r["subject"].split(":")[-1])
+            # FILE THE MAPPING UNDER THE BASE SECTION. build_legal_kg records
+            # the object as it appears in the verified table -- "bns:329(3)",
+            # a sub-clause -- but `ents` holds only the 1,059 base sections, so
+            # a lookup by entity key found nothing and 138 of 523 mappings
+            # (26%) were silently dropped from the training data. Every one of
+            # them a sub-clause target, which is why the kit's sub-clause
+            # mapping items came out looking "uncontaminated": A4 never taught
+            # them. The full target is kept for the text.
+            tgt = r["object"]
+            base = "bns:" + tgt.split(":")[-1].split("(")[0].split()[0]
+            rel["replaced_by_rev"].setdefault(base, []).append(
+                (r["subject"].split(":")[-1], tgt.split(":")[-1]))
 
     bodies = load_bodies(a.clean)
     by_chapter, headings = {}, []

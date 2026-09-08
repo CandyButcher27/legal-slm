@@ -1,0 +1,363 @@
+{
+ "generated": "2026-09-08T22:05:21",
+ "kit": "shared_eval\\code_probe.json",
+ "a4": [
+  "data\\r2\\a4_v2.jsonl"
+ ],
+ "clean_items": 387,
+ "total_items": 821,
+ "per_task_clean": {
+  "chain_section:bns": 23,
+  "cloze:bns": 0,
+  "cloze:bnss": 0,
+  "cloze:bsa": 0,
+  "cloze:crpc": 41,
+  "cloze:evid": 23,
+  "cloze:ipc": 41,
+  "code_id": 60,
+  "illustration:bns": 42,
+  "illustration:bsa": 55,
+  "illustration:ipc": 51,
+  "mapping:ipc_bns": 50,
+  "punishment": 1
+ },
+ "scores": {
+  "Qwen/Qwen2.5-0.5B|k0": {
+   "chain_section:bns": [
+    8,
+    23
+   ],
+   "cloze:crpc": [
+    14,
+    41
+   ],
+   "cloze:evid": [
+    12,
+    23
+   ],
+   "cloze:ipc": [
+    16,
+    41
+   ],
+   "code_id": [
+    35,
+    60
+   ],
+   "illustration:bns": [
+    17,
+    42
+   ],
+   "illustration:bsa": [
+    23,
+    55
+   ],
+   "illustration:ipc": [
+    29,
+    51
+   ],
+   "mapping:ipc_bns": [
+    0,
+    50
+   ],
+   "punishment": [
+    0,
+    1
+   ]
+  },
+  "HuggingFaceTB/SmolLM2-360M|k0": {
+   "chain_section:bns": [
+    7,
+    23
+   ],
+   "cloze:crpc": [
+    15,
+    41
+   ],
+   "cloze:evid": [
+    13,
+    23
+   ],
+   "cloze:ipc": [
+    15,
+    41
+   ],
+   "code_id": [
+    30,
+    60
+   ],
+   "illustration:bns": [
+    11,
+    42
+   ],
+   "illustration:bsa": [
+    23,
+    55
+   ],
+   "illustration:ipc": [
+    24,
+    51
+   ],
+   "mapping:ipc_bns": [
+    0,
+    50
+   ],
+   "punishment": [
+    0,
+    1
+   ]
+  },
+  "openai-community/gpt2-medium|k0": {
+   "chain_section:bns": [
+    6,
+    23
+   ],
+   "cloze:crpc": [
+    13,
+    41
+   ],
+   "cloze:evid": [
+    9,
+    23
+   ],
+   "cloze:ipc": [
+    10,
+    41
+   ],
+   "code_id": [
+    26,
+    60
+   ],
+   "illustration:bns": [
+    14,
+    42
+   ],
+   "illustration:bsa": [
+    20,
+    55
+   ],
+   "illustration:ipc": [
+    23,
+    51
+   ],
+   "mapping:ipc_bns": [
+    29,
+    50
+   ],
+   "punishment": [
+    0,
+    1
+   ]
+  },
+  "openai-community/gpt2-medium|k3": {
+   "chain_section:bns": [
+    8,
+    23
+   ],
+   "cloze:crpc": [
+    14,
+    41
+   ],
+   "cloze:evid": [
+    9,
+    23
+   ],
+   "cloze:ipc": [
+    10,
+    41
+   ],
+   "code_id": [
+    18,
+    60
+   ],
+   "illustration:bns": [
+    15,
+    42
+   ],
+   "illustration:bsa": [
+    25,
+    55
+   ],
+   "illustration:ipc": [
+    27,
+    51
+   ],
+   "mapping:ipc_bns": [
+    28,
+    50
+   ],
+   "punishment": [
+    0,
+    1
+   ]
+  },
+  "openai-community/gpt2|k0": {
+   "chain_section:bns": [
+    7,
+    23
+   ],
+   "cloze:crpc": [
+    10,
+    41
+   ],
+   "cloze:evid": [
+    6,
+    23
+   ],
+   "cloze:ipc": [
+    7,
+    41
+   ],
+   "code_id": [
+    29,
+    60
+   ],
+   "illustration:bns": [
+    9,
+    42
+   ],
+   "illustration:bsa": [
+    17,
+    55
+   ],
+   "illustration:ipc": [
+    17,
+    51
+   ],
+   "mapping:ipc_bns": [
+    29,
+    50
+   ],
+   "punishment": [
+    0,
+    1
+   ]
+  },
+  "ours/final.pt|k0": {
+   "chain_section:bns": [
+    17,
+    23
+   ],
+   "cloze:crpc": [
+    15,
+    41
+   ],
+   "cloze:evid": [
+    18,
+    23
+   ],
+   "cloze:ipc": [
+    13,
+    41
+   ],
+   "code_id": [
+    31,
+    60
+   ],
+   "illustration:bns": [
+    9,
+    42
+   ],
+   "illustration:bsa": [
+    16,
+    55
+   ],
+   "illustration:ipc": [
+    32,
+    51
+   ],
+   "mapping:ipc_bns": [
+    44,
+    50
+   ],
+   "punishment": [
+    0,
+    1
+   ]
+  },
+  "ours/final.pt|k3": {
+   "chain_section:bns": [
+    17,
+    23
+   ],
+   "cloze:crpc": [
+    14,
+    41
+   ],
+   "cloze:evid": [
+    18,
+    23
+   ],
+   "cloze:ipc": [
+    16,
+    41
+   ],
+   "code_id": [
+    20,
+    60
+   ],
+   "illustration:bns": [
+    12,
+    42
+   ],
+   "illustration:bsa": [
+    27,
+    55
+   ],
+   "illustration:ipc": [
+    28,
+    51
+   ],
+   "mapping:ipc_bns": [
+    45,
+    50
+   ],
+   "punishment": [
+    0,
+    1
+   ]
+  },
+  "EleutherAI/pythia-410m|k0": {
+   "chain_section:bns": [
+    4,
+    23
+   ],
+   "cloze:crpc": [
+    11,
+    41
+   ],
+   "cloze:evid": [
+    5,
+    23
+   ],
+   "cloze:ipc": [
+    6,
+    41
+   ],
+   "code_id": [
+    31,
+    60
+   ],
+   "illustration:bns": [
+    22,
+    42
+   ],
+   "illustration:bsa": [
+    26,
+    55
+   ],
+   "illustration:ipc": [
+    18,
+    51
+   ],
+   "mapping:ipc_bns": [
+    25,
+    50
+   ],
+   "punishment": [
+    0,
+    1
+   ]
+  }
+ },
+ "caveat": "the clean subset is not a neutral sample; on mapping:ipc_bns the base model scores 88.0% clean against 64.4% contaminated. Compare only within this table."
+}
