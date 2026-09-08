@@ -254,7 +254,17 @@ def main():
         rows = [json.loads(l) for l in io.open(a.items, encoding="utf-8")]
     elif a.text:
         d = json.load(io.open(a.text, encoding="utf-8"))
-        seq = d if isinstance(d, list) else d.get("generations") or d.get("scenarios") or []
+        # PICK THE FIRST KEY THAT HOLDS A LIST. scenario_eval writes
+        # "scenarios" as an integer COUNT and puts the generations under
+        # "items", so keying on the plausible-sounding name iterated a number
+        # and crashed with "'int' object is not iterable" -- after the model
+        # run it was meant to check had already finished.
+        seq = d if isinstance(d, list) else next(
+            (d[k] for k in ("items", "generations", "scenarios", "per_item")
+             if isinstance(d.get(k), list)), [])
+        if not seq:
+            sys.exit(f"{a.text} holds no list of generations. Keys: "
+                     f"{sorted(d)[:10]}")
         rows = [x if isinstance(x, dict) else {"text": x} for x in seq]
     else:
         sys.exit("give --items or --text")
