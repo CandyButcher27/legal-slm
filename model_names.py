@@ -63,6 +63,12 @@ EXPECTED = [
     "Qwen/Qwen2.5-0.5B",
     "Equall/Saul-7B-Base", "AdaptLLM/law-LLM", "Tizzzzy/LawLLM",
     "Pravincoder/pythia-legal-llm-v4",
+    # Saul's own base, and a same-size general control. Added to the handout
+    # after this list was written, so a missing return did not show as missing
+    # -- the report can only name what it was told to expect.
+    "mistralai/Mistral-7B-v0.1", "Qwen/Qwen2.5-7B",
+    # the SFT family, so an un-run variant is visible rather than absent
+    "ours/sft.pt",
 ]
 
 IS_OURS = re.compile(r"^ours/")
