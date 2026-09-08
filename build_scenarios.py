@@ -125,6 +125,43 @@ NEW = [
     ("A paid voters cash to vote for a particular candidate.", "171E"),
     ("A threatened voters with harm if they voted for a rival candidate.",
      "171F"),
+    # --- offences against the state (chapter VII) -----------------------------
+    ("A took up arms with an organised group and attacked a government "
+     "armoury, intending to overthrow the lawful government.", "121"),
+    ("A stockpiled rifles and ammunition in a farmhouse, intending to use "
+     "them to wage war against the Government of India.", "122"),
+    ("A learned of a plan to wage war against the Government and concealed it, "
+     "intending to help the plan succeed.", "123"),
+    # --- army, navy and air force (chapter VIII) ------------------------------
+    ("A urged soldiers of the regiment to disobey their commanding officer "
+     "and take control of the barracks.", "131"),
+    ("A encouraged a soldier to strike his superior officer, and the soldier "
+     "did so.", "133"),
+    # --- offences by public servants (chapter XII) ----------------------------
+    ("A, a revenue officer, deliberately ignored a statutory direction so "
+     "that a particular landowner would suffer loss.", "166"),
+    ("A, a public servant, drew up an official record he knew to be incorrect, "
+     "intending to cause injury to B.", "167"),
+    ("A, a serving district official forbidden to trade, ran a private "
+     "contracting business in the same district.", "168"),
+    # --- offences relating to religion (chapter XVI) --------------------------
+    ("A broke idols in a temple, intending to insult the religion of those "
+     "who worship there.", "295"),
+    ("A published a pamphlet deliberately designed to outrage the religious "
+     "feelings of a community.", "295A"),
+    ("A entered a prayer gathering and shouted abuse until the assembly broke "
+     "up.", "296"),
+    ("A dug up graves in a burial ground to insult the families of the dead.",
+     "297"),
+    # --- contempts of lawful authority (chapter XIII) -------------------------
+    # BNS 226 is NARROWER than IPC 309: simple attempted suicide is no longer
+    # an offence, and only an attempt made to compel or restrain a public
+    # servant is. The facts have to engage that, not the repealed offence.
+    ("A began a hunger strike outside a government office, refusing all food, "
+     "to force the officer to withdraw an order.", "309"),
+    # --- criminal intimidation and annoyance (chapter XIX) --------------------
+    ("A, bound by contract to supply food to a helpless dependant in his care, "
+     "stopped doing so.", "491"),
 ]
 
 WORD = {1: "one", 2: "two", 3: "three", 5: "five", 6: "six", 7: "seven",
