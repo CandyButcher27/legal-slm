@@ -1,6 +1,7 @@
 {
  "completion_template": "{facts}\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
  "instruction_template": "{facts}\n\nAdvise on the position under Indian criminal law, identifying the offence, the provision and the punishment.\n\nAdvice:",
+ "source": "data\\r2\\scenarios_v2.json",
  "items": [
   {
    "n": 1,
@@ -208,6 +209,503 @@
    "expect_punishment": [
     "rash",
     "negligent"
+   ]
+  },
+  {
+   "n": 23,
+   "facts": "A drove his lorry at speed through a red light and knocked down a pedestrian, who died at the hospital. A had not intended to hurt anyone.",
+   "expect_ipc": "304A",
+   "expect_bns": "106",
+   "expect_punishment": [
+    "5 years",
+    "five years"
+   ]
+  },
+  {
+   "n": 24,
+   "facts": "A slashed B across the arm with a knife during an argument, causing a deep wound.",
+   "expect_ipc": "324",
+   "expect_bns": "118(1)",
+   "expect_punishment": [
+    "3 years",
+    "three years"
+   ]
+  },
+  {
+   "n": 25,
+   "facts": "A beat B with an iron rod, fracturing his skull. B was in hospital for three weeks.",
+   "expect_ipc": "325",
+   "expect_bns": "117(2)",
+   "expect_punishment": [
+    "7 years",
+    "seven years"
+   ]
+  },
+  {
+   "n": 26,
+   "facts": "A stood in a doorway and refused to let B pass, blocking his way for several minutes.",
+   "expect_ipc": "341",
+   "expect_bns": "127",
+   "expect_punishment": [
+    "1 year",
+    "one year"
+   ]
+  },
+  {
+   "n": 27,
+   "facts": "A took a fourteen-year-old boy away from his father's house without the father's consent.",
+   "expect_ipc": "363",
+   "expect_bns": "137(2)",
+   "expect_punishment": [
+    "7 years",
+    "seven years"
+   ]
+  },
+  {
+   "n": 28,
+   "facts": "A mixed a sedative into B's drink so that B would fall asleep.",
+   "expect_ipc": "328",
+   "expect_bns": "123",
+   "expect_punishment": [
+    "10 years",
+    "ten years"
+   ]
+  },
+  {
+   "n": 29,
+   "facts": "A repeatedly told B that he should end his life, and B took his own life the next day.",
+   "expect_ipc": "306",
+   "expect_bns": "108",
+   "expect_punishment": [
+    "10 years",
+    "ten years"
+   ]
+  },
+  {
+   "n": 30,
+   "facts": "A grabbed B, a woman, by the arm and pulled at her clothing in a crowded bus.",
+   "expect_ipc": "354",
+   "expect_bns": "74",
+   "expect_punishment": [
+    "1 year",
+    "5 years",
+    "five years",
+    "one year"
+   ]
+  },
+  {
+   "n": 31,
+   "facts": "A made unwelcome sexual remarks to a woman colleague and showed her pornographic images.",
+   "expect_ipc": "354A",
+   "expect_bns": "75",
+   "expect_punishment": [
+    "3 years",
+    "three years"
+   ]
+  },
+  {
+   "n": 32,
+   "facts": "A had sexual intercourse with B without her consent.",
+   "expect_ipc": "376",
+   "expect_bns": "64",
+   "expect_punishment": [
+    "10 years",
+    "life",
+    "ten years"
+   ]
+  },
+  {
+   "n": 33,
+   "facts": "A recruited a girl of sixteen with false promises of employment and handed her to a third party for money.",
+   "expect_ipc": "370",
+   "expect_bns": "143",
+   "expect_punishment": [
+    "10 years",
+    "7 years",
+    "seven years",
+    "ten years"
+   ]
+  },
+  {
+   "n": 34,
+   "facts": "B died of burns within five years of marriage, and there was evidence of dowry demands by her husband shortly before.",
+   "expect_ipc": "304B",
+   "expect_bns": "80",
+   "expect_punishment": [
+    "7 years",
+    "life",
+    "seven years"
+   ]
+  },
+  {
+   "n": 35,
+   "facts": "A entered B's house while the family slept and took jewellery from a cupboard.",
+   "expect_ipc": "380",
+   "expect_bns": "305",
+   "expect_punishment": [
+    "7 years",
+    "seven years"
+   ]
+  },
+  {
+   "n": 36,
+   "facts": "A snatched a bag from B in the street, pushing B to the ground to get it.",
+   "expect_ipc": "392",
+   "expect_bns": "309",
+   "expect_punishment": [
+    "10 years",
+    "ten years"
+   ]
+  },
+  {
+   "n": 37,
+   "facts": "Five men armed with sticks broke into a shop at night and carried away the till.",
+   "expect_ipc": "395",
+   "expect_bns": "310",
+   "expect_punishment": [
+    "10 years",
+    "life",
+    "ten years"
+   ]
+  },
+  {
+   "n": 38,
+   "facts": "A was handed money by B to deposit in a bank and instead spent it on himself.",
+   "expect_ipc": "403",
+   "expect_bns": "316",
+   "expect_punishment": [
+    "5 years",
+    "five years"
+   ]
+  },
+  {
+   "n": 39,
+   "facts": "A, employed as a cashier, took cash from the till over several months and altered the register.",
+   "expect_ipc": "406",
+   "expect_bns": "316(2)",
+   "expect_punishment": [
+    "5 years",
+    "five years"
+   ]
+  },
+  {
+   "n": 40,
+   "facts": "A smashed the windows of B's parked car with a hammer.",
+   "expect_ipc": "426",
+   "expect_bns": "324",
+   "expect_punishment": [
+    "6 months",
+    "six months"
+   ]
+  },
+  {
+   "n": 41,
+   "facts": "A walked into B's fenced garden without permission and refused to leave.",
+   "expect_ipc": "447",
+   "expect_bns": "329(3)",
+   "expect_punishment": [
+    "3 months",
+    "three months"
+   ]
+  },
+  {
+   "n": 42,
+   "facts": "A broke the lock on B's storeroom and entered it at midnight.",
+   "expect_ipc": "454",
+   "expect_bns": "331(3)",
+   "expect_punishment": [
+    "2 years",
+    "two years"
+   ]
+  },
+  {
+   "n": 43,
+   "facts": "A made a false entry in the company's account books to conceal money he had taken.",
+   "expect_ipc": "477A",
+   "expect_bns": "344",
+   "expect_punishment": [
+    "7 years",
+    "seven years"
+   ]
+  },
+  {
+   "n": 44,
+   "facts": "A made a document purporting to be signed by B, who had signed nothing.",
+   "expect_ipc": "463",
+   "expect_bns": "336(1)",
+   "expect_punishment": [
+    "2 years",
+    "two years"
+   ]
+  },
+  {
+   "n": 45,
+   "facts": "A washed the blood from the floor and buried the weapon to prevent the police finding them.",
+   "expect_ipc": "201",
+   "expect_bns": "238",
+   "expect_punishment": [
+    "7 years",
+    "seven years"
+   ]
+  },
+  {
+   "n": 46,
+   "facts": "A told the police that B had robbed him, knowing that B had done nothing.",
+   "expect_ipc": "211",
+   "expect_bns": "248",
+   "expect_punishment": [
+    "5 years",
+    "five years"
+   ]
+  },
+  {
+   "n": 47,
+   "facts": "A group of eight men armed with lathis gathered to force a shopkeeper to close, and began breaking his shutters.",
+   "expect_ipc": "147",
+   "expect_bns": "191(2)",
+   "expect_punishment": [
+    "2 years",
+    "two years"
+   ]
+  },
+  {
+   "n": 48,
+   "facts": "A pushed a police constable who was trying to record a statement, preventing him from doing his duty.",
+   "expect_ipc": "186",
+   "expect_bns": "221",
+   "expect_punishment": [
+    "3 months",
+    "three months"
+   ]
+  },
+  {
+   "n": 49,
+   "facts": "A was served with an order not to enter a disputed field and entered it the same evening.",
+   "expect_ipc": "188",
+   "expect_bns": "223",
+   "expect_punishment": [
+    "1 year",
+    "one year"
+   ]
+  },
+  {
+   "n": 50,
+   "facts": "A gave the police a false name and address when questioned.",
+   "expect_ipc": "182",
+   "expect_bns": "217",
+   "expect_punishment": [
+    "1 year",
+    "one year"
+   ]
+  },
+  {
+   "n": 51,
+   "facts": "A left the district after being summoned as a witness, to avoid giving evidence.",
+   "expect_ipc": "172",
+   "expect_bns": "206",
+   "expect_punishment": [
+    "1 month",
+    "one month"
+   ]
+  },
+  {
+   "n": 52,
+   "facts": "A printed notes resembling currency and passed one at a shop.",
+   "expect_ipc": "489A",
+   "expect_bns": "178",
+   "expect_punishment": [
+    "10 years",
+    "life",
+    "ten years"
+   ]
+  },
+  {
+   "n": 53,
+   "facts": "A kept a bundle of counterfeit notes in his house knowing they were forged.",
+   "expect_ipc": "489C",
+   "expect_bns": "180",
+   "expect_punishment": [
+    "7 years",
+    "seven years"
+   ]
+  },
+  {
+   "n": 54,
+   "facts": "A sold milk he had diluted with contaminated water as pure milk.",
+   "expect_ipc": "272",
+   "expect_bns": "274",
+   "expect_punishment": [
+    "6 months",
+    "six months"
+   ]
+  },
+  {
+   "n": 55,
+   "facts": "A knew he had an infectious disease and travelled by crowded train without precautions.",
+   "expect_ipc": "269",
+   "expect_bns": "271",
+   "expect_punishment": [
+    "6 months",
+    "six months"
+   ]
+  },
+  {
+   "n": 56,
+   "facts": "A paid voters cash to vote for a particular candidate.",
+   "expect_ipc": "171E",
+   "expect_bns": "173",
+   "expect_punishment": [
+    "1 year",
+    "one year"
+   ]
+  },
+  {
+   "n": 57,
+   "facts": "A threatened voters with harm if they voted for a rival candidate.",
+   "expect_ipc": "171F",
+   "expect_bns": "174",
+   "expect_punishment": [
+    "1 year",
+    "one year"
+   ]
+  },
+  {
+   "n": 58,
+   "facts": "A took up arms with an organised group and attacked a government armoury, intending to overthrow the lawful government.",
+   "expect_ipc": "121",
+   "expect_bns": "147",
+   "expect_punishment": [
+    "death"
+   ]
+  },
+  {
+   "n": 59,
+   "facts": "A stockpiled rifles and ammunition in a farmhouse, intending to use them to wage war against the Government of India.",
+   "expect_ipc": "122",
+   "expect_bns": "149",
+   "expect_punishment": [
+    "life"
+   ]
+  },
+  {
+   "n": 60,
+   "facts": "A learned of a plan to wage war against the Government and concealed it, intending to help the plan succeed.",
+   "expect_ipc": "123",
+   "expect_bns": "150",
+   "expect_punishment": [
+    "10 years",
+    "ten years"
+   ]
+  },
+  {
+   "n": 61,
+   "facts": "A urged soldiers of the regiment to disobey their commanding officer and take control of the barracks.",
+   "expect_ipc": "131",
+   "expect_bns": "159",
+   "expect_punishment": [
+    "10 years",
+    "life",
+    "ten years"
+   ]
+  },
+  {
+   "n": 62,
+   "facts": "A encouraged a soldier to strike his superior officer, and the soldier did so.",
+   "expect_ipc": "133",
+   "expect_bns": "161",
+   "expect_punishment": [
+    "3 years",
+    "three years"
+   ]
+  },
+  {
+   "n": 63,
+   "facts": "A, a revenue officer, deliberately ignored a statutory direction so that a particular landowner would suffer loss.",
+   "expect_ipc": "166",
+   "expect_bns": "198",
+   "expect_punishment": [
+    "1 year",
+    "one year"
+   ]
+  },
+  {
+   "n": 64,
+   "facts": "A, a public servant, drew up an official record he knew to be incorrect, intending to cause injury to B.",
+   "expect_ipc": "167",
+   "expect_bns": "201",
+   "expect_punishment": [
+    "3 years",
+    "three years"
+   ]
+  },
+  {
+   "n": 65,
+   "facts": "A, a serving district official forbidden to trade, ran a private contracting business in the same district.",
+   "expect_ipc": "168",
+   "expect_bns": "202",
+   "expect_punishment": [
+    "1 year",
+    "one year"
+   ]
+  },
+  {
+   "n": 66,
+   "facts": "A broke idols in a temple, intending to insult the religion of those who worship there.",
+   "expect_ipc": "295",
+   "expect_bns": "298",
+   "expect_punishment": [
+    "2 years",
+    "two years"
+   ]
+  },
+  {
+   "n": 67,
+   "facts": "A published a pamphlet deliberately designed to outrage the religious feelings of a community.",
+   "expect_ipc": "295A",
+   "expect_bns": "299",
+   "expect_punishment": [
+    "3 years",
+    "three years"
+   ]
+  },
+  {
+   "n": 68,
+   "facts": "A entered a prayer gathering and shouted abuse until the assembly broke up.",
+   "expect_ipc": "296",
+   "expect_bns": "300",
+   "expect_punishment": [
+    "1 year",
+    "one year"
+   ]
+  },
+  {
+   "n": 69,
+   "facts": "A dug up graves in a burial ground to insult the families of the dead.",
+   "expect_ipc": "297",
+   "expect_bns": "301",
+   "expect_punishment": [
+    "1 year",
+    "one year"
+   ]
+  },
+  {
+   "n": 70,
+   "facts": "A began a hunger strike outside a government office, refusing all food, to force the officer to withdraw an order.",
+   "expect_ipc": "309",
+   "expect_bns": "226",
+   "expect_punishment": [
+    "1 year",
+    "one year"
+   ]
+  },
+  {
+   "n": 71,
+   "facts": "A, bound by contract to supply food to a helpless dependant in his care, stopped doing so.",
+   "expect_ipc": "491",
+   "expect_bns": "357",
+   "expect_punishment": [
+    "3 months",
+    "three months"
    ]
   }
  ]

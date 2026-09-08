@@ -78,6 +78,9 @@ def load_shared(d):
     sc_path = os.path.join(d, "scenarios.json")
     scen = (json.load(io.open(sc_path, encoding="utf-8"))
             if os.path.exists(sc_path) else None)
+    ip = os.path.join(d, "instructions.json")
+    instr = (json.load(io.open(ip, encoding="utf-8"))
+             if os.path.exists(ip) else None)
     ci_path = os.path.join(d, "case_index.json")
     cases = (json.load(io.open(ci_path, encoding="utf-8"))
              if os.path.exists(ci_path) else None)
@@ -98,11 +101,14 @@ def load_shared(d):
         want = man["files"]["bpb_statutes.json"]["sha256_16"]
         if sha(bpb) != want:
             sys.exit(f"bpb_statutes.json does not match MANIFEST. Re-clone.")
+    if instr is not None and "instructions.json" in man["files"]:
+        if sha(instr) != man["files"]["instructions.json"]["sha256_16"]:
+            sys.exit("instructions.json does not match MANIFEST. Re-clone.")
     if scen is not None and "scenarios.json" in man["files"]:
         if sha(scen) != man["files"]["scenarios.json"]["sha256_16"]:
             sys.exit("scenarios.json does not match MANIFEST. Re-clone.")
     print(f"  item sets verified against MANIFEST (seed {man['seed']})")
-    return items, gen, idx, bpb, scen, cases, items_sha
+    return items, gen, idx, bpb, scen, cases, instr, items_sha
 
 
 def check_citations(text, idx, prompt=""):
@@ -156,6 +162,7 @@ def main():
     ap.add_argument("--skip-generation", action="store_true")
     ap.add_argument("--skip-bpb", action="store_true")
     ap.add_argument("--skip-scenario", action="store_true")
+    ap.add_argument("--skip-instruction", action="store_true")
     ap.add_argument("--upload", default=None, metavar="REPO",
                     help="HF dataset repo to upload both result files to, e.g. "
                          "legalslm/legal-slm-eval-results. Needs HF_TOKEN in "
@@ -192,7 +199,8 @@ def main():
     import torch.nn.functional as F
     from transformers import AutoModelForCausalLM, AutoTokenizer
 
-    items, gen, idx, bpb, scen, cases, items_sha = load_shared(a.shared)
+    (items, gen, idx, bpb, scen, cases, instr,
+     items_sha) = load_shared(a.shared)
     if a.limit:
         keep = {}
         items = [i for i in items
@@ -415,6 +423,60 @@ def main():
                   f"{scen_res[form]['correct_section_pct']}%, "
                   f"{scen_res[form]['invented_sections']} invented sections")
 
+    # ---------------- instruction following --------------------------------
+    # THE ONE EVAL CONTAMINATION CANNOT TOUCH. Whether a model obeys "answer
+    # with the section number only" is independent of which sections it
+    # memorised, so this number means the same thing for every model in the
+    # comparison. Greedy regardless of --temperature: compliance should not
+    # depend on a lucky sample.
+    instr_res = {}
+    if instr and not a.skip_instruction:
+        import importlib
+        IE = importlib.import_module("instruction_eval")
+        comply, tot = collections.Counter(), collections.Counter()
+        corr, n_echo, iraw = [0, 0], 0, []
+        for n, it in enumerate(instr, 1):
+            ids = tk(it["prompt"], return_tensors="pt").to(md.device)
+            with torch.no_grad():
+                o = md.generate(**ids, max_new_tokens=90, do_sample=False,
+                                pad_token_id=tk.eos_token_id)
+            new = o[0][ids["input_ids"].shape[1]:]
+            out = tk.decode(new, skip_special_tokens=True)
+            it["_truncated"] = len(new) >= 90
+            echoed = IE.strip_echo(out, it["prompt"]) != out
+            n_echo += echoed
+            passed = {}
+            for cname in it["checks"]:
+                ok = bool(IE.CHECKS[cname](out, it))
+                passed[cname] = ok
+                comply[cname] += ok
+                tot[cname] += 1
+            c = IE.correctness(out, it)
+            if c is not None:
+                corr[0] += bool(c)
+                corr[1] += 1
+            iraw.append({"id": it.get("id", n), "category": it["category"],
+                         "output": out, "checks": passed, "correct": c,
+                         "echoed": echoed, "truncated": it["_truncated"]})
+        allp = sum(1 for r in iraw if all(r["checks"].values()))
+        pos = [c for c in tot if c not in IE.NEGATIVE]
+        instr_res = {
+            "n": len(instr),
+            "compliance_all_pct": round(100 * allp / len(instr), 1),
+            "positive_checks_pct": round(
+                100 * sum(comply[c] for c in pos)
+                / max(1, sum(tot[c] for c in pos)), 1),
+            "by_check": {c: [comply[c], tot[c]] for c in tot},
+            "negative_checks": sorted(IE.NEGATIVE),
+            "correctness": corr, "echoed": n_echo,
+            "read_separately": ("compliance and correctness are different "
+                                "failures; a model that knows no law can "
+                                "comply fully, and the negative checks pass "
+                                "by omission")}
+        print(f"  instruction         {instr_res['compliance_all_pct']}% of "
+              f"{len(instr)} items obeyed every check "
+              f"({instr_res['positive_checks_pct']}% on positive checks)")
+
     # ---------------- bits per byte ---------------------------------------
     bpb_res = {}
     if bpb and not a.skip_bpb:
@@ -475,13 +537,14 @@ def main():
            "code_probe": probe, "generation": gres,
            "bpb_statutes": bpb_res,
            "scenario": scen_res,
+           "instruction": instr_res,
            "read_this": ("emitted is a behaviour, not a denominator: a model "
                          "that never cites scores a perfect 0% hallucination. "
                          "Report the pair.")}
     json.dump(doc, io.open(os.path.join(a.out, f"{stem}.json"), "w",
                            encoding="utf-8"), indent=2)
     json.dump({"per_item": per_item, "generations": graw,
-               "scenarios": scen_raw},
+               "scenarios": scen_raw, "instructions": iraw if instr else []},
               io.open(os.path.join(a.out, f"{stem}__raw.json"), "w",
                       encoding="utf-8"), ensure_ascii=False, indent=1)
     print(f"\nwrote {a.out}/{stem}.json and {stem}__raw.json")

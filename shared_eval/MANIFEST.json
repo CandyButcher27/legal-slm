@@ -1,5 +1,5 @@
 {
-  "generated": "2026-09-06T16:16:45",
+  "generated": "2026-09-08T23:55:05",
   "seed": 20260905,
   "why_frozen": "distractors are sampled; if each person regenerated items the scores would not be comparable and nobody would notice. Load these, never re-derive them.",
   "contains_gated_text": false,
@@ -11,8 +11,18 @@
   },
   "files": {
     "scenarios.json": {
-      "items": 22,
-      "sha256_16": "04bc27480c755378"
+      "items": 71,
+      "sha256_16": "781b4431c8381c7e"
+    },
+    "instructions.json": {
+      "items": 78,
+      "categories": 7,
+      "sha256_16": "41c3dfae08cc35dc"
+    },
+    "kg.json": {
+      "sections": 1059,
+      "relations": 2646,
+      "sha256_16": "222d3ca03c159c70"
     },
     "bpb_statutes.json": {
       "docs": 534,

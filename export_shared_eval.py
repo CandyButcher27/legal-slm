@@ -52,6 +52,10 @@ def sha(obj):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default="shared_eval")
+    ap.add_argument("--scenarios",
+                    default=os.path.join("data", "r2", "scenarios_v2.json"),
+                    help="fact-pattern file; falls back to the 22 in "
+                         "scenario_eval.py if absent")
     ap.add_argument("--n", type=int, default=150, help="mapping items")
     ap.add_argument("--bpb-chars", type=int, default=600_000,
                     help="characters in the shareable statutes BPB slice. "
@@ -144,17 +148,70 @@ def main():
     # the script but no instruction to run it and no hash covering its inputs.
     # The scenarios and the case index travel with the kit now, so a returned
     # result is verifiable the same way every other number is.
+    # 71 scenarios, not the 22 written into scenario_eval.py. At 22 items one
+    # scenario is 4.5 points and sampling noise alone measured 13.6% to 31.8%
+    # across three seeds -- every correct-section figure this project has
+    # quoted sat inside that range. 71 takes the 95% interval on a 10% rate to
+    # about +/-4.9pp, and covers 18 of the 21 BNS chapters instead of 10.
     from scenario_eval import SCENARIOS, COMPLETION, INSTRUCTION
+    rows = SCENARIOS
+    if os.path.exists(a.scenarios):
+        rows = [tuple(x) for x in
+                json.load(io.open(a.scenarios, encoding="utf-8"))]
     scen = {"completion_template": COMPLETION,
             "instruction_template": INSTRUCTION,
+            "source": a.scenarios if os.path.exists(a.scenarios) else "builtin",
             "items": [{"n": i, "facts": f, "expect_ipc": ipc,
                        "expect_bns": bns, "expect_punishment": pun}
-                      for i, (f, ipc, bns, pun) in enumerate(SCENARIOS, 1)]}
+                      for i, (f, ipc, bns, pun) in enumerate(rows, 1)]}
     ps = os.path.join(a.out, "scenarios.json")
     json.dump(scen, io.open(ps, "w", encoding="utf-8"),
               ensure_ascii=False, indent=1)
     print(f"  scenarios.json       {len(scen['items']):>5} fact patterns, "
           f"2 prompt forms each")
+
+    # ---- instruction following ---------------------------------------------
+    # The only eval here that contamination cannot touch. Whether a model obeys
+    # "answer with the section number only" has nothing to do with which
+    # sections it memorised, so the number means the same for a model trained
+    # on our A4 data, one that was not, and one that has never seen Indian law.
+    # It shipped in the folder once before without being registered here, so
+    # nothing verified it and colab_eval never ran it.
+    instr = json.load(io.open(os.path.join("shared_eval", "instructions.json"),
+                              encoding="utf-8"))         if os.path.exists(os.path.join("shared_eval", "instructions.json"))         else None
+    if instr:
+        pi = os.path.join(a.out, "instructions.json")
+        if os.path.abspath(pi) != os.path.abspath(
+                os.path.join("shared_eval", "instructions.json")):
+            json.dump(instr, io.open(pi, "w", encoding="utf-8"),
+                      ensure_ascii=False, indent=1)
+        cats = sorted({i["category"] for i in instr})
+        print(f"  instructions.json    {len(instr):>5} items, "
+              f"{len(cats)} categories")
+
+    # ---- the knowledge graph, so the constraint checker can run elsewhere ---
+    # verify_against_kg.py scores a model's free text against the graph:
+    # invented sections, terms outside the statutory envelope, a repealed
+    # provision cited as current law, a mapping that contradicts the verified
+    # table. All of that needs the graph, which lived only in data/r2 -- so the
+    # one check that catches "Section 303 BNS ... imprisonment for life" could
+    # not run on a colleague's clone. Entities and relations only; no source
+    # text beyond the headings, all of it from public Acts.
+    kgp = os.path.join("data", "r2", "kg.json")
+    kg = None
+    if os.path.exists(kgp):
+        full = json.load(io.open(kgp, encoding="utf-8"))
+        kg = {"entities": {k: {kk: vv for kk, vv in v.items()
+                               if kk != "chars"}
+                           for k, v in full["entities"].items()},
+              "relations": full["relations"],
+              "counts": full["counts"],
+              "punishment_is_a_range": full.get("punishment_is_a_range", "")}
+        pk = os.path.join(a.out, "kg.json")
+        json.dump(kg, io.open(pk, "w", encoding="utf-8"), ensure_ascii=False)
+        print(f"  kg.json              {len(kg['entities']):>5} sections, "
+              f"{len(kg['relations'])} relations "
+              f"({os.path.getsize(pk)/1e6:.1f} MB)")
 
     # the case index makes a cited PRECEDENT checkable, not just a section.
     # Names only -- no judgment text -- so it is shareable.
@@ -205,6 +262,14 @@ def main():
         "files": {
             "scenarios.json": {"items": len(scen["items"]),
                                "sha256_16": sha(scen)},
+            **({"instructions.json": {"items": len(instr),
+                                      "categories": len({i["category"]
+                                                         for i in instr}),
+                                      "sha256_16": sha(instr)}}
+               if instr else {}),
+            **({"kg.json": {"sections": len(kg["entities"]),
+                            "relations": len(kg["relations"]),
+                            "sha256_16": sha(kg)}} if kg else {}),
             "bpb_statutes.json": {"docs": len(slice_docs), "chars": chars,
                                   "sha256_16": sha(slice_docs)},
             "code_probe.json": {"items": len(items), "tasks": tasks,
