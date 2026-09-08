@@ -150,7 +150,10 @@ from sizing repos without opening their columns.
 - The REAL gap is structural, not missing text: the file is keyed by IPC
   section, so offences BNS created fresh have no row. The 15 absent sections
   include s.111 organised crime, s.112 petty organised crime and s.113
-  terrorism — exactly what a demo gets asked about. Hand-add them.
+  terrorism. Whether those matter in practice is unknown — we have no data on
+  what the model will be asked — so the reason to add them is that they are
+  offences BNS created fresh and the mapping file structurally cannot contain
+  them, not that they are expected to come up. Hand-add them.
 
 Token accounting, de-duplicated (the earlier ~2M was a naive sum):
 

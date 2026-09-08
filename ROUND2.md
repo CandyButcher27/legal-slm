@@ -45,7 +45,8 @@ has never seen BNSS 35.
 Source: `GSMS-B/indian-legal-sections-bns-bnss-bsa-2023` — 1,059 sections,
 290K tokens, all three codes complete. Also fills the 15 BNS sections the
 mapping file lacks, which include s.111 organised crime, s.112 petty organised
-crime and s.113 terrorism — the ones a demo gets asked about.
+crime and s.113 terrorism — offences BNS created fresh, which an IPC-keyed
+mapping file structurally cannot contain.
 
 **STATUS: DONE and verified exhaustive.** `build_code_corpus.py --out
 data/r2/clean` has run. All three codes are complete -- BNS 1-358, BNSS 1-531,
@@ -57,8 +58,9 @@ cognizable cases, `bsa:61` electronic record, and others).
 
 This closes the structural gap recorded in `CLAUDE.md`: the IPC/BNS mapping
 file covered 343 of 358 BNS sections, and the 15 it lacked were s.111 organised
-crime, s.112 petty organised crime and s.113 terrorism -- the offences a demo
-gets asked about. All three are present here.
+crime, s.112 petty organised crime and s.113 terrorism -- offences BNS created
+fresh, which an IPC-keyed file cannot reach by construction. All three are
+present here.
 
 KNOWN OMISSION: these are SECTIONS only. The BNSS First Schedule, which
 classifies each offence as cognizable or not, bailable or not, and names the
