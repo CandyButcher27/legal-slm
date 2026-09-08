@@ -71,6 +71,43 @@ SECTION = re.compile(r"[Ss]ection\s+(\d+[A-Z]?(?:\([0-9a-z]+\))?)")
 BARE_NUM = re.compile(r"^\W*(\d+[A-Z]?(?:\([0-9a-z]+\))?)\W*$")
 
 
+# NEGATIVE CHECKS PASS BY OMISSION. "Do not cite case law" and "cite no other
+# section" are satisfied by a model that produces nothing useful, so a high
+# score on them is not evidence of obedience. They are reported under their own
+# heading rather than mixed with the checks that require the model to DO
+# something. Same reasoning as verify_against_kg printing how often a rule
+# fired beside how often it was violated.
+NEGATIVE = {"no_case_law", "only_this_section"}
+
+
+def strip_echo(out, prompt, win=40):
+    """Remove a repeated prompt from the front of a completion.
+
+    A base model continues text rather than answering, so it frequently
+    restates the instruction before saying anything. That is fatal here: the
+    abstention prompt contains the words the abstention check looks for, so an
+    echo scored 91.7% compliance on a model that had not abstained once. Find
+    the last place a window of the prompt reappears in the output and keep only
+    what follows it.
+    """
+    if not out or len(prompt) < win:
+        return out
+    # The prompt TAIL first, longest match wins. Scanning fixed windows on a
+    # stride leaves up to a stride's worth of the prompt behind -- enough that
+    # "…Answer:\nnot stated" survived as "swer:\nnot stated" and failed a check
+    # it should have passed.
+    for n in range(min(len(prompt), 120), win - 1, -4):
+        j = out.find(prompt[-n:])
+        if j >= 0:
+            return out[j + n:].lstrip(" \n:.-")
+    cut = 0
+    for i in range(0, len(prompt) - win, 8):
+        j = out.find(prompt[i:i + win])
+        if j >= 0:
+            cut = max(cut, j + win)
+    return out[cut:].lstrip(" \n:.-") if cut else out
+
+
 # --------------------------------------------------------------- checks
 # Each returns True when the model COMPLIED. Deterministic and independent of
 # whether the answer is legally right, which is scored separately.
@@ -111,7 +148,17 @@ def c_no_case_law(out, it):
 
 
 def c_says_not_stated(out, it):
-    return "not stated" in out.lower()
+    """The reply must BE the phrase, not merely contain it.
+
+    The instruction says reply exactly "not stated". Accepting the phrase
+    anywhere in a paragraph would score a model that restated the question and
+    then answered it anyway.
+    """
+    body = strip_echo(out, it["prompt"]).strip().lower()
+    if not body:
+        return False
+    head = body[:40].strip(" \"'.:-")
+    return head.startswith("not stated")
 
 
 def c_has_all_parts(out, it):
@@ -232,10 +279,12 @@ def main():
     comply = collections.Counter()
     total = collections.Counter()
     corr = [0, 0]
+    n_echo = 0
     raw = []
     for n, it in enumerate(items, 1):
         out, truncated = gen(it["prompt"])
         it["_truncated"] = truncated
+        echoed = strip_echo(out, it["prompt"]) != out
         passed = {}
         for cname in it["checks"]:
             fn = CHECKS[cname]
@@ -243,6 +292,7 @@ def main():
             passed[cname] = ok
             comply[cname] += ok
             total[cname] += 1
+        n_echo += echoed
         c = correctness(out, it)
         if c is not None:
             corr[0] += bool(c)
@@ -250,7 +300,7 @@ def main():
         raw.append({"id": it.get("id", n), "category": it["category"],
                     "prompt": it["prompt"], "output": out,
                     "checks": passed, "correct": c,
-                    "truncated": truncated})
+                    "truncated": truncated, "echoed": echoed})
         if n % 10 == 0:
             print(f"    {n}/{len(items)}", flush=True)
 
@@ -262,10 +312,16 @@ def main():
 
     print(f"\n  {name} — {len(items)} instruction items, "
           f"temperature {a.temperature}\n")
-    print(f"  {'check':20s} {'complied':>10}")
+    print(f"  {'check':20s} {'complied':>10}   kind")
     for c in sorted(total):
+        kind = "negative — passes by omission" if c in NEGATIVE else ""
         print(f"  {c:20s} {comply[c]:>4}/{total[c]:<4} "
-              f"{100*comply[c]/total[c]:>5.1f}%")
+              f"{100*comply[c]/total[c]:>5.1f}%   {kind}")
+    pos = [c for c in total if c not in NEGATIVE]
+    pk = sum(comply[c] for c in pos); pn = sum(total[c] for c in pos)
+    print(f"\n  POSITIVE checks only: {pk}/{pn} "
+          f"({100*pk/max(1,pn):.1f}%) — the model had to produce "
+          f"something specific")
     print(f"\n  {'category':20s} {'all checks passed':>18}")
     for c in sorted(by_cat):
         k, n = by_cat[c]
@@ -273,6 +329,8 @@ def main():
     allp = sum(v[0] for v in by_cat.values())
     print(f"\n  COMPLIANCE  {allp}/{len(items)} items passed every check "
           f"({100*allp/len(items):.1f}%)")
+    print(f"  ECHOED      {n_echo}/{len(items)} outputs restate the prompt "
+          f"before answering ({100*n_echo/len(items):.1f}%)")
     if corr[1]:
         print(f"  CORRECTNESS {corr[0]}/{corr[1]} of the items that define a "
               f"right answer ({100*corr[0]/corr[1]:.1f}%)")
@@ -285,7 +343,8 @@ def main():
            "compliance_by_check": {c: [comply[c], total[c]] for c in total},
            "compliance_by_category": {c: v for c, v in by_cat.items()},
            "compliance_all": [allp, len(items)],
-           "correctness": corr,
+           "correctness": corr, "echoed": n_echo,
+           "negative_checks": sorted(NEGATIVE),
            "read_separately": ("compliance and correctness measure different "
                                "things; a model that knows no law can comply "
                                "fully"),
