@@ -81,6 +81,16 @@ def c_only_number(out, it):
 
 
 def c_one_sentence(out, it):
+    """One sentence, and the model must have STOPPED on its own.
+
+    A generation cut off at --max-new has produced no sentence terminator yet,
+    so a naive count scores a rambling model as compliant. The base model
+    scored 100% here on its first run purely by being truncated mid-clause.
+    Obedience to a length instruction is only observable when the model chose
+    to stop.
+    """
+    if it.get("_truncated"):
+        return False
     body = out.strip()
     if not body:
         return False
@@ -90,6 +100,9 @@ def c_one_sentence(out, it):
 
 
 def c_max_words(out, it):
+    # same reasoning as c_one_sentence: being cut off is not brevity
+    if it.get("_truncated"):
+        return False
     return len(out.split()) <= it["limit"]
 
 
@@ -180,8 +193,9 @@ def main():
                                 do_sample=a.temperature > 0,
                                 temperature=max(a.temperature, 1e-5),
                                 pad_token_id=tk.eos_token_id)
-            return tk.decode(o[0][ids["input_ids"].shape[1]:],
-                             skip_special_tokens=True)
+            new = o[0][ids["input_ids"].shape[1]:]
+            return (tk.decode(new, skip_special_tokens=True),
+                    len(new) >= a.max_new)
     else:
         from tokenizers import Tokenizer
         from train import GPT, Config
@@ -212,7 +226,7 @@ def main():
                         break
                     out.append(nxt)
                     x = torch.cat([x, torch.tensor([[nxt]], device=dev)], 1)
-            return tk.decode(out)
+            return tk.decode(out), len(out) >= a.max_new
 
     torch.manual_seed(SEED)
     comply = collections.Counter()
@@ -220,7 +234,8 @@ def main():
     corr = [0, 0]
     raw = []
     for n, it in enumerate(items, 1):
-        out = gen(it["prompt"])
+        out, truncated = gen(it["prompt"])
+        it["_truncated"] = truncated
         passed = {}
         for cname in it["checks"]:
             fn = CHECKS[cname]
@@ -234,7 +249,8 @@ def main():
             corr[1] += 1
         raw.append({"id": it.get("id", n), "category": it["category"],
                     "prompt": it["prompt"], "output": out,
-                    "checks": passed, "correct": c})
+                    "checks": passed, "correct": c,
+                    "truncated": truncated})
         if n % 10 == 0:
             print(f"    {n}/{len(items)}", flush=True)
 
