@@ -1183,3 +1183,64 @@ TRAP when comparing two mapping tables: our keys are `bnss:35` and theirs are
 `35`. A first comparison run reported 0.0% agreement on all 608 pairs because
 the prefix was not stripped on one side. A 0% agreement between two methods
 that each validate near 90% is not a finding, it is a bug.
+
+## The dry run, and two bugs only it would have found (2026-09-09)
+
+`run_kg_chain.sh` gained `DRY=1`: every output goes to `data/r2/dry/`, the
+builds run AT FULL SIZE and only the evaluations are capped. Building against a
+truncated graph would exercise different code paths than the real run — empty
+validation sets, missing chapters — so it would rehearse a program we are not
+going to run. Builds take minutes; evals take hours, and they are what needs
+capping.
+
+Acceptance, all four met on the final rehearsal:
+
+    every stage ran to completion       A0 A1 A2 A3b A3 / B1 B2 B3 B6 B4 / C1 C3 C4
+    one output per stage under dry/     26 files
+    the guard reported, did not crash   0/78, 0/90, 0/71
+    ZERO mtime changes                  19 files under data/r2/clean, kg, shared_eval
+
+### The bug that would have been silent
+
+`generate_a4_v2` built its reverse mapping index with a hardcoded prefix:
+
+    base = "bns:" + tgt.split(":")[-1].split("(")[0].split()[0]
+
+Correct while IPC->BNS was the only mapping in the graph. After A3 merges 482
+`crpc->bnss` and 158 `evid->bsa` edges, a target of `bnss:35` is filed under
+`bns:35` — so BNS s.35 would have been taught, assertively and in the present
+tense, that it replaced CrPC s.41. A real section bound to the wrong Act's
+ancestor. Nothing downstream would have flagged it; the items look perfectly
+well-formed. Same failure class as the `bns_equivalent` positional-pairing bug.
+
+### A4 GENERATES FOR IN-FORCE CODES ONLY
+
+The crash that led there was `KeyError: 'crpc'` — `generate_a4.ACT` knows only
+bns/bnss/bsa. The fix is NOT to add the old codes. Every template in A4 states
+its fact in the present tense ("Section N of the X deals with ..."), so running
+them over repealed provisions would teach repealed law as current law, which is
+the exact confusion the 2023 reform created and this corpus exists to fix. The
+old codes still appear throughout A4, on the correct side of the sentence: as
+the ancestor in mapping items.
+
+A4 v4 is 17,164 items over the 1,059 in-force sections, up from v3's 13,993.
+The growth is the BNSS and BSA ancestors that did not exist before A2/A3.
+
+### Stage C is longer than one night
+
+Measured in the rehearsal: 80 seconds per scenario on CPU.
+
+    C1  71 scenarios x 5 seeds     ~8 hours
+    C3  90 extraction items        ~2 hours
+    C4  verification               minutes
+
+The chain is ordered by value so a cutoff degrades rather than fails, but five
+seeds of C1 will not co-exist with the rest in a single overnight window.
+
+The rehearsal itself runs ONE seed, not five: C1 exists to measure seed
+variance, which a rehearsal cannot do and does not need to, and five runs of
+the same code path cost 12 minutes to learn nothing.
+
+LESSON: the dry run's value was not that it proved the chain works. It is that
+two of its stages were wrong in ways that produce plausible output — a crash is
+cheap, and the mis-filed mapping would have shipped.

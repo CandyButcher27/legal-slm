@@ -141,6 +141,13 @@ def main():
     ap.add_argument("--clean", default=os.path.join("data", "r2", "clean"))
     ap.add_argument("--out", default=os.path.join("data", "r2", "a4_v2.jsonl"))
     ap.add_argument("--seed", type=int, default=20260907)
+    # Passed straight through to guard_eval_overlap. Hardcoding them meant a
+    # dry run checked the REAL kit and overwrote the REAL guard report, so the
+    # rehearsal quietly damaged the thing it was rehearsing.
+    ap.add_argument("--shared", default="shared_eval",
+                    help="eval kit the guard checks this build against")
+    ap.add_argument("--guard-report",
+                    default=os.path.join("data", "r2", "guard_report.json"))
     a = ap.parse_args()
 
     kg = json.load(io.open(a.kg, encoding="utf-8"))
@@ -161,9 +168,17 @@ def main():
             # them a sub-clause target, which is why the kit's sub-clause
             # mapping items came out looking "uncontaminated": A4 never taught
             # them. The full target is kept for the text.
+            # THE TARGET'S OWN CODE, not a hardcoded "bns:". This read
+            # `base = "bns:" + ...` from when IPC->BNS was the only mapping in
+            # the graph. Now that A3 merges 482 crpc->bnss and 158 evid->bsa
+            # edges, a target of `bnss:35` was being filed under `bns:35`, so
+            # BNS s.35 would have been taught that it replaced CrPC s.41 —
+            # a real section bound to the wrong Act's ancestor, stated
+            # assertively in training text. Nothing downstream would flag it.
             tgt = r["object"]
-            base = "bns:" + tgt.split(":")[-1].split("(")[0].split()[0]
-            rel["replaced_by_rev"].setdefault(base, []).append(
+            code_of = tgt.split(":")[0] if ":" in tgt else "bns"
+            num = tgt.split(":")[-1].split("(")[0].split()[0]
+            rel["replaced_by_rev"].setdefault(f"{code_of}:{num}", []).append(
                 (r["subject"].split(":")[-1], tgt.split(":")[-1]))
 
     bodies = load_bodies(a.clean)
@@ -189,9 +204,23 @@ def main():
 
     rnd = random.Random(a.seed)
     n_kind, total, chars, dropped = {}, 0, 0, 0
+    skipped_old = 0
     os.makedirs(os.path.dirname(a.out) or ".", exist_ok=True)
     with io.open(a.out, "w", encoding="utf-8") as fh:
         for key, e in ents.items():
+            # A4 GENERATES FOR IN-FORCE CODES ONLY. Stage A0 added IPC, CrPC
+            # and the Evidence Act as entities so that both ends of every
+            # mapping are grounded and derive_mappings has text to align. They
+            # are NOT training material here: every template in this file
+            # states its fact in the present tense ("Section N of the X deals
+            # with ..."), so running them over repealed provisions would teach
+            # repealed law as current law — the exact confusion the 2023 reform
+            # created and the one this corpus exists to fix. The old codes
+            # still appear throughout A4, on the correct side of the sentence:
+            # as the ancestor in the mapping items.
+            if e["code"] not in ACT:
+                skipped_old += 1
+                continue
             rows = items_for_section(key, e, rel, rnd)
             p = rel["punished_by"].get(key)
             if p:
@@ -210,8 +239,13 @@ def main():
                 chars += len(r["text"])
                 total += 1
 
-    print(f"  {total:,} items over {len(ents):,} sections "
-          f"({total/len(ents):.1f} each)\n")
+    # Report against the IN-FORCE sections, which are the only generation
+    # sources. Dividing by len(ents) after A0 counted the 1,234 repealed-code
+    # entities too and halved the apparent items-per-section.
+    live = len(ents) - skipped_old
+    print(f"  {total:,} items over {live:,} in-force sections "
+          f"({total/max(1, live):.1f} each); {skipped_old:,} repealed-code "
+          f"sections skipped as generation sources\n")
     for k, n in sorted(n_kind.items(), key=lambda x: -x[1]):
         print(f"    {k:26s} {n:>7,}")
     print(f"\n  {chars:,} characters ~= {chars//4:,} tokens (rough)")
@@ -224,7 +258,9 @@ def main():
     # repeat it silently.
     import subprocess
     rc = subprocess.run([sys.executable, "guard_eval_overlap.py",
-                         "--train", a.out]).returncode
+                         "--train", a.out,
+                         "--shared", a.shared,
+                         "--report", a.guard_report]).returncode
     if rc:
         print("\n  the file is written but MUST NOT be trained on as-is.")
     return rc
