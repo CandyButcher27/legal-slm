@@ -38,7 +38,10 @@ graph expansion that nothing implemented.
            ▼
     A2 derive_mappings ──► r2/derived_mappings.json
            │                        │
-    A3 merge_mappings ◄─────────────┘
+    A3b cross_check_mappings ◄──────┘  + indiacode.ecourtsindia mapping.csv
+           │  r2/derived_mappings_checked.json  (adds `corroborated`)
+           ▼
+    A3 merge_mappings
            │  kg/kg_merged.json  ──copy──►  r2/kg.json   (stable name)
            │
        ┌───┴──────┬──────────────┬─────────────────┐
@@ -67,6 +70,8 @@ only, and only for artifacts those rounds genuinely own.
     A0   data/r2/clean/{ipc,crpc,evid}__sections.parquet
     A1   data/r2/kg/kg_base.json
     A2   data/r2/derived_mappings.json
+    A3b  data/r2/derived_mappings_checked.json
+         data/r2/mapping_ecourtsindia.csv   (fetched, cached, CC BY 4.0)
     A3   data/r2/kg/kg_merged.json   +  copy to data/r2/kg.json
     B1   data/r2/eval/extraction.json
     B2   data/r2/scenarios_v2.json
@@ -132,8 +137,9 @@ truth already carved from them.
 
 ## Phase 2 — derived mappings   [NEW: derive_mappings.py, merge_mappings.py]
 
-    2.1  derive_mappings.py   validate first, emit second
-    2.2  merge_mappings.py    fold the derived edges into the graph
+    2.1  derive_mappings.py       validate first, emit second
+    2.2  cross_check_mappings.py  corroborate against an independent table
+    2.3  merge_mappings.py        fold the derived edges into the graph
 
 A2 scores alignment against the 523 known IPC->BNS pairs and prints precision
 and coverage, then emits CrPC->BNSS and Evidence->BSA only if precision holds.

@@ -1119,3 +1119,67 @@ the inferred predicate, its method tag, and its validated precision.
 LESSON: a stage that adds a new KIND of fact must check the dataset's own
 self-description, not just its contents. The header was written by an earlier
 stage that had no way to know this one would exist.
+
+## Stage A3b — the derived mappings, corroborated independently (2026-09-09)
+
+A fair challenge to the A2 approach: why infer a mapping that has surely been
+published? Searched properly, and the answer is more interesting than either
+"yes" or "no".
+
+Published CrPC->BNSS tables exist in quantity (Allahabad Law Agency, Vakeel360,
+Jurigram, eCourtsIndia, LawSikho, Veritect). None found is an OFFICIAL
+government concordance — they are publisher analyses. Two of the sites return
+**403 to automated fetch**. The Acts themselves carry no concordance: BNSS
+s.531 is repeal-and-savings only, BSA has nothing. Eight Hugging Face searches
+turn up no mapping dataset; `dev2703/bnss-2023-dataset` is 531 BNSS sections
+with topic annotations and no CrPC column, and `jbp123/bns` is IPC<->BNS, which
+we already had.
+
+What DOES exist and is machine-readable:
+
+    https://indiacode.ecourtsindia.com/data/mapping.csv
+    2,016 rows, CC BY 4.0, no API key, open CORS
+    from_act,from_num,from_heading,to_act,to_num,to_heading,relation,score
+    ipc->bns 553, crpc->bnss 500, iea->bsa 185, income-tax 778 (noise)
+
+IT IS NOT GROUND TRUTH. It carries a `score` column and its own documentation
+says the rows are text-similarity measurements. So it is a second independent
+DERIVATION, not a concordance — which is worth more than it sounds.
+
+### Two independent methods agreeing beats either one's precision estimate
+
+    their ipc->bns on our 523 hand-verified pairs   467/487 = 95.9%
+    ours  same task, unfiltered                               88.2%
+    ours  at the margin 0.30 operating point                   97.8%
+
+    crpc->bnss   overlap 450   agree 449 = 99.8%
+    evid->bsa    overlap 158   agree 158 = 100.0%
+
+607 of 608 overlapping mappings agree. A shared error would have to be a shared
+SYSTEMATIC error rather than a coincidence, so this is far stronger evidence
+than 97.8% self-reported. `cross_check_mappings.py` writes a `corroborated`
+flag onto each mapping and `merge_mappings.py` carries it onto the graph edge,
+so a generator can state the doubly-confirmed ones assertively and hedge the
+rest.
+
+Ours is kept where the two disagree: it scores higher on the only task with
+real ground truth. External-only rows (32 for crpc) are single-source by
+definition and are NOT merged without `--adopt-external`.
+
+### The review queue is one row
+
+    crpc s.54   ours BNSS 53   theirs BNSS 52
+                their score 0.4698 (low), our margin 0.5408 (high)
+
+One mapping for a human to settle, against 640 that would otherwise have been
+taken on trust.
+
+METHOD NOTE, and the reason this stage exists: a second opinion is cheap and
+tells you something a better single estimate cannot. Prefer looking for a
+published source before building an estimator — but check what the "published"
+source actually is, because this one turned out to be an estimator too.
+
+TRAP when comparing two mapping tables: our keys are `bnss:35` and theirs are
+`35`. A first comparison run reported 0.0% agreement on all 608 pairs because
+the prefix was not stripped on one side. A 0% agreement between two methods
+that each validate near 90% is not a finding, it is a bug.

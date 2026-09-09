@@ -55,14 +55,22 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--kg", default=os.path.join("data", "r2", "kg",
                                                  "kg_base.json"))
-    ap.add_argument("--derived", default=os.path.join(
-        "data", "r2", "derived_mappings.json"))
+    # Prefer the cross-checked file (stage A3b) when it exists: it carries the
+    # `corroborated` flag that says whether an independent derivation reached
+    # the same answer. Falls back to the raw A2 output so the merge still works
+    # if the cross-check was skipped or its network fetch failed.
+    ap.add_argument("--derived", default=None)
     ap.add_argument("--out", default=os.path.join("data", "r2", "kg",
                                                   "kg_merged.json"))
     ap.add_argument("--stable", default=os.path.join("data", "r2", "kg.json"),
                     help="copy of the merged graph under the name six "
                          "downstream scripts already default to")
     a = ap.parse_args()
+
+    if a.derived is None:
+        checked = os.path.join("data", "r2", "derived_mappings_checked.json")
+        raw = os.path.join("data", "r2", "derived_mappings.json")
+        a.derived = checked if os.path.exists(checked) else raw
 
     kg = json.load(io.open(a.kg, encoding="utf-8"))
     ents, rels = kg["entities"], kg["relations"]
@@ -81,6 +89,7 @@ def main():
     tag = f"tfidf_{derived.get('method', '?')}_margin{derived.get('min_margin', '?')}"
 
     added, skipped, dangling = collections.Counter(), collections.Counter(), 0
+    corrob = collections.Counter()
     for group, table in (derived.get("mappings") or {}).items():
         old, new = CODE_OF.get(group, (group, group))
         for sec, m in table.items():
@@ -91,14 +100,22 @@ def main():
             if s not in ents or o not in ents:
                 dangling += 1                # never add an edge to nothing
                 continue
+            # `corroborated` travels with the edge. It is the field a generator
+            # should read before stating a mapping as fact: True means a second,
+            # independently built derivation reached the same answer, which is
+            # much stronger than either method's own precision estimate.
             rels.append({"subject": s, "predicate": "replaced_by", "object": o,
                          "source": s, "method": tag,
-                         "score": m.get("score"), "margin": m.get("margin")})
+                         "score": m.get("score"), "margin": m.get("margin"),
+                         "corroborated": bool(m.get("corroborated"))})
             have.add((s, "replaced_by"))
             added[group] += 1
+            if m.get("corroborated"):
+                corrob[group] += 1
 
     for g in sorted(set(added) | set(skipped)):
         print(f"  {g:12s} +{added[g]:>4} derived   "
+              f"{corrob[g]:>4} corroborated independently   "
               f"{skipped[g]:>4} already verified")
     if dangling:
         print(f"  {dangling} derived edges dropped: an endpoint is not an entity")
@@ -107,7 +124,9 @@ def main():
     kg["merged_mappings"] = {
         "from": a.derived, "method": tag,
         "validation": derived.get("validation"),
-        "added": dict(added), "skipped_verified": dict(skipped)}
+        "added": dict(added), "corroborated": dict(corrob),
+        "skipped_verified": dict(skipped),
+        "cross_check": derived.get("cross_check")}
 
     # THE GRAPH'S OWN HEADER ASSERTS SOMETHING THIS STAGE FALSIFIES.
     # `build_legal_kg` writes "all facts are EXTRACTED; none inferred", which
