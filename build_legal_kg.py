@@ -71,6 +71,16 @@ CODES = {
     "bns": ("The Bharatiya Nyaya Sanhita, 2023", "2023-07-01", "ipc"),
     "bnss": ("The Bharatiya Nagarik Suraksha Sanhita, 2023", "2023-07-01", "crpc"),
     "bsa": ("The Bharatiya Sakshya Adhiniyam, 2023", "2023-07-01", "evid"),
+    # The repealed codes, added 2026-09-09 by build_old_codes.py (stage A0).
+    # Without them `replaced_by` pointed at `ipc:302` and 522 other subjects
+    # that were not entities in this graph, and `derive_mappings.py` had no
+    # CrPC or Evidence text to align against -- nor any IPC text to validate
+    # the alignment on before trusting it. They replace nothing, so the third
+    # field is None; that they are themselves repealed is recoverable from the
+    # 2023 entry that names them.
+    "ipc": ("The Indian Penal Code, 1860", "1862-01-01", None),
+    "crpc": ("The Code of Criminal Procedure, 1973", "1974-04-01", None),
+    "evid": ("The Indian Evidence Act, 1872", "1872-09-01", None),
 }
 
 WORDNUM = {

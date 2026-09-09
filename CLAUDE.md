@@ -973,3 +973,73 @@ before planning around it -- the same lesson the BNS correction recorded.
 
 `bns_scenarios` (2,480 rows, 9.99M tokens as packed) is the only genuinely
 instruction-shaped source in the corpus.
+
+## Stage A0 — the graph now holds the repealed codes too (2026-09-09)
+
+`build_legal_kg.py` had `CODES = {bns, bnss, bsa}` and globbed
+`data/r2/clean/*__sections.parquet`, where only those three files existed, so
+the chain's "grow the graph" stage reproduced the same 1,059 entities every
+time. `build_old_codes.py` adds IPC, CrPC and the Evidence Act from
+`data/base/clean/indiacode__central_acts.parquet`.
+
+    entities   1,059 -> 2,293      ipc 534, crpc 527, evid 173
+    relations  2,646 -> 3,811      punished_by 288 -> 643
+                                   cross_references 776 -> 1,586
+    pre-existing entities altered  0
+    dangling replaced_by subjects  523 -> 24
+
+This adds no valuable new TEXT — Round 1 already trained all three at 12x
+weight. It adds grounding: `replaced_by` pointed at `ipc:302` and 522 other
+subjects that were not entities, and `derive_mappings.py` had no CrPC or
+Evidence text to align against nor any IPC text to validate the alignment on.
+
+### The section number is only in the URL
+
+It is NOT recoverable from the record. Only 55 of 609 IPC bodies begin with
+their own number, and the `sections` column holds sections the text CITES, not
+the section it IS — record 2085 carries `['2','4']` because s.4 mentions s.2.
+Inferring from ordinal position would be wrong wherever a lettered section was
+inserted or an old one repealed. The `url` column is the India Code permalink
+and carries `sectionno=` explicitly, present on 100% of rows for all three Acts.
+
+### The collapse is unambiguous, and was checked before it was trusted
+
+India Code stores one record per sub-clause, each repeating the ENTIRE section
+text: IPC s.499 appears 16 times in full, CrPC s.167 78 times.
+
+    Act                     rows   distinct sectionno   distinct texts   texts
+                                                                    spanning >1
+    Indian Penal Code        609            534             534            0
+    Code of Criminal Proc.   821            527             527            0
+    Indian Evidence Act      211            173             173            0
+
+Zero texts span more than one section number, so section identity and text
+identity agree exactly and no record is merged across a boundary. 534 and 527
+match `build_code_corpus.py`'s own header table; Evidence comes out at 173
+against its stated 172.
+
+### The line-2 contract, which would have corrupted every old-code entity
+
+`build_legal_kg.build()` reads line 0 as Act title, line 1 as heading, **line 2
+as the chapter**, and lines 3+ as the body. The 2023 parquets carry a real
+chapter on line 2; India Code records have body text there. Emitted as-is,
+every old-code entity would have recorded its first body line as a chapter AND
+lost that line from the body, so the punishment regex and the cross-reference
+scan would both have read truncated text. `build_old_codes.py` inserts a blank
+line 2, so the chapter comes out empty and no `in_chapter` edge is written —
+confirmed by `in_chapter` staying at exactly 1,059 after the expansion.
+
+### 24 IPC sections are absent FROM THE SOURCE, not dropped
+
+    8, 10, 11, 12, 25, 26, 31, 41, 48, 52, 63, 82, 96, 159, 171I, 319, 362,
+    379A, 379B, 417, 444, 446, 479, 500
+
+Verified against the raw parquet: none of the 24 has a record in India Code's
+IPC at all — 499 and 501 are present, 500 is not. Several are definition
+sections (s.8 gender, s.10 man/woman, s.11 person) and s.500 is the defamation
+punishment, so the gap is not confined to obscure provisions. 499 of the 523
+verified IPC->BNS pairs still have both ends grounded, which is enough to
+validate `derive_mappings.py` against.
+
+LESSON, the same one the BNS correction recorded: a residual after a join is
+worth opening. These looked like an extraction bug and were a source gap.
