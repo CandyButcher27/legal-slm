@@ -1043,3 +1043,79 @@ validate `derive_mappings.py` against.
 
 LESSON, the same one the BNS correction recorded: a residual after a join is
 worth opening. These looked like an extraction bug and were a source gap.
+
+## Stages A2/A3 — CrPC->BNSS and Evidence->BSA derived (2026-09-09)
+
+`data/r2/ipc_bns.json` had 523 verified IPC->BNS pairs and nothing equivalent
+for the other two codes, so the graph knew IPC 302 became BNS 103 and had no
+idea CrPC 41 became BNSS 35. `derive_mappings.py` aligns section bodies by
+TF-IDF cosine; `merge_mappings.py` folds the result into the graph.
+
+    relations  3,811 -> 4,451
+    replaced_by  verified_map_563       523
+                 tfidf_body_margin0.3   640     crpc->bnss 482, evid->bsa 158
+
+### The method was scored on a solved problem before touching an unsolved one
+
+Validation is IPC->BNS, where the answer is already known: 499 of the 523
+verified pairs have both ends present as entities. Three scorings were tried
+rather than assumed, because it is genuinely unobvious which should win —
+headings were often preserved verbatim across the reform, but many were
+reworded, while bodies carry more signal AND more shared boilerplate.
+
+    body      precision@1  440/499 = 88.2%     <- winner
+    heading                403/493 = 81.7%
+    combined               438/499 = 87.8%
+
+Evaluated on BASE sections: the verified table records sub-clause targets
+(420 -> `bns:318(4)`) but the graph holds base sections, so scoring against the
+full string would report granularity as failure.
+
+### The operating point is the knee of the measured curve, not a guess
+
+Predictions are discarded when the top match's lead over the runner-up is below
+a margin. Precision rises with the margin and then stops:
+
+    margin | IPC->BNS validation | CrPC->BNSS | Evid->BSA
+      0.00 |  499   88.2%        | 527  100%  | 173  100%
+      0.10 |  429   93.7%        | 516   98%  | 168   97%
+      0.20 |  367   96.7%        | 503   95%  | 161   93%
+      0.30 |  314   97.8%        | 482   91%  | 158   91%   <- chosen
+      0.40 |  262   97.7%        | 447   85%  | 151   87%
+      0.60 |  149   96.6%        | 288   55%  | 112   65%
+
+Above 0.30 coverage falls and precision does not improve. The gate requires
+97.8% >= 95% before anything is emitted.
+
+### 21/21 on well-known reform pairs, but note the confound
+
+Spot-checked against widely reported mappings — CrPC 41->35, 154->173, 161->180,
+164->183, 173->193, 190->210, 200->223, 313->351, 320->359, 438->482, 125->144,
+144->163, 167->187, 482->528; Evidence 3->2, 8->6, 25->23, 32->26, 45->39,
+65B->63, 114->119. All 21 correct, all with margins comfortably above the
+threshold. These are not a verified table and they are an EASY subset — famous
+precisely because they are clean one-to-one mappings — so treat this as
+corroboration, not as a precision estimate.
+
+The 88.2% baseline is probably pessimistic for these two codes in any case:
+BNSS and BSA largely renumber their predecessors, whereas BNS consolidated 563
+IPC sections into 459. Coverage at every margin is far higher for crpc/evid
+than the retained fraction for ipc, which is consistent with that.
+
+### Derived and verified edges are tagged apart, never blended
+
+Both are `replaced_by` so downstream needs no special case, but `method`
+separates them and carries `score`/`margin`. A generator that states a mapping
+assertively in training text can restrict to verified edges; one that only
+needs relatedness can use both. An existing verified edge is never overwritten.
+
+`merge_mappings.py` also REWRITES THE GRAPH'S OWN HEADER. `build_legal_kg`
+writes `extracted_vs_inferred: "all facts are EXTRACTED; none inferred"`, which
+was true of every edge it produced and stops being true the moment a derived
+mapping is merged. Left alone, a consumer would read that line and treat a
+97.8%-precision inference as ground truth. It is now rewritten in place to name
+the inferred predicate, its method tag, and its validated precision.
+
+LESSON: a stage that adds a new KIND of fact must check the dataset's own
+self-description, not just its contents. The header was written by an earlier
+stage that had no way to know this one would exist.
