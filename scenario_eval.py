@@ -170,6 +170,10 @@ def main():
     p.add_argument("--form", default="completion",
                    choices=["completion", "instruction", "both"])
     p.add_argument("--max-new", type=int, default=140)
+    p.add_argument("--limit", type=int, default=0,
+                   help="score only the first N scenarios. A smoke test for "
+                        "the chain, never a measurement -- the report is "
+                        "marked partial so it cannot be quoted as one.")
     # TEMPERATURE AND SEED WERE BOTH HARDCODED, which made every number this
     # script has ever produced a single unmeasured draw. At 22 scenarios one
     # item is 4.5 points, so the 4.5% vs 9.1% gap between the two prompt forms
@@ -259,6 +263,13 @@ def main():
         scen = [tuple(x) for x in
                 json.load(io.open(a.scenarios, encoding="utf-8"))]
         print(f"  {len(scen)} scenarios from {a.scenarios}")
+    # A capped run is a SMOKE TEST, not a measurement, and the output says so:
+    # `partial` lands in the report so a 5-scenario result can never be read
+    # beside a 71-scenario one as though the two were comparable.
+    partial = bool(a.limit and a.limit < len(scen))
+    if a.limit:
+        scen = scen[:a.limit]
+        print(f"  --limit {a.limit}: PARTIAL RUN, not a measurement")
     torch.manual_seed(a.seed)
     forms = (["completion", "instruction"] if a.form == "both" else [a.form])
     recs, agg = [], {}
@@ -303,6 +314,8 @@ def main():
     os.makedirs(os.path.dirname(a.out) or ".", exist_ok=True)
     json.dump({"model": name, "generated": datetime.now().isoformat(timespec="seconds"),
                "device": dev, "scenarios": len(scen),
+               "partial": partial, "limit": a.limit or None,
+               "max_new": a.max_new, "temperature": a.temperature,
                "why_handwritten": ("bns_scenarios has 2,480 ready-made items "
                                    "but 0 are held out and it was packed at 8x, "
                                    "so our model saw each eight times"),

@@ -66,14 +66,19 @@ def months(m):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--kg", default=os.path.join("data", "r2", "kg.json"))
-    ap.add_argument("--out", default=os.path.join("shared_eval",
-                                                  "extraction.json"))
+    ap.add_argument("--out", default=os.path.join("data", "r2", "eval",
+                                                  "extraction.json"),
+                    help="source of record; the kit copy is exported from here")
+    ap.add_argument("--limit", type=int, default=0,
+                    help="cap items per category, for the chain's dry run")
     ap.add_argument("--per-kind", type=int, default=30)
     ap.add_argument("--min-ratio", type=float, default=2.0,
                     help="a comparison pair's maxima must differ by at least "
                          "this factor, or the item is a coin flip")
     ap.add_argument("--seed", type=int, default=20260909)
     a = ap.parse_args()
+    if a.limit:
+        a.per_kind = min(a.per_kind, a.limit)
 
     kg = json.load(io.open(a.kg, encoding="utf-8"))
     E = kg["entities"]

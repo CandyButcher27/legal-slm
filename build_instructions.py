@@ -18,7 +18,12 @@ sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--kg", default=os.path.join("data", "r2", "kg.json"))
-ap.add_argument("--out", default=os.path.join("shared_eval", "instructions.json"))
+ap.add_argument("--out", default=os.path.join("data", "r2", "eval",
+                                              "instructions.json"),
+                help="SOURCE OF RECORD. shared_eval/ is a distribution "
+                     "directory built by export_shared_eval.py; writing "
+                     "straight into it left these items unhashed in "
+                     "MANIFEST.json and unchecked by the A4 guard.")
 ap.add_argument("--seed", type=int, default=20260908)
 a = ap.parse_args()
 

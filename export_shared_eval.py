@@ -56,6 +56,9 @@ def main():
                     default=os.path.join("data", "r2", "scenarios_v2.json"),
                     help="fact-pattern file; falls back to the 22 in "
                          "scenario_eval.py if absent")
+    ap.add_argument("--evaldir", default=os.path.join("data", "r2", "eval"),
+                    help="source of record for the generated eval items; "
+                         "shared_eval/ is the distribution copy")
     ap.add_argument("--n", type=int, default=150, help="mapping items")
     ap.add_argument("--bpb-chars", type=int, default=600_000,
                     help="characters in the shareable statutes BPB slice. "
@@ -155,6 +158,17 @@ def main():
     # about +/-4.9pp, and covers 18 of the 21 BNS chapters instead of 10.
     from scenario_eval import SCENARIOS, COMPLETION, INSTRUCTION
     rows = SCENARIOS
+    # FALLING BACK HERE USED TO BE SILENT, AND THAT IS A KIT-CORRUPTING BUG.
+    # If the file was absent this quietly shipped the 22 scenarios hard-coded in
+    # scenario_eval.py instead of the 71, wrote a valid-looking MANIFEST.json
+    # over them, and printed nothing unusual. The chain would report the step as
+    # a success. Refuse instead: a missing source file is a broken build, not a
+    # default.
+    if not os.path.exists(a.scenarios):
+        sys.exit(f"scenarios file missing: {a.scenarios}\n"
+                 f"Run build_scenarios.py (stage B2) first. Refusing to fall "
+                 f"back to the {len(SCENARIOS)} built into scenario_eval.py — "
+                 f"that would ship a different item set under the same name.")
     if os.path.exists(a.scenarios):
         rows = [tuple(x) for x in
                 json.load(io.open(a.scenarios, encoding="utf-8"))]
@@ -177,17 +191,39 @@ def main():
     # on our A4 data, one that was not, and one that has never seen Indian law.
     # It shipped in the folder once before without being registered here, so
     # nothing verified it and colab_eval never ran it.
-    instr = json.load(io.open(os.path.join("shared_eval", "instructions.json"),
-                              encoding="utf-8"))         if os.path.exists(os.path.join("shared_eval", "instructions.json"))         else None
-    if instr:
-        pi = os.path.join(a.out, "instructions.json")
-        if os.path.abspath(pi) != os.path.abspath(
-                os.path.join("shared_eval", "instructions.json")):
-            json.dump(instr, io.open(pi, "w", encoding="utf-8"),
-                      ensure_ascii=False, indent=1)
-        cats = sorted({i["category"] for i in instr})
-        print(f"  instructions.json    {len(instr):>5} items, "
-              f"{len(cats)} categories")
+    # READ FROM THE SOURCE OF RECORD, NOT FROM THE KIT. This used to load
+    # shared_eval/instructions.json and copy it onto itself, so the kit was its
+    # own input: whatever happened to be sitting there got re-hashed into the
+    # manifest as though it had just been built. The items are now built into
+    # data/r2/eval/ by B1 and B3, and this exports them.
+    ip = os.path.join(a.evaldir, "instructions.json")
+    if not os.path.exists(ip):
+        sys.exit(f"instructions file missing: {ip}\n"
+                 f"Run build_instructions.py (stage B3) first. It used to be "
+                 f"optional here, which is how a kit shipped once with the "
+                 f"items present but unregistered in MANIFEST.json — so "
+                 f"nothing verified them and colab_eval never ran them.")
+    instr = json.load(io.open(ip, encoding="utf-8"))
+    json.dump(instr, io.open(os.path.join(a.out, "instructions.json"), "w",
+                             encoding="utf-8"), ensure_ascii=False, indent=1)
+    cats = sorted({i["category"] for i in instr})
+    print(f"  instructions.json    {len(instr):>5} items, "
+          f"{len(cats)} categories")
+
+    # ---- extraction: ask for the value, not the remembered clause ----------
+    # 59 of the 60 punishment items have their gold sentence verbatim in A4, so
+    # only one survives the clean subset. These ask for a value instead, which
+    # a model cannot answer by recognising a string it has read. Shipped and
+    # hashed here so a returned run is verifiable like every other stage.
+    xp = os.path.join(a.evaldir, "extraction.json")
+    extr = (json.load(io.open(xp, encoding="utf-8"))
+            if os.path.exists(xp) else None)
+    if extr:
+        json.dump(extr, io.open(os.path.join(a.out, "extraction.json"), "w",
+                                encoding="utf-8"), ensure_ascii=False, indent=1)
+        xcats = sorted({i["category"] for i in extr})
+        print(f"  extraction.json      {len(extr):>5} items, "
+              f"{len(xcats)} categories")
 
     # ---- the knowledge graph, so the constraint checker can run elsewhere ---
     # verify_against_kg.py scores a model's free text against the graph:
@@ -262,6 +298,10 @@ def main():
         "files": {
             "scenarios.json": {"items": len(scen["items"]),
                                "sha256_16": sha(scen)},
+            **({"extraction.json": {"items": len(extr),
+                                    "categories": len({i["category"]
+                                                       for i in extr}),
+                                    "sha256_16": sha(extr)}} if extr else {}),
             **({"instructions.json": {"items": len(instr),
                                       "categories": len({i["category"]
                                                          for i in instr}),
@@ -320,6 +360,18 @@ def main():
             "generation_generic": {"emitted": 30, "real": 30, "invented": 0},
         },
     }
+    # A KIT VERSION, so a drifting item set is detectable rather than implied.
+    # `instructions.json` is GENERATED FROM THE GRAPH, so expanding the graph
+    # moved 2 of its 78 items (multi_part samples sections that carry a
+    # punishment envelope, and the expansion added 355 of those). Returned runs
+    # are grouped by the code_probe hash, which did NOT change, so two runs
+    # scored on different instruction items would have been pooled silently.
+    # This digest covers every shipped file, so any drift changes it.
+    man["kit_version"] = hashlib.sha256(
+        "".join(f"{k}:{v['sha256_16']}" for k, v in
+                sorted(man["files"].items())).encode()).hexdigest()[:12]
+    print(f"  kit_version          {man['kit_version']}")
+
     pm = os.path.join(a.out, "MANIFEST.json")
     json.dump(man, io.open(pm, "w", encoding="utf-8"), indent=2)
     print(f"\n  MANIFEST.json        seed {SEED}, no gated text")

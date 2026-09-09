@@ -1,5 +1,5 @@
 {
-  "generated": "2026-09-08T23:55:05",
+  "generated": "2026-09-09T14:37:51",
   "seed": 20260905,
   "why_frozen": "distractors are sampled; if each person regenerated items the scores would not be comparable and nobody would notice. Load these, never re-derive them.",
   "contains_gated_text": false,
@@ -14,15 +14,20 @@
       "items": 71,
       "sha256_16": "781b4431c8381c7e"
     },
+    "extraction.json": {
+      "items": 90,
+      "categories": 3,
+      "sha256_16": "a8b4c5ed68fc1ff2"
+    },
     "instructions.json": {
       "items": 78,
       "categories": 7,
-      "sha256_16": "41c3dfae08cc35dc"
+      "sha256_16": "f5ccb7d7a53bac37"
     },
     "kg.json": {
-      "sections": 1059,
-      "relations": 2646,
-      "sha256_16": "222d3ca03c159c70"
+      "sections": 2293,
+      "relations": 4451,
+      "sha256_16": "f93e9e6ee5bb3a2e"
     },
     "bpb_statutes.json": {
       "docs": 534,
@@ -76,5 +81,6 @@
       "real": 30,
       "invented": 0
     }
-  }
+  },
+  "kit_version": "e6ed08ff3bb7"
 }

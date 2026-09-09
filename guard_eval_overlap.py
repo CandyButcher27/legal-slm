@@ -153,6 +153,29 @@ def main():
                   "for the\n         same instruction, so the eval measures "
                   "transfer.")
 
+    # ---- extraction: hard fail --------------------------------------------
+    # These items exist BECAUSE the punishment task was contaminated: 59 of its
+    # 60 gold sentences are quoted verbatim in A4, so only one survives the
+    # clean subset. The extraction items ask for a value instead of a clause --
+    # "maximum term under s.149?" -> "life" -- and that only stays uncontaminated
+    # if their PHRASING is kept out of the training set too. Guarding them is
+    # the whole reason they are worth building.
+    xp = os.path.join(a.shared, "extraction.json")
+    if os.path.exists(xp):
+        xs = json.load(io.open(xp, encoding="utf-8"))
+        bad = probe_instructions(xs, blob)      # same {prompt, category} shape
+        doc["evals"]["extraction.json"] = {"items": len(xs),
+                                           "collisions": len(bad),
+                                           "enforced": True}
+        ok = not bad
+        print(f"  {'OK  ' if ok else 'FAIL':5s} extraction.json    "
+              f"{len(bad):>4}/{len(xs):<4} collide   HARD FAIL at any")
+        if bad:
+            fail.append(f"extraction.json: {len(bad)} prompts are in the "
+                        f"training set")
+            for i, c in bad[:5]:
+                print(f"         item {i} [{c}]")
+
     # ---- scenarios: hard fail --------------------------------------------
     sp = os.path.join(a.shared, "scenarios.json")
     if os.path.exists(sp):
