@@ -322,7 +322,9 @@ def main():
     gres, graw = {}, {}
     if not a.skip_generation:
         for suite in ("house", "generic"):
-            torch.manual_seed(20260905)
+            # --seed governs BOTH sampled stages. Leaving this hardcoded
+            # meant --seed 7 moved the scenario stage and not this one.
+            torch.manual_seed(a.seed)
             rows, e_t, ok_t, bad_t = [], 0, 0, 0
             for p in gen[suite]:
                 clean = re.sub(r"<\|[^|]+\|>", "", p["prompt"])
