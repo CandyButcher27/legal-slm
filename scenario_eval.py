@@ -314,6 +314,10 @@ def main():
     os.makedirs(os.path.dirname(a.out) or ".", exist_ok=True)
     json.dump({"model": name, "generated": datetime.now().isoformat(timespec="seconds"),
                "device": dev, "scenarios": len(scen),
+               # WHICH ITEMS THIS SCORED. Without it the collator cannot place
+               # a local run beside a comparison model's, and two runs on
+               # different scenario sets look like one run.
+               **__import__("kit_stamp").stamp(a.scenarios, "scenarios"),
                "partial": partial, "limit": a.limit or None,
                "max_new": a.max_new, "temperature": a.temperature,
                "why_handwritten": ("bns_scenarios has 2,480 ready-made items "

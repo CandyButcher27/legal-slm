@@ -340,6 +340,11 @@ def main():
 
     doc = {"model": name, "generated": datetime.now().isoformat(timespec="seconds"),
            "n_items": len(items), "temperature": a.temperature, "device": str(dev),
+           # The extraction items run through this same scorer, so name the
+           # file rather than assuming which set it was.
+           **__import__("kit_stamp").stamp(
+               a.items, "extraction" if "extraction" in os.path.basename(a.items)
+               else "instructions"),
            "compliance_by_check": {c: [comply[c], total[c]] for c in total},
            "compliance_by_category": {c: v for c, v in by_cat.items()},
            "compliance_all": [allp, len(items)],
