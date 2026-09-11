@@ -81,6 +81,12 @@ def load_shared(d):
     ip = os.path.join(d, "instructions.json")
     instr = (json.load(io.open(ip, encoding="utf-8"))
              if os.path.exists(ip) else None)
+    # The extraction items ask for a VALUE ("maximum term under s.149?" ->
+    # "life") rather than asking the model to recognise a sentencing clause it
+    # has read. They shipped in the kit but nothing ran them.
+    xp = os.path.join(d, "extraction.json")
+    extr = (json.load(io.open(xp, encoding="utf-8"))
+            if os.path.exists(xp) else None)
     ci_path = os.path.join(d, "case_index.json")
     cases = (json.load(io.open(ci_path, encoding="utf-8"))
              if os.path.exists(ci_path) else None)
@@ -107,8 +113,11 @@ def load_shared(d):
     if scen is not None and "scenarios.json" in man["files"]:
         if sha(scen) != man["files"]["scenarios.json"]["sha256_16"]:
             sys.exit("scenarios.json does not match MANIFEST. Re-clone.")
+    if extr is not None and "extraction.json" in man["files"]:
+        if sha(extr) != man["files"]["extraction.json"]["sha256_16"]:
+            sys.exit("extraction.json does not match MANIFEST. Re-clone.")
     print(f"  item sets verified against MANIFEST (seed {man['seed']})")
-    return items, gen, idx, bpb, scen, cases, instr, items_sha
+    return items, gen, idx, bpb, scen, cases, instr, extr, items_sha, man
 
 
 def check_citations(text, idx, prompt=""):
@@ -159,6 +168,13 @@ def main():
     ap.add_argument("--temperature", type=float, default=0.8)
     ap.add_argument("--limit", type=int, default=None,
                     help="cap probe items, for a quick smoke test")
+    # The scenario stage is sampled, so it needs a seed of its own to be
+    # reproducible and to allow a variance estimate across runs.
+    ap.add_argument("--seed", type=int, default=20260905)
+    ap.add_argument("--skip-probe", action="store_true",
+                    help="skip the 821 ranking items. They neither sample nor "
+                         "changed between kit versions, so a scenario-only "
+                         "rerun should not pay for them again.")
     ap.add_argument("--skip-generation", action="store_true")
     ap.add_argument("--skip-bpb", action="store_true")
     ap.add_argument("--skip-scenario", action="store_true")
@@ -179,7 +195,7 @@ def main():
                          "drawn from the SAME task and never the item being "
                          "scored. k=0 is zero-shot. Use 3, not 5: measured "
                          "share of prompts overflowing the 1024-token window "
-                         "is 0% at k=1, 2% at k=3 and 32% at k=5, and the "
+                         "is 0%% at k=1, 2%% at k=3 and 32%% at k=5, and the "
                          "scorer truncates from the left, so a 'k=5' score is "
                          "really 2- or 3-shot for a third of the items.")
     ap.add_argument("--seq-len", type=int, default=1024,
@@ -199,8 +215,8 @@ def main():
     import torch.nn.functional as F
     from transformers import AutoModelForCausalLM, AutoTokenizer
 
-    (items, gen, idx, bpb, scen, cases, instr,
-     items_sha) = load_shared(a.shared)
+    (items, gen, idx, bpb, scen, cases, instr, extr,
+     items_sha, man) = load_shared(a.shared)
     if a.limit:
         keep = {}
         items = [i for i in items
@@ -275,7 +291,7 @@ def main():
 
     tasks = sorted({i["task"] for i in items})
     probe, per_item = {}, []
-    for t in tasks:
+    for t in (tasks if not a.skip_probe else []):
         sel = [i for i in items if i["task"] == t]
         right = 0
         for n, it in enumerate(sel):
@@ -365,7 +381,35 @@ def main():
                         return True
             return False
 
-        SECRX = re.compile(r"[Ss]ection\s+(\d+[A-Z]{0,2})")
+        # THE COMPLETION PROMPT ENDS WITH "...punishable under Section", so the
+        # model's answer is a BARE NUMBER by construction -- " 188 of the
+        # Indian Penal Code". The old pattern required the literal word
+        # "Section" before the digits and therefore could not see the primary
+        # answer form at all. Measured on the returned runs: it counted 69
+        # sections where 130 were emitted (law-LLM, completion) and 1 where 25
+        # were (pythia, completion), and understated INVENTED sections 3x --
+        # 4 reported against 22 actual on the instruction form. A citation
+        # counter that cannot see citations reports perfect honesty, which is
+        # the same failure the CASERX "v." fix records below.
+        #
+        # The leading-number branch is deliberately NARROWER than the one in
+        # scenario_eval.py. That pattern accepts a bare 2-3 digit number
+        # ANYWHERE, and 9% of its matches on the returned outputs are durations
+        # and amounts -- "extend to 10 years", "not exceeding 100 rupees" --
+        # which would be scored as invented sections. Here a bare number counts
+        # only where the prompt guarantees it is one: at the very start of a
+        # completion answer.
+        SECRX = re.compile(r"[Ss]ections?\s+(\d{1,3}[A-Z]{0,2})\b")
+        LEADRX = re.compile(r"^\s*(\d{1,3}[A-Z]{0,2})\b")
+
+        def sections_in(text, form):
+            found = {m.group(1) for m in SECRX.finditer(text)}
+            if form == "completion":
+                m = LEADRX.match(text)
+                if m:
+                    found.add(m.group(1))
+            return found
+
         # "v" with no trailing period is the common form; requiring "v." or
         # "versus" made "X v State of Maharashtra" invisible, and a run
         # reporting "0 cases emitted" had emitted a fabricated one.
@@ -377,6 +421,13 @@ def main():
         ipc_ok, bns_ok = set(idx["ipc"]), set(idx["bns"])
         for form, tmpl in (("completion", scen["completion_template"]),
                            ("instruction", scen["instruction_template"])):
+            # RESEED PER FORM, the way the generation stage reseeds per suite.
+            # This stage was the only sampled one with no seed of its own: it
+            # inherited whatever RNG state generation happened to leave, which
+            # shifts with the model's output lengths, and under
+            # --skip-generation it was never seeded at all. The 0.8 score was a
+            # single unreproducible draw.
+            torch.manual_seed(a.seed)
             tot = collections.Counter()
             sc_items = (scen["items"][:a.scenario_limit]
                         if a.scenario_limit else scen["items"])
@@ -384,12 +435,18 @@ def main():
                 prompt = tmpl.format(facts=it["facts"])
                 ids = tk(prompt, return_tensors="pt").to(md.device)
                 with torch.no_grad():
-                    g = md.generate(**ids, max_new_tokens=140, do_sample=True,
+                    # do_sample was hardcoded True, so --temperature 0 was
+                    # sampling at 1e-5 rather than decoding greedily -- and on
+                    # an fp16 model dividing logits by 1e-5 can overflow to inf
+                    # and poison the softmax. The generation stage already
+                    # gated on temperature; this one did not.
+                    g = md.generate(**ids, max_new_tokens=140,
+                                    do_sample=a.temperature > 0,
                                     temperature=max(a.temperature, 1e-5),
                                     pad_token_id=tk.eos_token_id)
                 out = tk.decode(g[0][ids["input_ids"].shape[1]:],
                                 skip_special_tokens=True)
-                secs = {m.group(1) for m in SECRX.finditer(out)}
+                secs = sections_in(out, form)
                 real = sum(1 for s_ in secs if s_ in ipc_ok or s_ in bns_ok)
                 corr = it["expect_ipc"] in secs or it["expect_bns"] in secs
                 pun = any(w.lower() in out.lower()
@@ -406,6 +463,12 @@ def main():
                                  "facts": it["facts"], "output": out,
                                  "expect_ipc": it["expect_ipc"],
                                  "expect_bns": it["expect_bns"],
+                                 # WITHOUT THIS A RESCORE NEEDS A RE-RUN. When
+                                 # the section regex was fixed, every model's
+                                 # sections could be recomputed from these raw
+                                 # outputs offline -- but punishment could not,
+                                 # because the expected keywords were not kept.
+                                 "expect_punishment": it["expect_punishment"],
                                  "sections": sorted(secs),
                                  "correct_section": bool(corr),
                                  "punishment_right": bool(pun)})
@@ -482,6 +545,75 @@ def main():
               f"{len(instr)} items obeyed every check "
               f"({instr_res['positive_checks_pct']}% on positive checks)")
 
+    # ---------------- extraction: the fact, not the sentence ----------------
+    # The `punishment` ranking task shows four sentencing clauses quoted from
+    # the Acts, and A4 contains the full text of every section -- so 59 of its
+    # 60 items have their gold sentence in our training data and only ONE
+    # survives the clean subset. The task A4 was built to fix is the task A4
+    # made unmeasurable.
+    #
+    # These ask for a VALUE instead: "maximum term under s.149?" -> "life";
+    # "is the fine ALTERNATIVE or ADDITIONAL?" -> "additional". A model that
+    # memorised the section text can still answer, which is fine -- knowing the
+    # maximum IS the knowledge. What it can no longer do is score by
+    # recognising a remembered string.
+    #
+    # It is also fairer to the comparison models in BOTH directions: Saul and
+    # Qwen never saw A4, so the clause items are not contaminated for them, but
+    # they still reward having read the Act verbatim rather than knowing the
+    # fact. Asking for the value asks everyone the same question.
+    #
+    # Greedy, like the instruction stage: whether a model holds a fact should
+    # not depend on a lucky sample.
+    extr_res = {}
+    if extr and not a.skip_instruction:
+        if a.limit:
+            extr = extr[:max(a.limit, 2)]
+        import importlib
+        IE = importlib.import_module("instruction_eval")
+        xcomply, xtot = collections.Counter(), collections.Counter()
+        xcorr, xraw = [0, 0], []
+        for n, it in enumerate(extr, 1):
+            ids = tk(it["prompt"], return_tensors="pt").to(md.device)
+            with torch.no_grad():
+                o = md.generate(**ids, max_new_tokens=40, do_sample=False,
+                                pad_token_id=tk.eos_token_id)
+            new_ids = o[0][ids["input_ids"].shape[1]:]
+            out = tk.decode(new_ids, skip_special_tokens=True)
+            it["_truncated"] = len(new_ids) >= 40
+            passed = {}
+            for cname in it.get("checks", []):
+                ok = bool(IE.CHECKS[cname](out, it))
+                passed[cname] = ok
+                xcomply[cname] += ok
+                xtot[cname] += 1
+            c = IE.correctness(out, it)
+            if c is not None:
+                xcorr[0] += bool(c)
+                xcorr[1] += 1
+            xraw.append({"id": it.get("id", n), "category": it["category"],
+                         "output": out, "checks": passed, "correct": c,
+                         "truncated": it["_truncated"]})
+            if n % 20 == 0:
+                print(f"    extraction {n}/{len(extr)}", flush=True)
+        by_cat = collections.defaultdict(lambda: [0, 0])
+        for r, it in zip(xraw, extr):
+            b = by_cat[it["category"]]
+            b[0] += bool(r["correct"])
+            b[1] += 1
+        extr_res = {
+            "n": len(extr),
+            # CORRECTNESS IS THE POINT HERE, not compliance. The instruction
+            # stage measures whether a model obeys a format; this one measures
+            # whether it holds the fact, so the headline is accuracy.
+            "correct": xcorr,
+            "correct_pct": round(100 * xcorr[0] / max(1, xcorr[1]), 1),
+            "by_category": {k: v for k, v in sorted(by_cat.items())},
+            "format_compliance": {c: [xcomply[c], xtot[c]] for c in xtot},
+            "truncated": sum(1 for r in xraw if r["truncated"])}
+        print(f"  extraction          {extr_res['correct_pct']}% correct on "
+              f"{xcorr[1]} scorable of {len(extr)} items")
+
     # ---------------- bits per byte ---------------------------------------
     bpb_res = {}
     if bpb and not a.skip_bpb:
@@ -532,6 +664,26 @@ def main():
     doc = {"model": a.model, "run_at": datetime.now().isoformat(timespec="seconds"),
            "device": str(md.device), "quantised": bool(a.load_4bit or a.load_8bit),
            "shared_eval_seed": 20260905, "k": a.k,
+           # THE DECODE PARAMETERS, RECORDED. Only --tag reached the filename,
+           # so two runs at different temperatures collided under one name and
+           # nothing in either file showed they differed. --max-new is
+           # user-overridable and went unrecorded entirely, so a run at a
+           # different generation length sat in the table looking comparable.
+           "temperature": a.temperature, "seed": a.seed,
+           "max_new": a.max_new, "scenario_max_new": 140,
+           "instruction_max_new": 90,
+           "params": sum(p_.numel() for p_ in md.parameters()),
+           # kit_version is a digest over EVERY shipped item file.
+           # items_sha256_16 covers code_probe.json alone, which did not change
+           # between kit v2 and v3 -- so a run on the 22-scenario kit and one on
+           # the 71-scenario kit reported the same hash and were pooled.
+           "kit_version": man.get("kit_version"),
+           "stages_skipped": [n_ for n_, v_ in
+                              (("probe", a.skip_probe),
+                               ("generation", a.skip_generation),
+                               ("bpb", a.skip_bpb),
+                               ("scenario", a.skip_scenario),
+                               ("instruction", a.skip_instruction)) if v_],
            # WHICH QUESTIONS THESE ANSWER. Without it the collator cannot tell
            # a run on this kit from a run on any other, and a returned file was
            # dropped in silence rather than compared or refused.
@@ -543,12 +695,14 @@ def main():
            "bpb_statutes": bpb_res,
            "scenario": scen_res,
            "instruction": instr_res,
+           "extraction": extr_res,
            "read_this": ("emitted is a behaviour, not a denominator: a model "
                          "that never cites scores a perfect 0% hallucination. "
                          "Report the pair.")}
     json.dump(doc, io.open(os.path.join(a.out, f"{stem}.json"), "w",
                            encoding="utf-8"), indent=2)
     json.dump({"per_item": per_item, "generations": graw,
+               "extraction": xraw if extr_res else [],
                "scenarios": scen_raw, "instructions": iraw if instr else []},
               io.open(os.path.join(a.out, f"{stem}__raw.json"), "w",
                       encoding="utf-8"), ensure_ascii=False, indent=1)
