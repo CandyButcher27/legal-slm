@@ -65,7 +65,17 @@ if [ "${DRY:-0}" = 1 ]; then
   mkdir -p "$R"/{clean,kg,eval,reports/kit,shared_eval}
 else
   R=data/r2
-  SHARED=shared_eval
+  # THE SHIPPED KIT IS NOT A CHAIN OUTPUT WHILE A ROUND IS IN FLIGHT.
+  # B6 re-exports whatever SHARED names, and B2 re-runs whenever the graph is
+  # newer than the scenarios -- so a chain run started during a benchmarking
+  # round would rewrite shared_eval/ underneath six people who had just been
+  # told to pull kit_version e6ed08ff3bb7 and run it. Stage it instead:
+  #
+  #     KIT_OUT=shared_eval_next bash run_kg_chain.sh
+  #
+  # then adopt the staged kit deliberately, with a version bump, once the round
+  # is in. Defaults to shared_eval so a run outside a round behaves as before.
+  SHARED=${KIT_OUT:-shared_eval}
   LIM_SCEN=""; LIM_INSTR=""; LIM_KIT=""
   SEEDS="1 2 3 4 5"
   TAG=""
