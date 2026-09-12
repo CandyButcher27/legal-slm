@@ -1647,3 +1647,55 @@ slot's value is the CORRECTED DECAY: --reset-data-position plus --decay-frac
 Confirming that a missing --eval-dir silently drops per-slice bits-per-byte,
 which is the trace that made Round 1's anneal transition visible at all.
 `bootstrap_slot2.sh` now checks for it.
+
+## CORRECTION: the base DOES invent sections (2026-09-13)
+
+A selection gate of "invented sections = 0" was set and used all session to
+reject post-training variants. The figure it rested on -- "base: 0 invented in
+121 emitted" -- was `sft_a4v4`'s line, mislabelled as the base's. The base had
+never been run at temperature 0 on the scenario set at all; every comparison
+used a pre-registered NUMBER (25.4%) with no per-item file behind it.
+
+Measured overnight on CPU, `model_bf16.pt`, t=0, 71 scenarios:
+
+    variant       correct  lost/gain     p  |  invented   rate
+    BASE t=0       25.4%       -        -   |    5/173    2.9%
+    fmt_v1 full    19.7%     5/1     0.219  |    2/121    1.7%
+    A_lora r16     16.9%     8/2     0.109  |  192/329   58.4%
+    B_lora v2      19.7%     9/5     0.424  |   26/104   25.0%
+    C_full v2      25.4%     2/2     1.0    |    2/143    1.4%
+    D_lora r8      23.9%     5/4     1.0    |    0/111    0.0%
+
+C and D invent LESS than the base, not more. And paired on the same 71 items,
+NO variant's scenario accuracy differs significantly from base -- p runs 0.109
+to 1.0 -- so the "scenario degradation" reported for fmt_v1, A and B was noise.
+What is real for A_lora is the 58% invention rate and the 60/71 collapse.
+
+The gate should read "invention rate not materially above the base's 2.9%".
+
+### This makes B_lora_v2 the strongest candidate
+
+    extraction  19/90  p=0.21   no significant loss
+    scenario    19.7%  p=0.42   no significant loss
+    L2 instruct 30.6%           best of any variant
+    invention   25.0%           vs base 2.9% -- the one real cost
+
+C is its mirror: invention below base, extraction significantly down
+(p=0.043), a third of the format gain.
+
+LESSON, and the second time this session a metric was trusted without its
+baseline being measured: a comparison needs the baseline run under the SAME
+conditions, not a number carried across from another model's report. The
+per-item file is what makes the pairing possible, and pairing is what showed
+the scenario differences were noise.
+
+### Structural tags cost 2.2 points on out-of-domain questions
+
+`mcq_norms` prepends <|jur:in|><|doc:commentary|><|era:bns|> before every item,
+including high-school biology. Dropping them:
+
+    mmlu mean   with tags 21.1%   without tags 23.3%
+
+23.3% is exactly what the earlier harness reported, so that discrepancy is
+explained. Still at chance (z = -0.52), so G stays unwinnable -- but do not
+prepend the legal control tags for out-of-domain prompts.

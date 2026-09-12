@@ -1,0 +1,109 @@
++ python scenario_eval.py --ckpt data/r1/ckpt/model_bf16.pt --scenarios data/r2/scenarios_v2.json --form completion --temperature 0 --device cpu --out data/r2/reports/scen_base_t0.json
+  71 scenarios from data/r2/scenarios_v2.json
+  comp  1/71 RIGHT sec=3 real=3
+  comp  2/71 RIGHT sec=2 real=2
+  comp  3/71       sec=1 real=1
+  comp  4/71       sec=2 real=2
+  comp  5/71       sec=0 real=0
+  comp  6/71       sec=3 real=3
+  comp  7/71       sec=2 real=2
+  comp  8/71 RIGHT sec=1 real=1
+  comp  9/71 RIGHT sec=2 real=2
+  comp 10/71       sec=2 real=2
+  comp 11/71       sec=1 real=1
+  comp 12/71       sec=2 real=2
+  comp 13/71       sec=9 real=9
+  comp 14/71       sec=3 real=3
+  comp 15/71 RIGHT sec=2 real=2
+  comp 16/71       sec=3 real=3
+  comp 17/71       sec=2 real=2
+  comp 18/71 RIGHT sec=3 real=3
+  comp 19/71       sec=2 real=2
+  comp 20/71 RIGHT sec=2 real=2
+  comp 21/71 RIGHT sec=3 real=3
+  comp 22/71       sec=1 real=1
+  comp 23/71       sec=8 real=8
+  comp 24/71 RIGHT sec=3 real=3
+  comp 25/71 RIGHT sec=5 real=5
+  comp 26/71       sec=1 real=1
+  comp 27/71       sec=2 real=2
+  comp 28/71       sec=1 real=1
+  comp 29/71       sec=2 real=2
+  comp 30/71 RIGHT sec=2 real=2
+  comp 31/71       sec=1 real=1
+  comp 32/71       sec=1 real=1
+  comp 33/71       sec=1 real=1
+  comp 34/71 RIGHT sec=3 real=3
+  comp 35/71       sec=1 real=1
+  comp 36/71 RIGHT sec=2 real=2
+  comp 37/71       sec=2 real=2
+  comp 38/71 RIGHT sec=2 real=2
+  comp 39/71       sec=2 real=2
+  comp 40/71       sec=2 real=2
+  comp 41/71       sec=2 real=2
+  comp 42/71       sec=1 real=1
+  comp 43/71       sec=2 real=2
+  comp 44/71       sec=2 real=2
+  comp 45/71       sec=2 real=2
+  comp 46/71       sec=2 real=2
+  comp 47/71       sec=2 real=2
+  comp 48/71       sec=2 real=2
+  comp 49/71       sec=2 real=2
+  comp 50/71       sec=2 real=2
+  comp 51/71       sec=2 real=2
+  comp 52/71 RIGHT sec=7 real=4
+  comp 53/71       sec=9 real=8
+  comp 54/71 RIGHT sec=2 real=2
+  comp 55/71       sec=3 real=3
+  comp 56/71       sec=3 real=3
+  comp 57/71       sec=2 real=2
+  comp 58/71 RIGHT sec=2 real=2
+  comp 59/71       sec=6 real=6
+  comp 60/71       sec=3 real=3
+  comp 61/71       sec=3 real=3
+  comp 62/71       sec=2 real=2
+  comp 63/71       sec=4 real=4
+  comp 64/71       sec=2 real=1
+  comp 65/71       sec=1 real=1
+  comp 66/71 RIGHT sec=1 real=1
+  comp 67/71       sec=2 real=2
+  comp 68/71       sec=3 real=3
+  comp 69/71       sec=2 real=2
+  comp 70/71       sec=1 real=1
+  comp 71/71       sec=2 real=2
+
+  == completion ==
+     correct section named   25.4%
+     punishment right        7.0%
+     sections 173 emitted, 5 invented
+     cases 0 emitted, 0 real
+
+wrote data/r2/reports/scen_base_t0.json
++ python mcq_norms.py --ckpt data/r1/ckpt/model_bf16.pt --tokenizer data/base/tokenizer_v2/bpe_32768_v2.json --tags '' --device cpu --out data/r2/reports/norms_base_notags.json
+
+  ours:model_bf16.pt  ·  210 items  ·  cpu
+
+    0/210
+    25/210
+    50/210
+    75/210
+    100/210
+    125/210
+    150/210
+    175/210
+    200/210
+
+  task       norm       acc        z             95% CI  
+  mmlu       sum      21.7%    -1.03   [ 16.3%,  28.2%]  
+  mmlu       mean     23.3%    -0.52   [ 17.8%,  30.0%]  
+  mmlu       byte     21.1%    -1.20   [ 15.8%,  27.6%]  
+
+  reading    sum      30.0%    +0.63   [ 16.7%,  47.9%]  
+  reading    mean     40.0%    +1.90   [ 24.6%,  57.7%]  
+  reading    byte     30.0%    +0.63   [ 16.7%,  47.9%]  
+
+  mmlu       spread across normalisations: 2.2 points  
+  reading    spread across normalisations: 10.0 points  <- the reduction is doing real work
+
+  wrote data/r2/reports/norms_base_notags.json
+
