@@ -60,7 +60,7 @@ def load(path):
         return None
 
 
-def row(label, base, new, note=""):
+def row(label, base, new, note="", lower_is_better=False):
     bn, bd = base
     if new is None:
         print("  %-24s %6.1f%%      --          --   %s" % (label, pct(bn, bd), note))
@@ -70,9 +70,10 @@ def row(label, base, new, note=""):
     d = pct(nn, nd) - pct(bn, bd)
     mark = ""
     if not math.isnan(z):
-        if z <= -1.96:
+        good = -z if lower_is_better else z      # truncation: falling IS the win
+        if good <= -1.96:
             mark = "REGRESSION"
-        elif z >= 1.96:
+        elif good >= 1.96:
             mark = "GAIN"
         elif abs(d) >= 5:
             mark = "(not significant)"
@@ -105,7 +106,8 @@ def main():
     # --- the gate: did it learn to stop at all --------------------------
     if l2 and "items" in l2:
         t = sum(1 for r in l2["items"] if r.get("truncated"))
-        row("truncated (lower=better)", BASE["l2_truncated"], (t, len(l2["items"])))
+        row("truncated (lower=better)", BASE["l2_truncated"], (t, len(l2["items"])),
+            lower_is_better=True)
         if t == len(l2["items"]):
             print("\n  STOP: still truncated on every item. The end-of-text fix did not\n"
                   "  reach this run -- check that sft.py appended it before reading\n"
@@ -139,13 +141,17 @@ def main():
 
     if sc:
         v = sc.get("completion", sc)
-        s = v.get("correct_section")
-        if isinstance(s, float):
-            n = v.get("n", 71)
-            row("scenario correct section", BASE["scen_correct_sec"],
-                (int(round(s * n if s <= 1 else s * n / 100)), n), "<- must not fall")
-        else:
-            row("scenario correct section", BASE["scen_correct_sec"], None)
+        n = v.get("n") or v.get("n_scenarios") or 71
+        got = None
+        for k in ("correct_section", "correct_section_pct", "correct_sec"):
+            if k in v:
+                x = v[k]
+                got = (int(round(x * n)) if x <= 1.0 else int(round(x * n / 100.0)), n)
+                break
+        row("scenario correct section", BASE["scen_correct_sec"], got, "<- must not fall")
+        for k in ("punishment_right", "invented", "sections_invented"):
+            if k in v:
+                print("  %-24s %s  (%s)" % ("  " + k, v[k], "no pre-registered baseline"))
     else:
         row("scenario correct section", BASE["scen_correct_sec"], None, "<- must not fall")
 
