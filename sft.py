@@ -62,7 +62,33 @@ TAGS_QA = "<|jur:in|><|doc:commentary|><|court:na|><|era:bns|><|decade:2020|>"
 QA_KINDS = {"qa_offence_to_section", "qa_section_to_offence", "qa_punishment",
             "qa_offence_punishment", "qa_mapping", "qa_repealed",
             "qa_contrast", "qa_ancestor", "abstain_sentence", "abstain_served"}
-ANSWER_MARK = "\nA:"
+# Format-teaching items (build_format_sft.py) are prompt/answer shaped like the
+# qa_* kinds and must be masked the same way, but they are a family rather than
+# a fixed list, so they are matched by prefix. Adding them changes nothing for
+# any existing item: no pre-existing kind begins with "fmt_".
+QA_PREFIXES = ("fmt_",)
+
+# The answer marker is a STRING CONVENTION, not a token. The Level-2 evaluation
+# prompts end "\nAnswer:" while training used "\nA:", so a model taught only one
+# marker meets an unseen cue at eval time and has no reason to read it as "your
+# turn". Items may declare any of these.
+ANSWER_MARKS = ("\nA:", "\nAnswer:", "\nOutput:", "\nResponse:")
+ANSWER_MARK = ANSWER_MARKS[0]
+
+
+def is_qa(kind):
+    return kind in QA_KINDS or str(kind).startswith(QA_PREFIXES)
+
+
+def mark_in(text):
+    """The EARLIEST answer marker present, or None.
+
+    Earliest by position, not first in the list: a prompt whose instruction
+    mentions "Output:" must not have its cut taken there, which would mask the
+    answer and train on nothing.
+    """
+    hits = [(text.find(m), m) for m in ANSWER_MARKS if m in text]
+    return min(hits)[1] if hits else None
 
 
 class LoRALinear:
@@ -119,8 +145,9 @@ def build(items, tok, seq_len, mask_prompt, strict=True):
     out, no_mark, unexpected, too_long = [], [], [], 0
     for it in items:
         kind = it.get("kind")
-        qa = kind in QA_KINDS
-        has = ANSWER_MARK in it["text"]
+        qa = is_qa(kind)
+        mark = mark_in(it["text"])
+        has = mark is not None
         if qa and not has:
             no_mark.append(kind)
         elif has and not qa:
@@ -133,7 +160,7 @@ def build(items, tok, seq_len, mask_prompt, strict=True):
         mask = [1] * len(ids)
         if mask_prompt and has:
             head = (TAGS_QA if qa else TAGS) + \
-                it["text"].split(ANSWER_MARK)[0] + ANSWER_MARK
+                it["text"].split(mark)[0] + mark
             cut = len(tok.encode(head, add_special_tokens=False).ids)
             # a cut at or past the end would mask the whole item, training on
             # nothing at all -- silently contributing zero gradient

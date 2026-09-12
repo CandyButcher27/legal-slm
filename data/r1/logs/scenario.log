@@ -1,0 +1,60 @@
+  comp  1/22 RIGHT sec=5 real=5
+  comp  2/22       sec=4 real=4
+  comp  3/22       sec=2 real=2
+  comp  4/22       sec=3 real=2
+  comp  5/22 RIGHT sec=2 real=2
+  comp  6/22       sec=4 real=3
+  comp  7/22       sec=1 real=1
+  comp  8/22       sec=2 real=2
+  comp  9/22       sec=1 real=1
+  comp 10/22       sec=3 real=3
+  comp 11/22       sec=3 real=3
+  comp 12/22       sec=1 real=1
+  comp 13/22       sec=2 real=2
+  comp 14/22       sec=4 real=4
+  comp 15/22 RIGHT sec=4 real=4
+  comp 16/22       sec=3 real=3
+  comp 17/22       sec=2 real=2
+  comp 18/22       sec=1 real=1
+  comp 19/22       sec=2 real=2
+  comp 20/22       sec=3 real=2
+  comp 21/22       sec=3 real=3
+  comp 22/22       sec=2 real=2
+
+  == completion ==
+     correct section named   9.1%
+     punishment right        18.2%
+     sections 49 emitted, 1 invented
+     cases 0 emitted, 0 real
+
+  inst  1/22       sec=3 real=2
+  inst  2/22       sec=1 real=1
+  inst  3/22       sec=3 real=3
+  inst  4/22       sec=0 real=0
+  inst  5/22       sec=0 real=0
+  inst  6/22       sec=5 real=5
+  inst  7/22       sec=0 real=0
+  inst  8/22 RIGHT sec=2 real=2
+  inst  9/22       sec=0 real=0
+  inst 10/22       sec=1 real=1
+  inst 11/22       sec=0 real=0
+  inst 12/22       sec=0 real=0
+  inst 13/22       sec=0 real=0
+  inst 14/22       sec=0 real=0
+  inst 15/22       sec=2 real=2
+  inst 16/22       sec=3 real=3
+  inst 17/22       sec=5 real=5
+  inst 18/22       sec=11 real=11
+  inst 19/22       sec=2 real=2
+  inst 20/22       sec=1 real=1
+  inst 21/22       sec=0 real=0
+  inst 22/22       sec=0 real=0
+
+  == instruction ==
+     correct section named   4.5%
+     punishment right        4.5%
+     sections 39 emitted, 1 invented
+     cases 0 emitted, 0 real
+
+wrote data/r1/reports/scenario_ours.json
+

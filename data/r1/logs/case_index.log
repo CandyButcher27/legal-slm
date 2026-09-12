@@ -1,0 +1,19 @@
+  highcourt__hc.parquet                    6000 rows    2,658 names so far
+  iltur__cjpe_train.parquet                6000 rows   15,082 names so far
+  injudgements__kanoon.parquet             6000 rows   59,787 names so far
+  nyayaanumana__all_courts.parquet         6000 rows   67,600 names so far
+  tathyanyaya__nyayafacts.parquet          6000 rows   68,391 names so far
+  vidhikdastaavej__docgen.parquet          6000 rows   68,396 names so far
+
+  36,000 documents -> 68,396 distinct cases, 11,875 reporter citations
+  wrote data/r1/eval_gen/case_index.json (9.2 MB)
+
+  most-cited:
+      149x  SK. MD. Rafique v. Managing Committee
+       96x  Veena Solanki v. Gopi Page No
+       58x  Bengal Immunity Co. v. State of Bihar
+       45x  Colonial Sugar Refining Co. v. Irving
+       43x  Gopalan v. State of Madras
+       41x  Bombay v. United Motors
+       38x  Antulay v. R.S. Nayak
+       38x  West Bengal v. Anwar Ali Sarkar

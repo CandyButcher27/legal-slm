@@ -177,10 +177,94 @@ def c_starts_with(out, it):
     return out.strip().lower().startswith(it["prefix"].lower())
 
 
+# ---- Level 2 constraint types ----------------------------------------------
+# The evaluation framework names six: exact sentence count, valid JSON with
+# specified keys, exact point count, word limit, a defined text transformation,
+# and structured extraction. Three of those were already covered above by the
+# legal instruction set; these are the three that were not tested at all, and
+# they are where a model with no instruction tuning is likeliest to score zero.
+
+def c_exact_sentences(out, it):
+    """A REAL SENTENCE SPLIT, not a split on '.'. The framework says so outright,
+    and it is right: "Rs. 500 was paid." is one sentence, and naive splitting
+    calls it two. Abbreviations, decimals and initials all break the naive form,
+    and every one of them appears in legal prose."""
+    if it.get("_truncated"):
+        return False
+    t = out.strip()
+    if not t:
+        return False
+    # protect the common abbreviation and decimal cases before splitting
+    t = re.sub(r"\b([A-Z])\.", r"\1<DOT>", t)                    # initials
+    t = re.sub(r"\b(Mr|Mrs|Ms|Dr|Rs|No|vs|etc|Inc|Ltd|Sec)\.", r"\1<DOT>", t, flags=re.I)
+    t = re.sub(r"(\d)\.(\d)", r"\1<DOT>\2", t)                   # decimals
+    parts = [s for s in re.split(r"[.!?]+(?:\s|$)", t) if s.strip()]
+    return len(parts) == it["n"]
+
+
+def c_valid_json(out, it):
+    """Parses AND carries exactly the named keys. A model that emits prose with
+    a brace in it fails on the parse; one that emits valid JSON with different
+    keys fails on the second half. Both are failures of the instruction."""
+    t = out.strip()
+    i, j = t.find("{"), t.rfind("}")
+    if i < 0 or j <= i:
+        return False
+    try:
+        obj = json.loads(t[i:j + 1])
+    except Exception:
+        return False
+    return isinstance(obj, dict) and set(obj) == set(it["keys"])
+
+
+def c_exact_points(out, it):
+    """Counts numbered or bulleted lines. Accepts 1. / 1) / - / * so the check
+    tests the COUNT the instruction asked for rather than a house style the
+    prompt never specified."""
+    if it.get("_truncated"):
+        return False
+    n = sum(1 for ln in out.splitlines()
+            if re.match(r"\s*(?:\d+\s*[.)]|[-*•])\s+\S", ln))
+    return n == it["n"]
+
+
+def c_is_upper(out, it):
+    t = re.sub(r"[^A-Za-z]", "", out)
+    return bool(t) and t.isupper()
+
+
+def c_is_lower(out, it):
+    t = re.sub(r"[^A-Za-z]", "", out)
+    return bool(t) and t.islower()
+
+
+def c_ends_with(out, it):
+    return out.strip().endswith(it["suffix"])
+
+
+def c_contains_all(out, it):
+    return all(w.lower() in out.lower() for w in it["need"])
+
+
+def c_contains_all_absent(out, it):
+    """The transformation is only done if the new token is present AND the old
+    one is gone. Checking only for the replacement passes a model that appended
+    it and left the original in place."""
+    lo = out.lower()
+    return (all(w.lower() in lo for w in it["need"])
+            and not any(re.search(rf"\b{re.escape(w.lower())}\b", lo)
+                        for w in it["absent"]))
+
+
 CHECKS = {"only_number": c_only_number, "one_sentence": c_one_sentence,
           "max_words": c_max_words, "no_case_law": c_no_case_law,
           "says_not_stated": c_says_not_stated, "has_all_parts": c_has_all_parts,
-          "only_this_section": c_only_this_section, "starts_with": c_starts_with}
+          "only_this_section": c_only_this_section, "starts_with": c_starts_with,
+          "exact_sentences": c_exact_sentences, "valid_json": c_valid_json,
+          "exact_points": c_exact_points, "is_upper": c_is_upper,
+          "is_lower": c_is_lower, "ends_with": c_ends_with,
+          "contains_all": c_contains_all,
+          "contains_all_absent": c_contains_all_absent}
 
 
 def correctness(out, it):

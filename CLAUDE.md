@@ -1244,3 +1244,73 @@ the same code path cost 12 minutes to learn nothing.
 LESSON: the dry run's value was not that it proved the chain works. It is that
 two of its stages were wrong in ways that produce plausible output — a crash is
 cheap, and the mis-filed mapping would have shipped.
+
+## Level-2 base numbers, and the format deficit they expose (2026-09-12)
+
+`build_l2_items.py` + `instruction_eval.py` scored `model_bf16.pt` on the
+framework's Level-2 shape. The composite is `0.45*G + 0.30*I + 0.25*E`.
+
+    mmlu (180 items, law subjects excluded)   23.3%   chance 25%   z = -0.52
+    reading (30 RACE items)                   40.0%   chance 25%   z = +1.90
+    instruction (36 items, 6 constraint types) 11.1%
+
+    contains_all          4/6   66.7%     <- retrieval; the model can do this
+    exact_sentences       0/6    0.0%
+    exact_points          0/6    0.0%
+    max_words             0/6    0.0%
+    valid_json            0/6    0.0%
+    is_upper / is_lower   0/2    0.0%
+    only_number           0/2    0.0%
+    ends_with             0/1    0.0%
+
+FIVE OF SIX CONSTRAINT CATEGORIES ARE AT EXACTLY ZERO, and `is_upper`/`is_lower`
+need no knowledge at all -- copy the input in another case. So this is not a
+capability limit, it is the absence of any training signal that an instruction
+constrains the SHAPE of an answer. G is not winnable by a 332M legal model in a
+short slot; I is 30% of the composite and nearly free.
+
+### The answer marker never matched the evaluation
+
+`sft.py` masked the prompt at `ANSWER_MARK = "\nA:"`; the Level-2 prompts end
+`"\nAnswer:"`. A model taught one marker meets an unseen cue at eval time and
+has no reason to read it as "your turn", and the competition's prompts will be
+neither. `sft.py` now accepts a TUPLE of markers and cuts at the EARLIEST one
+present -- earliest by position, not first in the list, because a prompt whose
+instruction mentions "Output:" would otherwise be cut there, masking the answer
+and training on nothing. `QA_PREFIXES = ("fmt_",)` extends the masking rule to
+the new family by prefix; no pre-existing kind starts with `fmt_`, so behaviour
+on existing data is byte-identical.
+
+### `build_format_sft.py` -- items verified by the scorer that will grade them
+
+2,787 items over seven categories, 2,109 legal (from the knowledge graph, so no
+item asserts a fact the graph does not hold) and 678 general, across four answer
+markers and three to four phrasings per constraint.
+
+EVERY ITEM CARRIES A GOLD ANSWER THAT IS RUN THROUGH THE ACTUAL CHECKER from
+`instruction_eval.py` before it is emitted; anything failing its own check is
+dropped. This matters because `c_exact_sentences` protects abbreviations and
+decimals before splitting -- "Rs. 500 was paid." is ONE sentence -- so a
+hand-counted gold would disagree with the scorer on exactly the legal prose this
+corpus is full of. The checkers were confirmed to have teeth by feeding them
+deliberately wrong golds; zero rejections then means the golds are correct by
+construction, not that the check is inert.
+
+Two defects found by dumping items beside their masked token spans, neither of
+which any checker objects to:
+
+- The graph's `act` field already begins with "The", so `"of the %s"` produced
+  "of the The Bharatiya Nagarik Suraksha Sanhita, 2023" -- a few thousand times.
+- The word-limit builder filled greedily and would SKIP the topic-defining first
+  sentence when it did not fit, emitting "It falls within CHAPTER XXV." as a
+  complete answer. Shape-valid, incoherent. The first sentence is now mandatory
+  and the item is dropped if it alone exceeds the limit (696 -> 401 items).
+
+### The guard fired on the first run, and was kept
+
+Two generated JSON prompts were VERBATIM held-out evaluation prompts -- the
+generator and the eval were written from the same framework and reached for the
+same phrasing. Collisions are dropped and printed; above 1% of the set the build
+refuses outright, because that would mean the file is mirroring the test rather
+than teaching the skill. Hold out PHRASING, not subject matter: the eval's
+topics may recur, its exact prompts may not.

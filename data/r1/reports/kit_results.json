@@ -1,37 +1,187 @@
 {
- "generated": "2026-09-06T15:21:25",
- "reference_items_sha256_16": "dea1028f875612b5",
- "merged_runs": 0,
- "excluded": [
-  {
-   "file": "gpt2-medium_k0.json",
-   "why": "items d9618861bc2021be != reference dea1028f875612b5"
+ "generated": "2026-09-08T21:31:24",
+ "item_sets": {
+  "e69a00f1663ffd7a": {
+   "label": "shared_eval",
+   "path": "shared_eval\\code_probe.json"
   },
-  {
-   "file": "ours_k0.json",
-   "why": "items 68645f41126f9b4e != reference dea1028f875612b5"
-  },
-  {
-   "file": "ours_k5.json",
-   "why": "items d9618861bc2021be != reference dea1028f875612b5"
+  "b4dac32eb3bb9cdd": {
+   "label": "local_v3",
+   "path": "shared_eval_v3\\kit_v2_items.json"
   }
- ],
- "why_excluded_not_averaged": "a run scored on a different item set answers different questions. The gate once compared our model on 1,592 items against a control on 1,523, and only the recorded hash revealed it.",
+ },
  "random_baseline": 0.25,
- "tasks": [],
- "by_model": {},
- "scenario": {},
+ "groups": {
+  "e69a00f1663ffd7a": {
+   "label": "shared_eval",
+   "n_runs": 8,
+   "models": [
+    "ours/final.pt",
+    "EleutherAI/pythia-410m",
+    "HuggingFaceTB/SmolLM2-360M",
+    "Qwen/Qwen2.5-0.5B",
+    "openai-community/gpt2",
+    "openai-community/gpt2-medium"
+   ],
+   "by_run": {
+    "Qwen/Qwen2.5-0.5B|k0|-": {
+     "chain_section:bns": 0.3333,
+     "cloze:bns": 0.3684,
+     "cloze:bnss": 0.55,
+     "cloze:bsa": 0.3929,
+     "cloze:crpc": 0.35,
+     "cloze:evid": 0.4375,
+     "cloze:ipc": 0.4,
+     "code_id": 0.5833,
+     "illustration:bns": 0.4167,
+     "illustration:bsa": 0.45,
+     "illustration:ipc": 0.5636,
+     "mapping:ipc_bns": 0.3,
+     "punishment": 0.3
+    },
+    "HuggingFaceTB/SmolLM2-360M|k0|-": {
+     "chain_section:bns": 0.3,
+     "cloze:bns": 0.4211,
+     "cloze:bnss": 0.55,
+     "cloze:bsa": 0.3929,
+     "cloze:crpc": 0.3833,
+     "cloze:evid": 0.5,
+     "cloze:ipc": 0.38,
+     "code_id": 0.5,
+     "illustration:bns": 0.2708,
+     "illustration:bsa": 0.45,
+     "illustration:ipc": 0.4727,
+     "mapping:ipc_bns": 0.3333,
+     "punishment": 0.2833
+    },
+    "openai-community/gpt2-medium|k0|-": {
+     "chain_section:bns": 0.2667,
+     "cloze:bns": 0.3684,
+     "cloze:bnss": 0.4667,
+     "cloze:bsa": 0.4286,
+     "cloze:crpc": 0.4,
+     "cloze:evid": 0.4062,
+     "cloze:ipc": 0.28,
+     "code_id": 0.4333,
+     "illustration:bns": 0.3333,
+     "illustration:bsa": 0.4,
+     "illustration:ipc": 0.4909,
+     "mapping:ipc_bns": 0.2238,
+     "punishment": 0.3167
+    },
+    "openai-community/gpt2-medium|k3|-": {
+     "chain_section:bns": 0.2833,
+     "cloze:bns": 0.3684,
+     "cloze:bnss": 0.4,
+     "cloze:bsa": 0.3571,
+     "cloze:crpc": 0.3167,
+     "cloze:evid": 0.3125,
+     "cloze:ipc": 0.24,
+     "code_id": 0.3,
+     "illustration:bns": 0.3542,
+     "illustration:bsa": 0.45,
+     "illustration:ipc": 0.5273,
+     "mapping:ipc_bns": 0.2286,
+     "punishment": 0.2833
+    },
+    "openai-community/gpt2|k0|-": {
+     "chain_section:bns": 0.3833,
+     "cloze:bns": 0.3421,
+     "cloze:bnss": 0.4333,
+     "cloze:bsa": 0.3929,
+     "cloze:crpc": 0.3333,
+     "cloze:evid": 0.3125,
+     "cloze:ipc": 0.22,
+     "code_id": 0.4833,
+     "illustration:bns": 0.2708,
+     "illustration:bsa": 0.35,
+     "illustration:ipc": 0.3636,
+     "mapping:ipc_bns": 0.2762,
+     "punishment": 0.3
+    },
+    "ours/final.pt|k0|-": {
+     "chain_section:bns": 0.8167,
+     "cloze:bns": 0.5,
+     "cloze:bnss": 0.5167,
+     "cloze:bsa": 0.4643,
+     "cloze:crpc": 0.4,
+     "cloze:evid": 0.6562,
+     "cloze:ipc": 0.38,
+     "code_id": 0.5167,
+     "illustration:bns": 0.2917,
+     "illustration:bsa": 0.3167,
+     "illustration:ipc": 0.6545,
+     "mapping:ipc_bns": 0.7,
+     "punishment": 0.2833
+    },
+    "ours/final.pt|k3|-": {
+     "chain_section:bns": 0.7667,
+     "cloze:bns": 0.5,
+     "cloze:bnss": 0.5,
+     "cloze:bsa": 0.5,
+     "cloze:crpc": 0.3667,
+     "cloze:evid": 0.625,
+     "cloze:ipc": 0.42,
+     "code_id": 0.3333,
+     "illustration:bns": 0.3542,
+     "illustration:bsa": 0.4833,
+     "illustration:ipc": 0.5455,
+     "mapping:ipc_bns": 0.7476,
+     "punishment": 0.25
+    },
+    "EleutherAI/pythia-410m|k0|-": {
+     "chain_section:bns": 0.2667,
+     "cloze:bns": 0.3158,
+     "cloze:bnss": 0.5167,
+     "cloze:bsa": 0.3571,
+     "cloze:crpc": 0.3833,
+     "cloze:evid": 0.2812,
+     "cloze:ipc": 0.22,
+     "code_id": 0.5167,
+     "illustration:bns": 0.5,
+     "illustration:bsa": 0.4833,
+     "illustration:ipc": 0.3636,
+     "mapping:ipc_bns": 0.2429,
+     "punishment": 0.2667
+    }
+   }
+  }
+ },
+ "scenario": {
+  "ours/final.pt": {
+   "completion": {
+    "n_scenarios": 22,
+    "sections_emitted": 49,
+    "sections_real": 48,
+    "invented_sections": 1,
+    "correct_section_pct": 9.1,
+    "punishment_right_pct": 18.2,
+    "cases_emitted": 0,
+    "cases_real": 0
+   },
+   "instruction": {
+    "n_scenarios": 22,
+    "sections_emitted": 39,
+    "sections_real": 38,
+    "invented_sections": 1,
+    "correct_section_pct": 4.5,
+    "punishment_right_pct": 4.5,
+    "cases_emitted": 0,
+    "cases_real": 0
+   }
+  }
+ },
+ "raw_companions": 0,
+ "unreadable": [],
+ "why_grouped_not_merged": "the team's kit is 821 items and the local set 1,177. Averaging across them would compare models on different questions; v1 instead dropped every team run in silence.",
  "not_yet_run": [
-  "ours/final.pt",
   "ours/predecay.pt",
-  "openai-community/gpt2",
-  "openai-community/gpt2-medium",
-  "HuggingFaceTB/SmolLM2-360M",
-  "EleutherAI/pythia-410m",
-  "Qwen/Qwen2.5-0.5B",
   "Equall/Saul-7B-Base",
   "AdaptLLM/law-LLM",
   "Tizzzzy/LawLLM",
-  "Pravincoder/pythia-legal-llm-v4"
+  "Pravincoder/pythia-legal-llm-v4",
+  "mistralai/Mistral-7B-v0.1",
+  "Qwen/Qwen2.5-7B",
+  "ours/sft.pt"
  ]
 }

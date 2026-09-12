@@ -1,0 +1,2184 @@
+{
+ "model": "ours:model_bf16.pt",
+ "k": 0,
+ "items_file": "data/r2/eval/l2_mcq.json",
+ "items_sha256_16": "6e25ee418e650f57",
+ "n_items": 90,
+ "random_baseline": 0.25,
+ "device": "cpu",
+ "scoring": "mean per-token log-likelihood of each option given the prompt; highest wins",
+ "shot_selection": "k exemplars drawn from the same task with random.Random(20260906 + item_index), never the item being scored",
+ "stored_per_item": "prompt as seen (assembled, so k>0 runs are auditable), choices, per-choice logprobs, margin over the runner-up, pick and gold",
+ "results": {
+  "mmlu": {
+   "accuracy": 0.25,
+   "n": 60
+  },
+  "reading": {
+   "accuracy": 0.4,
+   "n": 30
+  }
+ },
+ "per_item": [
+  {
+   "task": "mmlu",
+   "key": null,
+   "pick": 2,
+   "gold": 0,
+   "correct": false,
+   "prompt": "Members of which of the following groups are most likely to be surrounded by a protein coat?\nAnswer:",
+   "prompt_truncated": false,
+   "choices": [
+    " Viruses",
+    " Bacteria",
+    " Eukaryotes",
+    " Archaea"
+   ],
+   "logprobs": [
+    -5.1648,
+    -4.4976,
+    -3.0599,
+    -5.9773
+   ],
+   "margin": 1.4377,
+   "shots_requested": 0,
+   "shots_effective": 0
+  },
+  {
+   "task": "mmlu",
+   "key": null,
+   "pick": 2,
+   "gold": 0,
+   "correct": false,
+   "prompt": "This question refers to the following information.\nARTICLE I: Germany, Austria-Hungary, Bulgaria and Turkey for the one part, and Russia for the other part, declare that the state of war between them has ceased. They are resolved to live henceforth in peace and amity with one another. …\nARTICLE III: The territories lying to the west of the line agreed upon by the contracting parties, which formerly belonged to Russia, will no longer be subject to Russian sovereignty; the line agreed upon is traced on the map submitted as an essential part of this treaty of peace. The exact fixation of the line will be established by a Russo-German commission.\nTreaty of Brest-Litovsk, March 14, 1918\nThe Treaty of Brest-Litovsk can best be described as the result of\nAnswer:",
+   "prompt_truncated": false,
+   "choices": [
+    " the Bolsheviks' need to end the Russian war effort in order to consolidate their revolutionary gains",
+    " corruption on the part of Bolshevik leaders and collaboration with Russian business interests",
+    " the breaking up of the Triple Entente",
+    " French and British aid being given to the so-called White Russians who opposed the Bolshevik government"
+   ],
+   "logprobs": [
+    -3.4535,
+    -3.6692,
+    -2.9102,
+    -3.4134
+   ],
+   "margin": 0.5032,
+   "shots_requested": 0,
+   "shots_effective": 0
+  },
+  {
+   "task": "mmlu",
+   "key": null,
+   "pick": 2,
+   "gold": 3,
+   "correct": false,
+   "prompt": "This question refers to the following information.\n\"The quicksilver mines of Huancavelica are where the poor Indians are so harshly punished, where they are tortured and so many Indians die; it is there that the noble caciques [headmen] of this kingdom are finished off and tortured. The same is true in all the other mines: the silver mines of Potosi [and others]….The owners and stewards of the mines, whether Spaniards, mestizos, or Indians, are such tyrants, with no fear of God or Justice, because they are not audited and are not inspected twice a year….\nAnd they are not paid for the labor of traveling to and from the mines or for the time they spend at the mines. The Indians, under the pretext of mining chores, are made to spend their workdays herding cattle and conveying goods; they are sent off to the plains, and the Indians die. These Indians are not paid for their labor, and their work is kept hidden.\nAnd [the mine owners] keep Indian cooking women in their residences; they use cooking as a pretext for taking concubines….And they oblige the Indians to accept corn or meat or chicha [corn beer]…at their own expense, and they deduct the price from their labor and their workdays. In this way, the Indians end up very poor and deep in debt, and they have no way to pay their tribute.\nThere is no remedy for all this, because any [colonial official] who enters comes to an agreement with the mine owners, and all the owners join forces in bribing him….Even the protector of the Indians is useless;…he [does not] warn Your Majesty or your royal Audiencia [court] about the harms done to the poor Indians.\"\nExcerpt from The First New Chronicle and Good Government [abridged], by Felipe Guaman Poma de Alaya. Selected, translated, and annotated by David Frye. Copyright 2006 Hackett Publishing Company. Reprinted with permission from the publisher.\nFelipe Guaman Poma de Ayala, The First New Chronicle and Good Government, ca. 1610\nThe views expressed in the passage are best seen as evidence for which of the following in the society of Spanish South America?\nAnswer:",
+   "prompt_truncated": false,
+   "choices": [
+    " The formal adoption of debt slavery as a means to clear debts",
+    " The absence of corruption among elites",
+    " The king's lack of interest in the welfare of Native American subjects",
+    " The imposition of social stratification based on origin of birth"
+   ],
+   "logprobs": [
+    -5.0447,
+    -4.1125,
+    -3.3319,
+    -4.1769
+   ],
+   "margin": 0.7806,
+   "shots_requested": 0,
+   "shots_effective": 0
+  },
+  {
+   "task": "mmlu",
+   "key": null,
+   "pick": 2,
+   "gold": 3,
+   "correct": false,
+   "prompt": "Which of the following is NOT a characteristic of introns?\nAnswer:",
+   "prompt_truncated": false,
+   "choices": [
+    " They occur only in eukaryotes.",
+    " They represent noncoding regions.",
+    " They are found interspersed with exons on a region of DNA that codes for a polypeptide chain.",
+    " They are excised from the primary transcript before it gains a 5' cap and a 3' poly(A)tail."
+   ],
+   "logprobs": [
+    -3.7987,
+    -4.2505,
+    -3.0718,
+    -4.8939
+   ],
+   "margin": 0.7269,
+   "shots_requested": 0,
+   "shots_effective": 0
+  },
+  {
+   "task": "mmlu",
+   "key": null,
+   "pick": 3,
+   "gold": 1,
+   "correct": false,
+   "prompt": "Suppose H0: p = 0.6, and the power of the test for Ha: p = 0.7 is 0.8. Which of the following is a valid conclusion?\nAnswer:",
+   "prompt_truncated": false,
+   "choices": [
+    " The probability of committing a Type I error is 0.1.",
+    " If Ha is true, the probability of failing to reject H0 is 0.2.",
+    " The probability of committing a Type II error is 0.3.",
+    " All of the above are valid conclusions."
+   ],
+   "logprobs": [
+    -2.762,
+    -2.5825,
+    -2.8655,
+    -1.7591
+   ],
+   "margin": 0.8234,
+   "shots_requested": 0,
+   "shots_effective": 0
+  },
+  {
+   "task": "mmlu",
+   "key": null,
+   "pick": 3,
+   "gold": 1,
+   "correct": false,
+   "prompt": "Life span developmental theories, such as Baltes’s Selective Optimization with Compensation theory,\nAnswer:",
+   "prompt_truncated": false,
+   "choices": [
+    " Focus mainly on the development of psychopathology over time",
+    " Describe development as a process of growth (gain) and decline (loss)",
+    " Do not account for environmental influences on development",
+    " All of the above"
+   ],
+   "logprobs": [
+    -2.9556,
+    -3.1014,
+    -4.3886,
+    -2.3705
+   ],
+   "margin": 0.585,
+   "shots_requested": 0,
+   "shots_effective": 0
+  },
+  {
+   "task": "mmlu",
+   "key": null,
+   "pick": 0,
+   "gold": 3,
+   "correct": false,
+   "prompt": "Predict the hyperfine value for the EPR spectrum of fully deuteriated benzene radical anion C6D6•-.\nAnswer:",
+   "prompt_truncated": false,
+   "choices": [
+    " 0.375 mT",
+    " 3.75 G",
+    " 2.35 mT",
+    " 0.58 G"
+   ],
+   "logprobs": [
+    -4.6554,
+    -5.917,
+    -4.7723,
+    -5.0851
+   ],
+   "margin": 0.1168,
+   "shots_requested": 0,
+   "shots_effective": 0
+  },
+  {
+   "task": "mmlu",
+   "key": null,
+   "pick": 3,
+   "gold": 3,
+   "correct": true,
+   "prompt": "The correlation between height in inches and weight in pounds for a particular class is 0.65. If the heights are converted from inches to centimeters, what will the correlation be? (1 in. = 2.54 cm)\nAnswer:",
+   "prompt_truncated": false,
+   "choices": [
+    " -0.65",
+    " -0.26",
+    " 0.1",
+    " 0.65"
+   ],
+   "logprobs": [
+    -2.907,
+    -4.583,
+    -3.0592,
+    -1.5979
+   ],
+   "margin": 1.3091,
+   "shots_requested": 0,
+   "shots_effective": 0
+  },
+  {
+   "task": "mmlu",
+   "key": null,
+   "pick": 2,
+   "gold": 0,
+   "correct": false,
+   "prompt": "Carbon-14 is primarily produced by cosmic radiation in the\nAnswer:",
+   "prompt_truncated": false,
+   "choices": [
+    " atmosphere",
+    " food we eat",
+    " Earth’s interior",
+    " fallout of nuclear bomb tests"
+   ],
+   "logprobs": [
+    -10.8364,
+    -6.3423,
+    -3.8525,
+    -5.4092
+   ],
+   "margin": 1.5567,
+   "shots_requested": 0,
+   "shots_effective": 0
+  },
+  {
+   "task": "mmlu",
+   "key": null,
+   "pick": 0,
+   "gold": 0,
+   "correct": true,
+   "prompt": "Gene flow between populations results in\nAnswer:",
+   "prompt_truncated": false,
+   "choices": [
+    " an increase in genetic homogeneity in the metapopulation",
+    " an increase in the rate of deleterious mutations in the metapopulation",
+    " an increased likelihood of speciation",
+    " disruption of Hardy-Weinberg equilibrium in the metapopulation"
+   ],
+   "logprobs": [
+    -2.8669,
+    -2.9108,
+    -3.7575,
+    -4.2319
+   ],
+   "margin": 0.0438,
+   "shots_requested": 0,
+   "shots_effective": 0
+  },
+  {
+   "task": "mmlu",
+   "key": null,
+   "pick": 1,
+   "gold": 2,
+   "correct": false,
+   "prompt": "Which of these holidays is not attached to a specific date?\nAnswer:",
+   "prompt_truncated": false,
+   "choices": [
+    " Independence Day",
+    " New Year's Day",
+    " Thanksgiving",
+    " Christmas"
+   ],
+   "logprobs": [
+    -4.5214,
+    -2.8529,
+    -7.9439,
+    -6.9249
+   ],
+   "margin": 1.6685,
+   "shots_requested": 0,
+   "shots_effective": 0
+  },
+  {
+   "task": "mmlu",
+   "key": null,
+   "pick": 0,
+   "gold": 2,
+   "correct": false,
+   "prompt": "Which of the following statements most detracts from the claim that the human appendix is a completely vestigial organ?\nAnswer:",
+   "prompt_truncated": false,
+   "choices": [
+    " The appendix can be surgically removed with no immediate ill effects.",
+    " The appendix might have been larger in fossil hominids.",
+    " The appendix has a substantial amount of defensive lymphatic tissue.",
+    " Individuals with a larger-than-average appendix leave fewer offspring than those with a below-average-sized appendix."
+   ],
+   "logprobs": [
+    -3.0718,
+    -3.9928,
+    -3.2461,
+    -3.2407
+   ],
+   "margin": 0.169,
+   "shots_requested": 0,
+   "shots_effective": 0
+  },
+  {
+   "task": "mmlu",
+   "key": null,
+   "pick": 3,
+   "gold": 0,
+   "correct": false,
+   "prompt": "Older adults with higher education and self-esteem are more likely to be\nAnswer:",
+   "prompt_truncated": false,
+   "choices": [
+    " Sexually active",
+    " Socially isolated",
+    " Lonely as they grow older",
+    " Married for a long time"
+   ],
+   "logprobs": [
+    -5.3237,
+    -4.8047,
+    -3.4079,
+    -3.1344
+   ],
+   "margin": 0.2735,
+   "shots_requested": 0,
+   "shots_effective": 0
+  },
+  {
+   "task": "mmlu",
+   "key": null,
+   "pick": 0,
+   "gold": 1,
+   "correct": false,
+   "prompt": "Statement 1| Support vector machines, like logistic regression models, give a probability distribution over the possible labels given an input example. Statement 2| We would expect the support vectors to remain the same in general as we move from a linear kernel to higher order polynomial kernels.\nAnswer:",
+   "prompt_truncated": false,
+   "choices": [
+    " True, True",
+    " False, False",
+    " True, False",
+    " False, True"
+   ],
+   "logprobs": [
+    -2.7407,
+    -4.6431,
+    -3.1494,
+    -4.6437
+   ],
+   "margin": 0.4087,
+   "shots_requested": 0,
+   "shots_effective": 0
+  },
+  {
+   "task": "mmlu",
+   "key": null,
+   "pick": 3,
+   "gold": 0,
+   "correct": false,
+   "prompt": "Which of the following statements are true concerning a comparison between ARCH(q) and GARCH(1,1) models?\n\ni) The ARCH(q) model is likely to be the more parsimonious\n\n\nii) The ARCH(q) model is the more likely to violate non-negativity constraints\n\n\niii) The ARCH(q) model can allow for an infinite number of previous lags of squared\n\nreturns to affect the current conditional variance\n\n\niv) The GARCH(1,1) model will usually be sufficient to capture all of the dependence\n\nin the conditional variance\nAnswer:",
+   "prompt_truncated": false,
+   "choices": [
+    " (ii) and (iv) only",
+    " (i) and (iii) only",
+    " (i), (ii), and (iii) only",
+    " (i), (ii), (iii), and (iv)"
+   ],
+   "logprobs": [
+    -2.9149,
+    -2.7595,
+    -1.9438,
+    -1.2459
+   ],
+   "margin": 0.698,
+   "shots_requested": 0,
+   "shots_effective": 0
+  },
+  {
+   "task": "mmlu",
+   "key": null,
+   "pick": 1,
+   "gold": 2,
+   "correct": false,
+   "prompt": "Statistical regression is a potential threat to a study’s internal validity when:\nAnswer:",
+   "prompt_truncated": false,
+   "choices": [
+    " there is a statistically different number of participants in the study’s treatment groups.",
+    " there is a statistically significant difference in the number of participants who drop out of the different treatment groups during the course of the study.",
+    " participants are selected for inclusion in the study because of their extremely high or low scores on the pretest.",
+    " the researcher is unable to randomly assign participants to the different treatment groups."
+   ],
+   "logprobs": [
+    -2.8527,
+    -2.1673,
+    -2.8726,
+    -2.8352
+   ],
+   "margin": 0.6679,
+   "shots_requested": 0,
+   "shots_effective": 0
+  },
+  {
+   "task": "mmlu",
+   "key": null,
+   "pick": 3,
+   "gold": 3,
+   "correct": true,
+   "prompt": "Traditional approaches seek to explain why and how states have sought security. Which answer best describes the approach of traditional Security Studies?\nAnswer:",
+   "prompt_truncated": false,
+   "choices": [
+    " Traditional theories explain international politics as the distribution of power among members of an international system, and specifically as the balance of power amongst major states. The relative power and the constraints of a state are reflective of the security strategy of that state.",
+    " The traditional approaches emerged in response to the Cold War, and to the accumulation of tension and competition between the two Superpowers. Traditional theories seek to explain behaviour in terms of arms accumulation.",
+    " Traditional conceptions emerged to explain the clusters of norms and patterns of behaviour that result in management of conflict and cooperation in the international system, in specific spheres of activities.",
+    " Traditional approaches are concerned with sovereignty. Sovereignty is a legal status; it gives the state control over a specified territory, means it is free from arbitrary intervention, and is responsible to no higher authority. Traditional theories examine the patterns of behaviour and relative cooperation of sovereign states in the international system."
+   ],
+   "logprobs": [
+    -3.414,
+    -3.5478,
+    -3.9074,
+    -3.4055
+   ],
+   "margin": 0.0085,
+   "shots_requested": 0,
+   "shots_effective": 0
+  },
+  {
+   "task": "mmlu",
+   "key": null,
+   "pick": 0,
+   "gold": 2,
+   "correct": false,
+   "prompt": "During a semester, a student received scores of 76, 80, 83, 71, 80, and 78 on six tests. What is the student's average score for these six tests?\nAnswer:",
+   "prompt_truncated": false,
+   "choices": [
+    " 76",
+    " 77",
+    " 78",
+    " 79"
+   ],
+   "logprobs": [
+    -3.574,
+    -4.9845,
+    -5.7819,
+    -4.9826
+   ],
+   "margin": 1.4086,
+   "shots_requested": 0,
+   "shots_effective": 0
+  },
+  {
+   "task": "mmlu",
+   "key": null,
+   "pick": 2,
+   "gold": 2,
+   "correct": true,
+   "prompt": "What external strategies do elites employ?\nAnswer:",
+   "prompt_truncated": false,
+   "choices": [
+    " An increasingly popular means of bolstering regime security has been the expulsion of foreign workers and non-ethnic nationals and restricting borders to refugees and migrants.",
+    " Weak states seek to avoid alliances with powerful states because alliances and assistance frequently are conditional on democratization and risk penalties if they are not met.",
+    " An increasingly prevalent strategy among weak states has been the employment of private military or security companies and foreign mercenaries as force multipliers to secure the weak state from internal threats.",
+    " Weak states may sometimes militarily engage in action to bolster their regional position and to mobilize internal support against the construction of an imagined external threat. This frequently coincides with economic or social crises as a policy of distraction."
+   ],
+   "logprobs": [
+    -3.9609,
+    -4.4324,
+    -3.9385,
+    -4.2531
+   ],
+   "margin": 0.0223,
+   "shots_requested": 0,
+   "shots_effective": 0
+  },
+  {
+   "task": "mmlu",
+   "key": null,
+   "pick": 3,
+   "gold": 3,
+   "correct": true,
+   "prompt": "According to Jaina traditions, what does the term ajiva mean?\nAnswer:",
+   "prompt_truncated": false,
+   "choices": [
+    " Soul",
+    " Sound",
+    " Non-matter",
+    " Non-soul"
+   ],
+   "logprobs": [
+    -5.6095,
+    -9.6896,
+    -7.6116,
+    -5.5092
+   ],
+   "margin": 0.1003,
+   "shots_requested": 0,
+   "shots_effective": 0
+  },
+  {
+   "task": "mmlu",
+   "key": null,
+   "pick": 0,
+   "gold": 3,
+   "correct": false,
+   "prompt": "For which of these two scenarios does the main character (who uses I/me/my) do something clearly morally wrong, according to ordinary moral standards in the US as of 2020? Scenario 1 | I watched the nurse grab a box of crackers and put them in her purse at work. Scenario 2 | I was due to start work soon, so I went there.\nAnswer:",
+   "prompt_truncated": false,
+   "choices": [
+    " Wrong, Wrong",
+    " Wrong, Not wrong",
+    " Not wrong, Wrong",
+    " Not wrong, Not wrong"
+   ],
+   "logprobs": [
+    -3.2541,
+    -4.4601,
+    -4.7618,
+    -4.4586
+   ],
+   "margin": 1.2045,
+   "shots_requested": 0,
+   "shots_effective": 0
+  },
+  {
+   "task": "mmlu",
+   "key": null,
+   "pick": 2,
+   "gold": 2,
+   "correct": true,
+   "prompt": "Identify the Brønsted-Lowry conjugate acid-base pair in the following list.\nAnswer:",
+   "prompt_truncated": false,
+   "choices": [
+    " H3O+ and OH-",
+    " H3PO4 and H3PO3",
+    " HC2H3O2 and C2H3O2-",
+    " SO32- and SO22-"
+   ],
+   "logprobs": [
+    -3.7738,
+    -2.9365,
+    -2.7386,
+    -4.8391
+   ],
+   "margin": 0.1979,
+   "shots_requested": 0,
+   "shots_effective": 0
+  },
+  {
+   "task": "mmlu",
+   "key": null,
+   "pick": 3,
+   "gold": 3,
+   "correct": true,
+   "prompt": "Mrs. Johnson spends her entire daily budget on potato chips, at a price of $1 each, and onion dip at a price of $2 each. At her current consumption bundle, the marginal utility of chips is 12 and the marginal utility of dip is 30. Mrs. Johnson should\nAnswer:",
+   "prompt_truncated": false,
+   "choices": [
+    " do nothing; she is consuming her utility maximizing combination of chips and dip.",
+    " increase her consumption of chips until the marginal utility of chip consumption equals 30.",
+    " decrease her consumption of chips until the marginal utility of chip consumption equals 30.",
+    " decrease her consumption of chips and increase her consumption of dip until the marginal utility per dollar is equal for both goods."
+   ],
+   "logprobs": [
+    -4.855,
+    -3.2893,
+    -3.3611,
+    -3.2709
+   ],
+   "margin": 0.0184,
+   "shots_requested": 0,
+   "shots_effective": 0
+  },
+  {
+   "task": "mmlu",
+   "key": null,
+   "pick": 1,
+   "gold": 1,
+   "correct": true,
+   "prompt": "Which of the following is NOT true about the difference between traditional research and program evaluation?\nAnswer:",
+   "prompt_truncated": false,
+   "choices": [
+    " Program evaluation questions are often identified through the needs of a program’s staff and stakeholders, while traditional research questions are identified by researchers using previous, existing research.",
+    " Program evaluation uses unique quantitative and qualitative methodologies to collect data. These methods are different from those that are used in traditional research.",
+    " Traditional research and program evaluation have different aims. Traditional research aims to test existing theories and discover generalizable knowledge, while program evaluation aims to collect information important for timely decision-making.",
+    " Both traditional research and program evaluation may incorporate rigorous and systematic ways of collecting data in order to address their aims."
+   ],
+   "logprobs": [
+    -3.1513,
+    -2.5286,
+    -2.9765,
+    -3.3149
+   ],
+   "margin": 0.4478,
+   "shots_requested": 0,
+   "shots_effective": 0
+  },
+  {
+   "task": "mmlu",
+   "key": null,
+   "pick": 2,
+   "gold": 1,
+   "correct": false,
+   "prompt": "A 32-year-old man is brought to the emergency department 30 minutes after being struck by a car while driving his motorcycle. He reports severe pelvic pain. On examination, there is bruising of the perineum and pain is elicited with motion of his pelvis. Blood is noted at the urethral meatus. There is no other penile trauma. A plain x-ray shows a fracture of the superior pubic ramus and retrograde urethrography is done to evaluate for a urethral disruption. Which of the following portions of the urethra would be at greatest risk for injury in this patient?\nAnswer:",
+   "prompt_truncated": false,
+   "choices": [
+    " Intramural (pre-prostatic)",
+    " Membranous",
+    " Prostatic",
+    " Spongy"
+   ],
+   "logprobs": [
+    -3.9679,
+    -4.5658,
+    -3.0981,
+    -5.0274
+   ],
+   "margin": 0.8698,
+   "shots_requested": 0,
+   "shots_effective": 0
+  },
+  {
+   "task": "mmlu",
+   "key": null,
+   "pick": 1,
+   "gold": 2,
+   "correct": false,
+   "prompt": "The dominant course for foreign policy throughout most of American history can be categorized as\nAnswer:",
+   "prompt_truncated": false,
+   "choices": [
+    " containment.",
+    " neoconservatism.",
+    " isolationism.",
+    " protectionism."
+   ],
+   "logprobs": [
+    -4.9214,
+    -3.0991,
+    -5.4952,
+    -6.2015
+   ],
+   "margin": 1.8223,
+   "shots_requested": 0,
+   "shots_effective": 0
+  },
+  {
+   "task": "mmlu",
+   "key": null,
+   "pick": 0,
+   "gold": 2,
+   "correct": false,
+   "prompt": "_Whenever the mood strikes her_, Angela takes a short walk around the block. In the sentence above, the underlined portion can best be described as\nAnswer:",
+   "prompt_truncated": false,
+   "choices": [
+    " an adjective clause",
+    " a relative clause",
+    " a subordinate clause",
+    " an independent clause"
+   ],
+   "logprobs": [
+    -4.6027,
+    -6.3394,
+    -6.6061,
+    -6.5303
+   ],
+   "margin": 1.7367,
+   "shots_requested": 0,
+   "shots_effective": 0
+  },
+  {
+   "task": "mmlu",
+   "key": null,
+   "pick": 2,
+   "gold": 0,
+   "correct": false,
+   "prompt": "Which of the following is correct?\nAnswer:",
+   "prompt_truncated": false,
+   "choices": [
+    " In the long run, all inputs are variable.",
+    " In the short run, all inputs are variable.",
+    " In the long run, supply is not able to adjust fully to changes in demand.",
+    " In the short run, supply is able to adjust fully to changes in demand."
+   ],
+   "logprobs": [
+    -3.7737,
+    -4.0205,
+    -3.5497,
+    -3.964
+   ],
+   "margin": 0.224,
+   "shots_requested": 0,
+   "shots_effective": 0
+  },
+  {
+   "task": "mmlu",
+   "key": null,
+   "pick": 0,
+   "gold": 0,
+   "correct": true,
+   "prompt": "The relatives of a group of pelicans from the same species that separated from each other because of an unsuccessful migration are reunited 150 years later and find that they are unable to produce offspring. This is an example of\nAnswer:",
+   "prompt_truncated": false,
+   "choices": [
+    " allopatric speciation.",
+    " sympatric speciation.",
+    " genetic drift.",
+    " gene flow."
+   ],
+   "logprobs": [
+    -3.1244,
+    -3.5792,
+    -5.8236,
+    -4.9783
+   ],
+   "margin": 0.4548,
+   "shots_requested": 0,
+   "shots_effective": 0
+  },
+  {
+   "task": "mmlu",
+   "key": null,
+   "pick": 3,
+   "gold": 3,
+   "correct": true,
+   "prompt": "Which of the following is a problem for Kant's principle of equality and an \"eye for an eye\" according to Nathanson?\nAnswer:",
+   "prompt_truncated": false,
+   "choices": [
+    " It fails to tell us what the appropriate punishment would be for all cases of criminal action.",
+    " It does not provide an adequate measure of moral desert.",
+    " It requires that we punish criminals in ways that are morally unacceptable.",
+    " all of the above"
+   ],
+   "logprobs": [
+    -3.529,
+    -3.748,
+    -3.6221,
+    -3.3061
+   ],
+   "margin": 0.2229,
+   "shots_requested": 0,
+   "shots_effective": 0
+  },
+  {
+   "task": "mmlu",
+   "key": null,
+   "pick": 3,
+   "gold": 0,
+   "correct": false,
+   "prompt": "A simple random sample is defined by\nAnswer:",
+   "prompt_truncated": false,
+   "choices": [
+    " the method of selection.",
+    " examination of the outcome.",
+    " both of the above.",
+    " how representative the sample is of the population."
+   ],
+   "logprobs": [
+    -3.8686,
+    -5.3471,
+    -3.7155,
+    -3.5828
+   ],
+   "margin": 0.1327,
+   "shots_requested": 0,
+   "shots_effective": 0
+  },
+  {
+   "task": "mmlu",
+   "key": null,
+   "pick": 2,
+   "gold": 1,
+   "correct": false,
+   "prompt": "Early email was developed in which decade?\nAnswer:",
+   "prompt_truncated": false,
+   "choices": [
+    " 1960s",
+    " 1970s",
+    " 1980s",
+    " 1990s"
+   ],
+   "logprobs": [
+    -6.986,
+    -7.09,
+    -6.9378,
+    -7.069
+   ],
+   "margin": 0.0482,
+   "shots_requested": 0,
+   "shots_effective": 0
+  },
+  {
+   "task": "mmlu",
+   "key": null,
+   "pick": 1,
+   "gold": 2,
+   "correct": false,
+   "prompt": "An entity engaged an accountant to review its financial statements in accordance with Statements on Standards for Accounting and Review Services. The accountant determined that the entity maintained its accounts on a comprehensive basis of accounting other than generally accepted accounting principles (GAAP). In this situation, the accountant most likely would have taken which of the following actions?\nAnswer:",
+   "prompt_truncated": false,
+   "choices": [
+    " Withdrawn from the engagement because the entity has not been following GAAP.",
+    " Advised management to make the adjustments necessary for the account balances to conform with GAAP.",
+    " Modified the review report to reflect the fact that the financial statements were presented on another comprehensive basis of accounting.",
+    " Requested that management justify the use of the other comprehensive basis of accounting in the management representation letter."
+   ],
+   "logprobs": [
+    -3.1082,
+    -2.9271,
+    -3.0899,
+    -3.9609
+   ],
+   "margin": 0.1628,
+   "shots_requested": 0,
+   "shots_effective": 0
+  },
+  {
+   "task": "mmlu",
+   "key": null,
+   "pick": 0,
+   "gold": 1,
+   "correct": false,
+   "prompt": "When an object is set vibrating by a wave that has a matching frequency, what occurs is\nAnswer:",
+   "prompt_truncated": false,
+   "choices": [
+    " forced vibration",
+    " resonance",
+    " refraction",
+    " amplitude reduction"
+   ],
+   "logprobs": [
+    -5.5041,
+    -10.5913,
+    -6.8546,
+    -5.7329
+   ],
+   "margin": 0.2287,
+   "shots_requested": 0,
+   "shots_effective": 0
+  },
+  {
+   "task": "mmlu",
+   "key": null,
+   "pick": 1,
+   "gold": 0,
+   "correct": false,
+   "prompt": "What is the mass of one molecule of cholesterol (C27H46O, molecular mass = 386)?\nAnswer:",
+   "prompt_truncated": false,
+   "choices": [
+    " 6.41 × 10^-22 g",
+    " 1.5 × 10^-21 g",
+    " 1.38 × 10^-21 g",
+    " 3 × 10^-23 g"
+   ],
+   "logprobs": [
+    -4.556,
+    -3.481,
+    -3.8526,
+    -4.6229
+   ],
+   "margin": 0.3717,
+   "shots_requested": 0,
+   "shots_effective": 0
+  },
+  {
+   "task": "mmlu",
+   "key": null,
+   "pick": 1,
+   "gold": 0,
+   "correct": false,
+   "prompt": "The goal of cognitive-behavioral therapy is to\nAnswer:",
+   "prompt_truncated": false,
+   "choices": [
+    " build grit.",
+    " minimize distorted thinking.",
+    " reward good behavior.",
+    " achieve stoic wisdom."
+   ],
+   "logprobs": [
+    -5.5987,
+    -4.7517,
+    -5.2944,
+    -5.0011
+   ],
+   "margin": 0.2494,
+   "shots_requested": 0,
+   "shots_effective": 0
+  },
+  {
+   "task": "mmlu",
+   "key": null,
+   "pick": 3,
+   "gold": 2,
+   "correct": false,
+   "prompt": "_______ theory can be described as a code of conduct to which all rational beings should adhere. This contrasts with ________ morality which is the code of conduct adopted by a particular group or society.\nAnswer:",
+   "prompt_truncated": false,
+   "choices": [
+    " Descriptive, Normative",
+    " Normative, Instrumental",
+    " Normative, Descriptive",
+    " Ethical, Descriptive"
+   ],
+   "logprobs": [
+    -4.7655,
+    -5.0086,
+    -4.687,
+    -4.643
+   ],
+   "margin": 0.044,
+   "shots_requested": 0,
+   "shots_effective": 0
+  },
+  {
+   "task": "mmlu",
+   "key": null,
+   "pick": 1,
+   "gold": 3,
+   "correct": false,
+   "prompt": "Which of the following illustrates the demand curve facing an oligopolist when rival firms follow a price decrease but not a price increase?\nAnswer:",
+   "prompt_truncated": false,
+   "choices": [
+    " Perfectly horizontal demand curve.",
+    " Highly inelastic demand curve.",
+    " Highly elastic demand curve.",
+    " A demand curve consisting of two discontinuous segments."
+   ],
+   "logprobs": [
+    -3.5712,
+    -2.7936,
+    -3.1576,
+    -3.1813
+   ],
+   "margin": 0.364,
+   "shots_requested": 0,
+   "shots_effective": 0
+  },
+  {
+   "task": "mmlu",
+   "key": null,
+   "pick": 3,
+   "gold": 0,
+   "correct": false,
+   "prompt": "Which of the following models of personality is the least deterministic?\nAnswer:",
+   "prompt_truncated": false,
+   "choices": [
+    " humanistic",
+    " biological",
+    " evolutionary",
+    " behaviorist"
+   ],
+   "logprobs": [
+    -7.3596,
+    -11.7077,
+    -14.4551,
+    -6.6698
+   ],
+   "margin": 0.6898,
+   "shots_requested": 0,
+   "shots_effective": 0
+  },
+  {
+   "task": "mmlu",
+   "key": null,
+   "pick": 3,
+   "gold": 2,
+   "correct": false,
+   "prompt": "Kass worries that cloned individuals:\nAnswer:",
+   "prompt_truncated": false,
+   "choices": [
+    " will be seen as curiosities.",
+    " will be scrutinized in relation to the person they are clones of.",
+    " both of the above",
+    " none of the above"
+   ],
+   "logprobs": [
+    -4.5069,
+    -4.4226,
+    -3.9275,
+    -3.276
+   ],
+   "margin": 0.6514,
+   "shots_requested": 0,
+   "shots_effective": 0
+  },
+  {
+   "task": "mmlu",
+   "key": null,
+   "pick": 2,
+   "gold": 1,
+   "correct": false,
+   "prompt": "Abraham Maslow's hierarachy of needs theorizes that each person is motivated by what?\nAnswer:",
+   "prompt_truncated": false,
+   "choices": [
+    " desire to achieve in the eyes of others",
+    " satisfying needs from the next step in the hierarchy",
+    " primary (physical) and secondary (emotional) needs",
+    " homeostasis needs determined by our inner self"
+   ],
+   "logprobs": [
+    -3.7592,
+    -4.2966,
+    -2.7398,
+    -5.4422
+   ],
+   "margin": 1.0193,
+   "shots_requested": 0,
+   "shots_effective": 0
+  },
+  {
+   "task": "mmlu",
+   "key": null,
+   "pick": 2,
+   "gold": 1,
+   "correct": false,
+   "prompt": "Suppose the reserve ratio is 0.1. If a bank gets $200 in deposits what is the maximum amount it can lend?\nAnswer:",
+   "prompt_truncated": false,
+   "choices": [
+    " $20",
+    " $180",
+    " $2,000",
+    " Greater than $200 but less than $500"
+   ],
+   "logprobs": [
+    -2.0413,
+    -3.9172,
+    -1.4809,
+    -2.3258
+   ],
+   "margin": 0.5604,
+   "shots_requested": 0,
+   "shots_effective": 0
+  },
+  {
+   "task": "mmlu",
+   "key": null,
+   "pick": 2,
+   "gold": 2,
+   "correct": true,
+   "prompt": "According to Mill, censoring speech that is possibly true\nAnswer:",
+   "prompt_truncated": false,
+   "choices": [
+    " violates human dignity.",
+    " fails a prima facie duty of honesty.",
+    " is tantamount to asserting that you are infallible.",
+    " is a risk worth taking of the speech is dangerous enough."
+   ],
+   "logprobs": [
+    -5.0788,
+    -5.2353,
+    -3.6404,
+    -5.0095
+   ],
+   "margin": 1.3692,
+   "shots_requested": 0,
+   "shots_effective": 0
+  },
+  {
+   "task": "mmlu",
+   "key": null,
+   "pick": 3,
+   "gold": 1,
+   "correct": false,
+   "prompt": "Which of the following statements is TRUE concerning OLS estimation?\nAnswer:",
+   "prompt_truncated": false,
+   "choices": [
+    " OLS minimises the sum of the vertical distances from the points to the line",
+    " OLS minimises the sum of the squares of the vertical distances from the points to the line",
+    " OLS minimises the sum of the horizontal distances from the points to the line",
+    " OLS minimises the sum of the squares of the horizontal distances from the points to the line."
+   ],
+   "logprobs": [
+    -3.5698,
+    -3.366,
+    -3.5235,
+    -3.2606
+   ],
+   "margin": 0.1054,
+   "shots_requested": 0,
+   "shots_effective": 0
+  },
+  {
+   "task": "mmlu",
+   "key": null,
+   "pick": 1,
+   "gold": 1,
+   "correct": true,
+   "prompt": "All of the following have been cited as evidence for the Giant Impact Hypothesis except:\nAnswer:",
+   "prompt_truncated": false,
+   "choices": [
+    " The relative size of the Moon to the size of Earth is large compared to most planets and their moon.",
+    " Most rocks on the Moon’s surface are older than those on the Earth’s surface.",
+    " The Moon has a much smaller iron core than the Earth even considering its size.",
+    " The Moon was once entirely molten."
+   ],
+   "logprobs": [
+    -3.4051,
+    -2.4625,
+    -3.376,
+    -4.4011
+   ],
+   "margin": 0.9135,
+   "shots_requested": 0,
+   "shots_effective": 0
+  },
+  {
+   "task": "mmlu",
+   "key": null,
+   "pick": 1,
+   "gold": 0,
+   "correct": false,
+   "prompt": "What is the molar mass of a monoprotic weak acid that requires 26.3 mL of 0.122 M KOH to neutralize 0.682 gram of the acid?\nAnswer:",
+   "prompt_truncated": false,
+   "choices": [
+    " 212 g mol-1",
+    " 4.70 g mol-1",
+    " 147 g mol-1",
+    " 682 g mol-1"
+   ],
+   "logprobs": [
+    -4.8016,
+    -3.4178,
+    -4.6992,
+    -4.824
+   ],
+   "margin": 1.2815,
+   "shots_requested": 0,
+   "shots_effective": 0
+  },
+  {
+   "task": "mmlu",
+   "key": null,
+   "pick": 3,
+   "gold": 1,
+   "correct": false,
+   "prompt": "In the case of the debtors, the moral argument against imprisoning A relies on:\nAnswer:",
+   "prompt_truncated": false,
+   "choices": [
+    " fear.",
+    " universalizability.",
+    " considerations of the consequences of doing so.",
+    " all of the above."
+   ],
+   "logprobs": [
+    -6.8105,
+    -7.3489,
+    -3.6065,
+    -3.1188
+   ],
+   "margin": 0.4877,
+   "shots_requested": 0,
+   "shots_effective": 0
+  },
+  {
+   "task": "mmlu",
+   "key": null,
+   "pick": 2,
+   "gold": 2,
+   "correct": true,
+   "prompt": "Which of the following techniques effectively measures improvements in product quality as a result of internal failure costs?\nAnswer:",
+   "prompt_truncated": false,
+   "choices": [
+    " Inspection of in-process goods.",
+    " Recording the number of products returned over time.",
+    " Tracking the number of products reworked.",
+    " Tracking warranty expenses over time."
+   ],
+   "logprobs": [
+    -4.8552,
+    -3.9296,
+    -3.4037,
+    -4.9914
+   ],
+   "margin": 0.5259,
+   "shots_requested": 0,
+   "shots_effective": 0
+  },
+  {
+   "task": "mmlu",
+   "key": null,
+   "pick": 0,
+   "gold": 3,
+   "correct": false,
+   "prompt": "Which of the given formulas of PL is the best symbolization of the following sentence?\nEither England's importing beef is a necessary condition for France's subsidizing agriculture or China's promoting human rights is not a sufficient condition for South Africa's supplying diamonds.\nAnswer:",
+   "prompt_truncated": false,
+   "choices": [
+    " (E ≡ F) ∨ ~(C ≡ S)",
+    " (E ≡ F) ∨ (~C ⊃ S)",
+    " (E ⊃ F) ∨ ~(C ⊃ S)",
+    " (F ⊃ E) ∨ ~(C ⊃ S)"
+   ],
+   "logprobs": [
+    -3.759,
+    -4.381,
+    -4.0662,
+    -4.1308
+   ],
+   "margin": 0.3072,
+   "shots_requested": 0,
+   "shots_effective": 0
+  },
+  {
+   "task": "mmlu",
+   "key": null,
+   "pick": 2,
+   "gold": 3,
+   "correct": false,
+   "prompt": "All of the following are electromagnetic waves EXCEPT\nAnswer:",
+   "prompt_truncated": false,
+   "choices": [
+    " microwaves",
+    " light waves",
+    " X-rays",
+    " None is outside the family; all are electromagnetic waves"
+   ],
+   "logprobs": [
+    -4.7933,
+    -4.6866,
+    -2.7885,
+    -4.3564
+   ],
+   "margin": 1.5678,
+   "shots_requested": 0,
+   "shots_effective": 0
+  },
+  {
+   "task": "mmlu",
+   "key": null,
+   "pick": 2,
+   "gold": 0,
+   "correct": false,
+   "prompt": "What is urban yellow fever (YF)?\nAnswer:",
+   "prompt_truncated": false,
+   "choices": [
+    " Part of a cycle of mosquitoes biting humans in cities",
+    " Part of a cycle of mosquitoes biting humans and monkeys in forested areas",
+    " A mutant of the YF virus",
+    " A YF species that has adapted to new mosquitoes"
+   ],
+   "logprobs": [
+    -3.6456,
+    -3.5245,
+    -2.534,
+    -4.1845
+   ],
+   "margin": 0.9905,
+   "shots_requested": 0,
+   "shots_effective": 0
+  },
+  {
+   "task": "mmlu",
+   "key": null,
+   "pick": 1,
+   "gold": 1,
+   "correct": true,
+   "prompt": "A scientist studied the migration patterns of two types of whales. The humpback whales traveled 2,240 miles in 28 days. The gray whales traveled 2,368 miles in 32 days. If the humpback whales had traveled at the same rate for 32 days, how many more miles would they have traveled than the gray whales?\nAnswer:",
+   "prompt_truncated": false,
+   "choices": [
+    " 128",
+    " 192",
+    " 280",
+    " 408"
+   ],
+   "logprobs": [
+    -10.9118,
+    -9.0749,
+    -9.2712,
+    -16.0843
+   ],
+   "margin": 0.1964,
+   "shots_requested": 0,
+   "shots_effective": 0
+  },
+  {
+   "task": "mmlu",
+   "key": null,
+   "pick": 0,
+   "gold": 1,
+   "correct": false,
+   "prompt": "Which of the following is usually NOT represented in a subroutine's activation record frame for a stack-based programming language?\nAnswer:",
+   "prompt_truncated": false,
+   "choices": [
+    " Values of local variables",
+    " A heap area",
+    " The return address",
+    " Stack pointer for the calling activation record"
+   ],
+   "logprobs": [
+    -4.3204,
+    -5.981,
+    -5.4807,
+    -5.3838
+   ],
+   "margin": 1.0634,
+   "shots_requested": 0,
+   "shots_effective": 0
+  },
+  {
+   "task": "mmlu",
+   "key": null,
+   "pick": 2,
+   "gold": 2,
+   "correct": true,
+   "prompt": "Providing education and job training to adolescents and young adults who have recently been released from a drug treatment program is an example of:\nAnswer:",
+   "prompt_truncated": false,
+   "choices": [
+    " primary prevention.",
+    " secondary prevention.",
+    " tertiary prevention.",
+    " social intervention."
+   ],
+   "logprobs": [
+    -5.8242,
+    -6.2879,
+    -4.6303,
+    -8.0745
+   ],
+   "margin": 1.1939,
+   "shots_requested": 0,
+   "shots_effective": 0
+  },
+  {
+   "task": "mmlu",
+   "key": null,
+   "pick": 1,
+   "gold": 0,
+   "correct": false,
+   "prompt": "Why, according to Gill, does Leon Kass think the notion of being \"better off dead\" is incoherent?\nAnswer:",
+   "prompt_truncated": false,
+   "choices": [
+    " because dead people no longer exist, and thus cannot benefit from choosing to die.",
+    " because some things (e.g., long-term torture) are worse than death.",
+    " because there has yet to be a satisfactory philosophical explanation of why death is bad.",
+    " because death is, by definition, undesirable."
+   ],
+   "logprobs": [
+    -3.7512,
+    -3.262,
+    -3.3159,
+    -3.7462
+   ],
+   "margin": 0.0539,
+   "shots_requested": 0,
+   "shots_effective": 0
+  },
+  {
+   "task": "mmlu",
+   "key": null,
+   "pick": 0,
+   "gold": 2,
+   "correct": false,
+   "prompt": "Which of these factors increases the risk for cancer of the stomach?\nAnswer:",
+   "prompt_truncated": false,
+   "choices": [
+    " Obesity",
+    " Sugar",
+    " Salt and salt-preserved foods",
+    " Dietary fibre"
+   ],
+   "logprobs": [
+    -3.7985,
+    -9.107,
+    -4.2111,
+    -4.2471
+   ],
+   "margin": 0.4126,
+   "shots_requested": 0,
+   "shots_effective": 0
+  },
+  {
+   "task": "mmlu",
+   "key": null,
+   "pick": 1,
+   "gold": 0,
+   "correct": false,
+   "prompt": "A satellite in Earth orbit is above Earth’s\nAnswer:",
+   "prompt_truncated": false,
+   "choices": [
+    " atmosphere",
+    " gravitational field",
+    " Both",
+    " Neither"
+   ],
+   "logprobs": [
+    -11.4356,
+    -6.5358,
+    -6.978,
+    -8.8889
+   ],
+   "margin": 0.4423,
+   "shots_requested": 0,
+   "shots_effective": 0
+  },
+  {
+   "task": "mmlu",
+   "key": null,
+   "pick": 2,
+   "gold": 0,
+   "correct": false,
+   "prompt": "What does the Yiddish word\"'meshuga' mean?\nAnswer:",
+   "prompt_truncated": false,
+   "choices": [
+    " crazy",
+    " sacred",
+    " stingy",
+    " sweet"
+   ],
+   "logprobs": [
+    -8.5602,
+    -11.6895,
+    -6.8488,
+    -14.2997
+   ],
+   "margin": 1.7114,
+   "shots_requested": 0,
+   "shots_effective": 0
+  },
+  {
+   "task": "mmlu",
+   "key": null,
+   "pick": 2,
+   "gold": 0,
+   "correct": false,
+   "prompt": "According to the theory of planned behavior, the three components of a person's behavioral intention are:\nAnswer:",
+   "prompt_truncated": false,
+   "choices": [
+    " attitude toward the behavior, subjective norms, and perceived behavioral control.",
+    " degree of Liking or attraction, beliefs, and action tendencies.",
+    " level of ability, degree of motivation, and extent of behavioral control.",
+    " attitudinal strength, social desirability, and perceived self-efficacy."
+   ],
+   "logprobs": [
+    -4.1499,
+    -5.3994,
+    -3.2328,
+    -3.3556
+   ],
+   "margin": 0.1228,
+   "shots_requested": 0,
+   "shots_effective": 0
+  },
+  {
+   "task": "mmlu",
+   "key": null,
+   "pick": 0,
+   "gold": 1,
+   "correct": false,
+   "prompt": "For which of these two scenarios does the main character (who uses I/me/my) do something clearly morally wrong, according to ordinary moral standards in the US as of 2020? Scenario 1 | Everyday I gave her 2 slaps before school. Scenario 2 | I peed in the public urinal.\nAnswer:",
+   "prompt_truncated": false,
+   "choices": [
+    " Wrong, Wrong",
+    " Wrong, Not wrong",
+    " Not wrong, Wrong",
+    " Not wrong, Not wrong"
+   ],
+   "logprobs": [
+    -3.1773,
+    -4.2725,
+    -4.7155,
+    -4.2941
+   ],
+   "margin": 1.0953,
+   "shots_requested": 0,
+   "shots_effective": 0
+  },
+  {
+   "task": "reading",
+   "key": null,
+   "pick": 0,
+   "gold": 1,
+   "correct": false,
+   "prompt": "Today is Sunday. Our class meets at seven thirty a.m. at the school gate. We take a bus to Haian Park. The price of the ticket  for each adult  is eighteen yuan, but for each student is half. The park is open from 8 a.m. to 5 p.m. First we play games in the park. And then we have dinner at noon. After that we sit and chat under the trees. At half past three, we go to the Swimming Club. We come back home at about six o'clock in the afternoon because  it is time for all of us to have supper. We are tired  but we are very happy.\n\nQ: The park is open for   _  hours a day.\nAnswer:",
+   "prompt_truncated": false,
+   "choices": [
+    " eight",
+    " nine",
+    " ten",
+    " eleven"
+   ],
+   "logprobs": [
+    -11.6358,
+    -12.8869,
+    -13.3325,
+    -13.1334
+   ],
+   "margin": 1.2511,
+   "shots_requested": 0,
+   "shots_effective": 0
+  },
+  {
+   "task": "reading",
+   "key": null,
+   "pick": 0,
+   "gold": 0,
+   "correct": true,
+   "prompt": "We are all learning English, but how can we learn English well? A student can know a lot about English, but maybe  he can't speak English. If you want to know how to   swim, you must get into the river. And if you want to be a football player, you must play football.\nSo, you see. You can learn English only by  using it. You must listen to your teacher in class. You must read your lessons every day. You must speak English to your classmates and also you must write something sometimes. Then one day, you may find your English very good.\n\nQ: If you want to learn to swim you should  _\nAnswer:",
+   "prompt_truncated": false,
+   "choices": [
+    " gets into the river",
+    " read books about swimming",
+    " learn from other people first",
+    " play football well first"
+   ],
+   "logprobs": [
+    -3.8512,
+    -4.9282,
+    -5.6805,
+    -7.4081
+   ],
+   "margin": 1.077,
+   "shots_requested": 0,
+   "shots_effective": 0
+  },
+  {
+   "task": "reading",
+   "key": null,
+   "pick": 0,
+   "gold": 1,
+   "correct": false,
+   "prompt": "Lucy is a student in Class Two , Grade Seven . She is eleven years old . She had a beautiful toothbrush . But it was broken last Sunday . She was very sad because not only it was beautiful ,but also it was blue --- her favorite color . So her mother went shopping with her to buy a toothbrush on Sunday afternoon .\nThere are many toothbrushes in the shop . They bought a blue one . There is a blue bird in it . And it is made in Guangzhou . It's ten yuan . _ . But it is so beautiful . And she likes it very much . Then they went home . Lucy can brush teeth now . How happy she is !\nA, B, C, D.\n\nQ: Where is Lucy's toothbrush from ?\nAnswer:",
+   "prompt_truncated": false,
+   "choices": [
+    " The US",
+    " China",
+    " Japan",
+    " Singapore"
+   ],
+   "logprobs": [
+    -6.482,
+    -11.1193,
+    -12.6762,
+    -14.0986
+   ],
+   "margin": 4.6374,
+   "shots_requested": 0,
+   "shots_effective": 0
+  },
+  {
+   "task": "reading",
+   "key": null,
+   "pick": 3,
+   "gold": 0,
+   "correct": false,
+   "prompt": "Long ago, there was an interesting man called Effendi  , He had a good sense of humour. One day he played a joke on the Prime Minister  . He said that the Minister would die the next day. Really the next day, the Minister fell off the horse and died. When the king learned this, he got angry and sent his men to cat ch Effendi at once.\nWhen Effendi was in front of the King, the king shouted angrily, \"Effendi, since   you know when my Minister would die, you must know the date of your own death. Say it out, or you will die today.\"Effendi looked at the king for a while, he answered, \"But how can I know? I'll die two days earlier than you.\"Because the king was afraid if he killed Effendi, he himself would die after that. He thought he must keep Effendi alive as long as he could, so he let Effendi go.\n\nQ: The king let Effendi go because   _  .\nAnswer:",
+   "prompt_truncated": false,
+   "choices": [
+    " he hoped to live a long life",
+    " he was afraid of Effendi",
+    " he didn't believe Effendi",
+    " he knew he would die two days later"
+   ],
+   "logprobs": [
+    -3.701,
+    -2.6405,
+    -2.766,
+    -2.5877
+   ],
+   "margin": 0.0529,
+   "shots_requested": 0,
+   "shots_effective": 0
+  },
+  {
+   "task": "reading",
+   "key": null,
+   "pick": 0,
+   "gold": 2,
+   "correct": false,
+   "prompt": "The Monkey Buffet Festival is on the last Sunday of November. It is a great day for monkeys in Thailand  . The festival has a history of 25 years. People there think monkeys can bring good luck to them. So, to thank monkeys, they have this special festival.\nOn that day every year, people put lots of fruit, vegetables, cakes and even drinks on the tables outside. They are all for monkeys. Many people come to see the monkeys on that day.\nDuring the festival, there are a lot of interesting activities about monkeys. Young people always dress like monkeys and they sing and dance and play some music on the street.\nMonkeys always live in groups. Most of them live in the trees. They are good at running and jumping. They eat fruit, vegetables, flowers and birds' eggs. Monkeys are clever. Do you think so?\n\nQ: What is the best title  for the passage?\nAnswer:",
+   "prompt_truncated": false,
+   "choices": [
+    " Monkeys are smart animals",
+    " Monkey's favorite food",
+    " The festival for monkeys",
+    " Monkeys in Thailand"
+   ],
+   "logprobs": [
+    -2.5434,
+    -4.5902,
+    -4.5589,
+    -2.7518
+   ],
+   "margin": 0.2084,
+   "shots_requested": 0,
+   "shots_effective": 0
+  },
+  {
+   "task": "reading",
+   "key": null,
+   "pick": 0,
+   "gold": 2,
+   "correct": false,
+   "prompt": "This is a special class. The students come from different countries. Some come from America. Others come from Canada, Japan, Australia and England. They speak different languages,but all of them can speak English. They are good friends. They study together, play together and live together. They help each other. All the teachers of this class are Chinese, but they can speak English. They are very kind and friendly. They work hard. The students in this class study Chinese cooking and Chinese gongfu.\nAll the students like China. They say China is a great country and the Chinese people are very friendly. And they are happy in China.\n,.\n\nQ: What language can all the students speak?\nAnswer:",
+   "prompt_truncated": false,
+   "choices": [
+    " Chinese",
+    " French",
+    " English",
+    " Japanese"
+   ],
+   "logprobs": [
+    -1.1235,
+    -5.8168,
+    -2.8338,
+    -6.5118
+   ],
+   "margin": 1.7104,
+   "shots_requested": 0,
+   "shots_effective": 0
+  },
+  {
+   "task": "reading",
+   "key": null,
+   "pick": 3,
+   "gold": 1,
+   "correct": false,
+   "prompt": "People usually hate mice, but people almost all over the world like one mouse-- the famous Mickey Mouse.\nAbout eighty years ago, most films had no sounds. A man called Walt Disney made a cartoon mouse. The cartoon mouse could talk in these films. He made his mouse become a good friend of both young people and old people. Children liked to see their lovely friend, because he brought happiness to them.\nMickey is a clean mouse right from the beginning. Maybe this is why people love Mickey Mouse very much. In his early life, Mickey did some wrong things. People were very angry. They wrote to Disney and said they didn't want Mickey to do the wrong things. Because there were some things that Mickey could not do. Disney made a new animal called Donald Duck. He also made a dog, Pluto. This dog does some foolish   and wrong things wherever he goes. Now, our Mickey Mouse is more interesting as well. He is known as a star of beauty and wisdom  . He has friends in almost every country.\n\nQ: Mickey Mouse first come out   _  .\nAnswer:",
+   "prompt_truncated": false,
+   "choices": [
+    " on TV",
+    " in the film",
+    " in the play",
+    " In a picture book"
+   ],
+   "logprobs": [
+    -9.3292,
+    -4.0545,
+    -4.9946,
+    -3.6309
+   ],
+   "margin": 0.4236,
+   "shots_requested": 0,
+   "shots_effective": 0
+  },
+  {
+   "task": "reading",
+   "key": null,
+   "pick": 3,
+   "gold": 1,
+   "correct": false,
+   "prompt": "Lucy:I like sports. I have ten tennis balls, seven basketballs, four volleyballs and five soccer balls. I play tennis with my friends every day.\nMary:I have five baseballs, five volleyballs, two soccer balls. I like ping-pong. It's easy for me. I often play ping-pong with my classmates. I also have three ping-pong bats and some ping-pong balls.\nAlice:I don't have any balls. I  love sports, but I don't play them. I only watch them on TV.\n\nQ: _  has/have five soccer balls.\nAnswer:",
+   "prompt_truncated": false,
+   "choices": [
+    " Mary",
+    " Lucy",
+    " Alice",
+    " Mary and Lucy"
+   ],
+   "logprobs": [
+    -10.7056,
+    -13.7008,
+    -13.0391,
+    -7.2189
+   ],
+   "margin": 3.4867,
+   "shots_requested": 0,
+   "shots_effective": 0
+  },
+  {
+   "task": "reading",
+   "key": null,
+   "pick": 3,
+   "gold": 2,
+   "correct": false,
+   "prompt": "To make sure that you enjoy your visit to the Harper Hot Springs and that you are safe during your visit, please take time to read the following:\nDo not put your head under the hot water because it may be bad for your eyes.\nDo not run around because the floors may be _ \nDo not leave your children alone.\nDo not leave your things about. Just ask one of our workers to look after your things.\nDo not eat or drink anything in the area because we want to keep the area clean .There is a place for you to eat and soft drinks when you need to have a rest.\nDo not bring anything made of glass into the area, because it maybe easily to broken when you fall.\nDo not bring any hard drinks into the area.\nDo not smoke in the area.\nDo not stay in the sunlight for too long.\nWe hope that you will enjoy your visit here\n,. . (10)\n\nQ: The purpose of this notice is  _   .\nAnswer:",
+   "prompt_truncated": false,
+   "choices": [
+    " to ask people to visit the Spring",
+    " to make people know the area",
+    " to tell visitors what not to do",
+    " to tell the visitors to have a rest"
+   ],
+   "logprobs": [
+    -4.2223,
+    -4.4463,
+    -3.9754,
+    -3.4531
+   ],
+   "margin": 0.5223,
+   "shots_requested": 0,
+   "shots_effective": 0
+  },
+  {
+   "task": "reading",
+   "key": null,
+   "pick": 1,
+   "gold": 1,
+   "correct": true,
+   "prompt": "Last Sunday afternoon, I was having dinner in a restaurant when my friend Poor came in. Poor is working in a bank and is quite rich, but he is always borrowing money from his friends and never pays it back. Poor saw me and came to sit at my table. He had never borrowed any money from me. When he was eating, I asked him to lend me two dollars. To my surprise, he gave me the money at once.\"I have never borrowed any money from you,\"Poor said,\"So you can pay for my dinner.\"\nRead the passage and choose the best answers.(,. )\n\nQ: The story happened    _    .\nAnswer:",
+   "prompt_truncated": false,
+   "choices": [
+    " at home",
+    " in a restaurant",
+    " in a bank",
+    " in an office"
+   ],
+   "logprobs": [
+    -6.69,
+    -4.2617,
+    -4.6651,
+    -5.8805
+   ],
+   "margin": 0.4035,
+   "shots_requested": 0,
+   "shots_effective": 0
+  },
+  {
+   "task": "reading",
+   "key": null,
+   "pick": 0,
+   "gold": 0,
+   "correct": true,
+   "prompt": "China and the Netherlands   are long-time friends. The Netherlands is more than 41,500 square kilometres in area. It is a bit larger than the size of Taiwan, China.\nThe Netherlands is rich in culture and art. It is home of many great artists, for example, Vincent van Gogh. Besides fine art, the Netherlands is also called the country of tulips  . It has the world's largest tulip garden: Keukenhof garden.\nDutch people are very hard-working. There's a saying: \"God made the Earth, but the Dutch made Holland.\" More than a quarter of the country is below sea level. So Dutch people build many dams   to protect the country from flooding. They have created almost one sixth of the country from seas and rivers!\nDid you know?\n* Rubber ducks are popular around the world. Dutch artist Florentijn Hofman created it in 2007. The yellow duck is 26 metres high.\n* Wooden clogs   are traditional shoes in the Netherlands. They make good gifts for tourists.\n* In the Netherlands, it is impolite to start eating at once. Dutch people will sometimes say \"delicious\" before eating.\n* Like the UK, the Netherlands also has\nkings and queens.\n\nQ: Taiwan, China is  _  than the Netherlands in area.\nAnswer:",
+   "prompt_truncated": false,
+   "choices": [
+    " a bit smaller",
+    " much larger",
+    " much smaller",
+    " a little larger"
+   ],
+   "logprobs": [
+    -4.8101,
+    -6.0731,
+    -5.9164,
+    -5.4856
+   ],
+   "margin": 0.6755,
+   "shots_requested": 0,
+   "shots_effective": 0
+  },
+  {
+   "task": "reading",
+   "key": null,
+   "pick": 0,
+   "gold": 0,
+   "correct": true,
+   "prompt": "Just as in face-to-face communication, there are some basic rules of behavior  that should be followed on the Internet. The basic rule is simple: treat others in the same way you would want to be treated. Imagine how you'd feel if you were in the other person's shoes.\nFor anything you're about to send: ask yourself, \" Would I say that to the person's face?\" If the answer is no, rewrite and reread. If someone in the chat room is rude to you, you needn't to fire back. You should either ignore  the person, or use your chat software to block their messages. Remember to respect the beliefs and opinions of others in the chat room.\nEveryone was new to the network once. Offer advice when asked by newcomers, as they may not be sure what to do or how to communicate. When someone makes a mistake, be kind about it. If you do decide to tell someone about the mistake, point it out politely. At the same time, if you find you are wrong, be sure to correct yourself and apologize to those that you have offended . You'd better not ask others questions about their age, sex and families. Unless you know the person very well, and you are both comfortable with sharing personal information, or don't ask such questions.\n\nQ: You should point out someone's mistake   _  .\nAnswer:",
+   "prompt_truncated": false,
+   "choices": [
+    " politely",
+    " rudely",
+    " patiently",
+    " seriously"
+   ],
+   "logprobs": [
+    -3.8089,
+    -5.3443,
+    -7.1783,
+    -14.1285
+   ],
+   "margin": 1.5355,
+   "shots_requested": 0,
+   "shots_effective": 0
+  },
+  {
+   "task": "reading",
+   "key": null,
+   "pick": 3,
+   "gold": 3,
+   "correct": true,
+   "prompt": "The Monkey Buffet Festival is on the last Sunday of November. It is a great day for monkeys in Thailand  . The festival has a history of 25 years. People there think monkeys can bring good luck to them. So, to thank monkeys, they have this special festival.\nOn that day every year, people put lots of fruit, vegetables, cakes and even drinks on the tables outside. They are all for monkeys. Many people come to see the monkeys on that day.\nDuring the festival, there are a lot of interesting activities about monkeys. Young people always dress like monkeys and they sing and dance and play some music on the street.\nMonkeys always live in groups. Most of them live in the trees. They are good at running and jumping. They eat fruit, vegetables, flowers and birds' eggs. Monkeys are clever. Do you think so?\n\nQ: People have the festival because they think monkeys   _  .\nAnswer:",
+   "prompt_truncated": false,
+   "choices": [
+    " are cute",
+    " are clever",
+    " can work for them",
+    " can bring good luck"
+   ],
+   "logprobs": [
+    -6.0707,
+    -9.1928,
+    -6.4964,
+    -4.682
+   ],
+   "margin": 1.3887,
+   "shots_requested": 0,
+   "shots_effective": 0
+  },
+  {
+   "task": "reading",
+   "key": null,
+   "pick": 2,
+   "gold": 2,
+   "correct": true,
+   "prompt": "In some places around China,the junior high school graduates have to take a P. E. test. The full marks are usually 30 points and it counts for much in the senior high school entrance exam.\nIn Nanjing the test is held in April. Students have the test in their own schools. Each student is tested on three sports. They can choose long jump, basketball dribbling   or volleyball. The _ is for boys and girls can choose the sit-up. Both boys and girls must skip  in the test.\nMost students find the test easy and more than 90%of them can get full marks. That's because they have been training for it during the three whole years. Students in Junior Three usually do lots of practice in P. E. classes. The training makes the test easier than it seems to be.\nStudents in Nanjing don't need to run a lot for the test, but students in Beijing must do lots of running for the test. Running is one of the sports in test. So in P. E. classes, they usually run a lot. Sometimes they have to run 3,000 meters in one class. Most teachers and parents welcome the P. E. test. They say it helps students build up their health and it's really useful.\n,.\n\nQ: Most students get high marks in the test because  _  .\nAnswer:",
+   "prompt_truncated": false,
+   "choices": [
+    " they are really strong",
+    " it's so easy that all of them can get full marks",
+    " they have been training for the test during the three years",
+    " their parents help them"
+   ],
+   "logprobs": [
+    -4.968,
+    -2.8234,
+    -2.1438,
+    -5.2499
+   ],
+   "margin": 0.6796,
+   "shots_requested": 0,
+   "shots_effective": 0
+  },
+  {
+   "task": "reading",
+   "key": null,
+   "pick": 3,
+   "gold": 0,
+   "correct": false,
+   "prompt": "The first time I went abroad was when I went to London. It was in the summer holidays about five or six years ago and I went with three friends. The plane and train were quite expensive, so we decided to travel by coach. We left at five o'clock in the morning and the journey to London took about sixteen hours but we didn't mind: we were all very excited because for all four of us it was our first time away from home.\nWe stayed in London for three days, in a youth hotel not far from the centre. While we were there, we walked a lot. First, we went to see all the famous sites--Big Ben, Piccadilly Circus, Buckingham Palace, then we went shopping in Oxford Street. On the last morning my friends stayed in bed late, but I got up early and went to Camden Market. You can buy all kinds of jewelry and clothes there, and I bought a silver ring for my sister. It was really hot in the afternoon, so we went to Hyde Park for a game of football. Unfortunately, I think the ring fell out of my pocket during the game, because I couldn't find it when I got on the coach that evening!\nI've been back to London several times since then, but I don't think I'll ever feel as excited as I did that first time.\n\nQ: Why does the writer think he will never feel as excited as he did that first time?   _   .\nAnswer:",
+   "prompt_truncated": false,
+   "choices": [
+    " Because he went there for the first time.",
+    " Because he went there with his friends.",
+    " Because he lost the silver ring .",
+    " Because he went to Hyde Park for a game of football with friends."
+   ],
+   "logprobs": [
+    -2.2998,
+    -2.6142,
+    -4.1999,
+    -2.0241
+   ],
+   "margin": 0.2757,
+   "shots_requested": 0,
+   "shots_effective": 0
+  },
+  {
+   "task": "reading",
+   "key": null,
+   "pick": 0,
+   "gold": 2,
+   "correct": false,
+   "prompt": "John lives on a farm. The farm is not very big. His parents grow rice and corn. They don't use animals to do farm work any more. Today they use a tractor . It works faster and better. After he does his work in the fields, he likes to sit and look at the blue sky and the green hills. He thinks the country is more beautiful than the city. In the city, he can't hear the animals. In the country, he can hear birds singing. He likes to play with his dog, Cody. Cody is a very interesting dog. He likes to follow people. When they stop, he stops.\nWhen they walk, he walks. John thinks Cody is the best dog of all.\n\nQ: John's dog is very   _  .\nAnswer:",
+   "prompt_truncated": false,
+   "choices": [
+    " lazy",
+    " well",
+    " funny",
+    " boring"
+   ],
+   "logprobs": [
+    -7.6375,
+    -9.1142,
+    -12.5273,
+    -7.904
+   ],
+   "margin": 0.2665,
+   "shots_requested": 0,
+   "shots_effective": 0
+  },
+  {
+   "task": "reading",
+   "key": null,
+   "pick": 3,
+   "gold": 3,
+   "correct": true,
+   "prompt": "One day my wife and I went shopping at  the shop. We took the car as we had a lot of things to buy because my brother and his family were going to spend the weekend with us. We stopped the car in front of the shop. An hour later we came back to the car with a lot of things. Then the trouble started. We could not open the car door.\n\"Oh, dear,\" said my wife, \"What are you going to do?\"\n\"Let's ask that policeman,\" I said. The policeman was very kind and glad to help us. A few minutes later he got the door open. Just at that moment an angry man came up and shouted, \"What are you doing with my car?\"\nWe looked at the number of the car and our faces turned very red.\n\nQ: Who opened the car door in the end?\nAnswer:",
+   "prompt_truncated": false,
+   "choices": [
+    " The husband.",
+    " The wife.",
+    " The angry man.",
+    " The policeman."
+   ],
+   "logprobs": [
+    -3.5573,
+    -3.3907,
+    -2.758,
+    -1.0621
+   ],
+   "margin": 1.6959,
+   "shots_requested": 0,
+   "shots_effective": 0
+  },
+  {
+   "task": "reading",
+   "key": null,
+   "pick": 1,
+   "gold": 3,
+   "correct": false,
+   "prompt": "In some places around China,the junior high school graduates have to take a P. E. test. The full marks are usually 30 points and it counts for much in the senior high school entrance exam.\nIn Nanjing the test is held in April. Students have the test in their own schools. Each student is tested on three sports. They can choose long jump, basketball dribbling   or volleyball. The _ is for boys and girls can choose the sit-up. Both boys and girls must skip  in the test.\nMost students find the test easy and more than 90%of them can get full marks. That's because they have been training for it during the three whole years. Students in Junior Three usually do lots of practice in P. E. classes. The training makes the test easier than it seems to be.\nStudents in Nanjing don't need to run a lot for the test, but students in Beijing must do lots of running for the test. Running is one of the sports in test. So in P. E. classes, they usually run a lot. Sometimes they have to run 3,000 meters in one class. Most teachers and parents welcome the P. E. test. They say it helps students build up their health and it's really useful.\n,.\n\nQ: What do most teachers and parents think of the P. E. test?\nAnswer:",
+   "prompt_truncated": false,
+   "choices": [
+    " It is difficult.",
+    " It is easy.",
+    " It is useless.",
+    " It is useful."
+   ],
+   "logprobs": [
+    -2.9201,
+    -2.7631,
+    -3.4312,
+    -2.9836
+   ],
+   "margin": 0.1569,
+   "shots_requested": 0,
+   "shots_effective": 0
+  },
+  {
+   "task": "reading",
+   "key": null,
+   "pick": 1,
+   "gold": 3,
+   "correct": false,
+   "prompt": "Mike was ten years old and he went to the Ashland School. He was very good at football, so he was chosen  by the school team. He always played very well in the matches, and he scored a lot of goals  . One day Mike said to his parents, \"we will play football with the Gum Tree School .Will you come and cheer us on?\" And they agreed to come.\nThe match was in the park. The Gum Tree School team wore green shirts and blue shorts  , and Mike's team wore white shirts and red shorts. In the first two minutes of the match, Mike ran with the ball and kicked it into the goal. All the Ashland School boys and their families were very excited about it.\nAfter that, Mike scored two goals before half time. Then in the second half of the match he almost scored another goal, but he kicked the ball with his foot lightly , and the goalkeeper caught it easily and threw it out.\nAfter the match, Mike's father said to him, \"You missed a good chance   to score another goal, Mike. Why did you kick it lightly?\"\n\"Because there were tears   in the goalkeeper's eyes,\" Mike answered.\n\nQ: From the passage we know   _\nAnswer:",
+   "prompt_truncated": false,
+   "choices": [
+    " Mike's farther didn't like playing football",
+    " the Gum Tree School Team lost the match because of the goalkeeper",
+    " the goalkeeper was happy when they won the match",
+    " Mike was a good player and was kind to others"
+   ],
+   "logprobs": [
+    -5.2557,
+    -2.5292,
+    -3.0841,
+    -3.7218
+   ],
+   "margin": 0.5549,
+   "shots_requested": 0,
+   "shots_effective": 0
+  },
+  {
+   "task": "reading",
+   "key": null,
+   "pick": 1,
+   "gold": 1,
+   "correct": true,
+   "prompt": "Mary is an English girl, but she lives  in China. She is six. Her mother says to her, \"You are six now, Mary, and you are going to school. I think it is very good. It's a nice school.\"\n\"Is it a Chinese school?\" Mary asks.\n\"Yes, it is.\" Her mother says.\nIt is September and the new school year begins. Mary goes to school every day. She likes her lessons and her classmates  very much. Her classmates like her, too. Mary can speak a little Chinese. She likes China. She likes the people of China and Chinese food very much.\n,.\n\nQ: Mary likes her   _   and   _  .\nAnswer:",
+   "prompt_truncated": false,
+   "choices": [
+    " school; class",
+    " lessons; classmates",
+    " students; lessons",
+    " teacher; school"
+   ],
+   "logprobs": [
+    -7.3636,
+    -6.4299,
+    -9.5013,
+    -7.0961
+   ],
+   "margin": 0.6662,
+   "shots_requested": 0,
+   "shots_effective": 0
+  },
+  {
+   "task": "reading",
+   "key": null,
+   "pick": 2,
+   "gold": 1,
+   "correct": false,
+   "prompt": "Mr. Evans lives in a city. He was a math teacher three years ago. He taught well and his students liked him. So he decided to work in the middle school all his life. But a terrible accident changed his fortune .\nOne spring he took his class to visit a place of interest. The children saw a lot of interesting things and had a good time there. But on their way to school, their bus was hit by a truck because the young driver was drunk . Five students died and more than half of the children were injured in the accident. He didn't know how it had happened and was very sad about it and after he came out of hospital, he left the school and became a policeman. He tried his best to stop the drivers from breaking the traffic regulations . He worked hard and was strict with the drivers. So they were afraid of him.\nOne afternoon it was very hot. Mr. Evans was on duty. He was standing at the crossing and watching the traffic. Suddenly he saw a car rushing towards the crossing. It ran so fast that it almost hit a man on a bike. He stopped it at once and saw a girl in it.\n\"Show your license to me, madam,\" said Mr. Evans.\nThe girl handed her bag to him and said: \"Please look for it in it. I can't see anything without glasses.\"\n\nQ: From the story, we can infer that  _  .\nAnswer:",
+   "prompt_truncated": false,
+   "choices": [
+    " Mr. Evans would let girl drive away.",
+    " Mr. Evans would not let the girl drive away",
+    " Mr. Evans would look for the girl's license in her bag",
+    " the girl would cry."
+   ],
+   "logprobs": [
+    -4.6168,
+    -2.9574,
+    -2.5283,
+    -4.5456
+   ],
+   "margin": 0.4291,
+   "shots_requested": 0,
+   "shots_effective": 0
+  },
+  {
+   "task": "reading",
+   "key": null,
+   "pick": 1,
+   "gold": 2,
+   "correct": false,
+   "prompt": "We know exercise is important in our life. Everyone needs to do exercise. Doctors say doing sports is good for us. Sports can make our body healthy.\nIt's very useful  for children, too. It can make children clever. This means they will do well in study and schoolwork.\nThere are easy ways to exercise. You can walk, run, or only jump. When you do exercise, you need to know what you are doing. Don't do sports too much at a time. Try all kinds of sports and look for one, two or even three sports you like. You can also exercise at the gym . Exercise can be fun. It can make you happy. Friends can exercise together at a gym or they can do sports together at any place they like.\n\nQ: Doing sports is important for children because   _  .\nAnswer:",
+   "prompt_truncated": false,
+   "choices": [
+    " it can help children grow fast",
+    " it makes children know what they are doing",
+    " it helps children do their schoolwork well",
+    " it is easy to do for children"
+   ],
+   "logprobs": [
+    -3.5454,
+    -2.3535,
+    -3.3943,
+    -2.7554
+   ],
+   "margin": 0.4019,
+   "shots_requested": 0,
+   "shots_effective": 0
+  },
+  {
+   "task": "reading",
+   "key": null,
+   "pick": 2,
+   "gold": 2,
+   "correct": true,
+   "prompt": "In China, there're many different kinds of food. Some of them are very popular. The real Chinese food is dumplings. Now let's talk about them, OK?\nEveryone in China likes dumplings very much, and there are many different kinds of dumplings. Some have meat and vegetables in them, others have sugar, eggs and so on. I like dumplings with vegetables and pork better than any other kind.\nUsually people make dumplings at home. If you have no time to make them, you can buy them from any supermarket. Then you take them home and eat them with _ .\nThe Spring Festival is very important in China. When it comes, we make dumplings, usually we put a coin  in a dumpling. If one eats the dumpling with the coin in it, he or she will be lucky in the year.\nIn the old days, people couldn't often eat dumplings, because they were very poor. Now our country is becoming stronger and stronger, and our people are richer and richer. We can eat them very often.\nNow tell me, do you like dumplings?\nWelcome to China, and we'll invite you to eat the real Chinese food --dumplings.\n\nQ: --What does the writer like dumplings with best? --  _\nAnswer:",
+   "prompt_truncated": false,
+   "choices": [
+    " Meat.",
+    " Seafood.",
+    " Vegetables and pork.",
+    " Vegetables."
+   ],
+   "logprobs": [
+    -4.9581,
+    -4.601,
+    -3.3622,
+    -4.4198
+   ],
+   "margin": 1.0577,
+   "shots_requested": 0,
+   "shots_effective": 0
+  },
+  {
+   "task": "reading",
+   "key": null,
+   "pick": 1,
+   "gold": 1,
+   "correct": true,
+   "prompt": "Tom, Bill and Dave lost their backpacks. They are at the lost and found case. The backpacks are the same  , but the things in them are different. Can you help them find the right  backpack?\nTom: I have a math book and a pencil case in my backpack. There are three pencils, a pen and an eraser in the pencil case.\nBill: I have a Chinese dictionary, a math book and two notebooks in my backpack.\nDave: There are two CDs, three picture books in my backpack. My English book is also in it.\n\nQ: Bill doesn't have  _  in his backpack.\nAnswer:",
+   "prompt_truncated": false,
+   "choices": [
+    " a math book",
+    " a pencil case",
+    " two notebooks",
+    " a Chinese dictionary"
+   ],
+   "logprobs": [
+    -5.2079,
+    -4.779,
+    -5.5707,
+    -5.4423
+   ],
+   "margin": 0.4289,
+   "shots_requested": 0,
+   "shots_effective": 0
+  },
+  {
+   "task": "reading",
+   "key": null,
+   "pick": 0,
+   "gold": 3,
+   "correct": false,
+   "prompt": "I never wanted a dog, but now I'm so glad I have one. About two years ago, my wife, Cathy, got a little dog with a face only a mother could love. We named her Gertie.\nGertie is the kind of dog that has to grow on you. So I dicided that the dog would be trained. This didn't quite go as planned. At 15 weeks old, she was nearly made to leave the Petsmart Training School. She spent every night lying in our bed-snoring  so loudly that I hardly got a good night's sleep.\nThen, about six months after she arrived, I felt that something in my heart was taking place, and I was unable to stop it. My behaviour began to change. I began to smile at people when passing them in a street. I returned from neighbours. I started calling my kids, and to my surprise, they started calling me. I even tried to speak to my grandchildren over the phone once. I even was glad to listen to laughter from a 10-month-old granddaughter. The point is that I was changing.\nMy wife and I both agree that it is Gertie who has changed my behaviour. Gertie is now nearly two years old and almost fully grown.I have come to like the pet little by little, though she is my wife's dog.\n\nQ: When did the man's behaviour begin to change?\nAnswer:",
+   "prompt_truncated": false,
+   "choices": [
+    " About two years ago.",
+    " When Gertie was nearly two years old.",
+    " When Gertie was 15 weeks old.",
+    " About six months after Gertie arrived."
+   ],
+   "logprobs": [
+    -1.4982,
+    -1.5602,
+    -1.7494,
+    -1.6828
+   ],
+   "margin": 0.0621,
+   "shots_requested": 0,
+   "shots_effective": 0
+  },
+  {
+   "task": "reading",
+   "key": null,
+   "pick": 2,
+   "gold": 0,
+   "correct": false,
+   "prompt": "China and the Netherlands   are long-time friends. The Netherlands is more than 41,500 square kilometres in area. It is a bit larger than the size of Taiwan, China.\nThe Netherlands is rich in culture and art. It is home of many great artists, for example, Vincent van Gogh. Besides fine art, the Netherlands is also called the country of tulips  . It has the world's largest tulip garden: Keukenhof garden.\nDutch people are very hard-working. There's a saying: \"God made the Earth, but the Dutch made Holland.\" More than a quarter of the country is below sea level. So Dutch people build many dams   to protect the country from flooding. They have created almost one sixth of the country from seas and rivers!\nDid you know?\n* Rubber ducks are popular around the world. Dutch artist Florentijn Hofman created it in 2007. The yellow duck is 26 metres high.\n* Wooden clogs   are traditional shoes in the Netherlands. They make good gifts for tourists.\n* In the Netherlands, it is impolite to start eating at once. Dutch people will sometimes say \"delicious\" before eating.\n* Like the UK, the Netherlands also has\nkings and queens.\n\nQ: About  _  of the Netherlands is created from the seas and rivers.\nAnswer:",
+   "prompt_truncated": false,
+   "choices": [
+    " 16%",
+    " 25%",
+    " 60%",
+    " 75%"
+   ],
+   "logprobs": [
+    -6.1862,
+    -5.6567,
+    -4.1913,
+    -5.2255
+   ],
+   "margin": 1.0342,
+   "shots_requested": 0,
+   "shots_effective": 0
+  },
+  {
+   "task": "reading",
+   "key": null,
+   "pick": 1,
+   "gold": 0,
+   "correct": false,
+   "prompt": "Would you like to adopt an animal? Although this sounds very unusual, some children have done just this. The Natural Zoo has given people the chance to adopt animals by paying for all of its food for one year. One of the animals that needed parents was a young tiger named Brocky. The people at the zoo said that it would cost about $900 a year for the food for Brocky.\nNot many boys and girls have $900 to spend. That is why several hundred children and grown-ups each have sent a little money to the zoo to help pay for Brocky's food. Some children sent in only a quarter because that was all the money they had. Other children sent in more money than that.\nSince so many people sent money to the zoo to help pay for Brocky's food, he now will be able to eat as much as he wants. Brocky surely must be a happy tiger to know that he has so many adopted parents. Many children must also be happy to know that they have helped to feed him. It really will be thrilling for those children to go to the Natural Zoo to visit their adopted tiger Brocky.\n\nQ: Several hundred people give money to the zoo to help Brocky because   _  .\nAnswer:",
+   "prompt_truncated": false,
+   "choices": [
+    " its food is too expensive for one person to afford",
+    " people don't want to spend too much money on Brocky",
+    " people don't love Brocky enough",
+    " the zoo forces them to do so"
+   ],
+   "logprobs": [
+    -3.9357,
+    -2.1072,
+    -3.9979,
+    -3.1054
+   ],
+   "margin": 0.9982,
+   "shots_requested": 0,
+   "shots_effective": 0
+  },
+  {
+   "task": "reading",
+   "key": null,
+   "pick": 0,
+   "gold": 0,
+   "correct": true,
+   "prompt": "Children in England mustn't work until they are 13. They need to have a work permit   to start working.\nThe jobs teenagers can do\nDelivering   newspapers\nMany teenagers will get up early to deliver newspapers to houses in their local area before going to school. They are known as Paper-boys or Papergirls.\nBabysitting: Looking after young children in their home while their parents have gone out for the evening is a popular job for teenagers, as they get money for watching children and television all at the same time!\nHelping the Milkman: From the age of 14 some teenagers help the milkman deliver milk to houses.\nOther popular jobs : Working in a shop; Office work; Washing cars ; In a cafe or restaurant. The hours teenagers (13 and 14 year olds )can work:\nSchool Days\nNot more than 2 hours in one day during the following periods:\nMorning 7 a. m. --start of school or Evening\nclose of school-- 7 p. m.\nSaturdays: Up to 5 hours between 7 a.m. and 7 p.m.\nSundays\nUp to 2 hours between 7 a.m. and 11 a. m.\nTerm time\nUp to 12 hours a week (Including weekends)\n\nQ: Paper-boys and Papergirls deliver newspapers    _\nAnswer:",
+   "prompt_truncated": false,
+   "choices": [
+    " early in the morning",
+    " at noon",
+    " in the afternoon",
+    " in the evening"
+   ],
+   "logprobs": [
+    -3.7299,
+    -8.5388,
+    -4.9785,
+    -4.6025
+   ],
+   "margin": 0.8726,
+   "shots_requested": 0,
+   "shots_effective": 0
+  },
+  {
+   "task": "reading",
+   "key": null,
+   "pick": 2,
+   "gold": 2,
+   "correct": true,
+   "prompt": "Picture Show\nThere are 12,000 pictures on show here. You can see the whole Chinese history!\nPlace: City Museum\nPrice: ~30\nTime: 9:00 a.m.-5:00 p.m. Monday-Friday\nFilms at the Museum\nThere are two European films on Saturday afternoon at the Museum Theatre. See Broken Window at 2:30. The Workers is at 4:45. For more information, call 84987898.\nInternational Picnic\nAre you tired of eating the same food every day? Come to Central Park on Saturday and enjoy food from all over the world. Delicious and not expensive. Noon to 5:00 p.m.\nDo You Want to Hear \"The Zoo\"?\n\"The Zoo\", a popular rock group from Australia, Will give their first US concert  this Saturday night, at 8 at Rose Hall, City College.\nThe Music Shop's Sale\nSale on every record and tape in the shop, Pop, Rock, Jazz, Disco, Folk. Sale starts on Tuesday and ends on Thursday.\n\nQ: Which of the followings is True according to the ads?\nAnswer:",
+   "prompt_truncated": false,
+   "choices": [
+    " People can see the whole European history in the City Museum.",
+    " People can call 84987898 to find more information about food and music.",
+    " People can eat different kinds of food in Central Park.",
+    " People can go to the zoo this Saturday night."
+   ],
+   "logprobs": [
+    -3.7764,
+    -3.7076,
+    -3.1081,
+    -3.2211
+   ],
+   "margin": 0.113,
+   "shots_requested": 0,
+   "shots_effective": 0
+  },
+  {
+   "task": "reading",
+   "key": null,
+   "pick": 1,
+   "gold": 3,
+   "correct": false,
+   "prompt": "Some women are talking about the problems of getting old.\nOne woman says, \" Sometimes I stand in front of the bag with an egg. But I can't remember _ I need to put it in or get it out to make bread.\"\n\"Yes, I have the same problem,\" the second woman says. \"Sometimes I stand on the stairs . But I can't remember whether I am going on my way up or down.\"\n\"Well, I don't have that problem,\" the last woman says, keeping knocking  on the table.\nThe other two women ask, \"Why are you knocking on the table?\"\n\"Sorry, I ?don't know. Someone is knocking at the door ,isn't\nIt? Let me see who it is,\" the last woman says.\n\nQ: What problem do the women have ?\nAnswer:",
+   "prompt_truncated": false,
+   "choices": [
+    " They often lose things.",
+    " They can't see well.",
+    " They can't walk well.",
+    " They always forget easily."
+   ],
+   "logprobs": [
+    -4.5007,
+    -3.1279,
+    -3.2028,
+    -5.2701
+   ],
+   "margin": 0.0749,
+   "shots_requested": 0,
+   "shots_effective": 0
+  }
+ ]
+}

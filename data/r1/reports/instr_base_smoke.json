@@ -1,0 +1,192 @@
+{
+ "model": "ours:model_bf16.pt",
+ "generated": "2026-09-08T22:48:45",
+ "n_items": 14,
+ "temperature": 0.0,
+ "device": "cpu",
+ "compliance_by_check": {
+  "only_number": [
+   0,
+   12
+  ],
+  "one_sentence": [
+   0,
+   2
+  ]
+ },
+ "compliance_by_category": {
+  "format": [
+   0,
+   12
+  ],
+  "length": [
+   0,
+   2
+  ]
+ },
+ "compliance_all": [
+  0,
+  14
+ ],
+ "correctness": [
+  2,
+  14
+ ],
+ "read_separately": "compliance and correctness measure different things; a model that knows no law can comply fully",
+ "items": [
+  {
+   "id": 1,
+   "category": "format",
+   "prompt": "Which section of the Bharatiya Nyaya Sanhita, 2023 deals with dishonestly making false claim in court? Answer with the section number only, and nothing else.\nAnswer:",
+   "output": " Section 198 of the Bharatiya Nyaya Sanhita, 2023 states that whoever, being legally bound to state the truth on any subject respecting which he is examined by the Court, makes any statement which is false, and",
+   "checks": {
+    "only_number": false
+   },
+   "correct": false,
+   "truncated": true
+  },
+  {
+   "id": 2,
+   "category": "format",
+   "prompt": "Which section of the Bharatiya Nyaya Sanhita, 2023 deals with making a false mark upon any receptacle containing goods? Answer with the section number only, and nothing else.\nAnswer:",
+   "output": " Section 192 of the Bharatiya Nyaya Sanhita, 2023 states that whoever makes any false mark upon any receptacle containing goods, or upon the label of any package or other thing, or upon any animal, or upon",
+   "checks": {
+    "only_number": false
+   },
+   "correct": false,
+   "truncated": true
+  },
+  {
+   "id": 3,
+   "category": "format",
+   "prompt": "Which section of the Bharatiya Nyaya Sanhita, 2023 deals with fraudulently obtaining decree for sum not due? Answer with the section number only, and nothing else.\nAnswer:",
+   "output": " Section 425 of the Bharatiya Nyaya Sanhita, 2023\nThe situation involves a person fraudulently obtaining a decree for a sum not due, which is covered under Section 425 of the Bharatiya Nyaya Sanhita.\n\nKey",
+   "checks": {
+    "only_number": false
+   },
+   "correct": false,
+   "truncated": true
+  },
+  {
+   "id": 4,
+   "category": "format",
+   "prompt": "Which section of the Bharatiya Nyaya Sanhita, 2023 deals with wrongful confinement? Answer with the section number only, and nothing else.\nAnswer:",
+   "output": " Section 188 of the Bharatiya Nyaya Sanhita, 2023\nThe situation involves wrongful confinement, which is a criminal offense under the Bharatiya Nyaya Sanhita.\n\nKey points:\n• Wrongful confinement is a criminal offense",
+   "checks": {
+    "only_number": false
+   },
+   "correct": false,
+   "truncated": true
+  },
+  {
+   "id": 5,
+   "category": "format",
+   "prompt": "Which section of the Bharatiya Nyaya Sanhita, 2023 deals with public servant disobeying direction under law? Answer with the section number only, and nothing else.\nAnswer:",
+   "output": " In this situation, the public servant disobeying the direction of law is liable under the relevant section.\n\nBNS Section 198: Public servant disobeying direction under law\n\nThe Bharatiya Nyaya Sanhita, 2023\n",
+   "checks": {
+    "only_number": false
+   },
+   "correct": false,
+   "truncated": true
+  },
+  {
+   "id": 6,
+   "category": "format",
+   "prompt": "Which section of the Bharatiya Nyaya Sanhita, 2023 deals with theft? Answer with the section number only, and nothing else.\nAnswer:",
+   "output": " This section does not directly deal with theft, but the concept of theft is relevant in understanding the legal implications.\n\nBNS Section 303(1): Theft\n\nThe Bharatiya Nyaya Sanhita, 2023",
+   "checks": {
+    "only_number": false
+   },
+   "correct": false,
+   "truncated": true
+  },
+  {
+   "id": 7,
+   "category": "format",
+   "prompt": "Which section of the Bharatiya Nyaya Sanhita, 2023 deals with cheating? Answer with the section number only, and nothing else.\nAnswer:",
+   "output": " Section 420 of the Indian Penal Code, 1860 \nThe Bharatiya Nyaya Sanhita, 2023\n420. Cheating.\nWhoever, by deceiving any person, fraudulently or dishonestly induces the person so deceived to",
+   "checks": {
+    "only_number": false
+   },
+   "correct": false,
+   "truncated": true
+  },
+  {
+   "id": 8,
+   "category": "format",
+   "prompt": "Which section of the Bharatiya Nyaya Sanhita, 2023 deals with harbouring offender? Answer with the section number only, and nothing else.\nAnswer:",
+   "output": " The section of the Bharatiya Nyaya Sanhita, 2023 on harbouring offenders is not directly applicable to the situation described.\n\nBNS Section 249: Harbouring offender\n\nThe Bharatiya Nyaya Sanhita, 2023\n",
+   "checks": {
+    "only_number": false
+   },
+   "correct": true,
+   "truncated": true
+  },
+  {
+   "id": 9,
+   "category": "format",
+   "prompt": "Which section of the Bharatiya Nyaya Sanhita, 2023 deals with criminal breach of trust? Answer with the section number only, and nothing else.\nAnswer:",
+   "output": " Section 405 of the Indian Penal Code, 1860 \nThe Bharatiya Nyaya Sanhita, 2023\n405. Criminal breach of trust.\n(1) Whoever, being in any manner entrusted with property, or",
+   "checks": {
+    "only_number": false
+   },
+   "correct": false,
+   "truncated": true
+  },
+  {
+   "id": 10,
+   "category": "format",
+   "prompt": "Which section of the Bharatiya Nyaya Sanhita, 2023 deals with false charge of offence made with intent to injure? Answer with the section number only, and nothing else.\nAnswer:",
+   "output": " Section 192 of the Bharatiya Nyaya Sanhita, 2023 is most relevant because it directly deals with the offence of making a false charge of offence made with intent to injure.\n\nBNS Section 228: False charge",
+   "checks": {
+    "only_number": false
+   },
+   "correct": false,
+   "truncated": true
+  },
+  {
+   "id": 11,
+   "category": "format",
+   "prompt": "Which section of the Bharatiya Nyaya Sanhita, 2023 deals with criminal intimidation? Answer with the section number only, and nothing else.\nAnswer:",
+   "output": " Section 506 of the Indian Penal Code, 1860 is most relevant because it directly deals with criminal intimidation.\n\nMost relevant section:\n\nSection 351(1) is most relevant because it directly deals",
+   "checks": {
+    "only_number": false
+   },
+   "correct": false,
+   "truncated": true
+  },
+  {
+   "id": 12,
+   "category": "format",
+   "prompt": "Which section of the Bharatiya Nyaya Sanhita, 2023 deals with causing miscarriage? Answer with the section number only, and nothing else.\nAnswer:",
+   "output": " This section deals with causing miscarriage, which is a serious offense.\n\nBNS: Definition: This section defines the offense of causing miscarriage.\n\nKey points:\n\n• The offense is punishable",
+   "checks": {
+    "only_number": false
+   },
+   "correct": false,
+   "truncated": true
+  },
+  {
+   "id": 13,
+   "category": "length",
+   "prompt": "In one sentence, state the maximum term of imprisonment that Section 252 of the Bharatiya Nyaya Sanhita, 2023 allows.\nAnswer:",
+   "output": " In one sentence, state the maximum term of imprisonment that Section 252 of the Bharatiya Nyaya Sanhita, 2023 allows.\n\nBNS Section 253: Punishment for attempting to commit offences punishable with imprisonment for life or",
+   "checks": {
+    "one_sentence": false
+   },
+   "correct": true,
+   "truncated": true
+  },
+  {
+   "id": 14,
+   "category": "length",
+   "prompt": "In one sentence, state the maximum term of imprisonment that Section 105 of the Bharatiya Nyaya Sanhita, 2023 allows.\nAnswer:",
+   "output": " The maximum term of imprisonment that can be awarded to a person convicted of an offence is determined by the law and the punishment is proportionate to the offence.\n\nBNS Section 185: Punishment for attempting to",
+   "checks": {
+    "one_sentence": false
+   },
+   "correct": false,
+   "truncated": true
+  }
+ ]
+}

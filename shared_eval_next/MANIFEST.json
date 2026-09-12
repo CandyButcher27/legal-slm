@@ -1,0 +1,86 @@
+{
+  "generated": "2026-09-11T23:36:51",
+  "seed": 20260905,
+  "why_frozen": "distractors are sampled; if each person regenerated items the scores would not be comparable and nobody would notice. Load these, never re-derive them.",
+  "contains_gated_text": false,
+  "excluded_and_why": {
+    "ppl_indian_legal / global_legal / general": "High Court, hfforlegal and FineWeb-Edu held-out ids \u2014 not shareable. ppl_statutes IS shareable and is included as bpb_statutes.json: 100% India Code, public domain, and 100% held out of training.",
+    "outcome_prediction.json": "NyayaAnumana judgments, gated",
+    "eval_detail.json": "quotes gated judgments",
+    "note": "bits-per-byte therefore cannot be run outside this machine: it needs those exact documents. BPB on the large models stays in the GPU window."
+  },
+  "files": {
+    "scenarios.json": {
+      "items": 71,
+      "sha256_16": "eb5b85f7026acc12"
+    },
+    "extraction.json": {
+      "items": 90,
+      "categories": 3,
+      "sha256_16": "a8b4c5ed68fc1ff2"
+    },
+    "instructions.json": {
+      "items": 78,
+      "categories": 7,
+      "sha256_16": "f5ccb7d7a53bac37"
+    },
+    "kg.json": {
+      "sections": 2293,
+      "relations": 4451,
+      "sha256_16": "f93e9e6ee5bb3a2e"
+    },
+    "bpb_statutes.json": {
+      "docs": 534,
+      "chars": 600779,
+      "sha256_16": "4461f03b9520659e"
+    },
+    "code_probe.json": {
+      "items": 821,
+      "tasks": {
+        "chain_section:bns": 60,
+        "cloze:bns": 38,
+        "cloze:bnss": 60,
+        "cloze:bsa": 28,
+        "cloze:crpc": 60,
+        "cloze:evid": 32,
+        "cloze:ipc": 50,
+        "code_id": 60,
+        "illustration:bns": 48,
+        "illustration:bsa": 60,
+        "illustration:ipc": 55,
+        "mapping:ipc_bns": 210,
+        "punishment": 60
+      },
+      "sha256_16": "ced8473737f8c538"
+    },
+    "generation.json": {
+      "house": 40,
+      "generic": 40,
+      "sha256_16": "f63f243a1f19a075"
+    },
+    "citation_index.json": {
+      "ipc": 556,
+      "bns": 324,
+      "acts": 876,
+      "sha256_16": "3e6c2d465dc5125f"
+    }
+  },
+  "scoring": {
+    "bpb_statutes": "bits per byte at context 1024: total negative log-likelihood in bits divided by the UTF-8 byte count of the same text. LOWER IS BETTER. Not perplexity -- perplexity is per token, so a better-compressing tokenizer scores better on identical text. Score every model at the SAME context: BPB falls as context grows, so a longer window measures window size.",
+    "scenarios": "a fact pattern in, free text out. Five things are checked SEPARATELY and never summed: sections emitted, sections real, the correct section named, punishment right, cases real. A model that cites nothing scores perfectly on 'no invented sections' and uselessly on everything else.",
+    "code_probe": "4-way multiple choice, mean per-token log-likelihood of each option given the prompt; highest wins. Random baseline 25%. Tasks: cloze (has the model seen this provision), heading (read it and name it), illustration (FACTS TO LAW, drawn from the statutes' own worked examples), code_id (old code or new), punishment, and the IPC->BNS mapping.",
+    "generation": "sample 180 tokens at temperature 0.8, seed 20260905, then check every cited section against citation_index.json. Report emitted / real / invented -- a model that cites nothing scores a perfect 0% hallucination, so the rate alone is not the result."
+  },
+  "reference_scores_legal_slm_336m": {
+    "code_probe": {
+      "mapping:ipc_bns": 0.673,
+      "note": "the k=0 gate run is in flight; mapping is the one task with a settled number, 67.3% for us against 20.7% and 24.7% for the two gpt2 controls"
+    },
+    "generation_generic": {
+      "emitted": 30,
+      "real": 30,
+      "invented": 0
+    }
+  },
+  "kit_version": "24d77b03402c"
+}

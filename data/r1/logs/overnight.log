@@ -1,0 +1,26 @@
+===== overnight chain started Sun, Sep  6, 2026  3:22:17 PM =====
+      device: CPU (GPU driver bugchecks -- see header)
+[run ] ours k=0  -> data/r1/reports/kit/ours_k0.json  15:22
+ours:model_bf16.pt · 1040 items · k=0 · cpu
+  k=0  cloze:bns         50.0%  (38 items, 408s)
+  k=0  cloze:bnss        52.3%  (65 items, 711s)
+  k=0  cloze:bsa         46.4%  (28 items, 368s)
+  k=0  cloze:crpc        43.8%  (89 items, 974s)
+  k=0  cloze:evid        65.6%  (32 items, 328s)
+  k=0  cloze:ipc         38.0%  (50 items, 512s)
+  k=0  code_id           50.7%  (67 items, 913s)
+  k=0  illustration:bns  35.3%  (51 items, 476s)
+  k=0  illustration:bsa  37.8%  (98 items, 620s)
+  k=0  illustration:ipc  53.6%  (56 items, 384s)
+    mapping:ipc_bns 100/300  2.63s/item
+    mapping:ipc_bns 200/300  2.60s/item
+  k=0  mapping:ipc_bns   74.0%  (300 items, 788s)
+    punishment 100/166  4.77s/item
+  k=0  punishment        38.6%  (166 items, 775s)
+wrote data/r1/reports/kit/ours_k0.json
+[done] ours k=0  17:23
+[run ] gpt2-medium k=0  -> data/r1/reports/kit/gpt2-medium_k0.json  17:23
+openai-community/gpt2-medium · 1177 items · k=0 · cpu
+    chain_section:bns 100/150  4.67s/item
+  k=0  chain_section:bns  26.0%  (150 items, 700s)
+  k=0  cloze:bns         36.8%  (38 items, 286s)

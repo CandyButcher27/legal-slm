@@ -1,0 +1,164 @@
+===== overnight chain started Sun, Sep  6, 2026  5:58:24 PM =====
+      device: CPU (GPU driver bugchecks -- see header)
+[run ] ours k=0  -> data/r1/reports/kit/ours_k0.json  17:58
+ours:model_bf16.pt · 821 items · k=0 · cpu
+  k=0  chain_section:bns  81.7%  (60 items, 48s)
+  k=0  cloze:bns         50.0%  (38 items, 259s)
+  k=0  cloze:bnss        51.7%  (60 items, 428s)
+  k=0  cloze:bsa         46.4%  (28 items, 182s)
+  k=0  cloze:crpc        40.0%  (60 items, 397s)
+  k=0  cloze:evid        65.6%  (32 items, 183s)
+  k=0  cloze:ipc         38.0%  (50 items, 290s)
+  k=0  code_id           51.7%  (60 items, 286s)
+  k=0  illustration:bns  29.2%  (48 items, 142s)
+  k=0  illustration:bsa  31.7%  (60 items, 168s)
+  k=0  illustration:ipc  65.5%  (55 items, 166s)
+    mapping:ipc_bns 100/210  1.71s/item
+    mapping:ipc_bns 200/210  1.71s/item
+  k=0  mapping:ipc_bns   70.0%  (210 items, 358s)
+  k=0  punishment        28.3%  (60 items, 147s)
+wrote data/r1/reports/kit/ours_k0.json
+[done] ours k=0  18:49
+[run ] gpt2-medium k=0  -> data/r1/reports/kit/gpt2-medium_k0.json  18:49
+openai-community/gpt2-medium · 821 items · k=0 · cpu
+  k=0  chain_section:bns  26.7%  (60 items, 112s)
+  k=0  cloze:bns         36.8%  (38 items, 287s)
+  k=0  cloze:bnss        46.7%  (60 items, 420s)
+  k=0  cloze:bsa         42.9%  (28 items, 155s)
+  k=0  cloze:crpc        40.0%  (60 items, 386s)
+  k=0  cloze:evid        40.6%  (32 items, 184s)
+  k=0  cloze:ipc         28.0%  (50 items, 332s)
+  k=0  code_id           43.3%  (60 items, 322s)
+  k=0  illustration:bns  33.3%  (48 items, 150s)
+  k=0  illustration:bsa  40.0%  (60 items, 183s)
+  k=0  illustration:ipc  49.1%  (55 items, 177s)
+    mapping:ipc_bns 100/210  1.67s/item
+    mapping:ipc_bns 200/210  1.67s/item
+  k=0  mapping:ipc_bns   22.4%  (210 items, 350s)
+  k=0  punishment        31.7%  (60 items, 148s)
+wrote data/r1/reports/kit/gpt2-medium_k0.json
+[done] gpt2-medium k=0  19:43
+[run ] ours k=3  -> data/r1/reports/kit/ours_k3.json  19:43
+ours:model_bf16.pt · 821 items · k=3 · cpu
+  k=3  chain_section:bns  76.7%  (60 items, 241s)
+  k=3  cloze:bns         50.0%  (38 items, 986s)
+  k=3  cloze:bnss        50.0%  (60 items, 988s)
+  k=3  cloze:bsa         50.0%  (28 items, 457s)
+  k=3  cloze:crpc        36.7%  (60 items, 1042s)
+  k=3  cloze:evid        62.5%  (32 items, 458s)
+  k=3  cloze:ipc         42.0%  (50 items, 754s)
+  k=3  code_id           33.3%  (60 items, 673s)
+  k=3  illustration:bns  35.4%  (48 items, 267s)
+  k=3  illustration:bsa  48.3%  (60 items, 334s)
+  k=3  illustration:ipc  54.5%  (55 items, 309s)
+    mapping:ipc_bns 100/210  2.17s/item
+    mapping:ipc_bns 200/210  2.20s/item
+  k=3  mapping:ipc_bns   74.8%  (210 items, 459s)
+  k=3  punishment        25.0%  (60 items, 223s)
+wrote data/r1/reports/kit/ours_k3.json
+[done] ours k=3  21:43
+[run ] gpt2-medium k=3  -> data/r1/reports/kit/gpt2-medium_k3.json  21:43
+openai-community/gpt2-medium · 821 items · k=3 · cpu
+  k=3  chain_section:bns  28.3%  (60 items, 169s)
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (1075 > 1024). Running this sequence through the model will result in indexing errors
+  k=3  cloze:bns         36.8%  (38 items, 762s)
+  k=3  cloze:bnss        40.0%  (60 items, 1181s)
+  k=3  cloze:bsa         35.7%  (28 items, 525s)
+  k=3  cloze:crpc        31.7%  (60 items, 1203s)
+  k=3  cloze:evid        31.2%  (32 items, 536s)
+  k=3  cloze:ipc         24.0%  (50 items, 957s)
+  k=3  code_id           30.0%  (60 items, 845s)
+  k=3  illustration:bns  35.4%  (48 items, 363s)
+  k=3  illustration:bsa  45.0%  (60 items, 385s)
+  k=3  illustration:ipc  52.7%  (55 items, 385s)
+    mapping:ipc_bns 100/210  2.72s/item
+    mapping:ipc_bns 200/210  3.00s/item
+  k=3  mapping:ipc_bns   22.9%  (210 items, 636s)
+  k=3  punishment        28.3%  (60 items, 362s)
+wrote data/r1/reports/kit/gpt2-medium_k3.json
+[done] gpt2-medium k=3  00:01
+[run ] Qwen2.5-0.5B k=0  -> data/r1/reports/kit/Qwen2.5-0.5B_k0.json  00:01
+Qwen/Qwen2.5-0.5B · 821 items · k=0 · cpu
+  k=0  chain_section:bns  33.3%  (60 items, 74s)
+  k=0  cloze:bns         36.8%  (38 items, 227s)
+  k=0  cloze:bnss        55.0%  (60 items, 357s)
+  k=0  cloze:bsa         39.3%  (28 items, 154s)
+  k=0  cloze:crpc        35.0%  (60 items, 376s)
+  k=0  cloze:evid        43.8%  (32 items, 166s)
+  k=0  cloze:ipc         40.0%  (50 items, 277s)
+  k=0  code_id           58.3%  (60 items, 257s)
+  k=0  illustration:bns  41.7%  (48 items, 111s)
+  k=0  illustration:bsa  45.0%  (60 items, 129s)
+  k=0  illustration:ipc  56.4%  (55 items, 132s)
+    mapping:ipc_bns 100/210  1.46s/item
+    mapping:ipc_bns 200/210  1.45s/item
+  k=0  mapping:ipc_bns   30.0%  (210 items, 303s)
+  k=0  punishment        30.0%  (60 items, 113s)
+wrote data/r1/reports/kit/Qwen2.5-0.5B_k0.json
+[done] Qwen2.5-0.5B k=0  00:46
+[run ] SmolLM2-360M k=0  -> data/r1/reports/kit/SmolLM2-360M_k0.json  00:46
+HuggingFaceTB/SmolLM2-360M · 821 items · k=0 · cpu
+  k=0  chain_section:bns  30.0%  (60 items, 92s)
+  k=0  cloze:bns         42.1%  (38 items, 188s)
+  k=0  cloze:bnss        55.0%  (60 items, 284s)
+  k=0  cloze:bsa         39.3%  (28 items, 123s)
+  k=0  cloze:crpc        38.3%  (60 items, 308s)
+  k=0  cloze:evid        50.0%  (32 items, 133s)
+  k=0  cloze:ipc         38.0%  (50 items, 225s)
+  k=0  code_id           50.0%  (60 items, 213s)
+  k=0  illustration:bns  27.1%  (48 items, 92s)
+  k=0  illustration:bsa  45.0%  (60 items, 108s)
+  k=0  illustration:ipc  47.3%  (55 items, 110s)
+    mapping:ipc_bns 100/210  1.26s/item
+    mapping:ipc_bns 200/210  1.25s/item
+  k=0  mapping:ipc_bns   33.3%  (210 items, 262s)
+  k=0  punishment        28.3%  (60 items, 94s)
+wrote data/r1/reports/kit/SmolLM2-360M_k0.json
+[done] SmolLM2-360M k=0  01:24
+[run ] pythia-410m k=0  -> data/r1/reports/kit/pythia-410m_k0.json  01:24
+EleutherAI/pythia-410m · 821 items · k=0 · cpu
+  k=0  chain_section:bns  26.7%  (60 items, 61s)
+  k=0  cloze:bns         31.6%  (38 items, 173s)
+  k=0  cloze:bnss        51.7%  (60 items, 265s)
+  k=0  cloze:bsa         35.7%  (28 items, 120s)
+  k=0  cloze:crpc        38.3%  (60 items, 274s)
+  k=0  cloze:evid        28.1%  (32 items, 125s)
+  k=0  cloze:ipc         22.0%  (50 items, 201s)
+  k=0  code_id           51.7%  (60 items, 193s)
+  k=0  illustration:bns  50.0%  (48 items, 91s)
+  k=0  illustration:bsa  48.3%  (60 items, 110s)
+  k=0  illustration:ipc  36.4%  (55 items, 107s)
+    mapping:ipc_bns 100/210  1.22s/item
+    mapping:ipc_bns 200/210  1.21s/item
+  k=0  mapping:ipc_bns   24.3%  (210 items, 253s)
+  k=0  punishment        26.7%  (60 items, 97s)
+wrote data/r1/reports/kit/pythia-410m_k0.json
+[done] pythia-410m k=0  02:02
+[run ] gpt2 k=0  -> data/r1/reports/kit/gpt2_k0.json  02:02
+openai-community/gpt2 · 821 items · k=0 · cpu
+  k=0  chain_section:bns  38.3%  (60 items, 21s)
+  k=0  cloze:bns         34.2%  (38 items, 66s)
+  k=0  cloze:bnss        43.3%  (60 items, 99s)
+  k=0  cloze:bsa         39.3%  (28 items, 45s)
+  k=0  cloze:crpc        33.3%  (60 items, 103s)
+  k=0  cloze:evid        31.2%  (32 items, 46s)
+  k=0  cloze:ipc         22.0%  (50 items, 74s)
+  k=0  code_id           48.3%  (60 items, 72s)
+  k=0  illustration:bns  27.1%  (48 items, 32s)
+  k=0  illustration:bsa  35.0%  (60 items, 38s)
+  k=0  illustration:ipc  36.4%  (55 items, 38s)
+    mapping:ipc_bns 100/210  0.36s/item
+    mapping:ipc_bns 200/210  0.35s/item
+  k=0  mapping:ipc_bns   27.6%  (210 items, 74s)
+  k=0  punishment        30.0%  (60 items, 32s)
+wrote data/r1/reports/kit/gpt2_k0.json
+[done] gpt2 k=0  02:15
+===== overnight chain finished Mon, Sep  7, 2026  2:15:26 AM =====
+gpt2_k0.json
+gpt2-medium_k0.json
+gpt2-medium_k3.json
+ours_k0.json
+ours_k3.json
+pythia-410m_k0.json
+Qwen2.5-0.5B_k0.json
+SmolLM2-360M_k0.json

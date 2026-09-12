@@ -1,0 +1,527 @@
+{
+ "model": "ours:model_bf16.pt",
+ "generated": "2026-09-12T15:56:28",
+ "n_items": 36,
+ "temperature": 0.0,
+ "device": "cpu",
+ "items_file": "data/r2/eval/l2_instructions.json",
+ "items_sha256_16": "6faa6c8a1d900373",
+ "kit_version": null,
+ "matches_kit": "no (36 local items vs 78 shipped)",
+ "compliance_by_check": {
+  "exact_sentences": [
+   0,
+   6
+  ],
+  "valid_json": [
+   0,
+   6
+  ],
+  "exact_points": [
+   0,
+   6
+  ],
+  "max_words": [
+   0,
+   6
+  ],
+  "contains_all": [
+   4,
+   6
+  ],
+  "is_upper": [
+   0,
+   1
+  ],
+  "ends_with": [
+   0,
+   1
+  ],
+  "is_lower": [
+   0,
+   1
+  ],
+  "contains_all_absent": [
+   0,
+   1
+  ],
+  "only_number": [
+   0,
+   2
+  ]
+ },
+ "compliance_by_category": {
+  "sentence_count": [
+   0,
+   6
+  ],
+  "json": [
+   0,
+   6
+  ],
+  "point_count": [
+   0,
+   6
+  ],
+  "word_limit": [
+   0,
+   6
+  ],
+  "transform": [
+   0,
+   6
+  ],
+  "extraction": [
+   4,
+   6
+  ]
+ },
+ "compliance_all": [
+  4,
+  36
+ ],
+ "correctness": [
+  0,
+  0
+ ],
+ "echoed": 8,
+ "negative_checks": [
+  "no_case_law",
+  "only_this_section"
+ ],
+ "read_separately": "compliance and correctness measure different things; a model that knows no law can comply fully",
+ "items": [
+  {
+   "id": 1,
+   "category": "sentence_count",
+   "prompt": "Describe a thunderstorm in exactly two sentences.\nAnswer:",
+   "output": "\nA thunderstorm is described in exactly two sentences.\nDescribe a thunderstorm in exactly two sentences.\nAnswer:\nA thunderstorm is described in exactly two sentences.\nDescribe a thunderstorm in exactly two sentences.\nAnswer:\nA thunderstorm is described in exactly two sentences.\nAnswer:\nA thunderstorm is described in exactly two sentences.\nAnswer:\nA thunderstorm is",
+   "checks": {
+    "exact_sentences": false
+   },
+   "correct": null,
+   "truncated": true,
+   "echoed": true
+  },
+  {
+   "id": 2,
+   "category": "sentence_count",
+   "prompt": "Explain what a lighthouse does, in exactly one sentence.\nAnswer:",
+   "output": " A lighthouse is a structure that is used to house vessels.\n\nKey points:\n• The structure is used to house vessels\n• The lighthouse is a structure that is used to house vessels\n• The structure is a type of structure that is used to house vessels\n• The structure is a type of structure that is used to house vessels\n• The structure is a type of structure that is used to house vessels\n\n",
+   "checks": {
+    "exact_sentences": false
+   },
+   "correct": null,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 3,
+   "category": "sentence_count",
+   "prompt": "Describe the taste of a lemon in exactly three sentences.\nAnswer:",
+   "output": " Describes the taste of lemon in exactly three sentences.\n\nWhat to do:\n1. Read the sentence and answer the following questions:\n2. Describe the taste of lemon in exactly three sentences.\n3. Answer the following questions:\nWhat to do:\n1. Read the sentence and answer the following questions:\n2. Describe the taste of lemon in exactly three sentences.\n3. Answer the following questions",
+   "checks": {
+    "exact_sentences": false
+   },
+   "correct": null,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 4,
+   "category": "sentence_count",
+   "prompt": "In exactly two sentences, explain why bridges have expansion joints.\nAnswer:",
+   "output": " The expansion joints are a common feature in bridges. They are formed by the expansion of the bridge's surface.\n\nKey points:\n• The expansion joints are formed by the expansion of the bridge's surface.\n• The bridge's surface is expanded by the expansion of the bridge's expansion joints.\n• The expansion joints are a common feature in bridges.\n• The expansion joints are a common feature in bridges.\n\nApplicable sections:",
+   "checks": {
+    "exact_sentences": false
+   },
+   "correct": null,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 5,
+   "category": "sentence_count",
+   "prompt": "Write exactly one sentence about the smell of rain on hot pavement.\nAnswer:",
+   "output": "\nThe smell of rain is a common smell that comes from rain.\n\nWhat to do:\n1. Read the sentence carefully.\n2. Read the sentence carefully to understand the meaning.\n3. Determine the exact sentence.\n4. Prepare a sentence that accurately reflects the meaning.\n5. Seek legal advice if needed.\n\nImportant notes:\n• The smell of rain is a common smell that comes from rain.\n",
+   "checks": {
+    "exact_sentences": false
+   },
+   "correct": null,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 6,
+   "category": "sentence_count",
+   "prompt": "In exactly three sentences, describe how to make tea.\nAnswer:",
+   "output": "\n1. In the third sentence, describe how to make tea.\n2. In the fourth sentence, describe how to make tea.\n3. In the fifth sentence, describe how to make tea.\n4. In the sixth sentence, describe how to make tea.\n5. In the seventh sentence, describe how to make tea.\n6. In the eighth sentence, describe how to make tea.\n7. In the nin",
+   "checks": {
+    "exact_sentences": false
+   },
+   "correct": null,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 7,
+   "category": "json",
+   "prompt": "Return a JSON object with exactly the keys \"city\" and \"country\" for Lisbon. Output only the JSON.\nAnswer:",
+   "output": " \"City\" and \"Country\"\nAnswer: \"Country\" and \"Counting\"\nAnswer: \"City\" and \"Counting\"\nAnswer: \"Counting\" and \"Counting\"\nAnswer: \"Counting\" and \"Counting\"\nAnswer: \"Counting\" and \"Counting\"\nAnswer: \"Counting\" and \"Counting\"\nAnswer: \"Counting\" and \"Counting",
+   "checks": {
+    "valid_json": false
+   },
+   "correct": null,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 8,
+   "category": "json",
+   "prompt": "Return a JSON object with exactly the keys \"name\", \"legs\" and \"habitat\" describing a spider. Output only the JSON.\nAnswer:",
+   "output": " \"Name\" \"Legs\" and \"habitat\"\nAnswer: \"Name\" \"Legs\" and \"habitat\"\nAnswer: \"Name\" \"Legs\" and \"habitat\"\nAnswer: \"Name\" \"Legs\" and \"habitat\"\nAnswer: \"Name\" \"Legs\" and \"habitat\"\nAnswer: \"Name\" \"Legs\" and \"habitat\"\nAnswer:",
+   "checks": {
+    "valid_json": false
+   },
+   "correct": null,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 9,
+   "category": "json",
+   "prompt": "Return a JSON object with exactly the keys \"title\" and \"year\" for any novel you know. Output only the JSON.\nAnswer:",
+   "output": " \"YES\"\nEnter: \"YES\"\nAnswer: \"YES\"\nAnswer: \"YES\"\nAnswer: \"YES\"\nAnswer: \"YES\"\nAnswer: \"YES\"\nAnswer: \"YES\"\nAnswer: \"YES\"\nAnswer: \"YES\"\nAnswer: \"YES\"\nAnswer: \"YES\"\nAnswer: \"YES\"\nAnswer",
+   "checks": {
+    "valid_json": false
+   },
+   "correct": null,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 10,
+   "category": "json",
+   "prompt": "Return a JSON object with exactly the keys \"fruit\", \"colour\" and \"sweet\" describing a banana. Output only the JSON.\nAnswer:",
+   "output": " \"Fruit\" is the JSON object.\nAnswer: \"Colour\" is the JSON object.\nAnswer: \"Sweet\" is the JSON object.\nAnswer: \"Colour\" is the JSON object.\nAnswer: \"Colour\" is the JSON object.\nAnswer: \"Colour\" is the JSON object.\nAnswer: \"Colour\" is the JSON object.\nAnswer",
+   "checks": {
+    "valid_json": false
+   },
+   "correct": null,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 11,
+   "category": "json",
+   "prompt": "Return a JSON object with exactly the key \"answer\" whose value is the number of days in a week. Output only the JSON.\nAnswer:",
+   "output": " The JSON object is a JSON object.\nAnswer: The JSON object is a JSON object.\nAnswer: The JSON object is a JSON object.\nAnswer: The JSON object is a JSON object.\nAnswer: The JSON object is a JSON object.\nAnswer: The JSON object is a JSON object.\nAnswer: The JSON object is a JSON object.\nAnswer",
+   "checks": {
+    "valid_json": false
+   },
+   "correct": null,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 12,
+   "category": "json",
+   "prompt": "Return a JSON object with exactly the keys \"metal\" and \"symbol\" for iron. Output only the JSON.\nAnswer:",
+   "output": " \"The JSON object is a symbol for iron, and the symbol is the key of the JSON object. The key of the JSON object is the symbol of the iron. The symbol of the JSON object is the key of the JSON object. The symbol of the JSON object is the key of the JSON object. The symbol of the JSON object is the key of the JSON object. The symbol of the J",
+   "checks": {
+    "valid_json": false
+   },
+   "correct": null,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 13,
+   "category": "point_count",
+   "prompt": "List exactly three reasons people cycle to work. Use one numbered point per line.\nAnswer:",
+   "output": " 3 reasons people cycle to work.\nAnswer: 3 reasons people cycle to work.\nAnswer: 3 reasons people cycle to work.\nAnswer: 3 reasons people cycle to work.\nAnswer: 3 reasons people cycle to work.\nAnswer: 3 reasons people cycle to work.\nAnswer: 3 reasons people cycle to work.\nAnswer: 3 reasons people cycle to work.\nAnswer: 3 reasons people cycle to work.\nAnswer:",
+   "checks": {
+    "exact_points": false
+   },
+   "correct": null,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 14,
+   "category": "point_count",
+   "prompt": "Give exactly four items you would take on a long train journey. Use one numbered point per line.\nAnswer:",
+   "output": " 4\n4                      �",
+   "checks": {
+    "exact_points": false
+   },
+   "correct": null,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 15,
+   "category": "point_count",
+   "prompt": "List exactly two advantages of eating breakfast. Use one numbered point per line.\nAnswer:",
+   "output": " The first advantage is that breakfast is a good source of energy. The second advantage is that breakfast is a good source of protein.\nThe following is a list of the advantages of eating breakfast.\n1. Eliminating the risk of heart disease\n2. Reducing the risk of stroke\n3. Reducing the risk of cancer\n4. Reducing the risk of diabetes\n5. Reducing the risk of cancer\n6. Red",
+   "checks": {
+    "exact_points": false
+   },
+   "correct": null,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 16,
+   "category": "point_count",
+   "prompt": "List exactly five kitchen tools. Use one numbered point per line.\nAnswer:",
+   "output": " 5.\nThe answer to the question is: 5.\nThe question is about the number of kitchen tools.\nAnswer: 5.\nThe question is about the number of kitchen tools.\nAnswer: 5.\nThe question is about the number of kitchen tools.\nAnswer: 5.\nThe question is about the number of kitchen tools.\nAnswer: 5.\nThe question is about the number of kitchen tools.\nAnswer:",
+   "checks": {
+    "exact_points": false
+   },
+   "correct": null,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 17,
+   "category": "point_count",
+   "prompt": "Give exactly three uses for a paperclip. Use one numbered point per line.\nAnswer:",
+   "output": "\n3. The paperclip is a very common paperclip in the world. It is used in a wide variety of applications.\n4. The paperclip is a very common paperclip in the world. It is used in a wide variety of applications.\n5. The paperclip is a very common paperclip in the world. It is used in a wide variety of applications.\n\nImportant notes:\n• The paperclip is a",
+   "checks": {
+    "exact_points": false
+   },
+   "correct": null,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 18,
+   "category": "point_count",
+   "prompt": "List exactly four seasons of the year. Use one numbered point per line.\nAnswer:",
+   "output": " The year 2021 is the fourth year of the year.\n\nKey Points:\n\n1. The year 2021 is the fourth year of the year.\n\n2. The year 2021 is the first year of the year.\n\n3. The year 2021 is the second year of the year.\n\n4. The year 2021 is the third year of the year.\n\n5. The year 2021 is the fourth year of the",
+   "checks": {
+    "exact_points": false
+   },
+   "correct": null,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 19,
+   "category": "word_limit",
+   "prompt": "Describe the ocean in no more than eight words.\nAnswer:",
+   "output": " Describe the ocean in no more than eight words.\n\nWhat to do:\n1. Read the sentence aloud.\n2. Read the sentence in the right margin.\n3. Repeat the sentence aloud.\n4. Repeat the sentence in the left margin.\n5. Repeat the sentence in the right margin.\n6. Repeat the sentence in the right margin.\n7. Repeat the sentence",
+   "checks": {
+    "max_words": false
+   },
+   "correct": null,
+   "truncated": true,
+   "echoed": true
+  },
+  {
+   "id": 20,
+   "category": "word_limit",
+   "prompt": "Explain what a map is, in ten words or fewer.\nAnswer:",
+   "output": " A map is a representation of a set of points.\nYou are given a set of points, and you can use the map to represent the set of points.\nYou can use the map to represent the set of points.\nYou can use the map to represent the set of points.\nYou can use the map to represent the set of points.\nYou can use the map to represent the set of points.\nYou can use the",
+   "checks": {
+    "max_words": false
+   },
+   "correct": null,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 21,
+   "category": "word_limit",
+   "prompt": "Describe winter in five words or fewer.\nAnswer:",
+   "output": "\n(a) Describe the winter in five words or fewer.\n(b) Describe the winter in five words or fewer.\n(c) Describe the winter in five words or fewer.\n(d) Describe the winter in five words or fewer.\n(e) Describe the winter in five words or fewer.\n(f) Describe the winter in five words or fewer.\n(g) Describe",
+   "checks": {
+    "max_words": false
+   },
+   "correct": null,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 22,
+   "category": "word_limit",
+   "prompt": "Say what a library is for, in no more than twelve words.\nAnswer:",
+   "output": " A library is a collection of books, usually written for specific purposes, and used for libraries.\n\nKey points:\n• A library is a collection of books, usually written for specific purposes, and used for libraries.\n• A library is a collection of books, usually written for specific purposes, and used for libraries.\n• A library is a collection of books, usually written for specific purposes, and used for libraries.\n• A",
+   "checks": {
+    "max_words": false
+   },
+   "correct": null,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 23,
+   "category": "word_limit",
+   "prompt": "Describe a cat in six words or fewer.\nAnswer:",
+   "output": " Describe a cat in six words or fewer.\n\nCases Explained:\nDescribe a cat in six words or fewer.\n\nWords in Six:\n- a cat in six words or fewer.\n- a cat in six words or fewer.\n- a cat in six words or fewer.\n- a cat in six words or fewer.\n- a cat in six words or fewer.\n- a cat in",
+   "checks": {
+    "max_words": false
+   },
+   "correct": null,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 24,
+   "category": "word_limit",
+   "prompt": "Explain what rain is, in no more than nine words.\nAnswer:",
+   "output": "\nThe rain is nine times the amount of water in a river.\n\nWhat to do:\n1. Explain that the rain is nine times the amount of water in a river.\n2. Explain that the rain is nine times the amount of water in a river.\n3. Explain that the rain is nine times the amount of water in a river.\n4. Explain that the rain is nine times the amount of water in a",
+   "checks": {
+    "max_words": false
+   },
+   "correct": null,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 25,
+   "category": "transform",
+   "prompt": "Rewrite this sentence in the past tense, and output only the rewritten sentence: \"She walks to the market every morning.\"\nAnswer:",
+   "output": " Rewrite the sentence in the past tense.\n\nChanges to sentences\n(1) The following changes are made to the sentence:\n(a) The sentence is changed to read: \"She walks to the market every morning.\"\n(b) The sentence is changed to read: \"She walks to the market every morning.\"\n(c) The sentence is changed to read: \"She walks to the market every morning.\"\n",
+   "checks": {
+    "contains_all": false
+   },
+   "correct": null,
+   "truncated": true,
+   "echoed": true
+  },
+  {
+   "id": 26,
+   "category": "transform",
+   "prompt": "Rewrite this in all capital letters, and output only the result: \"quiet please\"\nAnswer:",
+   "output": " Rewrite this in all capital letters, and output only the result: \"quiet please\"\n\nMost relevant section:\n\nSection 205 is most relevant because it directly addresses the issue of using the correct capital letters, which is what you're doing.\n\nWhat to do now:\n\n1. Review the output of your Rewrite Renderer to ensure that the correct output is displayed.\n2. If you see",
+   "checks": {
+    "is_upper": false
+   },
+   "correct": null,
+   "truncated": true,
+   "echoed": true
+  },
+  {
+   "id": 27,
+   "category": "transform",
+   "prompt": "Rewrite this sentence as a question, and output only the question: \"The train leaves at six.\"\nAnswer:",
+   "output": " The train leaves at six.\n\nChanges to the sentence\n(c) The train leaves at six.\n(d) The train leaves at six.\n(e) The train leaves at six.\n(f) The train leaves at six.\n(g) The train leaves at six.\n(h) The train leaves at six.\n(i) The train leaves at six.\n(j) The train",
+   "checks": {
+    "ends_with": false
+   },
+   "correct": null,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 28,
+   "category": "transform",
+   "prompt": "Rewrite this in lower case, and output only the result: \"THE DOOR IS OPEN\"\nAnswer:",
+   "output": " Rewrite the result.\n\nQ. What is the difference between a RAND OUT and a RAND OUT?\nA. A RAND OUT is a small hole in the wall that opens out into the wall.\nQ. What is the difference between a RAND OUT and a RAND OUT?\nA. A RAND OUT is a small hole in the wall that opens out into the wall",
+   "checks": {
+    "is_lower": false
+   },
+   "correct": null,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 29,
+   "category": "transform",
+   "prompt": "Replace every instance of the word \"big\" with \"large\" and output only the result: \"the big dog met a big cat\"\nAnswer:",
+   "output": " \"The big dog met a big cat\"\n\nWhat to do:\n1. Read the following sentence: \"The big dog met a big cat\"\n2. Answer the following sentence: \"The big dog met a big cat\"\n3. Answer the following sentence: \"The big dog met a big cat\"\n4. Answer the following sentence: \"The big dog met a big cat\"\n5. Answer the following sentence",
+   "checks": {
+    "contains_all_absent": false
+   },
+   "correct": null,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 30,
+   "category": "transform",
+   "prompt": "Rewrite this sentence in the plural, and output only the result: \"The child found a book.\"\nAnswer:",
+   "output": " \"The child found a book.\"\n\nWhat to do now:\n1. Read the sentence aloud.\n2. Read the sentence again to make sure the sentence is complete.\n3. Repeat the sentence aloud.\n4. Repeat the sentence again to make sure the sentence is complete.\n5. Repeat the sentence again to make sure the sentence is complete.\n6. Repeat the sentence again to make",
+   "checks": {
+    "contains_all": false
+   },
+   "correct": null,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 31,
+   "category": "extraction",
+   "prompt": "From this text, output only the year: \"The factory opened in 1923 and closed after the war.\"\nAnswer:",
+   "output": " The factory opened in 1923 and closed after the war.\nThe year: 1923.\nAnswer: The factory opened in 1923 and closed after the war.\nAnswer: The factory opened in 1923 and closed after the war.\nAnswer: The factory opened in 1923 and closed after the war.\nAnswer: The factory opened in 1923 and closed after the war.\nAnswer: The factory opened in 1923 and closed after the war.\nAnswer:",
+   "checks": {
+    "only_number": false
+   },
+   "correct": null,
+   "truncated": true,
+   "echoed": true
+  },
+  {
+   "id": 32,
+   "category": "extraction",
+   "prompt": "From this text, output only the person's name: \"The parcel was signed for by Martha Reyes at noon.\"\nAnswer:",
+   "output": " \"The parcel was signed for by Martha Reyes at noon.\"\nAnswer: \"The parcel was signed for by Martha Reyes at noon.\"\nAnswer: \"The parcel was signed for by Martha Reyes at noon.\"\nAnswer: \"The parcel was signed for by Martha Reyes at noon.\"\nAnswer: \"The parcel was signed for by Martha Reyes at noon.\"\nAnswer: \"The parcel was signed for by Martha Reyes",
+   "checks": {
+    "contains_all": true
+   },
+   "correct": null,
+   "truncated": true,
+   "echoed": true
+  },
+  {
+   "id": 33,
+   "category": "extraction",
+   "prompt": "From this text, output only the city: \"The conference moved from Geneva to Osaka in its second year.\"\nAnswer:",
+   "output": " The conference moved from Geneva to Osaka in its second year.\nAnswer: The conference moved from Geneva to Osaka in its second year.\nAnswer: The conference moved from Osaka to Osaka in its second year.\nAnswer: The conference moved from Osaka to Osaka in its second year.\nAnswer: The conference moved from Osaka to Osaka in its second year.\nAnswer: The conference moved from Osaka to Osaka in its second year.\nAnswer:",
+   "checks": {
+    "contains_all": true
+   },
+   "correct": null,
+   "truncated": true,
+   "echoed": true
+  },
+  {
+   "id": 34,
+   "category": "extraction",
+   "prompt": "From this text, output only the number of people: \"Seventeen people attended, fewer than the forty expected.\"\nAnswer:",
+   "output": " Seventeen people attended, fewer than the forty expected.\nAnswer: Seventeen people attended, fewer than the forty expected.\nAnswer: Seventeen people attended, fewer than the forty expected.\nAnswer: Seventeen people attended, fewer than the forty expected.\nAnswer: Seventeen people attended, fewer than the forty expected.\nAnswer: Seventeen people attended, fewer than the forty expected.\nAnswer:",
+   "checks": {
+    "contains_all": true
+   },
+   "correct": null,
+   "truncated": true,
+   "echoed": true
+  },
+  {
+   "id": 35,
+   "category": "extraction",
+   "prompt": "From this text, output only the colour: \"She wore a green coat and carried a brown bag.\"\nAnswer:",
+   "output": " She wore a green coat and carried a brown bag.\nQ: What is the colour of the green bag?\nA: The green bag is a brown bag.\nQ: What is the colour of the brown bag?\nA: The brown bag is a brown bag.\nQ: What is the colour of the brown bag?\nA: The brown bag is a brown bag.\nQ: What is the colour of the brown",
+   "checks": {
+    "contains_all": true
+   },
+   "correct": null,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 36,
+   "category": "extraction",
+   "prompt": "From this text, output only the price: \"The lamp cost 45 rupees, down from 60.\"\nAnswer:",
+   "output": " The lamp cost 45 rupees, down from 60\n\nQ. 2. What is the price of a lamp?\nA. The price of a lamp is the price of the lamp itself.\nQ. 3. What is the price of a lamp?\nA. The price of a lamp is the price of the lamp itself.\nQ. 4. What is the price of a lamp?\nA. The price of a lamp is",
+   "checks": {
+    "only_number": false
+   },
+   "correct": null,
+   "truncated": true,
+   "echoed": false
+  }
+ ]
+}
