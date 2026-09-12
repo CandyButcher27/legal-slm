@@ -29,7 +29,7 @@ Real text only. A4 v4 -- 17k grammatically perfect generated assertions -- cost
 12.3 points on extraction and moved scenario by nothing, so generated legal
 claims are not repeated here at weight. The overlay is:
 
-  format_v1     the format-teaching items, whose gold answers are each verified
+  format_v2     the format-teaching items (v2: de-templated legal half), whose gold answers are each verified
                 by the scorer that grades them
   bare Acts     BNS / BNSS / BSA section text, and the repealed IPC / CrPC /
                 Evidence sections, all extracted not generated
@@ -68,7 +68,7 @@ TAGS_REPEALED = dict(TAGS_STATUTE, law_era="ipc")
 # with current law. The repealed codes are present so the mapping questions
 # have a grounded ancestor, not so the model reproduces them as current.
 PLAN = [
-    ("format_v1", "jsonl",   "data/r2/format_v1.jsonl",        TAGS_FORMAT,   30.0),
+    ("format_v2", "jsonl",   "data/r2/format_v2.jsonl",        TAGS_FORMAT,   30.0),
     ("bns",       "parquet", "data/r2/clean/bns__sections.parquet",  TAGS_STATUTE,  12.0),
     ("bnss",      "parquet", "data/r2/clean/bnss__sections.parquet", TAGS_STATUTE,  12.0),
     ("bsa",       "parquet", "data/r2/clean/bsa__sections.parquet",  TAGS_STATUTE,  12.0),

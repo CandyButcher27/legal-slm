@@ -381,10 +381,52 @@ def main():
           f"{a.batch} x accum {a.grad_accum} = {a.batch * a.grad_accum} "
           f"effective\n")
 
+    def merged_state():
+        """State dict with any LoRA update FOLDED INTO the base weights.
+
+        Without this a --lora checkpoint carries lora_a/lora_b keys and every
+        evaluator in this project loads with strict=True, so the checkpoint is
+        unloadable -- a sweep would train three variants and be unable to score
+        any of them.
+
+        The update is W + (B @ A) * alpha/rank, matching LoRALinear.patch's
+        forward exactly: a maps in->rank, b maps rank->out, so b.weight @
+        a.weight has the shape of lin.weight.
+
+        The adapter tensors are ALSO kept, separately, under "lora". Merging is
+        lossy in one specific way that matters here: it fixes alpha at training
+        time, and alpha is the dial between format compliance and retained
+        knowledge. Keeping the factors lets a later pass re-merge at any alpha
+        and sweep that trade-off without retraining.
+        """
+        sd = {k: v for k, v in model.state_dict().items()
+              if ".lora_a." not in k and ".lora_b." not in k}
+        adapters = {}
+        if a.lora:
+            scale = a.lora_alpha / a.lora_rank
+            for name, mod in model.named_modules():
+                A = getattr(mod, "lora_a", None)
+                B = getattr(mod, "lora_b", None)
+                if A is None or B is None:
+                    continue
+                key = name + ".weight"
+                if key not in sd:
+                    raise SystemExit("lora merge: no base weight for " + name)
+                delta = (B.weight.detach().float() @ A.weight.detach().float()) * scale
+                if delta.shape != sd[key].shape:
+                    raise SystemExit("lora merge: shape %s vs %s for %s"
+                                     % (tuple(delta.shape), tuple(sd[key].shape), name))
+                sd[key] = (sd[key].float() + delta)
+                adapters[name] = {"a": A.weight.detach().to(torch.bfloat16),
+                                  "b": B.weight.detach().to(torch.bfloat16)}
+        return sd, adapters
+
     def save(path, note=None):
         os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
-        torch.save({"model": {k: v.to(torch.bfloat16)
-                              for k, v in model.state_dict().items()},
+        sd, adapters = merged_state()
+        torch.save({"model": {k: v.to(torch.bfloat16) for k, v in sd.items()},
+                    "lora": adapters or None,
+                    "lora_scale": (a.lora_alpha / a.lora_rank) if a.lora else None,
                     "config": ck["config"], "sft": dict(
                         items=a.items, n_train=len(data), epochs=a.epochs,
                         lr=a.lr, lora=bool(a.lora),
