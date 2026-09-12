@@ -1,0 +1,171 @@
+#!/usr/bin/env bash
+# Slot 2 bootstrap — run this FIRST on the H200 box, before train.py.
+#
+# Every check here exists because the thing it checks has already gone wrong
+# once on this project. The slot is six hours and there is no second one, so
+# the cost of a check that never fires is a few seconds and the cost of a
+# missing one is the whole slot.
+#
+#   bash bootstrap_slot2.sh          # verify only, changes nothing
+#   bash bootstrap_slot2.sh --go     # verify, then print the exact train command
+#
+set -uo pipefail
+
+REPO_MODEL=legalslm/legal-slm-336m
+REPO_SHARDS=legalslm/legal-slm-shards
+WORK=${WORK:-$HOME/slot2}
+SHARDS=$WORK/shards
+TOKJSON=$SHARDS/bpe_32768_v2.json
+FAIL=0
+
+say()  { printf '  %-34s %s\n' "$1" "$2"; }
+bad()  { printf '  %-34s FAIL  %s\n' "$1" "$2"; FAIL=1; }
+
+echo
+echo "=== slot 2 bootstrap ==="
+echo
+
+# --------------------------------------------------------------- 1. the GPU
+# The allocation is a systemd cgroup DeviceAllow, not file permissions:
+# /dev/nvidia* read crw-rw-rw- while access was denied. nvidia-smi succeeding
+# is NOT proof that torch can allocate.
+if ! nvidia-smi >/dev/null 2>&1; then
+    bad "nvidia-smi" "no driver response"
+else
+    say "nvidia-smi" "$(nvidia-smi --query-gpu=name,memory.total --format=csv,noheader | head -1)"
+fi
+python - <<'PY'
+import sys
+try:
+    import torch
+    ok = torch.cuda.is_available()
+    print("  %-34s %s" % ("torch.cuda", "ok, %d device(s)" % torch.cuda.device_count() if ok else "FAIL not available"))
+    if ok:
+        a = torch.zeros(1024, 1024, device="cuda:0")   # actually allocate
+        print("  %-34s ok" % "cuda:0 allocation")
+except Exception as e:
+    print("  %-34s FAIL %s" % ("torch.cuda", e)); sys.exit(1)
+PY
+[ $? -ne 0 ] && FAIL=1
+
+# ONE GPU ONLY. The allocation rule is strict: cuda:0, never touch
+# CUDA_VISIBLE_DEVICES, never a multi-GPU job. Violations have consequences.
+if [ -n "${CUDA_VISIBLE_DEVICES:-}" ]; then
+    bad "CUDA_VISIBLE_DEVICES" "set to '$CUDA_VISIBLE_DEVICES' -- unset it and use cuda:0"
+else
+    say "CUDA_VISIBLE_DEVICES" "unset (correct)"
+fi
+
+# ------------------------------------------------------- 2. the HF token
+# A tmux server predating the login hands new sessions ITS environment, not
+# the caller's. HF_TOKEN exported in the shell never reached the training
+# process, which authenticated as nobody and died on 403 -- while a write
+# probe in the SAME shell succeeded throughout. So the token goes in the file,
+# and the check is "can this process see the private repo", not "is the
+# variable set".
+TOKFILE=$HOME/.cache/huggingface/token
+if [ ! -s "$TOKFILE" ]; then
+    bad "hf token file" "$TOKFILE missing. Run: huggingface-cli login"
+else
+    say "hf token file" "present"
+fi
+python - <<PY
+from huggingface_hub import model_info, dataset_info
+import sys
+# model_info first, never create_repo(exist_ok=True): that still needs CREATE
+# rights on the namespace, so a token correctly scoped to write one existing
+# repo fails on it.
+for fn, rid, kind in ((model_info, "$REPO_MODEL", "model"),
+                      (dataset_info, "$REPO_SHARDS", "dataset")):
+    try:
+        i = fn(rid)
+        print("  %-34s ok (private=%s)" % (kind + " repo readable", i.private))
+    except Exception as e:
+        print("  %-34s FAIL %s" % (kind + " repo readable", type(e).__name__)); sys.exit(1)
+PY
+[ $? -ne 0 ] && FAIL=1
+
+# ------------------------------------------------------------ 3. the shards
+mkdir -p "$SHARDS"
+N=$(ls "$SHARDS"/*.bin 2>/dev/null | wc -l)
+if [ "$N" -eq 0 ]; then
+    say "shards" "none yet -- download with:"
+    echo "      huggingface-cli download $REPO_SHARDS --repo-type dataset --local-dir $SHARDS"
+    FAIL=1
+else
+    LAST=$(ls "$SHARDS"/*.bin | sort | tail -1)
+    say "shards" "$N files, last = $(basename "$LAST")"
+    # THE OVERLAY MUST SORT LAST. train.py reads a sorted glob in curriculum
+    # order; an overlay that sorts into the middle is read at full LR and the
+    # whole point is lost.
+    case "$(basename "$LAST")" in
+        shard_0121.bin) say "overlay position" "sorts last (correct)" ;;
+        *) bad "overlay position" "last shard is $(basename "$LAST"), expected shard_0121.bin" ;;
+    esac
+fi
+
+# ------------------------------------------------------ 4. tokenizer match
+# v1 and v2 both report vocab 32,768 but v2 reserves two more specials, so
+# every learned token shifts by 2. Feeding the wrong pair together produces
+# fluent, silently wrong text with no error anywhere.
+if [ ! -s "$TOKJSON" ]; then
+    bad "tokenizer beside shards" "$TOKJSON missing"
+else
+    python - <<PY
+import json, sys
+d = json.load(open("$TOKJSON"))
+sp = [t for t in d["added_tokens"]] if "added_tokens" in d else []
+n = len(sp)
+print("  %-34s %d specials %s" % ("tokenizer", n, "ok (v2)" if n == 38 else "FAIL expected 38 (v2); 36 means v1"))
+sys.exit(0 if n == 38 else 1)
+PY
+    [ $? -ne 0 ] && FAIL=1
+fi
+
+# ------------------------------------------------------- 5. the checkpoint
+CK=$WORK/predecay.pt
+if [ ! -s "$CK" ]; then
+    say "predecay.pt" "not present -- download with:"
+    echo "      huggingface-cli download $REPO_MODEL predecay.pt --local-dir $WORK"
+    FAIL=1
+else
+    python - <<PY
+import torch, sys
+ck = torch.load("$CK", map_location="cpu", weights_only=False)
+rt = ck.get("runtime") or {}
+print("  %-34s step %s, data_progress %.1f%%"
+      % ("predecay.pt", "{:,}".format(ck.get("step", 0)),
+         100 * float(rt.get("data_progress", 0.0))))
+# data_progress near 0.90 is exactly why --reset-data-position is mandatory:
+# it is a FRACTION, so resuming without the flag walks 0.90 -> 1.00 across the
+# whole new run and trains many epochs on the last tenth of the corpus -- six
+# hours of anneal, when Round 1's 1h45 of it already cost 8 points downstream.
+if float(rt.get("data_progress", 0.0)) > 0.5:
+    print("  %-34s REQUIRED (data_progress > 50%%)" % "--reset-data-position")
+PY
+fi
+
+echo
+if [ "$FAIL" -ne 0 ]; then
+    echo "  NOT READY -- fix the FAIL lines above before starting."
+    exit 1
+fi
+echo "  all checks passed"
+
+if [ "${1:-}" = "--go" ]; then
+cat <<CMD
+
+  Run inside tmux. NEVER 'tmux kill-server' on this box -- it is shared.
+
+    tmux new -s slot2
+    python train.py \\
+      --resume $CK --reset-data-position \\
+      --shards $SHARDS --tokenizer $TOKJSON \\
+      --end-by 2026-09-13T15:45 --decay-frac 0.10 \\
+      --compile --out $WORK/ckpt --ckpt-prefix r2 \\
+      --hf-repo $REPO_MODEL
+
+  --compile was worth 69% throughput and 30 GB in Round 1; a short test
+  understates it because compilation time sits inside the average.
+CMD
+fi
