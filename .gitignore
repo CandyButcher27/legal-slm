@@ -123,6 +123,8 @@ data/r2/reports/returned/*/*
 # than a manual upload -- l2_instructions.json going missing cost a run.
 # `data/r2/*` excludes the directories too, so each parent is re-included
 # before the files inside it can be.
-!data/r2/format_v1.jsonl
+# glob, not a single name: v2 was never committed because this line named v1
+# only, so two of three sweep variants trained against a missing file
+!data/r2/format_v*.jsonl
 !data/r2/eval/
 !data/r2/eval/*.json
