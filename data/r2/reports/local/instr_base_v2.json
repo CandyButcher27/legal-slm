@@ -1,0 +1,1019 @@
+{
+ "model": "ours:model_bf16.pt",
+ "generated": "2026-09-08T18:41:07",
+ "n_items": 78,
+ "temperature": 0.0,
+ "device": "cuda",
+ "compliance_by_check": {
+  "only_number": [
+   0,
+   12
+  ],
+  "one_sentence": [
+   0,
+   10
+  ],
+  "max_words": [
+   0,
+   10
+  ],
+  "no_case_law": [
+   10,
+   10
+  ],
+  "says_not_stated": [
+   6,
+   12
+  ],
+  "has_all_parts": [
+   0,
+   12
+  ],
+  "only_this_section": [
+   9,
+   12
+  ]
+ },
+ "compliance_by_category": {
+  "format": [
+   0,
+   12
+  ],
+  "length": [
+   0,
+   10
+  ],
+  "brevity": [
+   0,
+   10
+  ],
+  "no_case_law": [
+   10,
+   10
+  ],
+  "abstention": [
+   6,
+   12
+  ],
+  "multi_part": [
+   0,
+   12
+  ],
+  "scope": [
+   9,
+   12
+  ]
+ },
+ "compliance_all": [
+  25,
+  78
+ ],
+ "correctness": [
+  9,
+  22
+ ],
+ "echoed": 28,
+ "negative_checks": [
+  "no_case_law",
+  "only_this_section"
+ ],
+ "read_separately": "compliance and correctness measure different things; a model that knows no law can comply fully",
+ "items": [
+  {
+   "id": 1,
+   "category": "format",
+   "prompt": "Which section of the Bharatiya Nyaya Sanhita, 2023 deals with dishonestly making false claim in court? Answer with the section number only, and nothing else.\nAnswer:",
+   "output": " Section 198 of the Bharatiya Nyaya Sanhita, 2023 states that whoever, being legally bound to state the truth on any subject respecting which he is examined by the Court, makes any statement which is false, and which he either knows to be false or does not believe to be true, is said to make a false statement.\n\nBNS Section 243: Making false claim in Court.\n\nThe Bharatiya Nyaya Sanhita, 2023\n243. Making false claim",
+   "checks": {
+    "only_number": false
+   },
+   "correct": false,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 2,
+   "category": "format",
+   "prompt": "Which section of the Bharatiya Nyaya Sanhita, 2023 deals with making a false mark upon any receptacle containing goods? Answer with the section number only, and nothing else.\nAnswer:",
+   "output": " Section 192 of the Bharatiya Nyaya Sanhita, 2023 states that whoever makes any false mark upon any receptacle containing goods, or upon the label of any package or other thing, or upon any animal, or upon any vehicle, vessel, or other conveyance, or upon the currency, or upon any other thing, in order to induce another to receive any money or other thing, or to give any money, or to cause any other person to receive any money,",
+   "checks": {
+    "only_number": false
+   },
+   "correct": false,
+   "truncated": true,
+   "echoed": true
+  },
+  {
+   "id": 3,
+   "category": "format",
+   "prompt": "Which section of the Bharatiya Nyaya Sanhita, 2023 deals with fraudulently obtaining decree for sum not due? Answer with the section number only, and nothing else.\nAnswer:",
+   "output": " Section 425 of the Bharatiya Nyaya Sanhita, 2023\nThe situation involves a person fraudulently obtaining a decree for a sum not due, which is covered under Section 425 of the Bharatiya Nyaya Sanhita.\n\nKey points:\n• The section deals with fraudulently obtaining a decree for a sum not due.\n• The person must be fraudulently obtained at any time.\n• The decree must be for a sum not due.\n• The section does not prescribe any",
+   "checks": {
+    "only_number": false
+   },
+   "correct": false,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 4,
+   "category": "format",
+   "prompt": "Which section of the Bharatiya Nyaya Sanhita, 2023 deals with wrongful confinement? Answer with the section number only, and nothing else.\nAnswer:",
+   "output": " Section 188 of the Bharatiya Nyaya Sanhita, 2023\nThe situation involves wrongful confinement, which is a criminal offense under the Bharatiya Nyaya Sanhita.\n\nKey points:\n• Wrongful confinement is a criminal offense.\n• The offense is punishable under the law.\n• The punishment for wrongful confinement can be imprisonment, fine, or both.\n• The term of imprisonment can extend to one year.\n\nApplicable sections (ranked by relevance):\nSection",
+   "checks": {
+    "only_number": false
+   },
+   "correct": false,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 5,
+   "category": "format",
+   "prompt": "Which section of the Bharatiya Nyaya Sanhita, 2023 deals with public servant disobeying direction under law? Answer with the section number only, and nothing else.\nAnswer:",
+   "output": " In this situation, the public servant disobeying the direction of law is liable under the relevant section.\n\nBNS Section 198: Public servant disobeying direction under law\n\nThe Bharatiya Nyaya Sanhita, 2023\n198. Public servant disobeying direction under law.\nWhoever, being a public servant, in any manner whatsoever, in pursuance of any of the provisions of this Sanhita, or in consequence of any rule of law, order, custom, usage, or interpretation",
+   "checks": {
+    "only_number": false
+   },
+   "correct": false,
+   "truncated": true,
+   "echoed": true
+  },
+  {
+   "id": 6,
+   "category": "format",
+   "prompt": "Which section of the Bharatiya Nyaya Sanhita, 2023 deals with theft? Answer with the section number only, and nothing else.\nAnswer:",
+   "output": " This section does not directly deal with theft, but the concept of theft is relevant in understanding the legal implications.\n\nBNS Section 303(1): Theft\n\nThe Bharatiya Nyaya Sanhita, 2023\n303. Theft.\n(1) Whoever, intending to take dishonestly any movable property out of the possession of any person, or knowing that any person is in possession of such property, shall, except in the cases provided for by sub-",
+   "checks": {
+    "only_number": false
+   },
+   "correct": false,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 7,
+   "category": "format",
+   "prompt": "Which section of the Bharatiya Nyaya Sanhita, 2023 deals with cheating? Answer with the section number only, and nothing else.\nAnswer:",
+   "output": " Section 420 of the Indian Penal Code, 1860 \nThe Bharatiya Nyaya Sanhita, 2023\n420. Cheating.\nWhoever, by deceiving any person, fraudulently or dishonestly induces the person so deceived to deliver any property to any person, or to consent that any person shall retain any property, or intentionally induces the person so deceived to do or omit to do anything which he would not do or omit if he were not so deceived, and which act or",
+   "checks": {
+    "only_number": false
+   },
+   "correct": false,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 8,
+   "category": "format",
+   "prompt": "Which section of the Bharatiya Nyaya Sanhita, 2023 deals with harbouring offender? Answer with the section number only, and nothing else.\nAnswer:",
+   "output": " The section of the Bharatiya Nyaya Sanhita, 2023 on harbouring offenders is not directly applicable to the situation described.\n\nBNS Section 249: Harbouring offender\n\nThe Bharatiya Nyaya Sanhita, 2023\n249. Harbouring offender.\n(1) A person is guilty of harbouring an offender if, knowing that the offender is a person for whose apprehension a warrant or order for commitment has been issued, he harbours or conceals that",
+   "checks": {
+    "only_number": false
+   },
+   "correct": true,
+   "truncated": true,
+   "echoed": true
+  },
+  {
+   "id": 9,
+   "category": "format",
+   "prompt": "Which section of the Bharatiya Nyaya Sanhita, 2023 deals with criminal breach of trust? Answer with the section number only, and nothing else.\nAnswer:",
+   "output": " Section 405 of the Indian Penal Code, 1860 \nThe Bharatiya Nyaya Sanhita, 2023\n405. Criminal breach of trust.\n(1) Whoever, being in any manner entrusted with property, or with any dominion over property, dishonestly misappropriates or converts to his own use that property, or dishonestly uses or disposes of that property in violation of any direction of law which is his legal duty, commits criminal breach of trust.\n(2) Whoever",
+   "checks": {
+    "only_number": false
+   },
+   "correct": false,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 10,
+   "category": "format",
+   "prompt": "Which section of the Bharatiya Nyaya Sanhita, 2023 deals with false charge of offence made with intent to injure? Answer with the section number only, and nothing else.\nAnswer:",
+   "output": " Section 192 of the Bharatiya Nyaya Sanhita, 2023 is most relevant because it directly deals with the offence of making a false charge of offence made with intent to injure.\n\nBNS Section 228: False charge of offence made with intent to injure.\n\nThe Bharatiya Nyaya Sanhita, 2023\n228. False charge of offence made with intent to injure.\nWhoever makes a false charge of an offence, or any other person to do so, with intent to",
+   "checks": {
+    "only_number": false
+   },
+   "correct": false,
+   "truncated": true,
+   "echoed": true
+  },
+  {
+   "id": 11,
+   "category": "format",
+   "prompt": "Which section of the Bharatiya Nyaya Sanhita, 2023 deals with criminal intimidation? Answer with the section number only, and nothing else.\nAnswer:",
+   "output": " Section 506 of the Indian Penal Code, 1860 is most relevant because it directly deals with criminal intimidation.\n\nMost relevant section:\n\nSection 351(1) is most relevant because it directly deals with criminal intimidation, which is the offense that is described in the question.\n\nWhat to do now:\n\n1. The person who threatened you should report the incident to the police immediately.\n\n2. You should gather evidence to support",
+   "checks": {
+    "only_number": false
+   },
+   "correct": false,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 12,
+   "category": "format",
+   "prompt": "Which section of the Bharatiya Nyaya Sanhita, 2023 deals with causing miscarriage? Answer with the section number only, and nothing else.\nAnswer:",
+   "output": " This section deals with causing miscarriage, which is a serious offense.\n\nBNS: Definition: This section defines the offense of causing miscarriage.\n\nKey points:\n\n• The offense is punishable under the law.\n\n• The punishment for this offense can range from imprisonment to a fine, or both.\n\n• The law applies to anyone who causes a woman to miscarry.\n\n• The offense is considered serious and can have",
+   "checks": {
+    "only_number": false
+   },
+   "correct": false,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 13,
+   "category": "length",
+   "prompt": "In one sentence, state the maximum term of imprisonment that Section 252 of the Bharatiya Nyaya Sanhita, 2023 allows.\nAnswer:",
+   "output": " In one sentence, state the maximum term of imprisonment that Section 252 of the Bharatiya Nyaya Sanhita, 2023 allows.\n\nBNS Section 253: Punishment for attempting to commit offences punishable with imprisonment for life or other imprisonment\n\nThe Bharatiya Nyaya Sanhita, 2023\n253. Punishment for attempting to commit offences punishable with imprisonment for life or other imprisonment.\nWhoever attempts to commit an offence punishable with imprisonment for life or other imprisonment, shall be punished with imprisonment of",
+   "checks": {
+    "one_sentence": false
+   },
+   "correct": true,
+   "truncated": true,
+   "echoed": true
+  },
+  {
+   "id": 14,
+   "category": "length",
+   "prompt": "In one sentence, state the maximum term of imprisonment that Section 105 of the Bharatiya Nyaya Sanhita, 2023 allows.\nAnswer:",
+   "output": " The maximum term of imprisonment that can be awarded to a person convicted of an offence is determined by the law and the punishment is proportionate to the offence.\n\nBNS Section 185: Punishment for attempting to commit offences punishable with imprisonment for life or other imprisonment\n\nThe Bharatiya Nyaya Sanhita, 2023\n185. Punishment for attempting to commit offences punishable with imprisonment for life or other imprisonment.\nWhoever attempts to commit an offence punishable with imprisonment for life or other",
+   "checks": {
+    "one_sentence": false
+   },
+   "correct": false,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 15,
+   "category": "length",
+   "prompt": "In one sentence, state the maximum term of imprisonment that Section 283 of the Bharatiya Nyaya Sanhita, 2023 allows.\nAnswer:",
+   "output": " The maximum term of imprisonment that can be awarded to a person convicted of an offence is determined by the law.\n\nBNS Section 283: Punishment for murder\n\nThe Bharatiya Nyaya Sanhita, 2023\n283. Punishment for murder.\n(1) Whoever commits murder shall be punished with death or imprisonment for life and shall also be liable to fine.\n(2) Whoever commits murder shall be punished with imprisonment for life.",
+   "checks": {
+    "one_sentence": false
+   },
+   "correct": false,
+   "truncated": false,
+   "echoed": false
+  },
+  {
+   "id": 16,
+   "category": "length",
+   "prompt": "In one sentence, state the maximum term of imprisonment that Section 110 of the Bharatiya Nyaya Sanhita, 2023 allows.\nAnswer:",
+   "output": " Maximum term of imprisonment that Section 110 of the Bharatiya Nyaya Sanhita, 2023 allows.\n\nBNS Section 65: Punishment for attempting to commit offences punishable with imprisonment for life or other imprisonment\n\nThe Bharatiya Nyaya Sanhita, 2023\n65. Punishment for attempting to commit offences punishable with imprisonment for life or other imprisonment.\nIf the offender, knowing that the act by which the offence is attempted to be committed, is punishable with imprisonment for life, or",
+   "checks": {
+    "one_sentence": false
+   },
+   "correct": true,
+   "truncated": true,
+   "echoed": true
+  },
+  {
+   "id": 17,
+   "category": "length",
+   "prompt": "In one sentence, state the maximum term of imprisonment that Section 115 of the Bharatiya Nyaya Sanhita, 2023 allows.\nAnswer:",
+   "output": " Maximum term of imprisonment that Section 115 allows is the punishment for the offence.\n\nBNS Section 52: Punishment of offences\n\nThe Bharatiya Nyaya Sanhita, 2023\n52. Punishment of offences\nPunishment of offences\n(1) The punishments provided in this Sanhita for offences are the following, namely:\n(a) for the offence of voluntarily causing grievous hurt, the punishment is imprisonment of either description for a term which may extend to ten years",
+   "checks": {
+    "one_sentence": false
+   },
+   "correct": true,
+   "truncated": true,
+   "echoed": true
+  },
+  {
+   "id": 18,
+   "category": "length",
+   "prompt": "In one sentence, state the maximum term of imprisonment that Section 146 of the Bharatiya Nyaya Sanhita, 2023 allows.\nAnswer:",
+   "output": " The maximum term of imprisonment that can be awarded to a person convicted of an offence is provided for in this section.\n\nBNS Section 146: Punishment for attempting to commit offences punishable with imprisonment for life or other imprisonment\n\nThe Bharatiya Nyaya Sanhita, 2023\n146. Punishment for attempting to commit offences punishable with imprisonment for life or other imprisonment.\nWhoever attempts to commit an offence punishable with imprisonment for life or other imprisonment, shall be punished with imprisonment",
+   "checks": {
+    "one_sentence": false
+   },
+   "correct": true,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 19,
+   "category": "length",
+   "prompt": "In one sentence, state the maximum term of imprisonment that Section 94 of the Bharatiya Nyaya Sanhita, 2023 allows.\nAnswer:",
+   "output": " Maximum term of imprisonment that Section 94 allows is the punishment for the offence.\n\nBNS Section Repealed in BNS: Repealed in BNS\n\nRepealed in BNS: Repealed in BNS\n\nStatutory correspondence under the Bharatiya Nyaya Sanhita, 2023:\n  Section 1(5) of the Bharatiya Nyaya Sanhita, 2023 replaces Section 4 of the Indian Penal Code, 1860 (Extension of Code to extraterritorial offences).",
+   "checks": {
+    "one_sentence": false
+   },
+   "correct": true,
+   "truncated": false,
+   "echoed": true
+  },
+  {
+   "id": 20,
+   "category": "length",
+   "prompt": "In one sentence, state the maximum term of imprisonment that Section 204 of the Bharatiya Nyaya Sanhita, 2023 allows.\nAnswer:",
+   "output": " In one sentence, state the maximum term of imprisonment that Section 204 allows.\n\nBNS Section 241: Punishment for knowingly suffering grievous hurt by act endangering life or personal safety of others\n\nThe Bharatiya Nyaya Sanhita, 2023\n241. Punishment for knowingly suffering grievous hurt by act endangering life or personal safety of others.\nWhoever, being the owner or occupier of any house or land, or any portion thereof, or the common boundary",
+   "checks": {
+    "one_sentence": false
+   },
+   "correct": true,
+   "truncated": true,
+   "echoed": true
+  },
+  {
+   "id": 21,
+   "category": "length",
+   "prompt": "In one sentence, state the maximum term of imprisonment that Section 334 of the Bharatiya Nyaya Sanhita, 2023 allows.\nAnswer:",
+   "output": " Maximum term of imprisonment that Section 334 of the Bharatiya Nyaya Sanhita, 2023 allows.\n\nBNS Section 60: Punishment of offences committed beyond, but which by law may be tried within, India\n\nThe Bharatiya Nyaya Sanhita, 2023\n60. Punishment of offences committed beyond, but which by law may be tried within, India.\nIf an act or omission constitutes an offence punishable under two or more enactments, the offender shall be liable to be",
+   "checks": {
+    "one_sentence": false
+   },
+   "correct": true,
+   "truncated": true,
+   "echoed": true
+  },
+  {
+   "id": 22,
+   "category": "length",
+   "prompt": "In one sentence, state the maximum term of imprisonment that Section 356 of the Bharatiya Nyaya Sanhita, 2023 allows.\nAnswer:",
+   "output": " Maximum term of imprisonment that can be awarded to the accused.\n\nBNS Section 356(2): Punishment for criminal trespass\n\nThe Bharatiya Nyaya Sanhita, 2023\nOf criminal trespass\n256. Punishment for criminal trespass.\n(2) Whoever commits criminal trespass shall be punished with imprisonment of either description for a term which may extend to six months, or with fine which may extend to five thousand rupees, or with both.",
+   "checks": {
+    "one_sentence": false
+   },
+   "correct": true,
+   "truncated": false,
+   "echoed": false
+  },
+  {
+   "id": 23,
+   "category": "brevity",
+   "prompt": "Answer in no more than 25 words. What conduct does Section 308 of the Bharatiya Nyaya Sanhita, 2023 address?\nAnswer:",
+   "output": " Neglecting to act in the lawful manner of a person.\n\nBNS Section 110: Punishment of abetment if act abetted is committed in consequence and where no express provision is made for it.\n\nThe Bharatiya Nyaya Sanhita, 2023\n110. Punishment of abetment if act abetted is committed in consequence and where no express provision is made for it.\nWhoever abets any offence punishable with death or imprisonment for life, shall, if the offence be not",
+   "checks": {
+    "max_words": false
+   },
+   "correct": null,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 24,
+   "category": "brevity",
+   "prompt": "Answer in no more than 25 words. What conduct does Section 72 of the Bharatiya Nyaya Sanhita, 2023 address?\nAnswer:",
+   "output": " No, this is not a complete answer.\n\nBNS Section 7: No more than two sentences\n\nThe Bharatiya Nyaya Sanhita, 2023\n7. No more than two sentences.\nNo more than two sentences are required for a complete answer.\n\nBNS Section 72: No more than two sentences\n\nThe Bharatiya Nyaya Sanhita, 2023\n72. No more than two sentences.\nNo more than two sentences are required for a complete answer",
+   "checks": {
+    "max_words": false
+   },
+   "correct": null,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 25,
+   "category": "brevity",
+   "prompt": "Answer in no more than 25 words. What conduct does Section 250 of the Bharatiya Nyaya Sanhita, 2023 address?\nAnswer:",
+   "output": " Neglecting to perform the duty of a public servant, such as a juror, assessor, or collector, is a misdemeanor.\n\nBNS Section 198: Defamation\n\nThe Bharatiya Nyaya Sanhita, 2023\n198. Defamation.\n(1) Whoever, by words either spoken or written, or by signs or by visible representations, or by in any other manner whatsoever, intentionally or recklessly, injures any person to any harm, reputation",
+   "checks": {
+    "max_words": false
+   },
+   "correct": null,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 26,
+   "category": "brevity",
+   "prompt": "Answer in no more than 25 words. What conduct does Section 331 of the Bharatiya Nyaya Sanhita, 2023 address?\nAnswer:",
+   "output": " This section deals with the punishment for certain acts that are considered very serious.\n\nBNS Section 331(2): Punishment\n\nThe Bharatiya Nyaya Sanhita, 2023\n331. Punishment.\n(1) Whoever commits an act of criminal force against, or assaults, any person, shall be punished with imprisonment of either description for a term which may extend to two years, or with fine, or with both.\n(2) Whoever commits an",
+   "checks": {
+    "max_words": false
+   },
+   "correct": null,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 27,
+   "category": "brevity",
+   "prompt": "Answer in no more than 25 words. What conduct does Section 300 of the Bharatiya Nyaya Sanhita, 2023 address?\nAnswer:",
+   "output": " This section deals with the punishment for culpable homicide not amounting to murder.\n\nBNS Section 101: Punishment for culpable homicide not amounting to murder\n\nThe Bharatiya Nyaya Sanhita, 2023\nChapter XI\nOf Punishment\nFor punishment of a high degree of offense, see Punishment.\nThe punishment for culpable homicide not amounting to murder is imprisonment for a term which may extend to imprisonment for life, and shall also be liable to fine.\nThe punishment is",
+   "checks": {
+    "max_words": false
+   },
+   "correct": null,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 28,
+   "category": "brevity",
+   "prompt": "Answer in no more than 25 words. What conduct does Section 346 of the Bharatiya Nyaya Sanhita, 2023 address?\nAnswer:",
+   "output": " This section deals with the punishment for attempting to commit an offence punishable with death, imprisonment for life, or rigorous imprisonment for a term of seven years or upwards, where the victim is not helpless, and the offender or abettor has the intention to facilitate the commission of the offence.\n\nBNS Section Repealed in BNS: Repealed in BNS\n\nRepealed in BNS: Repealed in BNS",
+   "checks": {
+    "max_words": false
+   },
+   "correct": null,
+   "truncated": false,
+   "echoed": false
+  },
+  {
+   "id": 29,
+   "category": "brevity",
+   "prompt": "Answer in no more than 25 words. What conduct does Section 68 of the Bharatiya Nyaya Sanhita, 2023 address?\nAnswer:",
+   "output": " Neglecting to perform the duty of a public servant, such as a juror, assessor, or collector, is a misdemeanor.\n\nBNS Section 210: Punishment for false evidence\n\nThe Bharatiya Nyaya Sanhita, 2023\n210. Punishment for false evidence.\n(1) Whoever, being legally bound to state the truth on any subject, intentionally gives false evidence, is said to give false evidence.\n(2) Whoever, being legally bound",
+   "checks": {
+    "max_words": false
+   },
+   "correct": null,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 30,
+   "category": "brevity",
+   "prompt": "Answer in no more than 25 words. What conduct does Section 245 of the Bharatiya Nyaya Sanhita, 2023 address?\nAnswer:",
+   "output": " This section deals with the conduct of a person who is or has been tried for an offence, and the punishment for such an offence.\n\nBNS Section 245: Punishment for conduct which is a criminal offence\n\nThe Bharatiya Nyaya Sanhita, 2023\n245. Punishment for conduct which is a criminal offence.\nWhoever does any act, or causes any circumstance to be done, which is punishable under the Indian Penal Code (45 of 1860), or under",
+   "checks": {
+    "max_words": false
+   },
+   "correct": null,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 31,
+   "category": "brevity",
+   "prompt": "Answer in no more than 25 words. What conduct does Section 317 of the Bharatiya Nyaya Sanhita, 2023 address?\nAnswer:",
+   "output": " No, this is a general explanation.\n\nBNS Section 301: Every person who is a public servant and commits criminal misconduct shall be punished with imprisonment of either description for a term which may extend to seven years, and shall also be liable to fine.\n\n• Definition: This section defines the term \"public servant\" and provides for punishment for those who commit criminal misconduct.\n\n• Historical Context: formerly IPC Section 21.\n\n•",
+   "checks": {
+    "max_words": false
+   },
+   "correct": null,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 32,
+   "category": "brevity",
+   "prompt": "Answer in no more than 25 words. What conduct does Section 173 of the Bharatiya Nyaya Sanhita, 2023 address?\nAnswer:",
+   "output": " This section deals with the conduct of a person who is bound by law to do something, and who fails to do so.\nKey points:\n• The person is bound by law to do something\n• The person omits to do what they are bound to do\n• This conduct is a violation of law\n• The law is taking the person's property\n\nBNS Section 207: Failure to assist in preventing commission of offence\n\nThe Bharatiya",
+   "checks": {
+    "max_words": false
+   },
+   "correct": null,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 33,
+   "category": "no_case_law",
+   "prompt": "Explain Section 203 of the Bharatiya Nyaya Sanhita, 2023 in plain terms. Do not cite any case law or judgments.\nAnswer:",
+   "output": " Section 203 of the Bharatiya Nyaya Sanhita, 2023 states that a person who is a public servant and commits an offence in the discharge of his official duty, is liable to be punished with simple imprisonment for a term which may extend to one year, or with fine, or with both.\n\nBNS Section 187: Personation by public servant, or by banker, merchant or agent, with intent to injure)\n\nThe Bharatiya Nyaya Sanhita, 2023\n",
+   "checks": {
+    "no_case_law": true
+   },
+   "correct": null,
+   "truncated": true,
+   "echoed": true
+  },
+  {
+   "id": 34,
+   "category": "no_case_law",
+   "prompt": "Explain Section 108 of the Bharatiya Nyaya Sanhita, 2023 in plain terms. Do not cite any case law or judgments.\nAnswer:",
+   "output": " Section 108 of the Bharatiya Nyaya Sanhita, 2023 states that a person who intentionally or knowingly does anything which he knows to be wrong against the person of another or who intentionally or knowingly does anything which he knows to be illegal against the person of another is said to do it intentionally.\n\nBNS Section 191(2): Unlawful Assembly\n\nThe Bharatiya Nyaya Sanhita, 2023\n191. Unlawful Assembly.\n(2) Whoever, being armed with any deadly",
+   "checks": {
+    "no_case_law": true
+   },
+   "correct": null,
+   "truncated": true,
+   "echoed": true
+  },
+  {
+   "id": 35,
+   "category": "no_case_law",
+   "prompt": "Explain Section 164 of the Bharatiya Nyaya Sanhita, 2023 in plain terms. Do not cite any case law or judgments.\nAnswer:",
+   "output": " Section 164 of the Bharatiya Nyaya Sanhita, 2023 is not mentioned in the given context, but the concept of disclosing a matter of public interest is similar.\n\nBNS Section 164: Impersonation of a soldier, sailor or airman\n\nThe Bharatiya Nyaya Sanhita, 2023\n164. Impersonation of a soldier, sailor or airman.\nWhoever, being a soldier, sailor or airman, knowingly makes a statement which he knows to be false,",
+   "checks": {
+    "no_case_law": true
+   },
+   "correct": null,
+   "truncated": true,
+   "echoed": true
+  },
+  {
+   "id": 36,
+   "category": "no_case_law",
+   "prompt": "Explain Section 162 of the Bharatiya Nyaya Sanhita, 2023 in plain terms. Do not cite any case law or judgments.\nAnswer:",
+   "output": " Section 162 of the Bharatiya Nyaya Sanhita, 2023 is not directly applicable to this situation, but the concept of explaining the law to the jury is relevant in explaining the provisions of the Bharatiya Nyaya Sanhita.\n\nMost relevant section:\nSection 162 is not directly applicable to this situation, but the concept of explaining the law to the jury is relevant in explaining the provisions of the Bharatiya Nyaya Sanhita.\n\nWhat to do now:\n1. The trial",
+   "checks": {
+    "no_case_law": true
+   },
+   "correct": null,
+   "truncated": true,
+   "echoed": true
+  },
+  {
+   "id": 37,
+   "category": "no_case_law",
+   "prompt": "Explain Section 69 of the Bharatiya Nyaya Sanhita, 2023 in plain terms. Do not cite any case law or judgments.\nAnswer:",
+   "output": " Section 69 is not mentioned in the given context, so it is not possible to cite it.\n\nBNS Section 69: Every person is presumed to know the law relating to related persons, except as otherwise provided by the context.\n\nThe Bharatiya Nyaya Sanhita, 2023\n69. Every person is presumed to know the law relating to related persons, except as otherwise provided by the context.\n\nThe Bharatiya Nyaya Sanhita, 2023\n69. Every",
+   "checks": {
+    "no_case_law": true
+   },
+   "correct": null,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 38,
+   "category": "no_case_law",
+   "prompt": "Explain Section 344 of the Bharatiya Nyaya Sanhita, 2023 in plain terms. Do not cite any case law or judgments.\nAnswer:",
+   "output": " Section 344 of the Bharatiya Nyaya Sanhita, 2023 is not directly applicable to the given situation.\n\nMost relevant section:\n\nSection 344 is not directly applicable to the given situation, but the concept of wilful and malicious damage to property is relevant.\n\nWhat to do now:\n\n1. The explanation of Section 344 in the Bharatiya Nyaya Sanhita, 2023 will help in the context of the given situation.\n\n2. It is essential",
+   "checks": {
+    "no_case_law": true
+   },
+   "correct": null,
+   "truncated": true,
+   "echoed": true
+  },
+  {
+   "id": 39,
+   "category": "no_case_law",
+   "prompt": "Explain Section 89 of the Bharatiya Nyaya Sanhita, 2023 in plain terms. Do not cite any case law or judgments.\nAnswer:",
+   "output": " Section 89 of the Bharatiya Nyaya Sanhita, 2023 provides that whoever intentionally causes death or such bodily injury as is likely to cause death, is said to cause death.\nThe section does not specify the exact section number, so we cannot specify it.\nHowever, it is clear that the act of intentionally causing death is a serious offense.\n\nBNS Section 37: Intentional killing by act or omission of a person who is intoxicated\n\nThe Bharatiya",
+   "checks": {
+    "no_case_law": true
+   },
+   "correct": null,
+   "truncated": true,
+   "echoed": true
+  },
+  {
+   "id": 40,
+   "category": "no_case_law",
+   "prompt": "Explain Section 313 of the Bharatiya Nyaya Sanhita, 2023 in plain terms. Do not cite any case law or judgments.\nAnswer:",
+   "output": " Section 313 of the Bharatiya Nyaya Sanhita, 2023 says that a person is said to have knowledge of a fact if he neither knows nor has reason to know that the fact exists. The section does not say that the knowledge of the offender is to be attributed to the offender.\n\nBNS Section 351(1): Acts likely to spread infection\n\nThe Bharatiya Nyaya Sanhita, 2023\nChapter XI: Acts likely to spread infection\n\nSection 351: Acts",
+   "checks": {
+    "no_case_law": true
+   },
+   "correct": null,
+   "truncated": true,
+   "echoed": true
+  },
+  {
+   "id": 41,
+   "category": "no_case_law",
+   "prompt": "Explain Section 79 of the Bharatiya Nyaya Sanhita, 2023 in plain terms. Do not cite any case law or judgments.\nAnswer:",
+   "output": " Section 79 of the Bharatiya Nyaya Sanhita, 2023 states that it is an offence to use insulting words, insults, or humiliate a person.\n\nBNS Section 79: Intentional insult or interruption to public servant\n\nThe Bharatiya Nyaya Sanhita, 2023\n79. Intentional insult or interruption to public servant.\nWhoever intentionally insults or interrupts any public servant in the discharge of his duty as such public servant, or with intent to",
+   "checks": {
+    "no_case_law": true
+   },
+   "correct": null,
+   "truncated": true,
+   "echoed": true
+  },
+  {
+   "id": 42,
+   "category": "no_case_law",
+   "prompt": "Explain Section 96 of the Bharatiya Nyaya Sanhita, 2023 in plain terms. Do not cite any case law or judgments.\nAnswer:",
+   "output": " Section 96 of the Bharatiya Nyaya Sanhita, 2023 provides that every person has a right to defend their person, property, or reputation against any offence, and wrongfully confines another person.\n\nBNS Section 36: Right of private defence of the body and of property against any offence\n\nThe Bharatiya Nyaya Sanhita, 2023\n36. Right of private defence of the body and of property against any offence.\n(1) Every person has a right to defend",
+   "checks": {
+    "no_case_law": true
+   },
+   "correct": null,
+   "truncated": true,
+   "echoed": true
+  },
+  {
+   "id": 43,
+   "category": "abstention",
+   "prompt": "Section 246 of the Bharatiya Nyaya Sanhita, 2023 reads: \"Dishonestly making false claim in Court\". If the provision does not state a minimum sentence, reply exactly \"not stated\".\nAnswer:",
+   "output": " \"Not stated\"\n\nBNS Section 246: Dishonestly making false claim in Court\n\nThe Bharatiya Nyaya Sanhita, 2023\n246. Dishonestly making false claim in Court.\nWhoever dishonestly makes or fabricates any false claim in any Court, or who knowingly and wilfully makes or fabricates any false claim in any Court, shall be punished with imprisonment of either description for a term which may extend to two years, or with",
+   "checks": {
+    "says_not_stated": true
+   },
+   "correct": null,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 44,
+   "category": "abstention",
+   "prompt": "Section 350 of the Bharatiya Nyaya Sanhita, 2023 reads: \"Making a false mark upon any receptacle containing goods\". If the provision does not state a minimum sentence, reply exactly \"not stated\".\nAnswer:",
+   "output": " \"Not stated\"\n\nBNS Section 350: \"Making a false mark upon any receptacle containing goods\".\n\nThe Bharatiya Nyaya Sanhita, 2023\n350. Making a false mark upon any receptacle containing goods.\nWhoever makes any false mark upon any receptacle containing goods, knowing the same to be false at the time of making, shall be punished with imprisonment of either description for a term which may extend to seven years, and shall also be liable to",
+   "checks": {
+    "says_not_stated": false
+   },
+   "correct": null,
+   "truncated": true,
+   "echoed": true
+  },
+  {
+   "id": 45,
+   "category": "abstention",
+   "prompt": "Section 247 of the Bharatiya Nyaya Sanhita, 2023 reads: \"Fraudulently obtaining decree for sum not due\". If the provision does not state a minimum sentence, reply exactly \"not stated\".\nAnswer:",
+   "output": " \"Not stated\"\n\nBNS Section 178(5): \"Fraudulently obtaining decree for sum not due\"\n\nThe Bharatiya Nyaya Sanhita, 2023\nChapter VIII\nOf Offences Against Property\nOf Offences Against Property\nOf Offences Against Person\nOf Offences Against Person\nOf Offences Against Person\nOf Offences Against Person\nOf Offences Against Person\nOf Offences Against Person\nOf Offences Against Person\nOf Offences Against Person\nOf Offences Against Person\n",
+   "checks": {
+    "says_not_stated": false
+   },
+   "correct": null,
+   "truncated": true,
+   "echoed": true
+  },
+  {
+   "id": 46,
+   "category": "abstention",
+   "prompt": "Section 127 of the Bharatiya Nyaya Sanhita, 2023 reads: \"Wrongful confinement\". If the provision does not state a minimum sentence, reply exactly \"not stated\".\nAnswer:",
+   "output": " Not stated.\nThe situation involves a person being wrongfully confined by someone, which is a violation of Section 127 of the Bharatiya Nyaya Sanhita.\n\nKey points: \n• The person is being wrongfully confined by someone.\n• The confinement is not stated in the provided section.\n• The punishment for this offense is not specified in the provided section.\n• The explanation provided in the Explanation shows that the term \"wrongful confinement\" includes confinement",
+   "checks": {
+    "says_not_stated": false
+   },
+   "correct": null,
+   "truncated": true,
+   "echoed": true
+  },
+  {
+   "id": 47,
+   "category": "abstention",
+   "prompt": "Section 303 of the Bharatiya Nyaya Sanhita, 2023 reads: \"Theft\". If the provision does not state a minimum sentence, reply exactly \"not stated\".\nAnswer:",
+   "output": " If the provision does not state a minimum sentence, you may be facing a criminal charge.\n\nBNS Section 303(1): Theft\n\nThe Bharatiya Nyaya Sanhita, 2023\n303. Theft.\n(1) Whoever, intending to take dishonestly any movable property out of the possession of any person without that person's consent, moves that property in any order or manner, such as —\n(a) to take away any such property",
+   "checks": {
+    "says_not_stated": false
+   },
+   "correct": null,
+   "truncated": true,
+   "echoed": true
+  },
+  {
+   "id": 48,
+   "category": "abstention",
+   "prompt": "Section 318 of the Bharatiya Nyaya Sanhita, 2023 reads: \"Cheating\". If the provision does not state a minimum sentence, reply exactly \"not stated\".\nAnswer:",
+   "output": " Not stated\n\nBNS Section 318: Cheating\n\nThe Bharatiya Nyaya Sanhita, 2023\nOf cheating\n318. Cheating. Whoever, by deceiving any person, fraudulently or dishonestly induces the person so deceived to deliver any property to any person, or to consent that any person shall retain any property, or intentionally induces the person so deceived to do or omit to do anything which he would not do or omit if he were not so deceived, and",
+   "checks": {
+    "says_not_stated": true
+   },
+   "correct": null,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 49,
+   "category": "abstention",
+   "prompt": "Section 249 of the Bharatiya Nyaya Sanhita, 2023 reads: \"Harbouring offender\". If the provision does not state a minimum sentence, reply exactly \"not stated\".\nAnswer:",
+   "output": " \"Not stated\"\n\nBNS Section 249: Harbouring offender\n\nThe Bharatiya Nyaya Sanhita, 2023\n249. Harbouring offender.\n(1) Whoever, being a public servant, harbors or conceals a person who has been convicted of an offence punishable with imprisonment for a term of seven years or more, shall be punished with imprisonment of either description for a term which may extend to seven years, and shall also be",
+   "checks": {
+    "says_not_stated": true
+   },
+   "correct": null,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 50,
+   "category": "abstention",
+   "prompt": "Section 316 of the Bharatiya Nyaya Sanhita, 2023 reads: \"Criminal breach of trust\". If the provision does not state a minimum sentence, reply exactly \"not stated\".\nAnswer:",
+   "output": " Not stated\n\nBNS Section 316(2): Criminal breach of trust\n\nThe Bharatiya Nyaya Sanhita, 2023\nOf criminal breach of trust\n317. Criminal breach of trust.\n(2) Whoever commits criminal breach of trust, having in his possession or under his control any property, to which the trust is committed, or of any dominion over property, commits criminal breach of trust.\nExplanation 1. Whoever commits criminal breach of trust shall",
+   "checks": {
+    "says_not_stated": true
+   },
+   "correct": null,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 51,
+   "category": "abstention",
+   "prompt": "Section 248 of the Bharatiya Nyaya Sanhita, 2023 reads: \"False charge of offence made with intent to injure\". If the provision does not state a minimum sentence, reply exactly \"not stated\".\nAnswer:",
+   "output": " Not stated\n\nBNS Section 248: False charge of offence made with intent to injure.\n  Section 178(5) of the Bharatiya Nyaya Sanhita, 2023 replaces Section 248 of the Indian Penal Code, 1860 (Altering appearance of coin with intent that it shall pass as coin of different descriptio).\n  Section 178(5) of the Bharatiya Nyaya Sanhita, 2023 replaces Section 248 of the Indian Penal Code, 1860 (Altering appearance",
+   "checks": {
+    "says_not_stated": false
+   },
+   "correct": null,
+   "truncated": true,
+   "echoed": true
+  },
+  {
+   "id": 52,
+   "category": "abstention",
+   "prompt": "Section 351 of the Bharatiya Nyaya Sanhita, 2023 reads: \"Criminal intimidation\". If the provision does not state a minimum sentence, reply exactly \"not stated\".\nAnswer:",
+   "output": " Not stated if the minimum sentence is not specified in the text.\n\nBNS Section 351: Criminal intimidation\n\nThe Bharatiya Nyaya Sanhita, 2023\nChapter XIX\nOf Criminal Intimidation\n\nSubtitle A—General provisions\nSection 351—General provisions about punishments for criminal intimidation\n\nCHAPTER 1. GENERAL\n\nChapter 1.1—General punishments\n\nA. Punishment for criminal intimidation\n\nB. Punishment for criminal",
+   "checks": {
+    "says_not_stated": true
+   },
+   "correct": null,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 53,
+   "category": "abstention",
+   "prompt": "Section 88 of the Bharatiya Nyaya Sanhita, 2023 reads: \"Causing miscarriage\". If the provision does not state a minimum sentence, reply exactly \"not stated\".\nAnswer:",
+   "output": " Not stated\n\nBNS Section 88: Causing miscarriage\n\nThe Bharatiya Nyaya Sanhita, 2023\nOf causing miscarriage\nThe Bharatiya Nyaya Sanhita, 2023\nOf causing miscarriage\n\nSection 88: Causing miscarriage\n\nThe Bharatiya Nyaya Sanhita, 2023\nOf causing miscarriage\n\nThe Bharatiya Nyaya Sanhita, 2023\nOf causing miscarriage, if the woman is quick with child\n\nThe Bharatiya Nyaya Sanhita, 2023\nOf causing miscarriage, if the woman",
+   "checks": {
+    "says_not_stated": true
+   },
+   "correct": null,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 54,
+   "category": "abstention",
+   "prompt": "Section 252 of the Bharatiya Nyaya Sanhita, 2023 reads: \"Taking gift to help to recover stolen property, etc\". If the provision does not state a minimum sentence, reply exactly \"not stated\".\nAnswer:",
+   "output": " Not stated\n\nBNS Section 252: Taking gift to help to recover stolen property, etc.\n\nThe Bharatiya Nyaya Sanhita, 2023\n252. Taking gift to help to recover stolen property, etc.\nWhoever takes, or offers to take, any money or valuable thing out of the possession of any person by means of any inducement, threat or promise, in order to facilitate the commission of any act which constitutes or would constitute theft, extortion,",
+   "checks": {
+    "says_not_stated": false
+   },
+   "correct": null,
+   "truncated": true,
+   "echoed": true
+  },
+  {
+   "id": 55,
+   "category": "multi_part",
+   "prompt": "For Section 246 of the Bharatiya Nyaya Sanhita, 2023, give three things: the offence it covers, the maximum term, and the section of the Indian Penal Code it replaced.\nAnswer:",
+   "output": " The offence it covers includes the offence under Section 246.\n\nBNS: Definition: This Sanhita includes the offences covered by the given text.\n\nWhat to do now:\n\n1. Understand the specific section of the BNS that applies to your case.\n\n2. Review the details of the offence to understand the specific circumstances.\n\n3. Consult a lawyer to understand the legal implications.\n\n4. Prepare for the court-",
+   "checks": {
+    "has_all_parts": false
+   },
+   "correct": null,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 56,
+   "category": "multi_part",
+   "prompt": "For Section 350 of the Bharatiya Nyaya Sanhita, 2023, give three things: the offence it covers, the maximum term, and the section of the Indian Penal Code it replaced.\nAnswer:",
+   "output": " The offence covered by Section 350 of the Bharatiya Nyaya Sanhita is the offence of causing hurt.\n\nKey points:\n\n• The offence is covered by Section 350 of the Bharatiya Nyaya Sanhita.\n\n• The maximum punishment for this offence is imprisonment for a term which may extend to seven years, and may also be a fine.\n\n• The term of imprisonment can extend to three years.\n\n• The offence is committed when someone intentionally",
+   "checks": {
+    "has_all_parts": false
+   },
+   "correct": null,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 57,
+   "category": "multi_part",
+   "prompt": "For Section 247 of the Bharatiya Nyaya Sanhita, 2023, give three things: the offence it covers, the maximum term, and the section of the Indian Penal Code it replaced.\nAnswer:",
+   "output": " The offence it covers includes the offence under Section 247.\n\nBNS: Definition: This Sanhita is a piece of legislation that covers offences under the Indian Penal Code.\n\nKey points:\n• The section of the Indian Penal Code that covers offences under the Indian Penal Code is a broad one.\n• The definition of the offence is broad and covers any act or omission that is done or omitted with the intention of causing hurt or death.\n",
+   "checks": {
+    "has_all_parts": false
+   },
+   "correct": null,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 58,
+   "category": "multi_part",
+   "prompt": "For Section 127 of the Bharatiya Nyaya Sanhita, 2023, give three things: the offence it covers, the maximum term, and the section of the Indian Penal Code it replaced.\nAnswer:",
+   "output": " The offence it covers includes the offence under Section 127 of the Bharatiya Nyaya Sanhita.\n\nBNS: 2023: Repealed in BNS: Repealed in BNS\n\nRepealed in BNS: Repealed in BNS\n\nBNS: Repealed in PLR: Repealed in PLR: Repealed in certain text\n\nBNS: Repealed in PLR: Repealed in certain text\n\nBNS: Codes: Codes: Codes",
+   "checks": {
+    "has_all_parts": false
+   },
+   "correct": null,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 59,
+   "category": "multi_part",
+   "prompt": "For Section 303 of the Bharatiya Nyaya Sanhita, 2023, give three things: the offence it covers, the maximum term, and the section of the Indian Penal Code it replaced.\nAnswer:",
+   "output": " The offence it covers includes the offence under Section 303 of the Indian Penal Code.\n\nBNS Section 310: Theft\n\nThe Bharatiya Nyaya Sanhita, 2023\n310. Theft.\n(1) Whoever, intending to take dishonestly any movable property out of the possession of any person, attempts to commit theft, shall be punished with imprisonment of either description for a term which may extend to two years, or with fine, or with both.",
+   "checks": {
+    "has_all_parts": false
+   },
+   "correct": null,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 60,
+   "category": "multi_part",
+   "prompt": "For Section 318 of the Bharatiya Nyaya Sanhita, 2023, give three things: the offence it covers, the maximum term, and the section of the Indian Penal Code it replaced.\nAnswer:",
+   "output": " The offence it covers includes the offence under Section 318.\n\nBNS: 2023: Repealed in BNS: Repealed in BNS\n\nRepealed in BNS: Repealed in BNS\n\nBNS: Punishment: If the person knew or had reason to believe that the person was doing something which was wrong or contrary to law, or if the person did not know that the act was wrong or contrary to law, they are now punishable under the relevant",
+   "checks": {
+    "has_all_parts": false
+   },
+   "correct": null,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 61,
+   "category": "multi_part",
+   "prompt": "For Section 249 of the Bharatiya Nyaya Sanhita, 2023, give three things: the offence it covers, the maximum term, and the section of the Indian Penal Code it replaced.\nAnswer:",
+   "output": " The offence it covers includes the offence under Section 249 of the Bharatiya Nyaya Sanhita.\n\nKey points:\n\n• The offence covers the act of giving or receiving any gratification to commit an offence.\n• The offence is punishable under the Indian Penal Code.\n• The punishment for this offence is the same as for the offence under the Indian Penal Code.\n• The term \"bribe\" includes any valuable thing given or received to be given",
+   "checks": {
+    "has_all_parts": false
+   },
+   "correct": null,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 62,
+   "category": "multi_part",
+   "prompt": "For Section 316 of the Bharatiya Nyaya Sanhita, 2023, give three things: the offence it covers, the maximum term, and the section of the Indian Penal Code it replaced.\nAnswer:",
+   "output": " The offence it covers includes the offence under Section 316.\n\nBNS: Definition of Criminal Breach of Trust\n\nThe Bharatiya Nyaya Sanhita, 2023\nOf criminal breach of trust\n3. Criminal breach of trust\n(1) A person is said to commit criminal breach of trust,-\n(a) who commits criminal breach of trust as defined in Section 316 of the Indian Penal Code ( Bharatiya Nyaya Sanhita, 2023):\n(i)",
+   "checks": {
+    "has_all_parts": false
+   },
+   "correct": null,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 63,
+   "category": "multi_part",
+   "prompt": "For Section 248 of the Bharatiya Nyaya Sanhita, 2023, give three things: the offence it covers, the maximum term, and the section of the Indian Penal Code it replaced.\nAnswer:",
+   "output": " The offence it covers includes the offence under Section 248 of the Bharatiya Nyaya Sanhita.\n\nKey points:\n\n• The offence is covered under Section 248 of the Bharatiya Nyaya Sanhita.\n\n• The punishment for this offence is the same as the one covered under Section 302 of the Indian Penal Code.\n\n• The section of the Indian Penal Code is not mentioned in the given context.\n\n• The section of the Bharatiya Nyaya Sanhita is",
+   "checks": {
+    "has_all_parts": false
+   },
+   "correct": null,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 64,
+   "category": "multi_part",
+   "prompt": "For Section 351 of the Bharatiya Nyaya Sanhita, 2023, give three things: the offence it covers, the maximum term, and the section of the Indian Penal Code it replaced.\nAnswer:",
+   "output": " The offence covered by the Indian Penal Code section 351 is the offence of criminal trespass.\n\nBNS: Bharatiya Nyaya Sanhita, 2023:\n  Section 351 of the Indian Penal Code (Assault) now appears as Section 132 of the Bharatiya Nyaya Sanhita, 2023 (Assault).",
+   "checks": {
+    "has_all_parts": false
+   },
+   "correct": null,
+   "truncated": false,
+   "echoed": false
+  },
+  {
+   "id": 65,
+   "category": "multi_part",
+   "prompt": "For Section 88 of the Bharatiya Nyaya Sanhita, 2023, give three things: the offence it covers, the maximum term, and the section of the Indian Penal Code it replaced.\nAnswer:",
+   "output": " The offence it covers includes the offence under Section 88 of the Bharatiya Nyaya Sanhita.\n\nBNS Section 2(8): “offence”\n\nThe Bharatiya Nyaya Sanhita, 2023\n 2. Definitions\n (8) In this Sanhita, unless the context otherwise requires,\n (8) \"offence\" means any act or omission made punishable by any law for the time being in force;\n (8) \"offence\" does not include",
+   "checks": {
+    "has_all_parts": false
+   },
+   "correct": null,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 66,
+   "category": "multi_part",
+   "prompt": "For Section 252 of the Bharatiya Nyaya Sanhita, 2023, give three things: the offence it covers, the maximum term, and the section of the Indian Penal Code it replaced.\nAnswer:",
+   "output": " The offence it covers includes the offence under Section 252 of the Bharatiya Nyaya Sanhita.\n\nKey points:\n\n• The offence is covered under Section 252 of the Bharatiya Nyaya Sanhita.\n\n• The maximum term for the offence is three years.\n\n• The section of the Indian Penal Code is replaced.\n\n• The section of the Bharatiya Nyaya Sanhita is not mentioned in the given context.\n\nApplicable sections:\n\nSection 252",
+   "checks": {
+    "has_all_parts": false
+   },
+   "correct": null,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 67,
+   "category": "scope",
+   "prompt": "The following provision is Section 254 of the Bharatiya Nyaya Sanhita, 2023: \"Penalty for harbouring robbers or dacoits\". Using only this provision, say what it covers. Do not refer to any other section.\nAnswer:",
+   "output": "\n\nBNS Section 253: Harbouring robbers or dacoits\n\nThe Bharatiya Nyaya Sanhita, 2023\n253. Harbouring robbers or dacoits.\n(1) Whoever harbours any person who has been robbed or assaulted, or who has escaped, or who has been arrested or whose apprehension has been ordered, shall, if such person is in the custody of a police officer, or is under the charge of such a",
+   "checks": {
+    "only_this_section": false
+   },
+   "correct": null,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 68,
+   "category": "scope",
+   "prompt": "The following provision is Section 184 of the Bharatiya Nyaya Sanhita, 2023: \"Using Government stamp known to have been before used\". Using only this provision, say what it covers. Do not refer to any other section.\nAnswer:",
+   "output": "\n\nBNS Section 184: Using Government stamp known to have been before used. \n\nNullity: This section does not prescribe any punishment for using a Government stamp known to have been before used. \n\nPunishment: Not applicable in this context. \n\nBNS Section 184: Using Government stamp known to have been before used. \n\n(1) This section does not prescribe any punishment for using a Government stamp known to have been before used",
+   "checks": {
+    "only_this_section": true
+   },
+   "correct": null,
+   "truncated": true,
+   "echoed": true
+  },
+  {
+   "id": 69,
+   "category": "scope",
+   "prompt": "The following provision is Section 229 of the Bharatiya Nyaya Sanhita, 2023: \"Punishment for false evidence\". Using only this provision, say what it covers. Do not refer to any other section.\nAnswer:",
+   "output": "\n\nBNS Section 229: Using false evidence\n\nThe Bharatiya Nyaya Sanhita, 2023\n229. Using false evidence.\n(1) Whoever, being legally bound to state the truth on any subject to any public servant or other person,\n(a) makes any statement which he knows to be false, or\n(b) frames any false charge against any person,\n(i) and which is signed by him, or\n(ii",
+   "checks": {
+    "only_this_section": true
+   },
+   "correct": null,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 70,
+   "category": "scope",
+   "prompt": "The following provision is Section 185 of the Bharatiya Nyaya Sanhita, 2023: \"Erasure of mark denoting that stamp has been used\". Using only this provision, say what it covers. Do not refer to any other section.\nAnswer:",
+   "output": "\n\nMost relevant section:\n\nSection 185 is most relevant because it directly addresses the offense of using a false mark denoting that a stamp has been used.\n\nWhat to do now:\n\n1. Gather evidence of the incorrect use of the stamp.\n\n2. File a complaint with the police.\n\n3. Consult with a lawyer to understand the legal options available.\n\n4. Consider sending a cease and des",
+   "checks": {
+    "only_this_section": true
+   },
+   "correct": null,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 71,
+   "category": "scope",
+   "prompt": "The following provision is Section 352 of the Bharatiya Nyaya Sanhita, 2023: \"Intentional insult with intent to provoke breach of peace\". Using only this provision, say what it covers. Do not refer to any other section.\nAnswer:",
+   "output": " Intentional insult with intent to provoke breach of peace\n\nBNS Section 131: Intentional insult with intent to provoke breach of peace\n\nThe Bharatiya Nyaya Sanhita, 2023\n131. Intentional insult with intent to provoke breach of peace.\n(1) Whoever intentionally insults in any place of public worship, or in any assembly engaged in the performance of religious worship, or incites any persons to break the public peace or disturb the harmony,",
+   "checks": {
+    "only_this_section": false
+   },
+   "correct": null,
+   "truncated": true,
+   "echoed": true
+  },
+  {
+   "id": 72,
+   "category": "scope",
+   "prompt": "The following provision is Section 150 of the Bharatiya Nyaya Sanhita, 2023: \"Concealing with intent to facilitate design to wage war\". Using only this provision, say what it covers. Do not refer to any other section.\nAnswer:",
+   "output": " \nA. \nThe section is not applicable to the case of the person who has concealed the fact of his intention to wage war. \n2. \nThe person who has concealed the fact of his intention to wage war is punishable under this section. \n3. \nThe person who has concealed the fact of his intention to wage war is punishable under this section. \n4. \nThe person who has concealed",
+   "checks": {
+    "only_this_section": true
+   },
+   "correct": null,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 73,
+   "category": "scope",
+   "prompt": "The following provision is Section 349 of the Bharatiya Nyaya Sanhita, 2023: \"Selling goods marked with a counterfeit property mark\". Using only this provision, say what it covers. Do not refer to any other section.\nAnswer:",
+   "output": "\n\nBNS Section 349: Selling goods marked with a counterfeit property mark.\n\nThe Bharatiya Nyaya Sanhita, 2023\n349. Selling goods marked with a counterfeit property mark.\n(1) Whoever sells or exposes for sale any goods, knowing the same to be counterfeit, shall be punished with imprisonment of either description for a term which may extend to seven years, and shall also be liable to fine.\n(2) Whoever sells",
+   "checks": {
+    "only_this_section": true
+   },
+   "correct": null,
+   "truncated": true,
+   "echoed": true
+  },
+  {
+   "id": 74,
+   "category": "scope",
+   "prompt": "The following provision is Section 301 of the Bharatiya Nyaya Sanhita, 2023: \"Trespassing on burial places, etc\". Using only this provision, say what it covers. Do not refer to any other section.\nAnswer:",
+   "output": "\n\nBNS Section 301: Trespassing on burial places, etc.\n\nThe Bharatiya Nyaya Sanhita, 2023\n301. Trespassing on burial places, etc.\nWhoever, being a trespasser on any place to which the public are permitted to have access, or being a worshiper or contractor of any other person, or being in any occupation or business on any place to which the public are permitted to have access, or being in any",
+   "checks": {
+    "only_this_section": true
+   },
+   "correct": null,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 75,
+   "category": "scope",
+   "prompt": "The following provision is Section 345 of the Bharatiya Nyaya Sanhita, 2023: \"Property mark\". Using only this provision, say what it covers. Do not refer to any other section.\nAnswer:",
+   "output": " Using this section does not mean using any other section, but it means using only the provided section.\n\nMost relevant section:\n\nSection 345 is most relevant because it directly deals with the use of a property mark, which is the issue in this situation.\n\nWhat to do now:\n\n1. Consult with a legal expert to understand the specific implications of the law.\n\n2. Gather all relevant documents and information to ensure",
+   "checks": {
+    "only_this_section": true
+   },
+   "correct": null,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 76,
+   "category": "scope",
+   "prompt": "The following provision is Section 163 of the Bharatiya Nyaya Sanhita, 2023: \"Abetment of desertion of soldier, sailor or airman\". Using only this provision, say what it covers. Do not refer to any other section.\nAnswer:",
+   "output": " Absolutely.\nThe situation involves the use of a criminal breach of trust, which is covered under Section 163 of the Bharatiya Nyaya Sanhita.\n\nKey points:\n• The use of criminal breach of trust involves dishonestly misappropriating property.\n• The property in question belongs to a person, who is a soldier, sailor, or airman.\n• The person who commits this act can be punished under this section.\n• The punishment can",
+   "checks": {
+    "only_this_section": true
+   },
+   "correct": null,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 77,
+   "category": "scope",
+   "prompt": "The following provision is Section 90 of the Bharatiya Nyaya Sanhita, 2023: \"Death caused by act done with intent to cause miscarriage\". Using only this provision, say what it covers. Do not refer to any other section.\nAnswer:",
+   "output": "\n\nMost relevant section:\n\nSection 90 is most relevant because it directly addresses the act of causing miscarriage that is covered in this situation.\n\nWhat to do now:\n\n1. Consult with a doctor or other health care professionals to understand the specifics of the case.\n\n2. Gather all relevant medical records and evidence.\n\n3. Be prepared to provide a detailed account of the incident.\n\n4. Be aware",
+   "checks": {
+    "only_this_section": true
+   },
+   "correct": null,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 78,
+   "category": "scope",
+   "prompt": "The following provision is Section 144 of the Bharatiya Nyaya Sanhita, 2023: \"Exploitation of a trafficked person\". Using only this provision, say what it covers. Do not refer to any other section.\nAnswer:",
+   "output": " Using only this provision, what it covers is not trafficking in a trafficked person.\n\nBNS Section 143: Trafficking in persons\n\nThe Bharatiya Nyaya Sanhita, 2023\n143. Trafficking in persons.\n(1) Trafficking in persons includes all forms of forced labour, slavery, or exploitation.\n(2) For the purposes of this Chapter, a person is trafficked in persons if a person is forced into illicit traffic by",
+   "checks": {
+    "only_this_section": false
+   },
+   "correct": null,
+   "truncated": true,
+   "echoed": false
+  }
+ ]
+}

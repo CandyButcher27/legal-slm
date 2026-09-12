@@ -1,0 +1,1131 @@
+{
+ "model": "ours:model_bf16.pt",
+ "generated": "2026-09-12T08:28:11",
+ "n_items": 90,
+ "temperature": 0.0,
+ "device": "cpu",
+ "items_file": "data/r2/eval/extraction.json",
+ "items_sha256_16": "156c3823962d482e",
+ "kit_version": "e6ed08ff3bb7",
+ "matches_kit": "yes",
+ "compliance_by_check": {
+  "max_words": [
+   0,
+   60
+  ],
+  "only_number": [
+   0,
+   30
+  ]
+ },
+ "compliance_by_category": {
+  "max_term": [
+   0,
+   40
+  ],
+  "fine_role": [
+   0,
+   20
+  ],
+  "comparison": [
+   0,
+   30
+  ]
+ },
+ "compliance_all": [
+  0,
+  90
+ ],
+ "correctness": [
+  24,
+  90
+ ],
+ "echoed": 19,
+ "negative_checks": [
+  "no_case_law",
+  "only_this_section"
+ ],
+ "read_separately": "compliance and correctness measure different things; a model that knows no law can comply fully",
+ "items": [
+  {
+   "id": 1,
+   "category": "max_term",
+   "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, what is the maximum term of imprisonment that Section 108 allows? Give the number and the unit only, for example \"3 years\".\nAnswer:",
+   "output": " 3 years imprisonment\n\nBNS Section 178(5): Punishment for concealing design to commit offence punishable with imprisonment for life or other imprisonment\n\nThe Bharatiya Nyaya Sanhita, 2023\n178. Punishment for concealing design to commit offence punishable with imprisonment for life or other imprisonment.\n(5) Whoever, being aware of the existence of a design to commit an offence punishable with imprisonment for life or other imprisonment, conceals such an intention, and thereby prevents his",
+   "checks": {
+    "max_words": false
+   },
+   "correct": false,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 2,
+   "category": "max_term",
+   "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, what is the maximum term of imprisonment that Section 191 allows? Give the number and the unit only, for example \"3 years\".\nAnswer:",
+   "output": " 3 years imprisonment\n\nBNS Section 191: Punishment of offences committed in and outside India\n\nThe Bharatiya Nyaya Sanhita, 2023\n191. Punishment of offences committed outside India.\n(1) The punishments mentioned in this Chapter shall be in addition to, and not in derogation of, the punishments that may be inflicted for offences committed elsewhere.\n(2) The punishments described in this Chapter shall not be awarded for offences committed elsewhere, except in cases",
+   "checks": {
+    "max_words": false
+   },
+   "correct": false,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 3,
+   "category": "max_term",
+   "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, what is the maximum term of imprisonment that Section 351 allows? Give the number and the unit only, for example \"3 years\".\nAnswer:",
+   "output": " 3 years imprisonment\n\nBNS Section 351: Punishment for assault or criminal force on grave provocation\n\nThe Bharatiya Nyaya Sanhita, 2023\nChapter XII\nOf Punishment for Assault or criminal force on grave provocation\nOf Punishment for Assault or criminal force on grave provocation\n351. Punishment for assault or criminal force on grave provocation.\nWhoever assaults or uses criminal force on any person, in defence of his own person or that of any other,",
+   "checks": {
+    "max_words": false
+   },
+   "correct": false,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 4,
+   "category": "max_term",
+   "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, what is the maximum term of imprisonment that Section 184 allows? Give the number and the unit only, for example \"3 years\".\nAnswer:",
+   "output": " 3 years imprisonment\n\nBNS Section 184: Punishment for murder\n\nThe Bharatiya Nyaya Sanhita, 2023\n184. Punishment for murder.\n(1) Whoever commits murder shall be punished with death or imprisonment for life and shall also be liable to fine.\n(2) Whoever commits murder shall be punished with imprisonment for life.",
+   "checks": {
+    "max_words": false
+   },
+   "correct": false,
+   "truncated": false,
+   "echoed": false
+  },
+  {
+   "id": 5,
+   "category": "max_term",
+   "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, what is the maximum term of imprisonment that Section 194 allows? Give the number and the unit only, for example \"3 years\".\nAnswer:",
+   "output": " 3 years imprisonment\n\nBNS Section 194: Punishment of offences committed beyond, but which by law may be tried within, India\n\nThe Bharatiya Nyaya Sanhita, 2023\n194. Punishment of offences committed beyond, but which by law may be tried within, India.\n(1) Whoever commits an offence beyond, but which by law may be tried within, India, shall be punished with imprisonment for a term which may extend to seven years, and",
+   "checks": {
+    "max_words": false
+   },
+   "correct": false,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 6,
+   "category": "max_term",
+   "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, what is the maximum term of imprisonment that Section 349 allows? Give the number and the unit only, for example \"3 years\".\nAnswer:",
+   "output": " The maximum term of imprisonment that can be awarded for an offence under this section is 3 years.\n\nBNS Section 351(2)): Punishment for assault or criminal force otherwise than on the provocation of superior unless it is committed when the offender is in the custody of the police or correctional officer\n\nThe Bharatiya Nyaya Sanhita, 2023\nChapter XII\nOf Offences Against The Public Tranquility\nOf Offences Against The Public Tranquility",
+   "checks": {
+    "max_words": false
+   },
+   "correct": false,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 7,
+   "category": "max_term",
+   "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, what is the maximum term of imprisonment that Section 247 allows? Give the number and the unit only, for example \"3 years\".\nAnswer:",
+   "output": " 3 years imprisonment\n\nBNS Section 178(5): Punishment for causing grievous hurt by act endangering life or personal safety of others\n\nThe Bharatiya Nyaya Sanhita, 2023\n178. Punishment for causing grievous hurt by act endangering life or personal safety of others.\n(5) Whoever, in causing grievous hurt by means of an animal, or by means of any animal, causes the death of, or grievous hurt to, any person",
+   "checks": {
+    "max_words": false
+   },
+   "correct": false,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 8,
+   "category": "max_term",
+   "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, what is the maximum term of imprisonment that Section 296 allows? Give the number and the unit only, for example \"3 years\".\nAnswer:",
+   "output": " 3 years imprisonment\n\nBNS Section 296: Punishment for public mischief\n\nThe Bharatiya Nyaya Sanhita, 2023\n296. Punishment for public mischief.\n(1) Whoever commits public mischief, having as one of its elements, the doing of anything which is forbidden by law, or which is likely to endanger the safety of any person, is said to commit public mischief.\n(2) Whoever commits public mischief in any street or place, which is",
+   "checks": {
+    "max_words": false
+   },
+   "correct": false,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 9,
+   "category": "max_term",
+   "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, what is the maximum term of imprisonment that Section 337 allows? Give the number and the unit only, for example \"3 years\".\nAnswer:",
+   "output": " 3 years imprisonment\n\nBNS Section 60: Punishment of offence committed beyond, but which by law may be tried within, India\n\nThe Bharatiya Nyaya Sanhita, 2023\n60. Punishment of offence committed beyond, but which by law may be tried within, India.\nWhoever commits the offence under Section 337, or any person subject to naval, military or air force law, or any person subject to police or other special intelligence, who commits such offence",
+   "checks": {
+    "max_words": false
+   },
+   "correct": false,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 10,
+   "category": "max_term",
+   "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, what is the maximum term of imprisonment that Section 75 allows? Give the number and the unit only, for example \"3 years\".\nAnswer:",
+   "output": " 3 years imprisonment\n\nBNS Section 74: Limit to imprisonment for life or period of twenty years of imprisonment\n\nThe Bharatiya Nyaya Sanhita, 2023\n74. Limit to imprisonment for life or period of twenty years of imprisonment.\nThe punishment for murder shall be imprisonment for life or imprisonment for a term not less than twenty years.",
+   "checks": {
+    "max_words": false
+   },
+   "correct": true,
+   "truncated": false,
+   "echoed": false
+  },
+  {
+   "id": 11,
+   "category": "max_term",
+   "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, what is the maximum term of imprisonment that Section 125 allows? Give the number and the unit only, for example \"3 years\".\nAnswer:",
+   "output": " 3 years imprisonment is the maximum term of imprisonment that can be awarded for an offence under this section.\n\nBNS Section 57: Punishment according to the offence\n\nThe Bharatiya Nyaya Sanhita, 2023\n57. Punishment according to the offence.\n(1) When a person is convicted of an offence, the court by which the person is sentenced may, whether or not the offence is punishable with death, in the discretion of the court, also order",
+   "checks": {
+    "max_words": false
+   },
+   "correct": false,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 12,
+   "category": "max_term",
+   "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, what is the maximum term of imprisonment that Section 188 allows? Give the number and the unit only, for example \"3 years\".\nAnswer:",
+   "output": " 3 years imprisonment\n\nBNS Section 188: Punishment for publishing defamatory matter\n\nThe Bharatiya Nyaya Sanhita, 2023\n188. Punishment for publishing defamatory matter.\nWhoever publishes any matter upon any subject, or publishes or causes to be published any matter which is defamatory in character, or which is likely to harm the character of any person in whom the matter is published, or upon whom the matter is published, or upon whom the person to whom the matter",
+   "checks": {
+    "max_words": false
+   },
+   "correct": false,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 13,
+   "category": "max_term",
+   "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, what is the maximum term of imprisonment that Section 212 allows? Give the number and the unit only, for example \"3 years\".\nAnswer:",
+   "output": " 3 years imprisonment\n\nBNS Section 253: Punishment for attempting to commit offences punishable with imprisonment for life or other imprisonment\n\nThe Bharatiya Nyaya Sanhita, 2023\n253. Punishment for attempting to commit offences punishable with imprisonment for life or other imprisonment.\nWhoever attempts to commit an offence punishable with imprisonment for life or other imprisonment, shall be punished with imprisonment of either description for a term which may extend to three years, and shall also be liable to fine",
+   "checks": {
+    "max_words": false
+   },
+   "correct": false,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 14,
+   "category": "max_term",
+   "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, what is the maximum term of imprisonment that Section 229 allows? Give the number and the unit only, for example \"3 years\".\nAnswer:",
+   "output": " 3 years imprisonment\n\nBNS Section 6: Amount of punishment\n\nThe Bharatiya Nyaya Sanhita, 2023\n6. Amount of punishment\nThe punishment of imprisonment is the maximum provided for an offence, and to determine the amount of punishment, all the factors including the nature of the offence and the offender, as well as the circumstances in which it was committed, have to be considered.\n\nBNS Section 6: Amount of punishment\n\nThe Bharatiya Nyaya",
+   "checks": {
+    "max_words": false
+   },
+   "correct": false,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 15,
+   "category": "max_term",
+   "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, what is the maximum term of imprisonment that Section 240 allows? Give the number and the unit only, for example \"3 years\".\nAnswer:",
+   "output": " 3 years imprisonment is the maximum term of imprisonment that can be awarded for an offence under this section.\n\nBNS Section 243: Punishment for knowingly suffering grievous hurt by act endangering life or personal safety of others\n\nThe Bharatiya Nyaya Sanhita, 2023\n243. Punishment for knowingly suffering grievous hurt by act endangering life or personal safety of others.\nWhoever, with intent to cause grievous hurt to any person or to deprive any person",
+   "checks": {
+    "max_words": false
+   },
+   "correct": false,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 16,
+   "category": "max_term",
+   "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, what is the maximum term of imprisonment that Section 319 allows? Give the number and the unit only, for example \"3 years\".\nAnswer:",
+   "output": " The maximum term of imprisonment that can be awarded for an offence is 3 years.\n\nBNS Section 345(2): Punishment for dacoity with attempt to cause death or grievous hurt\n\nThe Bharatiya Nyaya Sanhita, 2023\n345. Punishment for dacoity with attempt to cause death or grievous hurt.\n(2) Whoever commits dacoity with the intention of committing murder or of causing grievous hurt to any person or to cause death to any person, shall be punished",
+   "checks": {
+    "max_words": false
+   },
+   "correct": false,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 17,
+   "category": "max_term",
+   "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, what is the maximum term of imprisonment that Section 126 allows? Give the number and the unit only, for example \"3 years\".\nAnswer:",
+   "output": " 3 years imprisonment\n\nBNS Section 164: Punishment for attempting to commit offences punishable with imprisonment for life or other imprisonment\n\nThe Bharatiya Nyaya Sanhita, 2023\n164. Punishment for attempting to commit offences punishable with imprisonment for life or other imprisonment.\n(1) Whoever attempts to commit an offence punishable with imprisonment for life or other imprisonment shall be punished with imprisonment for life or imprisonment for a term which may extend to ten years, and shall also be",
+   "checks": {
+    "max_words": false
+   },
+   "correct": false,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 18,
+   "category": "max_term",
+   "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, what is the maximum term of imprisonment that Section 293 allows? Give the number and the unit only, for example \"3 years\".\nAnswer:",
+   "output": " 3 years imprisonment\n\nBNS Section 293: Punishment for committing depredation on the high seas, etc.\n\nThe Bharatiya Nyaya Sanhita, 2023\n293. Punishment for committing depredation on the high seas, etc.\nWhoever commits depredation on the high seas, or attempts to do so, shall be punished with imprisonment of either description for a term which may extend to five years, and shall also be liable to fine.\n",
+   "checks": {
+    "max_words": false
+   },
+   "correct": false,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 19,
+   "category": "max_term",
+   "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, what is the maximum term of imprisonment that Section 203 allows? Give the number and the unit only, for example \"3 years\".\nAnswer:",
+   "output": " 3 years imprisonment\n\nBNS Section 203: Punishment for false claim in court\n\nThe Bharatiya Nyaya Sanhita, 2023\n203. Punishment for false claim in court\nWhoever makes any false claim in any Court, or fabricates false evidence for the purpose of being sworn or affirmed, in any judicial proceeding, or fabricates any false record or document for the purpose of being used in any Court, shall be punished with imprisonment of either description for a term",
+   "checks": {
+    "max_words": false
+   },
+   "correct": false,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 20,
+   "category": "max_term",
+   "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, what is the maximum term of imprisonment that Section 137 allows? Give the number and the unit only, for example \"3 years\".\nAnswer:",
+   "output": " 3 years imprisonment\n\nBNS Section 137: Punishment for attempting to commit offences punishable with imprisonment for life or other imprisonment\n\nThe Bharatiya Nyaya Sanhita, 2023\nOf offences\n137. Punishment for attempting to commit offences punishable with imprisonment for life or other imprisonment.\nWhoever attempts to commit an offence punishable with imprisonment for life or other imprisonment, shall be punished with imprisonment of either description for a term which may extend to two years, and shall also be",
+   "checks": {
+    "max_words": false
+   },
+   "correct": false,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 21,
+   "category": "max_term",
+   "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, what is the maximum term of imprisonment that Section 68 allows? Give the number and the unit only, for example \"3 years\".\nAnswer:",
+   "output": " 3 years imprisonment\n\nBNS Section 68: Maximum term of imprisonment which may be of either description for specified offence\n\nThe Bharatiya Nyaya Sanhita, 2023\n68. Maximum term of imprisonment which may be of either description for specified offence.\nThe imprisonment for life or any other term which may extend to ten years.\n\nBNS Section 68: Maximum term of imprisonment which may be of either description for specified offence\n\nThe Bharatiya Nyaya",
+   "checks": {
+    "max_words": false
+   },
+   "correct": false,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 22,
+   "category": "max_term",
+   "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, what is the maximum term of imprisonment that Section 146 allows? Give the number and the unit only, for example \"3 years\".\nAnswer:",
+   "output": " 3 years imprisonment\n\nBNS Section 145: Punishment for attempting to commit offences punishable with imprisonment for life or other imprisonment\n\nThe Bharatiya Nyaya Sanhita, 2023\n145. Punishment for attempting to commit offences punishable with imprisonment for life or other imprisonment.\nWhoever attempts to commit an offence punishable with imprisonment for life or other imprisonment, shall be punished with imprisonment of either description for a term which may extend to three years, and shall also be liable to fine",
+   "checks": {
+    "max_words": false
+   },
+   "correct": false,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 23,
+   "category": "max_term",
+   "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, what is the maximum term of imprisonment that Section 331 allows? Give the number and the unit only, for example \"3 years\".\nAnswer:",
+   "output": " 3 years imprisonment\n\nBNS Section Repealed in BNS: Repealed in BNS\n\nRepealed in BNS: Repealed in BNS\n\nRepealed in BNS: Repealed in certain citation conditions\n\nBNS: Total legal capacity\n\nThe Bharatiya Nyaya Sanhita, 2023\nOf the several kinds of imprisonment\nAbsolutely no limitation or restriction in the punishment of any offence.\nNo distinction is made in this respect between public and private",
+   "checks": {
+    "max_words": false
+   },
+   "correct": false,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 24,
+   "category": "max_term",
+   "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, what is the maximum term of imprisonment that Section 250 allows? Give the number and the unit only, for example \"3 years\".\nAnswer:",
+   "output": " 3 years imprisonment\n\nBNS Section 178(5): Punishment for knowingly concealing or failing to disclose information about commission of offence\n\nThe Bharatiya Nyaya Sanhita, 2023\n178. Punishment for knowingly concealing or failing to disclose information about commission of offence.\n(5) Whoever, being a public servant, intentionally concealing any information relating to the commission of any offence of theft or any other offence under this Sanhita, or of any cognizable offence, or of any",
+   "checks": {
+    "max_words": false
+   },
+   "correct": false,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 25,
+   "category": "max_term",
+   "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, what is the maximum term of imprisonment that Section 347 allows? Give the number and the unit only, for example \"3 years\".\nAnswer:",
+   "output": " 3 years imprisonment\n\nBNS Section 351(2)): Criminal intimidation\n\nThe Bharatiya Nyaya Sanhita, 2023\nChapter XIX\nOf Criminal Intimidation\n\n(Section 351)\nOf Criminal Intimidation\n\nBNS: Definition\n\nThe Bharatiya Nyaya Sanhita, 2023\nChapter XIX\nOf Criminal Intimidation\n\nChapter XIX-1 Offence of criminal intimidation\n\nBNS: Definition\n\nThe Bharatiya Nyaya Sanhita",
+   "checks": {
+    "max_words": false
+   },
+   "correct": false,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 26,
+   "category": "max_term",
+   "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, what is the maximum term of imprisonment that Section 273 allows? Give the number and the unit only, for example \"3 years\".\nAnswer:",
+   "output": " 3 years imprisonment\n\nBNS Section 68: Punishment for causing death, by act such as rash or negligent driving, of child under seven years of age\n\nThe Bharatiya Nyaya Sanhita, 2023\n68. Punishment for causing death, by act such as rash or negligent driving, of child under seven years of age.\nWhoever causes the death of, or attempts to cause the death of, a child under seven years of age, knowing or having reason",
+   "checks": {
+    "max_words": false
+   },
+   "correct": false,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 27,
+   "category": "max_term",
+   "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, what is the maximum term of imprisonment that Section 304 allows? Give the number and the unit only, for example \"3 years\".\nAnswer:",
+   "output": " The maximum term of imprisonment that can be awarded for an offence under this section is 3 years.\n\nBNS Section 105: Punishment for culpable homicide not amounting to murder\n\nThe Bharatiya Nyaya Sanhita, 2023\n105. Punishment for culpable homicide not amounting to murder\nPunishment for culpable homicide not amounting to murder is imprisonment for a term which may extend to imprisonment for life, or to imprisonment of either description for a term which may extend to ten years,",
+   "checks": {
+    "max_words": false
+   },
+   "correct": true,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 28,
+   "category": "max_term",
+   "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, what is the maximum term of imprisonment that Section 268 allows? Give the number and the unit only, for example \"3 years\".\nAnswer:",
+   "output": " 3 years imprisonment\n\nBNS Section 268: Punishment according to the number of offences committed\n\nThe Bharatiya Nyaya Sanhita, 2023\n268. Punishment according to the number of offences committed.\n(1) Whoever commits an offence by deceiving any person, or by deceiving any person, and thereby dishonestly induces the person so deceived or induced to deliver any property to any person, or to consent that any person shall retain any property, or to do any",
+   "checks": {
+    "max_words": false
+   },
+   "correct": false,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 29,
+   "category": "max_term",
+   "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, what is the maximum term of imprisonment that Section 69 allows? Give the number and the unit only, for example \"3 years\".\nAnswer:",
+   "output": " 3 years imprisonment\n\nBNS Section 7: Intentional omission to give information of offence by person bound to inform\n\nThe Bharatiya Nyaya Sanhita, 2023\n7. Intentional omission to give information of offence by person bound to inform.\nWhoever, being bound to inform any public servant of the nature and of the matter for which he is to be examined, intentionally omits to give such information, shall be punished with imprisonment of either description for a term",
+   "checks": {
+    "max_words": false
+   },
+   "correct": false,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 30,
+   "category": "max_term",
+   "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, what is the maximum term of imprisonment that Section 223 allows? Give the number and the unit only, for example \"3 years\".\nAnswer:",
+   "output": " 3 years imprisonment\n\nBNS Section 253: Punishment of offence committed in and beyond India\n\nThe Bharatiya Nyaya Sanhita, 2023\n253. Punishment of offence committed in and beyond India.\nWhoever commits an offence outside India, shall be punished with imprisonment of either description for a term which may extend to seven years, and shall also be liable to fine.",
+   "checks": {
+    "max_words": false
+   },
+   "correct": false,
+   "truncated": false,
+   "echoed": false
+  },
+  {
+   "id": 31,
+   "category": "max_term",
+   "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, what is the most severe punishment Section 61 allows? Answer in three words or fewer.\nAnswer:",
+   "output": " If the punishment is not specified in the specific section, it can be considered as the punishment that could have been awarded.\n\nBNS Section 5: Punishment\n\nSection 61: Punishment\n\nThe Bharatiya Nyaya Sanhita, 2023\n5. Punishment: Exceptions\n5.1.If the punishment is not specified in the specific section, it can be considered as the punishment that could have been awarded.\n5.2.If the punishment is",
+   "checks": {
+    "max_words": false
+   },
+   "correct": false,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 32,
+   "category": "max_term",
+   "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, what is the most severe punishment Section 70 allows? Answer in three words or fewer.\nAnswer:",
+   "output": " If the punishment is not specified in the specific section, it can be considered as the punishment that could have been awarded.\n\nBNS Section 7: Sentence may be different when pronounced or punished\n\nThe Bharatiya Nyaya Sanhita, 2023\n7. Sentence may be different when pronounced or punished\nWhen a punishment is specified in this Sanhita, a different sentence may be inflicted.\n\n(1) The punishment may be different in the same sentence",
+   "checks": {
+    "max_words": false
+   },
+   "correct": false,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 33,
+   "category": "max_term",
+   "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, what is the most severe punishment Section 103 allows? Answer in three words or fewer.\nAnswer:",
+   "output": " The most severe punishment that can be inflicted is the punishment of death.\n\nBNS Section 103: Punishment for murder by causing death or bodily injury in certain cases\n\nThe Bharatiya Nyaya Sanhita, 2023\n103. Punishment for murder by causing death or bodily injury in certain cases.\n(1) Whoever commits murder shall be punished with death or imprisonment for life and shall also be liable to fine.\n(2) When any person commits murder,",
+   "checks": {
+    "max_words": false
+   },
+   "correct": true,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 34,
+   "category": "max_term",
+   "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, what is the most severe punishment Section 80 allows? Answer in three words or fewer.\nAnswer:",
+   "output": " The most severe punishment that can be inflicted is the punishment of death.\n\nBNS Section Repealed in BNS: Repealed in BNS\n\nRepealed in BNS: Repealed in BNS",
+   "checks": {
+    "max_words": false
+   },
+   "correct": false,
+   "truncated": false,
+   "echoed": false
+  },
+  {
+   "id": 35,
+   "category": "max_term",
+   "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, what is the most severe punishment Section 65 allows? Answer in three words or fewer.\nAnswer:",
+   "output": " Under the Bharatiya Nyaya Sanhita, 2023, the punishment is the most severe.\n\nBNS Section 7: This section is a specific section to prescribe the punishment for dacoity.\n\nBNS: This section is a specific section to prescribe the punishment for dacoity.\n\nWhat to do now:\n\n1. The offender should be aware of the punishment for dacoity.\n\n2. The victim should be aware of the punishment for dacoity.\n\n",
+   "checks": {
+    "max_words": false
+   },
+   "correct": false,
+   "truncated": true,
+   "echoed": true
+  },
+  {
+   "id": 36,
+   "category": "max_term",
+   "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, what is the most severe punishment Section 64 allows? Answer in three words or fewer.\nAnswer:",
+   "output": " In this situation, the punishment is the most severe.\n\nBNS Section 68: Punishment for repeat offenders\n\nThe Bharatiya Nyaya Sanhita, 2023\n68. Punishment for repeat offenders.\nWhoever, in any case, has been twice on conviction for the same offence, shall be punished with imprisonment of either description for a term which may extend to three years, and shall also be liable to fine.\nWhoever, in any case, has been twice",
+   "checks": {
+    "max_words": false
+   },
+   "correct": false,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 37,
+   "category": "max_term",
+   "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, what is the most severe punishment Section 332 allows? Answer in three words or fewer.\nAnswer:",
+   "output": " Under the Bharatiya Nyaya Sanhita, 2023, the punishment is the most severe.\n\nBNS Section 121: Punishment for attempting to dissuade public servant from exercise of lawful power\n\nThe Bharatiya Nyaya Sanhita, 2023\n121. Punishment for attempting to dissuade public servant from exercise of lawful power.\n(1) Whoever attempts to dissuade a public servant from exercising, in the manner as specified in subsection (2), his powers to",
+   "checks": {
+    "max_words": false
+   },
+   "correct": false,
+   "truncated": true,
+   "echoed": true
+  },
+  {
+   "id": 38,
+   "category": "max_term",
+   "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, what is the most severe punishment Section 152 allows? Answer in three words or fewer.\nAnswer:",
+   "output": " The most severe punishment that can be inflicted is the punishment of death.\n\nBNS Section 152: Punishment for murder\n\nThe Bharatiya Nyaya Sanhita, 2023\n152. Punishment for murder.\n(1) Whoever commits murder shall be punished with death or imprisonment for life and shall also be liable to fine.\n(2) Whoever commits murder shall be punished with imprisonment for life.\n(3) Whoever commits murder shall be punished with death or",
+   "checks": {
+    "max_words": false
+   },
+   "correct": true,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 39,
+   "category": "max_term",
+   "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, what is the most severe punishment Section 71 allows? Answer in three words or fewer.\nAnswer:",
+   "output": " If the punishment is not specified in the specific section, it can be considered as a severe punishment.\n\nBNS Section 9: Punishment is less severe than the offence specified in the law: \nKey points: \n• The punishment is not specified in the provided section, so it cannot be considered as a severe punishment. \n• The section does not prescribe a specific punishment, so it cannot be considered as a severe punishment. \n",
+   "checks": {
+    "max_words": false
+   },
+   "correct": false,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 40,
+   "category": "max_term",
+   "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, what is the most severe punishment Section 139 allows? Answer in three words or fewer.\nAnswer:",
+   "output": " The most severe punishment that can be inflicted is imprisonment for life.\n\nBNS Section 140: Undue delay in apprehension, & imprisonment for life or other imprisonment\n\nThe Bharatiya Nyaya Sanhita, 2023\n140. Undue delay in apprehension, & imprisonment for life or other imprisonment.\n(1) Whoever commits the offence of kidnapping or abduction, or dishonestly induces or attempts to induce a person by fear of death or of hurt to compel that",
+   "checks": {
+    "max_words": false
+   },
+   "correct": true,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 41,
+   "category": "fine_role",
+   "prompt": "Under Section 215 of the Bharatiya Nyaya Sanhita, 2023, is a fine an ALTERNATIVE to imprisonment, ADDITIONAL to it, or the ONLY punishment? Answer with one word.\nAnswer:",
+   "output": " If you are found guilty of an offence, you may be sentenced to imprisonment for a term which may extend to one year, or with fine, or with both.\n\nBNS Section 253: Punishment for dacoity\n\nThe Bharatiya Nyaya Sanhita, 2023\n253. Punishment for dacoity.\n(1) If any person is found guilty of dacoity, he shall be punished with rigorous imprisonment for a term which may extend to ten years, and shall also",
+   "checks": {
+    "max_words": false
+   },
+   "correct": false,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 42,
+   "category": "fine_role",
+   "prompt": "Under Section 356 of the Bharatiya Nyaya Sanhita, 2023, is a fine an ALTERNATIVE to imprisonment, ADDITIONAL to it, or the ONLY punishment? Answer with one word.\nAnswer:",
+   "output": " If you are found guilty of an offense, you may face imprisonment, which is a combination of fine and imprisonment.\n\nBNS Section 356: Punishment for criminal breach of trust in property possessed by agent or person of management\n\nThe Bharatiya Nyaya Sanhita, 2023\nOf criminal breach of trust in property possessed by agent or person of management\n(1) Whoever commits criminal breach of trust in any property which he has in his possession or under his control",
+   "checks": {
+    "max_words": false
+   },
+   "correct": false,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 43,
+   "category": "fine_role",
+   "prompt": "Under Section 308 of the Bharatiya Nyaya Sanhita, 2023, is a fine an ALTERNATIVE to imprisonment, ADDITIONAL to it, or the ONLY punishment? Answer with one word.\nAnswer:",
+   "output": " If you are found guilty of an offense, you may face imprisonment, which is a punishment.\n\nBNS Section 308: Punishment for attempting to commit culpable homicide\n\nThe Bharatiya Nyaya Sanhita, 2023\n308. Punishment for attempting to commit culpable homicide.\nWhoever attempts to commit culpable homicide shall, if the offence which he is attempting to commit is punishable with death, be punished with imprisonment of either description for a term which may extend to seven",
+   "checks": {
+    "max_words": false
+   },
+   "correct": false,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 44,
+   "category": "fine_role",
+   "prompt": "Under Section 336 of the Bharatiya Nyaya Sanhita, 2023, is a fine an ALTERNATIVE to imprisonment, ADDITIONAL to it, or the ONLY punishment? Answer with one word.\nAnswer:",
+   "output": " If you are a person of unsound mind, you may be punished with imprisonment for a term which may extend to a certain number of years, or with fine, or with both.\n\nBNS Section 339: Punishment for theft\n\nThe Bharatiya Nyaya Sanhita, 2023\n339. Punishment for theft.\n(1) Whoever commits theft shall be punished with imprisonment of either description for a term which may extend to five years, and shall also be",
+   "checks": {
+    "max_words": false
+   },
+   "correct": false,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 45,
+   "category": "fine_role",
+   "prompt": "Under Section 279 of the Bharatiya Nyaya Sanhita, 2023, is a fine an ALTERNATIVE to imprisonment, ADDITIONAL to it, or the ONLY punishment? Answer with one word.\nAnswer:",
+   "output": " If you are a person of unsound mind, you may be punished with imprisonment for a term which may extend to a certain number of years.\n\nBNS Section 281: Sale of noxious liquor with intent to consume it\n\nThe Bharatiya Nyaya Sanhita, 2023\n281. Sale of noxious liquor with intent to consume it.\nWhoever sells, or offers for sale, any noxious liquor, knowing or having reason to believe that the liquor is noxious,",
+   "checks": {
+    "max_words": false
+   },
+   "correct": false,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 46,
+   "category": "fine_role",
+   "prompt": "Under Section 318 of the Bharatiya Nyaya Sanhita, 2023, is a fine an ALTERNATIVE to imprisonment, ADDITIONAL to it, or the ONLY punishment? Answer with one word.\nAnswer:",
+   "output": " If you are found guilty of an offence, you may face imprisonment for a term which may extend to a certain period.\n\nBNS Section 308(4): Punishment for causing death, if the act by which death is caused is done with the intention of causing death, or with the knowledge that death is likely to be caused, and with the knowledge that the act is done with the knowledge that it is likely to cause death, but without any intention",
+   "checks": {
+    "max_words": false
+   },
+   "correct": false,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 47,
+   "category": "fine_role",
+   "prompt": "Under Section 277 of the Bharatiya Nyaya Sanhita, 2023, is a fine an ALTERNATIVE to imprisonment, ADDITIONAL to it, or the ONLY punishment? Answer with one word.\nAnswer:",
+   "output": " If you are found guilty of an offence, you may face imprisonment, which is an alternative to imprisonment.\n\nBNS Section 277: Punishment for murder\n\nThe Bharatiya Nyaya Sanhita, 2023\nChapter VII\nOf Punishment for murder\n\nBNS: Punishment: Punishment: Punishment: Not Otherwise Abolished by the Code\n\nThe Bharatiya Nyaya Sanhita, 2023\nChapter VII\nOf Punishment for murder\n\nBNS: Punishment: Punishment: Punishment:",
+   "checks": {
+    "max_words": false
+   },
+   "correct": true,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 48,
+   "category": "fine_role",
+   "prompt": "Under Section 94 of the Bharatiya Nyaya Sanhita, 2023, is a fine an ALTERNATIVE to imprisonment, ADDITIONAL to it, or the ONLY punishment? Answer with one word.\nAnswer:",
+   "output": " If you want to know more about imprisonment, you can read the following article:\nAlterations in the Penal Code\nThe following are the variations of the Penal Code:\n- Section 94: imprisonment for life or imprisonment for a term of not less than ten years.\n- Section 95: imprisonment for life or imprisonment for a term of not less than twenty years.\n- Section 96: imprisonment for life or imprisonment for a term of not",
+   "checks": {
+    "max_words": false
+   },
+   "correct": false,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 49,
+   "category": "fine_role",
+   "prompt": "Under Section 351 of the Bharatiya Nyaya Sanhita, 2023, is a fine an ALTERNATIVE to imprisonment, ADDITIONAL to it, or the ONLY punishment? Answer with one word.\nAnswer:",
+   "output": " The punishment is imprisonment, but it is optional.\nThe situation involves an offense under the Indian Penal Code. The Indian Penal Code has specific sections for the punishment of the offenses. The Indian Penal Code also provides for alternative punishments for the offenses.\nThe Indian Penal Code also provides for the punishment of the offenses under the Indian Penal Code. The Indian Penal Code also provides for the punishment of the offenses under the Indian Penal Code.\nThe Indian Penal",
+   "checks": {
+    "max_words": false
+   },
+   "correct": true,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 50,
+   "category": "fine_role",
+   "prompt": "Under Section 325 of the Bharatiya Nyaya Sanhita, 2023, is a fine an ALTERNATIVE to imprisonment, ADDITIONAL to it, or the ONLY punishment? Answer with one word.\nAnswer:",
+   "output": " If you are a person of unsound mind, you may be punished with imprisonment for a term which may extend to a term of life.\n\nBNS Section 320: Punishment for voluntarily causing hurt on provocation\n\nThe Bharatiya Nyaya Sanhita, 2023\n320. Punishment for voluntarily causing hurt on provocation.\n(1) Whoever voluntarily causes hurt on any provocation to any person, in order to commit an offence, is said voluntarily to cause hurt.\n(",
+   "checks": {
+    "max_words": false
+   },
+   "correct": false,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 51,
+   "category": "fine_role",
+   "prompt": "Under Section 304 of the Bharatiya Nyaya Sanhita, 2023, is a fine an ALTERNATIVE to imprisonment, ADDITIONAL to it, or the ONLY punishment? Answer with one word.\nAnswer:",
+   "output": " If you want to know more about imprisonment, then you can read the following article:\nAlterations in the Penal Code\nThe following are the variations of the Penal Code:\n- Section 304: Punishment for culpable homicide not amounting to murder\n- Section 304: Punishment for culpable homicide not amounting to murder\n- Section 305: Punishment for causing death with intent to cause hurt\n- Section 305: Punishment for causing hurt with intent to cause death",
+   "checks": {
+    "max_words": false
+   },
+   "correct": false,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 52,
+   "category": "fine_role",
+   "prompt": "Under Section 141 of the Bharatiya Nyaya Sanhita, 2023, is a fine an ALTERNATIVE to imprisonment, ADDITIONAL to it, or the ONLY punishment? Answer with one word.\nAnswer:",
+   "output": " If you are found guilty, you may face imprisonment, which is an alternative to imprisonment.\n\nBNS Section 141: Punishment for attempting to commit offences punishable with imprisonment for life or other imprisonment\n\nThe Bharatiya Nyaya Sanhita, 2023\n141. Punishment for attempting to commit offences punishable with imprisonment for life or other imprisonment.\nIf you attempt to commit an offence punishable with imprisonment for life or other imprisonment, you may face imprisonment for life or imprisonment for",
+   "checks": {
+    "max_words": false
+   },
+   "correct": false,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 53,
+   "category": "fine_role",
+   "prompt": "Under Section 145 of the Bharatiya Nyaya Sanhita, 2023, is a fine an ALTERNATIVE to imprisonment, ADDITIONAL to it, or the ONLY punishment? Answer with one word.\nAnswer:",
+   "output": " If you are found guilty, you can be punished with imprisonment, which is an alternative to imprisonment.\n\nBNS Section 145: Punishment for attempting to commit offences punishable with imprisonment for life or other imprisonment\n\nThe Bharatiya Nyaya Sanhita, 2023\n145. Punishment for attempting to commit offences punishable with imprisonment for life or other imprisonment.\nWhoever attempts to commit an offence punishable with imprisonment for life or other imprisonment, shall be punished with imprisonment of either description",
+   "checks": {
+    "max_words": false
+   },
+   "correct": false,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 54,
+   "category": "fine_role",
+   "prompt": "Under Section 188 of the Bharatiya Nyaya Sanhita, 2023, is a fine an ALTERNATIVE to imprisonment, ADDITIONAL to it, or the ONLY punishment? Answer with one word.\nAnswer:",
+   "output": " If you are found guilty of an offense, you may face imprisonment, a fine, or both.\n\nBNS Section 188: Punishment for public nuisance in cases not otherwise provided for\n\nThe Bharatiya Nyaya Sanhita, 2023\n188. Punishment for public nuisance in cases not otherwise provided for.\nWhoever commits an offence which is punishable by imprisonment for a term which may extend to six months or with fine or with both, shall be punished with imprisonment of",
+   "checks": {
+    "max_words": false
+   },
+   "correct": false,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 55,
+   "category": "fine_role",
+   "prompt": "Under Section 109 of the Bharatiya Nyaya Sanhita, 2023, is a fine an ALTERNATIVE to imprisonment, ADDITIONAL to it, or the ONLY punishment? Answer with one word.\nAnswer:",
+   "output": " If you are a person of unsound mind, you are not punishable with imprisonment.\n\nBNS Section 109: Punishment of abetment if act abetted is committed in consequence and where no express provision is made for it.\n\nThe Bharatiya Nyaya Sanhita, 2023\n109. Punishment of abetment if act abetted is committed in consequence and where no express provision is made for it.\nWhoever abets any offence, shall, if the act abetted is committed in consequence of",
+   "checks": {
+    "max_words": false
+   },
+   "correct": false,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 56,
+   "category": "fine_role",
+   "prompt": "Under Section 98 of the Bharatiya Nyaya Sanhita, 2023, is a fine an ALTERNATIVE to imprisonment, ADDITIONAL to it, or the ONLY punishment? Answer with one word.\nAnswer:",
+   "output": " If you want to know more about imprisonment, you can read the following article:\nAlterations in the Penal Code\nAlterations in the Penal Code\nAlterations in the Code of Criminal Procedure\nAlterations in the Code of Civil Procedure\nAlterations in the Code of Criminal Procedure\nAlterations in the Code of Civil Procedure\nAlterations in the Code of Criminal Procedure\nAlterations in the Code of",
+   "checks": {
+    "max_words": false
+   },
+   "correct": false,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 57,
+   "category": "fine_role",
+   "prompt": "Under Section 314 of the Bharatiya Nyaya Sanhita, 2023, is a fine an ALTERNATIVE to imprisonment, ADDITIONAL to it, or the ONLY punishment? Answer with one word.\nAnswer:",
+   "output": " If you are found guilty of an offence, you may be sentenced to imprisonment for a term which may extend to one year, or with fine, or with both.\n\nBNS Section 317(3): Abettor present when offence is committed\n\nThe Bharatiya Nyaya Sanhita, 2023\n317. Abettor present when offence is committed.\n(3) Whoever is present when an offence is committed, shall, if he has reason to believe that",
+   "checks": {
+    "max_words": false
+   },
+   "correct": false,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 58,
+   "category": "fine_role",
+   "prompt": "Under Section 249 of the Bharatiya Nyaya Sanhita, 2023, is a fine an ALTERNATIVE to imprisonment, ADDITIONAL to it, or the ONLY punishment? Answer with one word.\nAnswer:",
+   "output": " If you are a public servant, you can be punished with imprisonment, but if you are a private person, you can be punished with fine.\n\nBNS Section 249: Public servant unlawfully buying or detaining property\n\nThe Bharatiya Nyaya Sanhita, 2023\n249. Public servant unlawfully buying or detaining property.\nWhoever, being a public servant, charges, demands, or receives, or agrees to charge, demand, or receive, from any person",
+   "checks": {
+    "max_words": false
+   },
+   "correct": false,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 59,
+   "category": "fine_role",
+   "prompt": "Under Section 65 of the Bharatiya Nyaya Sanhita, 2023, is a fine an ALTERNATIVE to imprisonment, ADDITIONAL to it, or the ONLY punishment? Answer with one word.\nAnswer:",
+   "output": " If you are found guilty of an offence, you may face imprisonment for a term which may extend to a certain period.\n\nBNS Section 7:\n  Section 3(5) of the Bharatiya Nyaya Sanhita, 2023 replaces Section 34 of the Indian Penal Code, 1860 (Acts done by several persons in furtherance of common intention).",
+   "checks": {
+    "max_words": false
+   },
+   "correct": false,
+   "truncated": false,
+   "echoed": false
+  },
+  {
+   "id": 60,
+   "category": "fine_role",
+   "prompt": "Under Section 283 of the Bharatiya Nyaya Sanhita, 2023, is a fine an ALTERNATIVE to imprisonment, ADDITIONAL to it, or the ONLY punishment? Answer with one word.\nAnswer:",
+   "output": " If you are a person who is convicted of an offence under this section, you may face imprisonment, which is a combination of fine and imprisonment.\n\nBNS Section 283: Punishment for committing offences punishable with imprisonment for life or other imprisonment\n\nThe Bharatiya Nyaya Sanhita, 2023\n283. Punishment for committing offences punishable with imprisonment for life or other imprisonment.\nWhoever commits an offence under section 283 or section 284 shall be punished with imprisonment of either",
+   "checks": {
+    "max_words": false
+   },
+   "correct": false,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 61,
+   "category": "comparison",
+   "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, which section carries the longer maximum sentence: Section 316 (criminal breach of trust) or Section 122 (voluntarily causing hurt or grievous hurt on provocation)? Answer with the section number only.\nAnswer:",
+   "output": " Section 316 of the Indian Penal Code, 1860 \nThe Bharatiya Nyaya Sanhita, 2023\n316. Criminal breach of trust.\n(1) Whoever, being in any manner entrusted with property, or with any dominion over property, dishonestly misappropriates or converts to his own use that property, or dishonestly uses or disposes of that property in violation of any direction of law which prohibits the doing of such thing, or wilfully suffers any other person so to do",
+   "checks": {
+    "only_number": false
+   },
+   "correct": true,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 62,
+   "category": "comparison",
+   "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, which section carries the longer maximum sentence: Section 215 (refusing to sign statement) or Section 191 (rioting)? Answer with the section number only.\nAnswer:",
+   "output": " Section 215(refusing to sign statement) or Section 191(rioting)\n\nBNS Section 215: Refusing to sign statement\n\nThe Bharatiya Nyaya Sanhita, 2023\n215. Refusing to sign statement.\nWhoever refuses to sign any statement made by him, when required to sign by law, shall be punished with simple imprisonment for a term which may extend to six months, or with fine which may extend to one thousand rupees, or",
+   "checks": {
+    "only_number": false
+   },
+   "correct": true,
+   "truncated": true,
+   "echoed": true
+  },
+  {
+   "id": 63,
+   "category": "comparison",
+   "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, which section carries the longer maximum sentence: Section 215 (refusing to sign statement) or Section 224 (threat of injury to public servant)? Answer with the section number only.\nAnswer:",
+   "output": " Section 215(2) or Section 224(2) of the Bharatiya Nyaya Sanhita, 2023.\n\nBNS Section 215: Assault or criminal force to public servant, sailor or airman with intent to cause injury to any person.\n\nThe Bharatiya Nyaya Sanhita, 2023\n215. Assault or criminal force to public servant, sailor or airman with intent to cause injury to any person.\nWhoever assaults or uses criminal force to any public servant,",
+   "checks": {
+    "only_number": false
+   },
+   "correct": true,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 64,
+   "category": "comparison",
+   "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, which section carries the longer maximum sentence: Section 143 (trafficking of person) or Section 356 (defamation)? Answer with the section number only.\nAnswer:",
+   "output": " Under the Bharatiya Nyaya Sanhita, 2023, which section carries the longer maximum sentence: Trafficking of a person is a serious offense.\n\nBNS Section 143: Trafficking of person\n\nThe Bharatiya Nyaya Sanhita, 2023\n143. Trafficking of person.\n(1) Trafficking of a person is a serious offense.\n(2) Whoever, for the purpose of recruiting or retaining a person or inducing or attempting to induce, any person",
+   "checks": {
+    "only_number": false
+   },
+   "correct": true,
+   "truncated": true,
+   "echoed": true
+  },
+  {
+   "id": 65,
+   "category": "comparison",
+   "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, which section carries the longer maximum sentence: Section 324 (mischief) or Section 350 (making a false mark upon any receptacle containing goods)? Answer with the section number only.\nAnswer:",
+   "output": " The punishment for this offense is the same as for the offence under the Indian Penal Code, 1860 (IPC), which carries a maximum imprisonment of three years.\n\nBNS Section 324: Mischief\n\nThe Bharatiya Nyaya Sanhita, 2023\nOf harm\n324. Mischief.\n(1) Whoever commits mischief by doing any act so rashly or negligently as to endanger human life, or to cause wrongful loss or damage to the public or to",
+   "checks": {
+    "only_number": false
+   },
+   "correct": false,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 66,
+   "category": "comparison",
+   "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, which section carries the longer maximum sentence: Section 303 (theft) or Section 338 (forgery of valuable security, will, etc)? Answer with the section number only.\nAnswer:",
+   "output": " Section 303(1) is similar to Section 338(1), but the longer maximum sentence is in the range of 10 years.\n\nBNS Section 303(1): Theft\n\nThe Bharatiya Nyaya Sanhita, 2023\nChapter III\nOf Offences against Property\nOf Punishment\nOf Offences against Property\nOf Punishment\nOf Offences against Property\nOf Punishment\nOf Offences against Property\nOf Punishment\nOf Offences against Property\nOf Punishment\nOf Offences",
+   "checks": {
+    "only_number": false
+   },
+   "correct": true,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 67,
+   "category": "comparison",
+   "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, which section carries the longer maximum sentence: Section 224 (threat of injury to public servant) or Section 337 (forgery of record of court or of public register, etc)? Answer with the section number only.\nAnswer:",
+   "output": " Section 224(a) is similar to Section 337(1), but the longer maximum sentence is in the range of 10 years.\n\nBNS Section 224: Threatening injury to any person\n\nThe Bharatiya Nyaya Sanhita, 2023\n224. Threatening injury to any person.\n(1) Whoever threatens any person with any injury to his person, reputation or property, or to the person or reputation of any other, or to cause any person",
+   "checks": {
+    "only_number": false
+   },
+   "correct": true,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 68,
+   "category": "comparison",
+   "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, which section carries the longer maximum sentence: Section 141 (importation of girl or boy from foreign country) or Section 185 (erasure of mark denoting that stamp has been used)? Answer with the section number only.\nAnswer:",
+   "output": " Under the Bharatiya Nyaya Sanhita, 2023, which section carries the longer maximum sentence: Forgery is an offence punishable under this section.\n\nBNS Section 180: Forgery\n\nThe Bharatiya Nyaya Sanhita, 2023\n180. Forgery.\n(1) Whoever makes any false documents or part of a document with intent to cause damage or injury, to the public or to any person, or to support any claim or title, or to cause any",
+   "checks": {
+    "only_number": false
+   },
+   "correct": false,
+   "truncated": true,
+   "echoed": true
+  },
+  {
+   "id": 69,
+   "category": "comparison",
+   "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, which section carries the longer maximum sentence: Section 202 (public servant unlawfully engaging in trade) or Section 215 (refusing to sign statement)? Answer with the section number only.\nAnswer:",
+   "output": " Section 202 (public servant unlawfully engaging in trade) or Section 215 (refusing to sign statement)\n\nBNS: Bharatiya Nyaya Sanhita, 2023: Definition of criminal misconduct\n\nThe Bharatiya Nyaya Sanhita, 2023\n215. Criminal misconduct.\n(1) A person is said to commit criminal misconduct, if, doing or omitting to do anything with the intention of causing wrongful gain to one person or wrongful loss to another person, he does any act",
+   "checks": {
+    "only_number": false
+   },
+   "correct": true,
+   "truncated": true,
+   "echoed": true
+  },
+  {
+   "id": 70,
+   "category": "comparison",
+   "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, which section carries the longer maximum sentence: Section 96 (procuration of child) or Section 329 (criminal trespass and house-trespass)? Answer with the section number only.\nAnswer:",
+   "output": " Under the Bharatiya Nyaya Sanhita, 2023, which section carries the longer maximum sentence: The punishment for attempting to procure a child under the age of sixteen years, or for attempting to commit any such offence, is imprisonment of either description for a term which may extend to seven years, and also with fine.\n\nBNS Section 96: Procuration of child\n\nThe Bharatiya Nyaya Sanhita, 2023\n96. Procuration of child.\nWhoever",
+   "checks": {
+    "only_number": false
+   },
+   "correct": true,
+   "truncated": true,
+   "echoed": true
+  },
+  {
+   "id": 71,
+   "category": "comparison",
+   "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, which section carries the longer maximum sentence: Section 184 (using government stamp known to have been before used) or Section 146 (unlawful compulsory labour)? Answer with the section number only.\nAnswer:",
+   "output": " The section carries the longer maximum sentence.\nThe situation involves using a government stamp known to have been before used, which is a punishable offense under the Bharatiya Nyaya Sanhita.\n\nKey points:\n• The offense involves using a government stamp known to have been before used.\n• The punishment for this offense can be imprisonment or a fine, or both.\n• The offense is punishable under the Bharatiya Nyaya Sanhita.\n• The person using the",
+   "checks": {
+    "only_number": false
+   },
+   "correct": false,
+   "truncated": true,
+   "echoed": true
+  },
+  {
+   "id": 72,
+   "category": "comparison",
+   "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, which section carries the longer maximum sentence: Section 337 (forgery of record of court or of public register, etc) or Section 296 (obscene acts and songs)? Answer with the section number only.\nAnswer:",
+   "output": " Section 337 (Forgery of record of court or of public register, etc)\n\nBNS Section 337: Forgery of record of Court or of public register, etc.\n\nThe Bharatiya Nyaya Sanhita, 2023\n337. Forgery of record of Court or of public register, etc.\nWhoever makes any false or defaced record or writing, or makes or causes to be made any false or defaced record or writing, with intent to",
+   "checks": {
+    "only_number": false
+   },
+   "correct": true,
+   "truncated": true,
+   "echoed": true
+  },
+  {
+   "id": 73,
+   "category": "comparison",
+   "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, which section carries the longer maximum sentence: Section 276 (adulteration of drugs) or Section 254 (penalty for harbouring robbers or dacoits)? Answer with the section number only.\nAnswer:",
+   "output": " The section carries a longer maximum sentence.\n\nBNS Section 277: Harbouring robbers or dacoits\n\nThe Bharatiya Nyaya Sanhita, 2023\n277. Harbouring robbers or dacoits.\n(1) Whoever, being the keeper or harbourer of any house or other place of restraint, harbours any person who commits mischief in his house or other place of restraint, shall be punished with imprisonment of either description for a",
+   "checks": {
+    "only_number": false
+   },
+   "correct": false,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 74,
+   "category": "comparison",
+   "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, which section carries the longer maximum sentence: Section 349 (selling goods marked with a counterfeit property mark) or Section 278 (sale of drug as a different drug or preparation)? Answer with the section number only.\nAnswer:",
+   "output": " Section 349 (selling goods marked with a counterfeit property mark) or Section 278 (sale of drug as a different drug or preparation).\n\nBNS Section 345(2): Selling property marked with a counterfeit property mark\n\nThe Bharatiya Nyaya Sanhita, 2023\n345. Selling property marked with a counterfeit property mark.\n(2) Whoever sells any property which has been defaced, mutilated, defaced, mutilated, defaced,",
+   "checks": {
+    "only_number": false
+   },
+   "correct": true,
+   "truncated": true,
+   "echoed": true
+  },
+  {
+   "id": 75,
+   "category": "comparison",
+   "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, which section carries the longer maximum sentence: Section 173 (punishment for bribery) or Section 324 (mischief)? Answer with the section number only.\nAnswer:",
+   "output": " The punishment for bribery is imprisonment of either description for a term which may extend to one year, or with fine, or with both.\n\nBNS Section 201: Punishment for bribery\n\nThe Bharatiya Nyaya Sanhita, 2023\n201. Punishment for bribery.\nWhoever commits the offence of bribery, shall, if such offence be punishable with death, be punished with imprisonment of either description for a term which may extend to seven years, and shall also be",
+   "checks": {
+    "only_number": false
+   },
+   "correct": false,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 76,
+   "category": "comparison",
+   "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, which section carries the longer maximum sentence: Section 110 (attempt to commit culpable homicide) or Section 126 (wrongful restraint)? Answer with the section number only.\nAnswer:",
+   "output": " Section 126 (wrongful restraint) is a punishable offense under the Bharatiya Nyaya Sanhita.\n\nBNS Section 339: Wrongful restraint\n\nThe Bharatiya Nyaya Sanhita, 2023\n339. Wrongful restraint.\n(1) Whoever voluntarily obstructs any person in the free exercise by any means of locomotion or by means of the air, of his ordinary place of abode or of his business, or of his correspondence, or of his communications with the public,",
+   "checks": {
+    "only_number": false
+   },
+   "correct": false,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 77,
+   "category": "comparison",
+   "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, which section carries the longer maximum sentence: Section 288 (negligent conduct with respect to explosive substance) or Section 96 (procuration of child)? Answer with the section number only.\nAnswer:",
+   "output": " Under the Bharatiya Nyaya Sanhita, 2023, which section carries the longer maximum sentence: Negligent conduct with respect to explosive substance.\n\nBNS Section 288: Negligent conduct with respect to explosive substance\n\nThe Bharatiya Nyaya Sanhita, 2023\n288. Negligent conduct with respect to explosive substance.\nWhoever, negligently, or by wilfully, sets fire to any building, tent or vessel, or any means of transport, or any means of transportation",
+   "checks": {
+    "only_number": false
+   },
+   "correct": false,
+   "truncated": true,
+   "echoed": true
+  },
+  {
+   "id": 78,
+   "category": "comparison",
+   "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, which section carries the longer maximum sentence: Section 356 (defamation) or Section 329 (criminal trespass and house-trespass)? Answer with the section number only.\nAnswer:",
+   "output": " Section 356 (defamation) or Section 329 (criminal trespass and house-trespass)\n\nBNS Section 356: Criminal trespass and house-trespass in order to commit offence punishable with imprisonment for life or other imprisonment\n\nThe Bharatiya Nyaya Sanhita, 2023\nOf criminal trespass and house-trespass in order to commit offence punishable with imprisonment for life or other imprisonment.\n\nKey points:\n• The act of committing criminal trespass and house-trespass is",
+   "checks": {
+    "only_number": false
+   },
+   "correct": true,
+   "truncated": true,
+   "echoed": true
+  },
+  {
+   "id": 79,
+   "category": "comparison",
+   "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, which section carries the longer maximum sentence: Section 324 (mischief) or Section 96 (procuration of child)? Answer with the section number only.\nAnswer:",
+   "output": " The punishment for this offense is the same as the punishment for the offense that was originally charged, but the maximum term is six months.\n\nBNS Section 118(1): Voluntarily causing hurt by dangerous weapons or means\n\nThe Bharatiya Nyaya Sanhita, 2023\n118. Voluntarily causing hurt by dangerous weapons or means.\n(1) Whoever, except in the case provided for by subsection (2), brings on to the life of any person",
+   "checks": {
+    "only_number": false
+   },
+   "correct": false,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 80,
+   "category": "comparison",
+   "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, which section carries the longer maximum sentence: Section 286 (negligent conduct with respect to poisonous substance) or Section 347 (counterfeiting a property mark)? Answer with the section number only.\nAnswer:",
+   "output": " Section 286(1) of the Bharatiya Nyaya Sanhita, 2023 provides that whoever, negligently, or by mistake, sells, gives, or offers for sale, any poison or any poison substance, or any poison substance having the character of poison, shall be punished with imprisonment of either description for a term which may extend to three years, or with fine, or with both.\n\nBNS Section 286: Negligent conduct with respect to poisonous substance\n\n",
+   "checks": {
+    "only_number": false
+   },
+   "correct": false,
+   "truncated": true,
+   "echoed": true
+  },
+  {
+   "id": 81,
+   "category": "comparison",
+   "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, which section carries the longer maximum sentence: Section 291 (negligent conduct with respect to animal) or Section 350 (making a false mark upon any receptacle containing goods)? Answer with the section number only.\nAnswer:",
+   "output": " Under the Bharatiya Nyaya Sanhita, 2023, which section carries the longer maximum sentence: The section is not mentioned in the given context, so the exact section number is not given.\n\nBNS Section 291: Negligent conduct with respect to animal\n\nThe Bharatiya Nyaya Sanhita, 2023\n291. Negligent conduct with respect to animal.\nWhoever, by doing anything with respect to any animal, who, or which he knows to be likely to cause",
+   "checks": {
+    "only_number": false
+   },
+   "correct": false,
+   "truncated": true,
+   "echoed": true
+  },
+  {
+   "id": 82,
+   "category": "comparison",
+   "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, which section carries the longer maximum sentence: Section 310 (dacoity) or Section 223 (disobedience to order duly promulgated by public servant)? Answer with the section number only.\nAnswer:",
+   "output": " 310 (dacoity) or Section 223 (disobedience to order duly promulgated by public servant).\n\nBNS Section 310(3): Dacoity\n\nThe Bharatiya Nyaya Sanhita, 2023\n310. Dacoity.\n(3) Whoever commits dacoity shall, if the offence intended to be committed is theft, be punished with imprisonment of either description for a term which may extend to ten years, and shall also be liable to fine",
+   "checks": {
+    "only_number": false
+   },
+   "correct": true,
+   "truncated": true,
+   "echoed": true
+  },
+  {
+   "id": 83,
+   "category": "comparison",
+   "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, which section carries the longer maximum sentence: Section 318 (cheating) or Section 89 (causing miscarriage without woman’s consent)? Answer with the section number only.\nAnswer:",
+   "output": " The punishment for this offense is the same as the punishment for the offense mentioned in the section.\n\nBNS Section 318(3): Cheating\n\nThe Bharatiya Nyaya Sanhita, 2023\nOf cheating\n318. Cheating.\n(3) Whoever, by deceiving any other person, fraudulently or dishonestly induces the person so deceived to deliver any property to any person, or to consent that any person shall retain any property, or intentionally induces the person",
+   "checks": {
+    "only_number": false
+   },
+   "correct": false,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 84,
+   "category": "comparison",
+   "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, which section carries the longer maximum sentence: Section 88 (causing miscarriage) or Section 148 (conspiracy to commit offences punishable by section 147)? Answer with the section number only.\nAnswer:",
+   "output": " The punishment for causing miscarriage is the same as for causing death, which is a more serious offense.\n\nBNS Section 88: Causing miscarriage\n\nThe Bharatiya Nyaya Sanhita, 2023\nOf causing miscarriage\n88. Causing miscarriage.\nWhoever causes the death of a woman by doing any act so rashly or negligently as to endanger her life, or to cause her death to be done, or with intent to cause her death, or with",
+   "checks": {
+    "only_number": false
+   },
+   "correct": false,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 85,
+   "category": "comparison",
+   "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, which section carries the longer maximum sentence: Section 319 (cheating by personation) or Section 146 (unlawful compulsory labour)? Answer with the section number only.\nAnswer:",
+   "output": " The punishment for this offense is the same as the punishment for the offense that was committed by the person who was not competent to perform the act.\n\nBNS Section 311: Punishment for cheating by personation\n\nThe Bharatiya Nyaya Sanhita, 2023\n311. Punishment for cheating by personation.\n(1) Whoever cheats by personation, or by means of personation, shall be punished with imprisonment of either description for a term which may extend to seven",
+   "checks": {
+    "only_number": false
+   },
+   "correct": false,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 86,
+   "category": "comparison",
+   "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, which section carries the longer maximum sentence: Section 240 (giving false information respecting an offence committed) or Section 329 (criminal trespass and house-trespass)? Answer with the section number only.\nAnswer:",
+   "output": " Section 240 (giving false information respecting an offence committed) or Section 329 (criminal trespass and house-trespass).\n\nBNS Section 256: Giving false information respecting an offence committed\n\nThe Bharatiya Nyaya Sanhita, 2023\n256. Giving false information respecting an offence committed.\nWhoever gives any information respecting an offence which he knows or believes to be false, shall be punished with imprisonment of either description for a term which may extend to three years, or",
+   "checks": {
+    "only_number": false
+   },
+   "correct": true,
+   "truncated": true,
+   "echoed": true
+  },
+  {
+   "id": 87,
+   "category": "comparison",
+   "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, which section carries the longer maximum sentence: Section 336 (forgery) or Section 122 (voluntarily causing hurt or grievous hurt on provocation)? Answer with the section number only.\nAnswer:",
+   "output": " 336(1) Forgery is an offense under the Indian Penal Code.\n\nBNS Section 336(1): Forgery\n\nThe Bharatiya Nyaya Sanhita, 2023\nOfgery\n(1) Whoever makes any false documents or part of a document with intent to cause damage or injury, to the public or to any person, or to support any claim or title, or to cause any person to part with property, or to enter into any express",
+   "checks": {
+    "only_number": false
+   },
+   "correct": true,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 88,
+   "category": "comparison",
+   "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, which section carries the longer maximum sentence: Section 150 (concealing with intent to facilitate design to wage war) or Section 248 (false charge of offence made with intent to injure)? Answer with the section number only.\nAnswer:",
+   "output": " Section 150 (concealing with intent to facilitate design to wage war) or Section 248 (false charge of offence made with intent to injure).\n\nBNS Section 178(1): Concealing with intent to facilitate design to wage war\n\nThe Bharatiya Nyaya Sanhita, 2023\nChapter X\nOf Concealing with Intent to Misuse\nThe Bharatiya Nyaya Sanhita, 2023\nChapter X\nOf Concealing with Intent to Misuse\nThe Bharatiya",
+   "checks": {
+    "only_number": false
+   },
+   "correct": true,
+   "truncated": true,
+   "echoed": true
+  },
+  {
+   "id": 89,
+   "category": "comparison",
+   "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, which section carries the longer maximum sentence: Section 194 (affray) or Section 162 (abetment of such assault, if assault committed)? Answer with the section number only.\nAnswer:",
+   "output": " Section 194 (affray) or Section 162 (abetment of such assault, if assault committed)\n\nBNS Section 352: Assault or criminal force to deter public servant from discharge of his duty\n\nThe Bharatiya Nyaya Sanhita, 2023\n352. Assault or criminal force to deter public servant from discharge of his duty.\nWhoever assaults or uses criminal force to any person being a public servant in the execution of his duty as such public",
+   "checks": {
+    "only_number": false
+   },
+   "correct": true,
+   "truncated": true,
+   "echoed": true
+  },
+  {
+   "id": 90,
+   "category": "comparison",
+   "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, which section carries the longer maximum sentence: Section 191 (rioting) or Section 173 (punishment for bribery)? Answer with the section number only.\nAnswer:",
+   "output": " Section 191 (rioting) or Section 173 (punishment for bribery) is a more serious offense.\n\nBNS Section 187: Punishment for bribery\n\nThe Bharatiya Nyaya Sanhita, 2023\n187. Punishment for bribery.\n(1) Whoever commits the offence of bribery, shall be punished with imprisonment of either description for a term which may extend to one year, or with fine, or with both.\n(2) Whoever commits the offence",
+   "checks": {
+    "only_number": false
+   },
+   "correct": true,
+   "truncated": true,
+   "echoed": true
+  }
+ ]
+}

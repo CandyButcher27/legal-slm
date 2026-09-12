@@ -1,0 +1,1719 @@
+{
+ "model": "ours:model_bf16.pt",
+ "generated": "2026-09-12T02:18:48",
+ "device": "cpu",
+ "scenarios": 71,
+ "items_file": "data/r2/scenarios_v2.json",
+ "items_sha256_16": "7f10860b66592388",
+ "kit_version": "e6ed08ff3bb7",
+ "matches_kit": "yes",
+ "partial": false,
+ "limit": null,
+ "max_new": 140,
+ "temperature": 0.8,
+ "why_handwritten": "bns_scenarios has 2,480 ready-made items but 0 are held out and it was packed at 8x, so our model saw each eight times",
+ "read_separately": "a model that cites nothing scores perfectly on invented_sections and uselessly on correct_section — never sum these",
+ "summary": {
+  "completion": {
+   "n_scenarios": 71,
+   "sections_emitted": 204,
+   "sections_real": 195,
+   "invented_sections": 9,
+   "correct_section_pct": 16.9,
+   "punishment_right_pct": 8.5,
+   "cases_emitted": 4,
+   "cases_real": 0
+  }
+ },
+ "items": [
+  {
+   "n": 1,
+   "form": "completion",
+   "facts": "A shot B during a quarrel. B died at the scene. A had said an hour earlier that he would kill B.",
+   "expect_ipc": "302",
+   "expect_bns": "103",
+   "expect_punishment": [
+    "death",
+    "life"
+   ],
+   "prompt": "A shot B during a quarrel. B died at the scene. A had said an hour earlier that he would kill B.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 302, Indian Penal Code.\n\nThe Bharatiya Nyaya Sanhita, 2023\n\n  Following the commencement of the Bharatiya Nyaya Sanhita, 2023, an offence under Section 302 IPC (Punishment for murder) falls under Section 103 BNS.IN THE HIGH COURT OF KERALA AT ERNAKULAM PRESENT : THE HONOURABLE MR. JUSTICE J.M.JAMES FRIDAY, THE 1ST AUGUST 2006 / 10TH SRAVANA 1928 Bail Appl..No. 5297 of 2006 ----------------------------- CRIME NO.509/2006 OF KOTTAYAM POLICE STATION .................... PETITIONER/ACCUSED ----------------------------------- NALLAM",
+   "sections_emitted": 2,
+   "sections_real": 2,
+   "correct_section": true,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "103",
+    "302"
+   ]
+  },
+  {
+   "n": 2,
+   "form": "completion",
+   "facts": "A struck B once with a stick in a sudden fight, without premeditation. B died of the injury two days later.",
+   "expect_ipc": "304",
+   "expect_bns": "105",
+   "expect_punishment": [
+    "ten years",
+    "life"
+   ],
+   "prompt": "A struck B once with a stick in a sudden fight, without premeditation. B died of the injury two days later.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 102. In this case, the trial judge found that the killing of B was the result of a sudden quarrel, rather than a deliberate act. He was, therefore, entitled to consider the punishment, as a jury, given the circumstances of the case.\n\n[Instruction N – section 16.]\n1. The accused was charged with firing a pistol three times at B in 2006. The Crown case is that the pistol discharged because B was on the ground when the accused pulled down the trigger. I shall return to the evidence to determine the degree to which the evidence can be read as informing this conclusion.\n2. The accused was a shop manager, the worker on the shop, and",
+   "sections_emitted": 2,
+   "sections_real": 2,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "102",
+    "16"
+   ]
+  },
+  {
+   "n": 3,
+   "form": "completion",
+   "facts": "A fired at B intending to kill him. B survived after emergency surgery.",
+   "expect_ipc": "307",
+   "expect_bns": "109",
+   "expect_punishment": [
+    "ten years",
+    "life"
+   ],
+   "prompt": "A fired at B intending to kill him. B survived after emergency surgery.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 101 r/w Section 307 IPC. Hence, the only question that is to be decided is whether the offence is one of murder or culpable homicide not amounting to murder.\n\nFor the current statutory equivalents:\n  Section 302 of the Indian Penal Code (Punishment for murder) now appears as Section 103 of the Bharatiya Nyaya Sanhita, 2023 (Punishment for murder).Word of the Day\nBack in May, you’re homemaking. You’re using an app to help you decide which app to use. If you’re a smartphone appist, you’re going to be using it in a normal way to find out which apps are right for you",
+   "sections_emitted": 4,
+   "sections_real": 4,
+   "correct_section": true,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "101",
+    "103",
+    "302",
+    "307"
+   ]
+  },
+  {
+   "n": 4,
+   "form": "completion",
+   "facts": "A sold B a plot of land he did not own, took the money and vanished.",
+   "expect_ipc": "420",
+   "expect_bns": "318",
+   "expect_punishment": [
+    "seven years"
+   ],
+   "prompt": "A sold B a plot of land he did not own, took the money and vanished.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 409 of the Indian Penal Code (IPC), which deals with criminal breach of trust in respect of property entrusted to a child under the age of sixteen (16) years. In order to constitute an offence under Section 409, it is essential that the property entrusted to the child under Section 405 of the IPC must have been entrusted to the child under Section 403 of the IPC. In the instant case, we are not concerned with the misappropriation of the moneys which the child was entrusted to. The offence falls within the ambit of Section 409 of IPC.\n\nNote on current law:\n  Section 316(5) of the Bharatiya Nyaya Sanhita, 2023 replaces Section 409 of the Indian Penal Code, 1860 (Criminal",
+   "sections_emitted": 4,
+   "sections_real": 4,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "316",
+    "403",
+    "405",
+    "409"
+   ]
+  },
+  {
+   "n": 5,
+   "form": "completion",
+   "facts": "A, a bank manager, moved customer deposits into an account he controlled.",
+   "expect_ipc": "409",
+   "expect_bns": "316",
+   "expect_punishment": [
+    "ten years",
+    "life"
+   ],
+   "prompt": "A, a bank manager, moved customer deposits into an account he controlled.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 409 of the Indian Penal Code. “Criminal breach of trust” is defined in Indian Penal Code Section 405.\n\nScheme of Crimes Act, 1925\n\nScheme of Crimes Act, 1925 throws up a very broad definition of “cheating” of a person by criminally deceiving him or any other person. The main purpose of Section 405 of Indian Penal Code is to guard against fraud and deceive. The offence of smuggling is punishable with imprisonment up to seven years and also fine.\n\nThe Code of Criminal Procedure, 1973, applies to the trial of offences defined under Section 405 of Indian Penal Code.\n\nBNS Section 316: Criminal breach of trust\n\nThe Bharatiya Nyaya",
+   "sections_emitted": 3,
+   "sections_real": 3,
+   "correct_section": true,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "316",
+    "405",
+    "409"
+   ]
+  },
+  {
+   "n": 6,
+   "form": "completion",
+   "facts": "A and B agreed to rob a jeweller and bought tools for the purpose. They were arrested before the robbery.",
+   "expect_ipc": "120B",
+   "expect_bns": "61",
+   "expect_punishment": [
+    "conspiracy"
+   ],
+   "prompt": "A and B agreed to rob a jeweller and bought tools for the purpose. They were arrested before the robbery.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 120B, IPC (Fraudulently inducing delivery of property) If a person forges a valuable security, intending thereby to use it as a weapon or instrument knew it to be forged, and thereby dishonestly induces the person so deceived to deliver it to any person, or to consent that any person shall retain possession of it, or to use, or dispose of, or change, the use of, it, or dispose of it in any manner which he knows or has reason to believe to be likely to defeat the provisions of this Code, is punishable as a criminal breach of trust.\n\n(b) Whoever commits criminal breach of trust and thereby dishonestly induces the person so deceived to deliver to any",
+   "sections_emitted": 1,
+   "sections_real": 1,
+   "correct_section": true,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "120B"
+   ]
+  },
+  {
+   "n": 7,
+   "form": "completion",
+   "facts": "A and B beat C together, each striking him, having planned the attack beforehand.",
+   "expect_ipc": "34",
+   "expect_bns": "3",
+   "expect_punishment": [
+    "common intention"
+   ],
+   "prompt": "A and B beat C together, each striking him, having planned the attack beforehand.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 61(2) of the Bharatiya Nyaya Sanhita, 2023.\n  The equivalent of Section 307 of the Indian Penal Code (Attempt to murder) in the Bharatiya Nyaya Sanhita, 2023 is Section 109.\n  In terms of the Bharatiya Nyaya Sanhita, 2023, the offence formerly punishable under Section 324 IPC (Voluntarily causing hurt by dangerous weapons or means) is punishable under Section 118(1).\n  Corresponding provision: IPC Section 326 (Voluntarily causing grievous hurt by dangerous weapons or means) — BNS Section 118 (Voluntarily causing hurt by dangerous weapons or means).\n  Corresponding provision: IPC Section 34 (Acts done by several persons in furtherance of common intention) — BNS Section 3(5).",
+   "sections_emitted": 7,
+   "sections_real": 7,
+   "correct_section": true,
+   "punishment_right": true,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "109",
+    "118",
+    "3",
+    "307",
+    "324",
+    "326",
+    "34"
+   ]
+  },
+  {
+   "n": 8,
+   "form": "completion",
+   "facts": "A's husband and mother-in-law harassed her persistently over dowry demands.",
+   "expect_ipc": "498A",
+   "expect_bns": "85",
+   "expect_punishment": [
+    "three years"
+   ],
+   "prompt": "A's husband and mother-in-law harassed her persistently over dowry demands.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 498-A I.P.C., which has a direct bearing on the present case. The nature of the offence disclosed on the facts narrated in the charge-sheet against the accused-petitioners being gravely serious, I am not inclined to quash the charge-sheet on the ground of non-payment of dowry demands. However, the petitioners shall be at liberty to make a representation before the Trial Court to seek exemption from personal appearance before the Court. If such a representation is made, the Trial Court shall consider the same in accordance with law. The petition is disposed of. (A.A.Desai,J.)(smita\n\nRelevant statutory correspondences:\n  Section 80 of the Bharatiya",
+   "sections_emitted": 1,
+   "sections_real": 1,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "80"
+   ]
+  },
+  {
+   "n": 9,
+   "form": "completion",
+   "facts": "A gave sworn evidence he knew to be false in a criminal trial.",
+   "expect_ipc": "193",
+   "expect_bns": "229",
+   "expect_punishment": [
+    "seven years"
+   ],
+   "prompt": "A gave sworn evidence he knew to be false in a criminal trial.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 255, Indian Penal Code.\n\nThe provisions cited above now read as follows under the Bharatiya Nyaya Sanhita, 2023:\n  Under the Bharatiya Nyaya Sanhita, 2023, the provision corresponding to Section 205 of the Indian Penal Code (False personation for purpose of act or proceeding in suit or prosecution) is Section 242.The Appellants herein are the legal of the original plaintiff in a suit for partition laid by him. The suit was by the Trial Court and the lower appellate Court. The High Court while allowing the second appeal by the Appellants herein in the second appeal took the view that the Plaintiff has not come with clean hands and that in view of the fact that the very foundation",
+   "sections_emitted": 3,
+   "sections_real": 3,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "205",
+    "242",
+    "255"
+   ]
+  },
+  {
+   "n": 10,
+   "form": "completion",
+   "facts": "A took B's bicycle from outside a shop, intending to keep it.",
+   "expect_ipc": "378",
+   "expect_bns": "303",
+   "expect_punishment": [
+    "theft"
+   ],
+   "prompt": "A took B's bicycle from outside a shop, intending to keep it.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 110(2)-(4).\n\nBNS Section 110(2)-“slapping”\n\nThe Bharatiya Nyaya Sanhita, 2023\n110. Punishment for doing something illegal with intent to procure miscarriage, etc.\n(2) Whoever does any act with intent to procure or knowing that he is likely thereby to procure the miscarriage of a woman with intent to cause her to terminate her pregnancy, shall be punished with imprisonment of either description for a term which may extend to five years, and shall also be liable to fine.\n(4) Whoever commits the offence of cheating or fraudulently or dishonestly induces the woman concerned to do or omit to do any act, shall be punished with imprisonment of either description",
+   "sections_emitted": 1,
+   "sections_real": 1,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "110"
+   ]
+  },
+  {
+   "n": 11,
+   "form": "completion",
+   "facts": "A entered B's house at night through a window intending to steal.",
+   "expect_ipc": "457",
+   "expect_bns": "331",
+   "expect_punishment": [
+    "house-breaking",
+    "night"
+   ],
+   "prompt": "A entered B's house at night through a window intending to steal.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 79-9. If B intended to steal, he would have been guilty of an offence under Section 79-9.\n\nApplication of S. 32B(1) of Act (Tit. 21, §§ 3(1) and 3(3) of Criminal Code)\n     Is tracked by the above section 3 (1) and (3) of the Criminal Code?\n\n The jury returned a verdict of guilty. The prosecution filed its notice of motion to set aside a judgment and order of acquittal on the grounds specified in Section 32B(5) of the Criminal Code.\n\nThe fact that B, assuming that he was an undercover police officer, and the fact",
+   "sections_emitted": 4,
+   "sections_real": 3,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "21",
+    "3",
+    "32B",
+    "79"
+   ]
+  },
+  {
+   "n": 12,
+   "form": "completion",
+   "facts": "A threatened to publish embarrassing photographs of B unless B paid him money.",
+   "expect_ipc": "384",
+   "expect_bns": "308",
+   "expect_punishment": [
+    "extortion"
+   ],
+   "prompt": "A threatened to publish embarrassing photographs of B unless B paid him money.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 72 of the Indian Penal Code, which makes it a capital offense. Left with no alternative, the Indian government has put B. on trial for criminally abusing this right.\nOn August 13, 2000, B shot Z over the threshold of his apartment with such force the victim could not escape.\nThe first day of the trial, the jury was instructed on how the case was to be tried, and the jury was also instructed on how to weigh the case against the accused’s life and property.\nIn a plea hearing on August 24, 2001, the accused pleaded not guilty and confessed.\n\nThe accused was convicted on September 5, 2001, and received a sentence of 2 years imprisonment",
+   "sections_emitted": 3,
+   "sections_real": 3,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "13",
+    "24",
+    "72"
+   ]
+  },
+  {
+   "n": 13,
+   "form": "completion",
+   "facts": "A published a false statement that B had stolen from his employer, damaging B's reputation.",
+   "expect_ipc": "499",
+   "expect_bns": "356",
+   "expect_punishment": [
+    "defamation"
+   ],
+   "prompt": "A published a false statement that B had stolen from his employer, damaging B's reputation.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 437.\n\nKey points:\n\n• The offence imputes an injury to a person which is in fact caused by the other person.\n\n• The injury is done to a person, with the intention of causing injury to that person or another person.\n\n• The act done was done with the knowledge that it was likely to cause injury to a person with the intention of causing an injury.\n\n• The injury was done by the other person to the victim.\n\n• The victim was under the age of 16 years.\n\n• The offence was committed by the other person.\n\n• The victim's age at the time of the offence is a circumstance of aggrav",
+   "sections_emitted": 2,
+   "sections_real": 2,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "16",
+    "437"
+   ]
+  },
+  {
+   "n": 14,
+   "form": "completion",
+   "facts": "A threatened to burn down B's shop unless B withdrew a police complaint.",
+   "expect_ipc": "506",
+   "expect_bns": "351",
+   "expect_punishment": [
+    "two years",
+    "seven years"
+   ],
+   "prompt": "A threatened to burn down B's shop unless B withdrew a police complaint.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 307(2)(b).\n\nKey points:\n\n• The act was done for the purpose of committing the murder\n• The act was done with the intention of causing death\n• The offence includes the element of attempting to commit the murder\n• The law applies to anyone who attempts to commit the murder\n\nApplicable sections (ranked by relevance):\n\nSection 109: Attempt to Murder\n• Definition: This section defines the crime of attempt to murder as an act done with the intention of killing another person\n• Historical Context: formerly IPC Section 307\n• Punishment: imprisonment for up to 14 years and a fine\n• When it applies: when someone attempts to murder another person",
+   "sections_emitted": 3,
+   "sections_real": 3,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "109",
+    "14",
+    "307"
+   ]
+  },
+  {
+   "n": 15,
+   "form": "completion",
+   "facts": "A received a motorcycle he knew to be stolen and kept it in his garage.",
+   "expect_ipc": "411",
+   "expect_bns": "317",
+   "expect_punishment": [
+    "three years"
+   ],
+   "prompt": "A received a motorcycle he knew to be stolen and kept it in his garage.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 410 of the Indian Penal Code, which provides:\n\n\"Whoever, being entrusted with any railway property, or with any stolen, lost or valuable article which may be recovered as a result of an offence being committed, dishonestly or fraudulently, retains the same or disposes of the same in violation of any direction of law as to the distribution of the same amongst those who are entitled to receive the same, commits 'abandonment of railway property'\".\n\nIn this case, it is alleged that the stolen bikes were possessed by the Respondent located in a dwelling unit in Nairobi, Kenya. The property was allegedly stolen in 2009. It is clear that Respondent was not aware of the fact",
+   "sections_emitted": 1,
+   "sections_real": 1,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "410"
+   ]
+  },
+  {
+   "n": 16,
+   "form": "completion",
+   "facts": "A punched B in the face, causing a broken nose.",
+   "expect_ipc": "323",
+   "expect_bns": "115",
+   "expect_punishment": [
+    "one year",
+    "three years"
+   ],
+   "prompt": "A punched B in the face, causing a broken nose.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 325 IPC.\n\nEditorial note on the present statutory position:\n  Statutory correspondence: Section 326 of the Indian Penal Code, 1860 (Voluntarily causing grievous hurt by dangerous weapons or means) corresponds to Section 118 of the Bharatiya Nyaya Sanhita, 2023 (Voluntarily causing hurt by dangerous weapons or means).Appeal by the defendant from a judgment of the Supreme Court, Kings County (Linsky, J.), rendered September 8, 1986, convicting him of criminal sale of a controlled substance in the third degree and criminal possession of a controlled substance in the second degree and sentencing him, as a second felony offender, to concurrent prison terms of 3 to 12 years on the criminal sale count,",
+   "sections_emitted": 4,
+   "sections_real": 4,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "118",
+    "12",
+    "325",
+    "326"
+   ]
+  },
+  {
+   "n": 17,
+   "form": "completion",
+   "facts": "A confined B in a room for four days against his will.",
+   "expect_ipc": "343",
+   "expect_bns": "127",
+   "expect_punishment": [
+    "confinement"
+   ],
+   "prompt": "A confined B in a room for four days against his will.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 317 of the Indian Penal Code.\n\nPosition under the Bharatiya Nyaya Sanhita, 2023:\n  The equivalent of Section 317 of the Indian Penal Code (Exposure and abandonment of child under twelve years, by parent or person having care of child) in the Bharatiya Nyaya Sanhita, 2023 is Section 93.THE HON’BLE SRI JUSTICE V.V.S.RAO WRIT PETITION NO.11082 OF 2005 DATED:16.8.2005 Between: Shaik Mian S/o. Shaik Allah Quadri and others ...Petitioners And The Commissioner of Police, Twin Cities, Hyderabad & others ...Respondents THE HON’BLE SRI JUSTICE V.V",
+   "sections_emitted": 3,
+   "sections_real": 3,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "16",
+    "317",
+    "93"
+   ]
+  },
+  {
+   "n": 18,
+   "form": "completion",
+   "facts": "A set fire to B's warehouse intending to destroy it.",
+   "expect_ipc": "436",
+   "expect_bns": "326",
+   "expect_punishment": [
+    "fire",
+    "explosive"
+   ],
+   "prompt": "A set fire to B's warehouse intending to destroy it.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 312.\n\nBNS Section 313: Punishment for concealing design to commit offence punishable with death or imprisonment for life\n\nThe Bharatiya Nyaya Sanhita, 2023\n313. Punishment for concealing design to commit offence punishable with death or imprisonment for life.\nWhoever hath the design to commit any offence punishable with death or imprisonment for life, shall, notwithstanding any provision of the Indian Penal Code (45 of 1860), be punished with imprisonment of either description for a term which may extend to fourteen years, and shall also be liable to fine.\nIf the offence is such as is described in the last preceding section, or in that it is punishable with death, the person charged with the offence shall be punished with",
+   "sections_emitted": 3,
+   "sections_real": 3,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "312",
+    "313",
+    "45"
+   ]
+  },
+  {
+   "n": 19,
+   "form": "completion",
+   "facts": "A forged B's signature on a cheque and presented it for payment.",
+   "expect_ipc": "465",
+   "expect_bns": "336",
+   "expect_punishment": [
+    "forgery"
+   ],
+   "prompt": "A forged B's signature on a cheque and presented it for payment.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 467 of the Indian Penal Code.\n  For reference, Section 467 IPC (Forgery of valuable security, will, etc) has been re-enacted as Section 338 of the Bharatiya Nyaya Sanhita, 2023 (Forgery of valuable security, will, etc).1 IN THE HIGH COURT OF JUDICATURE FOR RAJASTHAN AT JODHPUR :: J U D G M E N T :: LRs of plaintiff Vs. Smt. Smt. Mana W/O Kanhaiya Lal Vs. Smt. Smt. Mana W/O Ratan Lal & Anr. (Dead) Through LRs. & Anr. Date of Judgment : 17th March, 2006 P R",
+   "sections_emitted": 2,
+   "sections_real": 2,
+   "correct_section": false,
+   "punishment_right": true,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "338",
+    "467"
+   ]
+  },
+  {
+   "n": 20,
+   "form": "completion",
+   "facts": "A promoted hatred between two religious communities in a public speech.",
+   "expect_ipc": "153A",
+   "expect_bns": "196",
+   "expect_punishment": [
+    "three years"
+   ],
+   "prompt": "A promoted hatred between two religious communities in a public speech.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 153A IPC.\n\nKey points:\n\n• The offense is punishable with life imprisonment with fine.\n\n• The imprisonment for life is the minimum sentence for all offences punishable under the IPC.\n\n• A fine of up to Rs 1,000,000/- or imprisonment for up to 7 years, or both.\n\n• The punishment is also punishable with a minimum fine of Rs 1,000,000/- or imprisonment for up to 7 years.\n\n• Privacy among family members is a violation of this law.\n\nApplicable sections (ranked by relevance):\n\nSection 153A: Punishment for Confession Reward.\n\n• Definition: This section defines",
+   "sections_emitted": 2,
+   "sections_real": 1,
+   "correct_section": true,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "000",
+    "153A"
+   ]
+  },
+  {
+   "n": 21,
+   "form": "completion",
+   "facts": "A kidnapped a child under ten years intending to demand ransom.",
+   "expect_ipc": "364A",
+   "expect_bns": "140",
+   "expect_punishment": [
+    "death",
+    "life"
+   ],
+   "prompt": "A kidnapped a child under ten years intending to demand ransom.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 308(2).\n\nKey points:\n\n• In this case, the accused acted with the intention of causing the death of the child.\n\n• The death was caused by the accused for the purpose of taking the child.\n\n• This act is punishable under the law.\n\n• The accused can be charged and punished for this offence.\n\n• The punishment for this offence is imprisonment for life.\n\nApplicable sections (ranked by relevance):\n\nSection 103: Punishment for murder\n\n• Definition: This section defines the punishment for murder.\n\n• Historical Context: formerly IPC Section 103\n\n• Punishment: imprisonment for life\n\n• When it applies",
+   "sections_emitted": 1,
+   "sections_real": 1,
+   "correct_section": false,
+   "punishment_right": true,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "103"
+   ]
+  },
+  {
+   "n": 22,
+   "form": "completion",
+   "facts": "A drove a car dangerously through a crowded market, injuring two pedestrians.",
+   "expect_ipc": "279",
+   "expect_bns": "281",
+   "expect_punishment": [
+    "rash",
+    "negligent"
+   ],
+   "prompt": "A drove a car dangerously through a crowded market, injuring two pedestrians.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 125 (1) of the Indian Penal Code (“Child”.)\n\nThe incident took place on the 26th of March 2013 at about 2 p.m. The car was on a road near to the market. The conductor of the car and the driver were on the road.\n\n[Section 125 (1)]\n\nWorldwide motorised transport company is driven by a driver who is in charge of the vehicle on any highway or public place. The punishment for this offence is increased by law.\n\nHistory: A.P. Act No. 35 of 2009. 1999.\n\n\n\n\nSection 126. Obstruction on intersections of highways\n\nAny person commits an offence who",
+   "sections_emitted": 3,
+   "sections_real": 3,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "125",
+    "126",
+    "35"
+   ]
+  },
+  {
+   "n": 23,
+   "form": "completion",
+   "facts": "A drove his lorry at speed through a red light and knocked down a pedestrian, who died at the hospital. A had not intended to hurt anyone.",
+   "expect_ipc": "304A",
+   "expect_bns": "106",
+   "expect_punishment": [
+    "5 years",
+    "five years"
+   ],
+   "prompt": "A drove his lorry at speed through a red light and knocked down a pedestrian, who died at the hospital. A had not intended to hurt anyone.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 299.\n\nBNS Section 100: Culpable homicide\n\nThe Bharatiya Nyaya Sanhita, 2023\nChapter V\nOf Offences against the Person and The Property\n100. Culpable homicide.\nWhoever causes the death of any person by doing any act with the intention of causing death, or with the knowledge that he is likely thereby to cause death, or with the intention of causing such bodily injury as is likely to cause death, or with the knowledge that he is likely by such act to cause death, shall be punished with imprisonment of either description for a term which may extend to ten years, and shall also be liable to fine.\n\nBNS Section 300: Culpable homicide\n\nThe Bharatiya",
+   "sections_emitted": 3,
+   "sections_real": 3,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "100",
+    "299",
+    "300"
+   ]
+  },
+  {
+   "n": 24,
+   "form": "completion",
+   "facts": "A slashed B across the arm with a knife during an argument, causing a deep wound.",
+   "expect_ipc": "324",
+   "expect_bns": "118(1)",
+   "expect_punishment": [
+    "3 years",
+    "three years"
+   ],
+   "prompt": "A slashed B across the arm with a knife during an argument, causing a deep wound.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 308(2).\n  Corresponding provision: IPC Section 323 (Punishment for voluntarily causing hurt) — BNS Section 115(2).In nation and power, bread has always been a symbol of the core of one nation or the other, not only of the sailors and the go-bet, but of mankind too. If bread was a symbol of nation, then every nation would turn to it, either as a symbol of the fortunes of mankind or as a symbol of the world.\nThe world as a whole is the largest agricultural country of the world, and this means that there is more than one nation, each one being a blessing for all.\nThe world is",
+   "sections_emitted": 2,
+   "sections_real": 2,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "115",
+    "323"
+   ]
+  },
+  {
+   "n": 25,
+   "form": "completion",
+   "facts": "A beat B with an iron rod, fracturing his skull. B was in hospital for three weeks.",
+   "expect_ipc": "325",
+   "expect_bns": "117(2)",
+   "expect_punishment": [
+    "7 years",
+    "seven years"
+   ],
+   "prompt": "A beat B with an iron rod, fracturing his skull. B was in hospital for three weeks.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 325.\n\n2. If B dies as a result of the injuries revealed on these facts, Section 304A of the Indian Penal Code would apply. Section 304A defines the offence of culpable homicide not amounting to murder. It is divided into three categories. Category 1 deals with cases where the accused causes death with the intention of causing bodily injury to any person and the second category of cases where the accused causes bodily injury to any person with intention of causing bodily injury to any person and the third category deals with cases where the accused causes death by doing an act with sufficient knowledge or belief in the lawfulness of the act. Category 1 deals with cases of homicide and Category 2 deals with cases where death",
+   "sections_emitted": 2,
+   "sections_real": 2,
+   "correct_section": true,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "304A",
+    "325"
+   ]
+  },
+  {
+   "n": 26,
+   "form": "completion",
+   "facts": "A stood in a doorway and refused to let B pass, blocking his way for several minutes.",
+   "expect_ipc": "341",
+   "expect_bns": "127",
+   "expect_punishment": [
+    "1 year",
+    "one year"
+   ],
+   "prompt": "A stood in a doorway and refused to let B pass, blocking his way for several minutes.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 34 (1) (a) as it constitutes an attempt to commit the offence of robbery. In the context of that offence, to attract Section 34, as its constituent, there must be a plan and at least two participants, one acting in concert and one not merely in straitjacket manner. A mere attempt to commit the offence is not enough. The main test, for initiation of an offence under Section 34, is the intention to commit the robbery and when the offenders are charged with having committed an offence, the intention of the offenders needs to be established. In other words, the prosecution has to establish an intention to commit the offence of robbery, the overt act being not incidental to",
+   "sections_emitted": 1,
+   "sections_real": 1,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "34"
+   ]
+  },
+  {
+   "n": 27,
+   "form": "completion",
+   "facts": "A took a fourteen-year-old boy away from his father's house without the father's consent.",
+   "expect_ipc": "363",
+   "expect_bns": "137(2)",
+   "expect_punishment": [
+    "7 years",
+    "seven years"
+   ],
+   "prompt": "A took a fourteen-year-old boy away from his father's house without the father's consent.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 114, Indian Penal Code.[2]\n\nI\n\n[Count 1 against K.A.]: Simple assault\n\nCount 2 against K.A.: Negligent injury to a child\n\n[Count 4 against K.A.]: Assault\n\nCount 5 against K.A.: Causing injury to male child\n\n[Count 6 against K.A.]: Dangerous condition\n\n[Count 7 against K.A.]: Negligent restraint\n\n[Count 8 against K.A.]: Injuring a child\n\n[Count 9 against K.A.]: Negligent restraint\n\nCount 10 against K.A.\n\nCount 11 against K.",
+   "sections_emitted": 3,
+   "sections_real": 3,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "10",
+    "11",
+    "114"
+   ]
+  },
+  {
+   "n": 28,
+   "form": "completion",
+   "facts": "A mixed a sedative into B's drink so that B would fall asleep.",
+   "expect_ipc": "328",
+   "expect_bns": "123",
+   "expect_punishment": [
+    "10 years",
+    "ten years"
+   ],
+   "prompt": "A mixed a sedative into B's drink so that B would fall asleep.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 65 (3) (b). It is punishable with imprisonment of either description for a term which may extend to seven years. Their Lordships held that the offence to be punishable under Section 65 (3) (b) is punishable with imprisonment and fine.\n\nCorresponding provisions of the Bharatiya Nyaya Sanhita, 2023:\n  The equivalent of Section 65 of the Indian Penal Code (Limit to imprisonment for nonpayment of fine, when imprisonment and fine awardable) in the Bharatiya Nyaya Sanhita, 2023 is Section 8(3).IN THE HIGH COURT OF UTTARANCHAL AT NAINITAL Writ Petition No. 565 of 2006 (M/B) 1. Smt. Varsha Devi, W/",
+   "sections_emitted": 3,
+   "sections_real": 2,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "565",
+    "65",
+    "8"
+   ]
+  },
+  {
+   "n": 29,
+   "form": "completion",
+   "facts": "A repeatedly told B that he should end his life, and B took his own life the next day.",
+   "expect_ipc": "306",
+   "expect_bns": "108",
+   "expect_punishment": [
+    "10 years",
+    "ten years"
+   ],
+   "prompt": "A repeatedly told B that he should end his life, and B took his own life the next day.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 118, Indian Penal Code, and if the statute is followed, the accused is liable to be convicted under Section 118, Indian Penal Code, even though there was no evidence for a charge under Section 120. The evidence was mainly directed to the offence of conspiracy, and the jury were properly instructed on conspiracy. The appellant was thus fully and fairly informed of the elements of the offence charged. The jury were also properly instructed on the elements of the offence charged, and the verdict of the jury was not perverse. See Day v. The Queen, [1949] 2 A.C. 504, at pp. 518-519, per Lord Thankerton.\n\nThe appeal against the conviction for murder",
+   "sections_emitted": 4,
+   "sections_real": 3,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 1,
+   "cases_real": 0,
+   "sections": [
+    "118",
+    "120",
+    "504",
+    "519"
+   ]
+  },
+  {
+   "n": 30,
+   "form": "completion",
+   "facts": "A grabbed B, a woman, by the arm and pulled at her clothing in a crowded bus.",
+   "expect_ipc": "354",
+   "expect_bns": "74",
+   "expect_punishment": [
+    "1 year",
+    "5 years",
+    "five years",
+    "one year"
+   ],
+   "prompt": "A grabbed B, a woman, by the arm and pulled at her clothing in a crowded bus.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 324 of the Indian Penal Code.\n\nThe provisions cited above now read as follows under the Bharatiya Nyaya Sanhita, 2023:\n  For reference, Section 324 IPC (Voluntarily causing hurt by dangerous weapons or means) has been re-enacted as Section 118(1) of the Bharatiya Nyaya Sanhita, 2023.\n  Section 118 of the Bharatiya Nyaya Sanhita, 2023 (Voluntarily causing hurt by dangerous weapons or means) replaces Section 326 of the Indian Penal Code, 1860 (Voluntarily causing grievous hurt by dangerous weapons or means).\n  Note on the current law: the offence under Section 452 IPC (Housetrespass after preparation for hurt, assault or wrongful restraint) is now dealt with by Section 333 of the Bharatiya Nyaya Sanhita",
+   "sections_emitted": 5,
+   "sections_real": 5,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "118",
+    "324",
+    "326",
+    "333",
+    "452"
+   ]
+  },
+  {
+   "n": 31,
+   "form": "completion",
+   "facts": "A made unwelcome sexual remarks to a woman colleague and showed her pornographic images.",
+   "expect_ipc": "354A",
+   "expect_bns": "75",
+   "expect_punishment": [
+    "3 years",
+    "three years"
+   ],
+   "prompt": "A made unwelcome sexual remarks to a woman colleague and showed her pornographic images.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 71’s\n\nemphasis of actions and conduct. Since the girl’s counsel made no attempt to cross-examine her\n\non this point, or to supplement the record on appeal, the appellant has not preserved this issue. In any\n\nevent, we find that the conduct asserted by the State was sufficient to support a conviction.\n\nConsequently, we affirm the trial court’s judgment of conviction.\n\n                                                  -7-\nCase No. 18-1745, United States v. McDill                          Page 8\n\n\n                                                  2\nInspate                                                  ***\n\n\n       The appellant was charged with Terry Welfare Rev",
+   "sections_emitted": 0,
+   "sections_real": 0,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 1,
+   "cases_real": 0,
+   "sections": []
+  },
+  {
+   "n": 32,
+   "form": "completion",
+   "facts": "A had sexual intercourse with B without her consent.",
+   "expect_ipc": "376",
+   "expect_bns": "64",
+   "expect_punishment": [
+    "10 years",
+    "life",
+    "ten years"
+   ],
+   "prompt": "A had sexual intercourse with B without her consent.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 63 IPC, and the trial court erred in convicting the accused as T.R.O.S. No. 180 of 1996.\n\nCorresponding provisions of the Bharatiya Nyaya Sanhita, 2023:\n  For reference, Section 376 IPC (Punishment for rape) has been re-enacted as Section 64 of the Bharatiya Nyaya Sanhita, 2023 (Punishment for rape).A new study that found that topical natural care products were more effective than single-drug products in reducing mood disorders such as depression and anxiety, as well as some of the common myths surrounding chronic physical illness and cardiovascular disease.\nThe findings are published in the Journal of the American Medical Association.\nThe study found that",
+   "sections_emitted": 4,
+   "sections_real": 4,
+   "correct_section": true,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "180",
+    "376",
+    "63",
+    "64"
+   ]
+  },
+  {
+   "n": 33,
+   "form": "completion",
+   "facts": "A recruited a girl of sixteen with false promises of employment and handed her to a third party for money.",
+   "expect_ipc": "370",
+   "expect_bns": "143",
+   "expect_punishment": [
+    "10 years",
+    "7 years",
+    "seven years",
+    "ten years"
+   ],
+   "prompt": "A recruited a girl of sixteen with false promises of employment and handed her to a third party for money.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 117(2)(d) of the Bharatiya Nyaya Sanhita, 2023.\n\nKey points:\n\n• The offence involves cheating and creating false evidence of age.\n• The victim was under the age of sixteen years at the time of the commission of the act.\n• The act was an offence under Section 376 of the Indian Penal Code ( 1860).\n• The punishment for this offence is imprisonment for life or rigorous imprisonment for a term of not less than ten years, which may extend to imprisonment for life and to pay a fine.\n\nApplicable sections (ranked by relevance):\n\nSection 117(2): Punishment for rape.\n• Definition: This section defines the punishment for rape",
+   "sections_emitted": 2,
+   "sections_real": 2,
+   "correct_section": false,
+   "punishment_right": true,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "117",
+    "376"
+   ]
+  },
+  {
+   "n": 34,
+   "form": "completion",
+   "facts": "B died of burns within five years of marriage, and there was evidence of dowry demands by her husband shortly before.",
+   "expect_ipc": "304B",
+   "expect_bns": "80",
+   "expect_punishment": [
+    "7 years",
+    "life",
+    "seven years"
+   ],
+   "prompt": "B died of burns within five years of marriage, and there was evidence of dowry demands by her husband shortly before.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 304B IPC.\n\nStatutory correspondence under the Bharatiya Nyaya Sanhita, 2023:\n  Section 304B of the Indian Penal Code (Dowry death) now appears as Section 80 of the Bharatiya Nyaya Sanhita, 2023 (Dowry death).\n  Note on the current law: the offence under Section 306 IPC (Abetment of suicide) is now dealt with by Section 108 of the Bharatiya Nyaya Sanhita, 2023.\n  Statutory correspondence: Section 498A of the Indian Penal Code, 1860 (Husband or relative of husband of a woman subjecting her to cruelty) corresponds to Section 85 of the Bharatiya Nyaya Sanhita, 2023 (Husband or relative of husband of a woman subjecting her to cruelty).",
+   "sections_emitted": 6,
+   "sections_real": 6,
+   "correct_section": true,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "108",
+    "304B",
+    "306",
+    "498A",
+    "80",
+    "85"
+   ]
+  },
+  {
+   "n": 35,
+   "form": "completion",
+   "facts": "A entered B's house while the family slept and took jewellery from a cupboard.",
+   "expect_ipc": "380",
+   "expect_bns": "305",
+   "expect_punishment": [
+    "7 years",
+    "seven years"
+   ],
+   "prompt": "A entered B's house while the family slept and took jewellery from a cupboard.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 317, second part of Criminal Law. (Kasturi and others v. State, A.I.R. 1993 SC 1242 at page 1247)\n \n\n66. There is no dispute that B had sexual contact with P.W.3-Nandulla and that he did not want to go away immediately.\n\n57. When the same incident took place in the house of P.W.3, P.W. 15-Havaiah and P.W. 16-Narayanan intervened and pacified them by telling them that they should not go away immediately to the police station. P.W. 1-Gulab Khan also",
+   "sections_emitted": 3,
+   "sections_real": 3,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "317",
+    "57",
+    "66"
+   ]
+  },
+  {
+   "n": 36,
+   "form": "completion",
+   "facts": "A snatched a bag from B in the street, pushing B to the ground to get it.",
+   "expect_ipc": "392",
+   "expect_bns": "309",
+   "expect_punishment": [
+    "10 years",
+    "ten years"
+   ],
+   "prompt": "A snatched a bag from B in the street, pushing B to the ground to get it.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 25.\n\nKey points:\n\n• The offender must be armed with a deadly weapon.\n\n• The offense must have been committed in the course of a robbery or house-breaking.\n\n• The offender must have had the intention of committing the offence.\n\n• The offence must have been committed before the offender has the legal right to commit the offence.\n\n• The law varies with the circumstances of the crime.\n\n• The punishment for this offence varies depending on the circumstances of the crime.\n\nApplicable sections (ranked by relevance):\n\nSection 3(5): Armed Conflicts of Law\n\n• Definition: This section defines the offence of using",
+   "sections_emitted": 2,
+   "sections_real": 2,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "25",
+    "3"
+   ]
+  },
+  {
+   "n": 37,
+   "form": "completion",
+   "facts": "Five men armed with sticks broke into a shop at night and carried away the till.",
+   "expect_ipc": "395",
+   "expect_bns": "310",
+   "expect_punishment": [
+    "10 years",
+    "life",
+    "ten years"
+   ],
+   "prompt": "Five men armed with sticks broke into a shop at night and carried away the till.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 310(3).\n  Following the commencement of the Bharatiya Nyaya Sanhita, 2023, an offence under Section 397 IPC (Robbery, or dacoity, with attempt to cause death or grievous hurt) falls under Section 311 BNS.IN THE HIGH COURT OF KERALA AT ERNAKULAM PRESENT : THE HONOURABLE MR. JUSTICE J.M.JAMES TUESDAY, THE 16TH NOVEMBER 2006 / 25TH KARTHIKA 1928 Bail Appl..No. 6809 of 2006 ----------------------------- CRIME NO.959/2006 OF NILAMBUR POLICE STATION PETITIONER/ACCUSED ------------------------------------ T.",
+   "sections_emitted": 2,
+   "sections_real": 2,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "311",
+    "397"
+   ]
+  },
+  {
+   "n": 38,
+   "form": "completion",
+   "facts": "A was handed money by B to deposit in a bank and instead spent it on himself.",
+   "expect_ipc": "403",
+   "expect_bns": "316",
+   "expect_punishment": [
+    "5 years",
+    "five years"
+   ],
+   "prompt": "A was handed money by B to deposit in a bank and instead spent it on himself.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 316(2) of the Indian Penal Code (IPC).\n\nStatutory correspondence under the Bharatiya Nyaya Sanhita, 2023:\n  Note on the current law: the offence under Section 409 IPC (Criminal breach of trust by public servant, or by banker, merchant or agent) is now dealt with by Section 316(5) of the Bharatiya Nyaya Sanhita, 2023.r^ :s^EFl£T^ IN THE HIGH COURT OF CHHATTISGARH AT BILASPUR W.P.NO. cv(C) ^( 5^ / 2005 PETITIONER ^s.^' ^^'•^' ^ /'y^\"y RESPONDENTS •^v ^ ^• ^•",
+   "sections_emitted": 2,
+   "sections_real": 2,
+   "correct_section": true,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "316",
+    "409"
+   ]
+  },
+  {
+   "n": 39,
+   "form": "completion",
+   "facts": "A, employed as a cashier, took cash from the till over several months and altered the register.",
+   "expect_ipc": "406",
+   "expect_bns": "316(2)",
+   "expect_punishment": [
+    "5 years",
+    "five years"
+   ],
+   "prompt": "A, employed as a cashier, took cash from the till over several months and altered the register.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 307 IPC, which states that where a person, knowing that his act is wrong, does it with the intention of causing death or of causing such bodily injury as is likely to cause death, and thereby causes the death of any person, he is liable to be punished with imprisonment of either description for a term which may extend to ten years, and shall also be liable to fine.\n\nCorresponding provisions of the Bharatiya Nyaya Sanhita, 2023:\n  Following the commencement of the Bharatiya Nyaya Sanhita, 2023, an offence under Section 30 IPC (“Valuable security”) falls under Section 2(31) BNS.\n  Section 302 of the Indian Penal Code (Punishment for murder) now appears as Section 103 of",
+   "sections_emitted": 5,
+   "sections_real": 5,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "103",
+    "2",
+    "30",
+    "302",
+    "307"
+   ]
+  },
+  {
+   "n": 40,
+   "form": "completion",
+   "facts": "A smashed the windows of B's parked car with a hammer.",
+   "expect_ipc": "426",
+   "expect_bns": "324",
+   "expect_punishment": [
+    "6 months",
+    "six months"
+   ],
+   "prompt": "A smashed the windows of B's parked car with a hammer.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 332 of the Indian Penal Code, not under Section 398 of the Code.\n\nFor the current statutory equivalents:\n  Following the commencement of the Bharatiya Nyaya Sanhita, 2023, an offence under Section 398 IPC (Attempt to commit robbery or dacoity when armed with deadly weapon) falls under Section 312 BNS.\n  For reference, Section 452 IPC (Housetrespass after preparation for hurt, assault or wrongful restraint) has been re-enacted as Section 333 of the Bharatiya Nyaya Sanhita, 2023 (Housetrespass after preparation for hurt, assault or wrongful restraint).\n  Section 332(a) of the Indian Penal Code (Voluntarily causing hurt to deter public servant from his duty) now appears as Section 121 of the Bharatiya Nyaya",
+   "sections_emitted": 6,
+   "sections_real": 6,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "121",
+    "312",
+    "332",
+    "333",
+    "398",
+    "452"
+   ]
+  },
+  {
+   "n": 41,
+   "form": "completion",
+   "facts": "A walked into B's fenced garden without permission and refused to leave.",
+   "expect_ipc": "447",
+   "expect_bns": "329(3)",
+   "expect_punishment": [
+    "3 months",
+    "three months"
+   ],
+   "prompt": "A walked into B's fenced garden without permission and refused to leave.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 215.\n\n• Historical Context: formerly IPC Section 269 (if Indian Penal Code).\n\n• Punishment: imprisonment\n\n• When it applies: when someone commits the offence punishable under Section 215.\n\n• Your case: this section applies to your situation as B tried to trespass on your property.\n\nMost relevant section:\n\nSection 215 is most relevant because it directly addresses the offense of house breaking and theft.\n\nWhat to do now:\n\n1. Report the incident to the police immediately.\n\n2. Provide as much detail as possible about the incident, including any witnesses.\n\n3. Try to gather any evidence, such as video recordings or CC",
+   "sections_emitted": 2,
+   "sections_real": 2,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "215",
+    "269"
+   ]
+  },
+  {
+   "n": 42,
+   "form": "completion",
+   "facts": "A broke the lock on B's storeroom and entered it at midnight.",
+   "expect_ipc": "454",
+   "expect_bns": "331(3)",
+   "expect_punishment": [
+    "2 years",
+    "two years"
+   ],
+   "prompt": "A broke the lock on B's storeroom and entered it at midnight.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 326(b)\n\na. of the Indian Penal Code, and, in consequence, S. 326(a) is applicable.\n\nb. under Section 323.\n\nc. If S's injuries were caused by a dangerous weapon, the offence would not be an\n\noffence punishable under Section 324.2\n\nd. if the child was not in the control of S at the time of the attempted murder, or if\nS's death was not caused by the act of the accused, and if the accused had no\nreasonable ground for believing that death was imminent.\n\ne. if the accused had taken undue advantage of the circumstances of the case, and",
+   "sections_emitted": 2,
+   "sections_real": 2,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "323",
+    "324"
+   ]
+  },
+  {
+   "n": 43,
+   "form": "completion",
+   "facts": "A made a false entry in the company's account books to conceal money he had taken.",
+   "expect_ipc": "477A",
+   "expect_bns": "344",
+   "expect_punishment": [
+    "7 years",
+    "seven years"
+   ],
+   "prompt": "A made a false entry in the company's account books to conceal money he had taken.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 471-1 of the Indian Penal Code (45 of 1860).\n\nThe provisions cited above now read as follows under the Bharatiya Nyaya Sanhita, 2023:\n  Following the commencement of the Bharatiya Nyaya Sanhita, 2023, an offence under Section 420 IPC (Cheating and dishonestly inducing delivery of property) falls under Section 318(4) BNS.N. Kirpal, J.This appeal is directed against the judgment of the High Court itself wherein the rule was issued in regard to the general condition relating to deposit of costs of security which is contained in the last part of the appendix. We have heard the parties at length and considered the provisions of the Order of the High Court.",
+   "sections_emitted": 3,
+   "sections_real": 3,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "318",
+    "420",
+    "45"
+   ]
+  },
+  {
+   "n": 44,
+   "form": "completion",
+   "facts": "A made a document purporting to be signed by B, who had signed nothing.",
+   "expect_ipc": "463",
+   "expect_bns": "336(1)",
+   "expect_punishment": [
+    "2 years",
+    "two years"
+   ],
+   "prompt": "A made a document purporting to be signed by B, who had signed nothing.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 311 for theft.\n\nKey points:\n• The act of removing the file containing the document has been done with the intention of deceiving or causing harm.\n• The violation of Section 300 is punishable by imprisonment of either description for a term which may extend to seven years, or with fine, or with both.\n• The act was done with the knowledge that the document is confidential, and intended to cause injury to the person.\n• The person who removed the document is the person who committed the offense.\n\nApplicable sections (ranked by relevance):\nSection 300: Theft\n• Definition: Theft is the act of taking someone else's property without their consent, with the",
+   "sections_emitted": 2,
+   "sections_real": 2,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "300",
+    "311"
+   ]
+  },
+  {
+   "n": 45,
+   "form": "completion",
+   "facts": "A washed the blood from the floor and buried the weapon to prevent the police finding them.",
+   "expect_ipc": "201",
+   "expect_bns": "238",
+   "expect_punishment": [
+    "7 years",
+    "seven years"
+   ],
+   "prompt": "A washed the blood from the floor and buried the weapon to prevent the police finding them.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 571 of the Indian Penal Code (IPC) and is defined by Section 5. In order to sustain the conviction, the prosecution must establish the following essential facts: (a) The accused's pursuit of the victim with the intent of committing a crime was unlawful; (b) the accused knew that the pursuit was unlawful; (c) the accused knew that under the circumstances he was likely to be harmed; (d) the accused voluntarily caused bodily injury to the victim; (e) the nature of the evidence establishing the unlawfulness of the pursuit and the force used was voluntary. [Emphasis added.]\n\nSection 37 of the Indian Penal Code (IPC) provides:\n 37. When the offence",
+   "sections_emitted": 3,
+   "sections_real": 2,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "37",
+    "5",
+    "571"
+   ]
+  },
+  {
+   "n": 46,
+   "form": "completion",
+   "facts": "A told the police that B had robbed him, knowing that B had done nothing.",
+   "expect_ipc": "211",
+   "expect_bns": "248",
+   "expect_punishment": [
+    "5 years",
+    "five years"
+   ],
+   "prompt": "A told the police that B had robbed him, knowing that B had done nothing.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": "\n\n324 read with Section 34 of the Indian Penal Code.\n\nAt the same time there is nothing in this case to indicate that the accused fired the\nblast into the back of the police officer or that the police officers came any closer to\nthe accused.\n\nThe appellant's evidence is that he was trying to save himself from the police, when the\npolice kept firing and he had the gun and fled.\n\nThe appellant's evidence was that he was driving his car when he saw the police, and\nhe got out as soon as he got out of the car.\n\nHe said that he did not know what happened and that, when the police officers came",
+   "sections_emitted": 2,
+   "sections_real": 2,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "324",
+    "34"
+   ]
+  },
+  {
+   "n": 47,
+   "form": "completion",
+   "facts": "A group of eight men armed with lathis gathered to force a shopkeeper to close, and began breaking his shutters.",
+   "expect_ipc": "147",
+   "expect_bns": "191(2)",
+   "expect_punishment": [
+    "2 years",
+    "two years"
+   ],
+   "prompt": "A group of eight men armed with lathis gathered to force a shopkeeper to close, and began breaking his shutters.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 109.\n\nEvidence of the Specific Offenses\n\nA\n\nCount 1\n\nThe group of men described as the \"Conscious\" \"Abe\".\n\nDetails\n\n1. The men were in uniform.\n\nEvidence of the Specific Offenses\n\n2. They disappeared while railway\n\ntime.\n\n(a) The number of men shown to have committed the \"Conscious\"\nhail was significantly greater than the number of men that had committed\n\"Conscious\" offences.\n\nContentions of the Appellant\n\nPlains\n\nThe appellant\n\nThe judges\n\nThe Court\n\n\n\nProceeding to the Appeal",
+   "sections_emitted": 1,
+   "sections_real": 1,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "109"
+   ]
+  },
+  {
+   "n": 48,
+   "form": "completion",
+   "facts": "A pushed a police constable who was trying to record a statement, preventing him from doing his duty.",
+   "expect_ipc": "186",
+   "expect_bns": "221",
+   "expect_punishment": [
+    "3 months",
+    "three months"
+   ],
+   "prompt": "A pushed a police constable who was trying to record a statement, preventing him from doing his duty.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 211.\n\nBNS Section 257: Intentional omission to apprehend on demand\n\nThe Bharatiya Nyaya Sanhita, 2023\n257. Intentional omission to apprehend on demand.\nWhoever intentionally makes default in the apprehension of another, knowing that he has a just cause to apprehend it, and that there is no other way to apprehend him, shall be punished with simple imprisonment for a term which may extend to three months, or with fine which may extend to one thousand rupees, or with both.\n[Section 257 quoted in whole in footnote or illustration under section at start.]1 IN THE HIGH COURT OF JUDICATURE FOR RAJASTHAN AT JODHPUR O R D",
+   "sections_emitted": 2,
+   "sections_real": 2,
+   "correct_section": false,
+   "punishment_right": true,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "211",
+    "257"
+   ]
+  },
+  {
+   "n": 49,
+   "form": "completion",
+   "facts": "A was served with an order not to enter a disputed field and entered it the same evening.",
+   "expect_ipc": "188",
+   "expect_bns": "223",
+   "expect_punishment": [
+    "1 year",
+    "one year"
+   ],
+   "prompt": "A was served with an order not to enter a disputed field and entered it the same evening.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 63(1) of the Indian Penal Code. It is also under Section 63(2) of the Indian Penal Code which provides that, on conviction, a person may be punished for the offence of performing military service. Thus, Section 63(1) requires a person to do certain acts in connection with the maintenance of a military force; Section 63(2) imposes a punishment on a person who, without authority, promotes, completes or assists in the commission of an act which, if done by a person not in command of that force, would be an offence under Indian criminal law. The offence under Section 63(2) is further punishable either by imprisonment or fine or both.\n",
+   "sections_emitted": 1,
+   "sections_real": 1,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "63"
+   ]
+  },
+  {
+   "n": 50,
+   "form": "completion",
+   "facts": "A gave the police a false name and address when questioned.",
+   "expect_ipc": "182",
+   "expect_bns": "217",
+   "expect_punishment": [
+    "1 year",
+    "one year"
+   ],
+   "prompt": "A gave the police a false name and address when questioned.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 120-B, IPC.\n\nPosition under the Bharatiya Nyaya Sanhita, 2023:\n  The equivalent of Section 120 of the Indian Penal Code (Concealing design to commit offence punishable with imprisonment) in the Bharatiya Nyaya Sanhita, 2023 is Section 60.Rose, J.\nAppeal from an order of the Family Court of St. Lawrence County (Zawakos, J.), entered June 9, 2011, which, among other things, denied petitioner’s application, in a proceeding pursuant to Family Ct Act article 6, for permission to relocate with respondent, his children.\n*1026Petitioner and respondent are married, and petitioner commenced this proceeding to rel",
+   "sections_emitted": 2,
+   "sections_real": 2,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "120",
+    "60"
+   ]
+  },
+  {
+   "n": 51,
+   "form": "completion",
+   "facts": "A left the district after being summoned as a witness, to avoid giving evidence.",
+   "expect_ipc": "172",
+   "expect_bns": "206",
+   "expect_punishment": [
+    "1 month",
+    "one month"
+   ],
+   "prompt": "A left the district after being summoned as a witness, to avoid giving evidence.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 5, Indian Penal Code.\n\nNote on current law:\n  Statutory correspondence: Section 300 of the Indian Penal Code, 1860 (Murder) corresponds to Section 101 of the Bharatiya Nyaya Sanhita, 2023 (Murder).\n  Following the commencement of the Bharatiya Nyaya Sanhita, 2023, an offence under Section 302 IPC (Punishment for murder) falls under Section 103 BNS.\n  Statutory correspondence: Section 304 of the Indian Penal Code, 1860 (Punishment for culpable homicide not amounting to murder) corresponds to Section 105 of the Bharatiya Nyaya Sanhita, 2023 (Punishment for culpable homicide not amounting to murder).\n  Corresponding provision: IPC Section 323 (Punishment for voluntarily causing hurt) — BNS Section 115(2).",
+   "sections_emitted": 8,
+   "sections_real": 8,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "101",
+    "103",
+    "105",
+    "115",
+    "300",
+    "302",
+    "304",
+    "323"
+   ]
+  },
+  {
+   "n": 52,
+   "form": "completion",
+   "facts": "A printed notes resembling currency and passed one at a shop.",
+   "expect_ipc": "489A",
+   "expect_bns": "178",
+   "expect_punishment": [
+    "10 years",
+    "life",
+    "ten years"
+   ],
+   "prompt": "A printed notes resembling currency and passed one at a shop.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 118(1) of the Bharatiya Nyaya Sanhita.\n\nKey points:\n\n• The offence is punishable with a fine of not less than two hundred rupees.\n\n• The term of imprisonment can extend to ten years.\n\n• The offence is also punishable with imprisonment.\n\n• The accused must have the intention of causing harm.\n\n• The accused must have caused the harm intentionally.\n\nApplicable sections (ranked by relevance):\n\nSection 118(1): Mischief by injury to amount of fifty rupees.\n\n• Definition: This section defines the offence of mischief by injury to amount of fifty rupees or upwards.\n\n• Historical Context: formerly IPC Section 118",
+   "sections_emitted": 1,
+   "sections_real": 1,
+   "correct_section": false,
+   "punishment_right": true,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "118"
+   ]
+  },
+  {
+   "n": 53,
+   "form": "completion",
+   "facts": "A kept a bundle of counterfeit notes in his house knowing they were forged.",
+   "expect_ipc": "489C",
+   "expect_bns": "180",
+   "expect_punishment": [
+    "7 years",
+    "seven years"
+   ],
+   "prompt": "A kept a bundle of counterfeit notes in his house knowing they were forged.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 180-4 of the Bharatiya Nyaya Sanhita.\n\nKey points:\n\n• The person who possessed the counterfeit currency notes commits an offence\n• The notes were known to be counterfeit notes\n• They were intended to be used as genuine\n• The person may have known they were counterfeit notes\n\nApplicable sections (ranked by relevance):\n\nSection 180: Making possession of instrument or material for forging or counterfeiting coin, Government stamp, currency notes or banknotes.\n• Definition: This section defines the offence of making possession of an instrument or material for forging or counterfeiting coin, Government stamp, currency notes or banknotes.\n• Historical Context: formerly IPC Section 180\n• Punishment",
+   "sections_emitted": 1,
+   "sections_real": 1,
+   "correct_section": true,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "180"
+   ]
+  },
+  {
+   "n": 54,
+   "form": "completion",
+   "facts": "A sold milk he had diluted with contaminated water as pure milk.",
+   "expect_ipc": "272",
+   "expect_bns": "274",
+   "expect_punishment": [
+    "6 months",
+    "six months"
+   ],
+   "prompt": "A sold milk he had diluted with contaminated water as pure milk.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 266B of the Indian Penal Code: Driving while intoxicated.\n\n \n\n \n\n\nAnd,\n\nThe Trial Court,\n\nThe\n\nI\nCourt of Sessions,\n\nThe accused has been found guilty under Section 26.\n\nSection 26 of the Indian Penal Code is\na reference to the offences of sedition, assault, or criminal force. It was submitted by the learned counsel representing the appellant that the offence under Section 26 was found established and read with Section 34 , therefore, the trial Court was not justified in finding accused guilty under Section 26 of the Indian Penal Code and convicting her only under Section 279 and 304A of the Indian Penal Code. It is",
+   "sections_emitted": 5,
+   "sections_real": 4,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "26",
+    "266B",
+    "279",
+    "304A",
+    "34"
+   ]
+  },
+  {
+   "n": 55,
+   "form": "completion",
+   "facts": "A knew he had an infectious disease and travelled by crowded train without precautions.",
+   "expect_ipc": "269",
+   "expect_bns": "271",
+   "expect_punishment": [
+    "6 months",
+    "six months"
+   ],
+   "prompt": "A knew he had an infectious disease and travelled by crowded train without precautions.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 193 I.P.C.\n\nThe legal position as presented in the above cased has been dealt with in the decision cited at page no.30 of the report.and the relevant portion is reproduced below:\n\nFour fold nature of attack should be present only when a person is proposed to be hindered by a person acting in public interest, i.e. a person acting in reckless disregard of law or the law and if a person acts in the public interest, the offence prescribed under Section 193 I.P.C. is clearly attracted. Here, the facts of the case do not warrant such a presumption.\n\nLearned Counsel for Appellant/Accused No.1",
+   "sections_emitted": 2,
+   "sections_real": 2,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "193",
+    "30"
+   ]
+  },
+  {
+   "n": 56,
+   "form": "completion",
+   "facts": "A paid voters cash to vote for a particular candidate.",
+   "expect_ipc": "171E",
+   "expect_bns": "173",
+   "expect_punishment": [
+    "1 year",
+    "one year"
+   ],
+   "prompt": "A paid voters cash to vote for a particular candidate.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 31, Indian Penal Code, by not less than 5 years imprisonment, or by death or imprisonment for life, or by imprisonment for a term of ten years or more, and shall be punishable with fine or by both imprisonment and fine.\n\nUnder tribal or federal criminal law, the offence disclosed on these facts is punishable by imprisonment for a term of ten years or more, or by death or imprisonment for life, or by imprisonment for a term of ten years or more, and shall be punishable with fine or by both imprisonment and fine.\n\n\n\nSection 7A-7A-Continuing offense.\n\n7A-7A-Continuing offense.\n\nUnder Indian criminal law",
+   "sections_emitted": 2,
+   "sections_real": 1,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "31",
+    "7A"
+   ]
+  },
+  {
+   "n": 57,
+   "form": "completion",
+   "facts": "A threatened voters with harm if they voted for a rival candidate.",
+   "expect_ipc": "171F",
+   "expect_bns": "174",
+   "expect_punishment": [
+    "1 year",
+    "one year"
+   ],
+   "prompt": "A threatened voters with harm if they voted for a rival candidate.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 189 of the Indian Penal Code and carries a maximum penalty of imprisonment for two years or more.\n\nIn addition, these facts are relevant to the determination of whether individual rights were violated.\n\nKey points:\n\n• The victim is a Hindu and the appellants are a Hindu\n• The harm to the victim was caused by her belief that she could have been killed by a Hindu\n• The appellants are guilty of the offence of defamation\n• If the victim is a Hindu, the appellants can be held responsible for this offence\n\nApplicable sections (ranked by relevance):\n\nSection 198: Defamation\n• Definition: This section defines defamation as causing harm to someone with the intention to",
+   "sections_emitted": 2,
+   "sections_real": 2,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "189",
+    "198"
+   ]
+  },
+  {
+   "n": 58,
+   "form": "completion",
+   "facts": "A took up arms with an organised group and attacked a government armoury, intending to overthrow the lawful government.",
+   "expect_ipc": "121",
+   "expect_bns": "147",
+   "expect_punishment": [
+    "death"
+   ],
+   "prompt": "A took up arms with an organised group and attacked a government armoury, intending to overthrow the lawful government.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 3, the Indian Penal Code, by a mandatory minimum term of imprisonment of 10 years. Section 7(1) provides that a person convicted of an offence under Section 3 shall be punishable with imprisonment for a term which may extend to 5 years. Under our criminal law, the offence disclosed on these facts is punishable with imprisonment for a term which may extend to 7 years. This would mean that under Section 7 (1) (i) the offence committed by the accused (or his accomplice) is punishable with imprisonment for a term which may extend to 7 years.\n\nUnder the law as it now stands:\n  The equivalent of Section 120B of the Indian Penal Code (Punishment of criminal conspiracy)",
+   "sections_emitted": 4,
+   "sections_real": 4,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "10",
+    "120B",
+    "3",
+    "7"
+   ]
+  },
+  {
+   "n": 59,
+   "form": "completion",
+   "facts": "A stockpiled rifles and ammunition in a farmhouse, intending to use them to wage war against the Government of India.",
+   "expect_ipc": "122",
+   "expect_bns": "149",
+   "expect_punishment": [
+    "life"
+   ],
+   "prompt": "A stockpiled rifles and ammunition in a farmhouse, intending to use them to wage war against the Government of India.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 6(2) of the Criminal Law Amendment Act.\n\nNotes\n\n1. This is a compilation of the Imports (Control) Act, 1955 and includes the amendments made by the other written laws referred to in the following table. The table also contains information about any reprint.\nCompilation table\nShort title                                                                                                                          Number and year  Assent       Commencement\nImports (Control) Act 1955                                                                                               29 of 1955       27 Nov 1955  1 Jul 1956 (see s. 2 and Gazette 31 Dec 1955 p. 4057)\nReprint of the Imports (Control) Act",
+   "sections_emitted": 3,
+   "sections_real": 3,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "27",
+    "29",
+    "31"
+   ]
+  },
+  {
+   "n": 60,
+   "form": "completion",
+   "facts": "A learned of a plan to wage war against the Government and concealed it, intending to help the plan succeed.",
+   "expect_ipc": "123",
+   "expect_bns": "150",
+   "expect_punishment": [
+    "10 years",
+    "ten years"
+   ],
+   "prompt": "A learned of a plan to wage war against the Government and concealed it, intending to help the plan succeed.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 216 by imprisonment for life and a fine of ten thousand rupees. This is not a case where the facts reveal more than simple imprisonment in the sense of a debt. The conviction and the sentence are in accordance with the law and are not violative of the fundamental rights guaranteed to them by Part III of the Constitution.\n\nFor the current statutory equivalents:\n  Following the commencement of the Bharatiya Nyaya Sanhita, 2023, an offence under Section 120 IPC (Concealing design to commit offence punishable with imprisonment) falls under Section 60 BNS.\n  For reference, Section 188 IPC (Disobedience to order duly promulgated by public servant) has been re-enacted as Section 223 of the Bharatiya Nyaya Sanhita, 2023 (",
+   "sections_emitted": 5,
+   "sections_real": 5,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "120",
+    "188",
+    "216",
+    "223",
+    "60"
+   ]
+  },
+  {
+   "n": 61,
+   "form": "completion",
+   "facts": "A urged soldiers of the regiment to disobey their commanding officer and take control of the barracks.",
+   "expect_ipc": "131",
+   "expect_bns": "159",
+   "expect_punishment": [
+    "10 years",
+    "life",
+    "ten years"
+   ],
+   "prompt": "A urged soldiers of the regiment to disobey their commanding officer and take control of the barracks.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 60 of the Indian Penal Code, which provides that \"Of course, if there be any fraud or advantage to the complainant, it is immaterial whether the offender is entitled to do anything which the complainant is forced to do, or forbearance to do anything which he is not bound to do.” [See: G.D.S.F. Ltd. v. Credit Suisse Morgan Chase Bank (South Africa) Ltd.(2004) 2 All ER 1)]\n\n2.\n\nThe appellant was sentenced by the Court of Criminal Appeals on 14 October 2012 to a term of five years imprisonment with a non-parole period of five years.\n\nThe appellant's submission\n\nThe",
+   "sections_emitted": 2,
+   "sections_real": 2,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 1,
+   "cases_real": 0,
+   "sections": [
+    "14",
+    "60"
+   ]
+  },
+  {
+   "n": 62,
+   "form": "completion",
+   "facts": "A encouraged a soldier to strike his superior officer, and the soldier did so.",
+   "expect_ipc": "133",
+   "expect_bns": "161",
+   "expect_punishment": [
+    "3 years",
+    "three years"
+   ],
+   "prompt": "A encouraged a soldier to strike his superior officer, and the soldier did so.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 105.\n\nKey points:\n• The assault on a public servant is a serious offence.\n• The superior officer was assaulted by the soldier, as he was a public servant.\n• The offence is punishable under Section 105 of the BNS.\n• The offender was the soldier himself, and not the public servant.\n\nApplicable sections (ranked by relevance):\nSection 105: Punishment for assault or criminal force on servant, or caused to be tried by such assault, or with intent to prevent his separation, or punishable with fine only with imprisonment for a term which may extend to imprisonment for life.\n• Definition: This section defines the offence of assaulting a public servant by causing bodily",
+   "sections_emitted": 1,
+   "sections_real": 1,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "105"
+   ]
+  },
+  {
+   "n": 63,
+   "form": "completion",
+   "facts": "A, a revenue officer, deliberately ignored a statutory direction so that a particular landowner would suffer loss.",
+   "expect_ipc": "166",
+   "expect_bns": "198",
+   "expect_punishment": [
+    "1 year",
+    "one year"
+   ],
+   "prompt": "A, a revenue officer, deliberately ignored a statutory direction so that a particular landowner would suffer loss.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 65 of the Indian Penal Code (IPC).\n\nThe situation involves an offence committed through the act of omission, rather than commission. \n\nSection 65 of the Indian Penal Code provides for punishment for abetment of an offence. \n\nUnder Indian law, the offence disclosed on these facts is punishable under Section 65 of the Indian Penal Code, which states that \"Every person who intentionally aids, abets, or physically provides, aids, abets, procures, attempts to commit, or conspires to commit, a crime which is punishable by imprisonment for a term of two years or upwards, shall be punished with imprisonment of either description for a term which may extend to five years, or with fine, or",
+   "sections_emitted": 1,
+   "sections_real": 1,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "65"
+   ]
+  },
+  {
+   "n": 64,
+   "form": "completion",
+   "facts": "A, a public servant, drew up an official record he knew to be incorrect, intending to cause injury to B.",
+   "expect_ipc": "167",
+   "expect_bns": "201",
+   "expect_punishment": [
+    "3 years",
+    "three years"
+   ],
+   "prompt": "A, a public servant, drew up an official record he knew to be incorrect, intending to cause injury to B.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 60 of the Indian Penal Code (IPC).\n\nIn terms of the Bharatiya Nyaya Sanhita, 2023, the offence formerly punishable under Section 60 IPC (“Knowingly”), punishable under Section 3(6), IPC, is punishable under Section 1(6).IN THE HIGH COURT OF PUNJAB AND HARYANA AT CHANDIGARH. Crl. Misc. No.64404-M of 2006 DATE OF DECISION:18.9.2006 Inder Singh .... PETITIONER Versus State of Punjab .... RESPONDENT CORAM: HON'BLE MR. JUSTICE AJAI LAMBA PRESENT: Mr. K.S. Chahal, Advocate, for the petitioner. Ms. Jaspreet Goyal",
+   "sections_emitted": 4,
+   "sections_real": 4,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "1",
+    "18",
+    "3",
+    "60"
+   ]
+  },
+  {
+   "n": 65,
+   "form": "completion",
+   "facts": "A, a serving district official forbidden to trade, ran a private contracting business in the same district.",
+   "expect_ipc": "168",
+   "expect_bns": "202",
+   "expect_punishment": [
+    "1 year",
+    "one year"
+   ],
+   "prompt": "A, a serving district official forbidden to trade, ran a private contracting business in the same district.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 54 of the Indian Penal Code. [See also Indian Penal Code, Section 92.]\n\n“B)”\n\nMuncupational crimes — Part C — Crimes against Property\n\nSection 55A — Penalty — Forfeiture — Amounts of penalty\n\n[Heading inserted: No. 28 of 2005 s. 67.]\n\n° 56. If an offence against the general law of property is a class A, B or C offence against the general law of property, or any of its provisions, the amount of the penalty is the greater of the following:\n\n· the amount of money that the court could have imposed as a pecuniary penalty for the offence if the offender had",
+   "sections_emitted": 6,
+   "sections_real": 6,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "28",
+    "54",
+    "55A",
+    "56",
+    "67",
+    "92"
+   ]
+  },
+  {
+   "n": 66,
+   "form": "completion",
+   "facts": "A broke idols in a temple, intending to insult the religion of those who worship there.",
+   "expect_ipc": "295",
+   "expect_bns": "298",
+   "expect_punishment": [
+    "2 years",
+    "two years"
+   ],
+   "prompt": "A broke idols in a temple, intending to insult the religion of those who worship there.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 295.Recommended Reading on the Water and Our Planet:\nFossil Fuels and the Origin and Future of the Carbon System\nThe climate and the composition of the oceans, the oceans and the land are the direct result of different processes. Earth’s climate is being hammered by the destruction of forests, lagoons, glaciers and ocean basins. Many of these places are saltwater, frozen, and depleted of nutrients and oxygen. The greatest threat to these resources is the accumulation of carbon in the atmosphere. The carbon is stored in the oceans and the oceans of the Earth’s coasts, lakes, and glaciers.\nCarbon",
+   "sections_emitted": 1,
+   "sections_real": 1,
+   "correct_section": true,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "295"
+   ]
+  },
+  {
+   "n": 67,
+   "form": "completion",
+   "facts": "A published a pamphlet deliberately designed to outrage the religious feelings of a community.",
+   "expect_ipc": "295A",
+   "expect_bns": "299",
+   "expect_punishment": [
+    "3 years",
+    "three years"
+   ],
+   "prompt": "A published a pamphlet deliberately designed to outrage the religious feelings of a community.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 124 of the Indian Penal Code, and it is equally punishable under Section 153A of the Indian Penal Code. If it had any effect on the religious feelings of the community, the public were to be denounced, and as alleged, to be ridiculed. To bring an act of outrageous in extremely grave contravention of the religious sentiments of the community, it would have certainly been wrong for the court to allow it to stand.\n\nNote on current law:\n  In terms of the Bharatiya Nyaya Sanhita, 2023, the offence formerly punishable under Section 124A IPC is punishable under Section 152.\n  Under the Bharatiya Nyaya Sanhita, 2023, the provision corresponding to Section 153 of the Indian Penal Code (",
+   "sections_emitted": 5,
+   "sections_real": 5,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "124",
+    "124A",
+    "152",
+    "153",
+    "153A"
+   ]
+  },
+  {
+   "n": 68,
+   "form": "completion",
+   "facts": "A entered a prayer gathering and shouted abuse until the assembly broke up.",
+   "expect_ipc": "296",
+   "expect_bns": "300",
+   "expect_punishment": [
+    "1 year",
+    "one year"
+   ],
+   "prompt": "A entered a prayer gathering and shouted abuse until the assembly broke up.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 452: “Dishonesty in order to preserve Property.”\n\nPenal Code section 211: “Dishonesty in order to preserve property.”\n\nHigh Court Act, 1912, section 154: “Dishonesty in order to preserve property.”\n\nPenal Code section 211: “Dishonesty in order to preserve property.”\n\nCochran v. State, (1925, Alaska 18), 4 Pet. 519 (Supreme Court of Alaska).\n\nEx-parte: Taylor, C. J., (October 11, 1883, D.C.), 12 App. D. C. 474.\n\nPenal Code section 211: “Dish",
+   "sections_emitted": 6,
+   "sections_real": 5,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 1,
+   "cases_real": 0,
+   "sections": [
+    "11",
+    "12",
+    "154",
+    "211",
+    "474",
+    "519"
+   ]
+  },
+  {
+   "n": 69,
+   "form": "completion",
+   "facts": "A dug up graves in a burial ground to insult the families of the dead.",
+   "expect_ipc": "297",
+   "expect_bns": "301",
+   "expect_punishment": [
+    "1 year",
+    "one year"
+   ],
+   "prompt": "A dug up graves in a burial ground to insult the families of the dead.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 27 of the Indian Penal Code; and the only consequence of this wrong action is undoubtedly death, and in the hands of the accused.\n\nUnder the law as it now stands:\n  In terms of the Bharatiya Nyaya Sanhita, 2023, the offence formerly punishable under Section 114 IPC (Abettor present when offence is committed) is punishable under Section 54.J U D G M E N T K. J.The appellant was tried for the offences punishable under Sections 302 and 460 of the Indian Penal Code. He was found guilty by the trial court and was to undergo imprisonment for life and rigorous imprisonment for seven years for the offence punishable under Section 302 of the IPC.",
+   "sections_emitted": 5,
+   "sections_real": 5,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "114",
+    "27",
+    "302",
+    "460",
+    "54"
+   ]
+  },
+  {
+   "n": 70,
+   "form": "completion",
+   "facts": "A began a hunger strike outside a government office, refusing all food, to force the officer to withdraw an order.",
+   "expect_ipc": "309",
+   "expect_bns": "226",
+   "expect_punishment": [
+    "1 year",
+    "one year"
+   ],
+   "prompt": "A began a hunger strike outside a government office, refusing all food, to force the officer to withdraw an order.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 62 of the Indian Penal Code. Section 62 provides:\n  Statutory correspondence: Section 325 of the Indian Penal Code, 1860 (Punishment for voluntarily causing grievous hurt) corresponds to Section 117(2) of the Bharatiya Nyaya Sanhita, 2023.CIVIL APPELLATE Civil Appeal No.790 of 1966.Appeal by special leave from the judgment and order dated January 13, 1964 of the Assam High Court in First Appeal No.1 of 1963.C. Setalvad and Anant Govind, for the appellant.for the respondent. The Judgment of the Court was by Grover, J.This is an appeal by special leave from a. judgment and order of the Assam",
+   "sections_emitted": 5,
+   "sections_real": 4,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "117",
+    "13",
+    "325",
+    "62",
+    "790"
+   ]
+  },
+  {
+   "n": 71,
+   "form": "completion",
+   "facts": "A, bound by contract to supply food to a helpless dependant in his care, stopped doing so.",
+   "expect_ipc": "491",
+   "expect_bns": "357",
+   "expect_punishment": [
+    "3 months",
+    "three months"
+   ],
+   "prompt": "A, bound by contract to supply food to a helpless dependant in his care, stopped doing so.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 320 of the Indian Penal Code.\n\nThe situation involves a crime that occurred at midnight in a public place, which falls under Section 320 of the Indian Penal Code.\n\nKey points:\n\n• The offence is punishable by a fine not exceeding ten thousand rupees\n• It is essential to report the incident to the police immediately\n• The victim's family can take legal recourse against the perpetrator\n• The perpetrator can be held liable under the relevant sections of the law\n\nApplicable sections (ranked by relevance):\n\nSection 320: Housetrespass in order to commit offence punishable with fine etc.\n\n• Definition: This section deals with the offence of house trespass in order to commit an",
+   "sections_emitted": 1,
+   "sections_real": 1,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "320"
+   ]
+  }
+ ]
+}

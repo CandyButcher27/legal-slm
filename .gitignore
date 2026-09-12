@@ -85,3 +85,36 @@ data/r1/eval_gen/*
 data/r1/logs/*
 !data/r1/logs/*.log
 docs/*.print.html
+
+# Round 2 reports, same reasoning as r1 above: they are small and they are the
+# record of what the model can do. The five-seed scenario variance alone is
+# seven hours of CPU, and until now its only copy was on a laptop that
+# hard-reset twice in September.
+#
+# TWO DIFFERENCES FROM THE r1 BLOCK. data/r2/reports has SUBDIRECTORIES that
+# r1 did not -- returned/, local/, kit/ -- and each one has to be opened and
+# re-narrowed separately, for the same reason the r1 comment gives: git never
+# descends into an excluded directory, so a negation below one is not even
+# considered. And the re-narrowing lines matter as much as the negations:
+# without `data/r2/*` the whole round becomes tracked, including a4_v4.jsonl,
+# the packed shards and the dry-run tree.
+#
+# archive/*.zip is left excluded deliberately: it is a byte-identical copy of
+# the returned files, verified member by member before it was set aside.
+!data/r2/
+data/r2/*
+!data/r2/reports/
+data/r2/reports/*
+!data/r2/reports/*.json
+!data/r2/reports/*.md
+!data/r2/reports/kit/
+data/r2/reports/kit/*
+!data/r2/reports/kit/*.json
+!data/r2/reports/local/
+data/r2/reports/local/*
+!data/r2/reports/local/*.json
+!data/r2/reports/returned/
+data/r2/reports/returned/*
+!data/r2/reports/returned/*/
+data/r2/reports/returned/*/*
+!data/r2/reports/returned/*/*.json

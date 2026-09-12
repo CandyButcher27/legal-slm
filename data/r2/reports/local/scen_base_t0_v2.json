@@ -1,0 +1,3249 @@
+{
+ "model": "ours:model_bf16.pt",
+ "generated": "2026-09-08T18:58:22",
+ "device": "cuda",
+ "scenarios": 71,
+ "why_handwritten": "bns_scenarios has 2,480 ready-made items but 0 are held out and it was packed at 8x, so our model saw each eight times",
+ "read_separately": "a model that cites nothing scores perfectly on invented_sections and uselessly on correct_section — never sum these",
+ "summary": {
+  "completion": {
+   "n_scenarios": 71,
+   "sections_emitted": 173,
+   "sections_real": 168,
+   "invented_sections": 5,
+   "correct_section_pct": 25.4,
+   "punishment_right_pct": 7.0,
+   "cases_emitted": 0,
+   "cases_real": 0
+  },
+  "instruction": {
+   "n_scenarios": 71,
+   "sections_emitted": 126,
+   "sections_real": 122,
+   "invented_sections": 4,
+   "correct_section_pct": 0.0,
+   "punishment_right_pct": 4.2,
+   "cases_emitted": 0,
+   "cases_real": 0
+  }
+ },
+ "items": [
+  {
+   "n": 1,
+   "form": "completion",
+   "facts": "A shot B during a quarrel. B died at the scene. A had said an hour earlier that he would kill B.",
+   "expect_ipc": "302",
+   "expect_bns": "103",
+   "expect_punishment": [
+    "death",
+    "life"
+   ],
+   "prompt": "A shot B during a quarrel. B died at the scene. A had said an hour earlier that he would kill B.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 105.\n  Corresponding provision: IPC Section 302 (Punishment for murder) — BNS Section 103 (Punishment for murder).IN THE HIGH COURT OF JUDICATURE, ANDHRA PRADESH AT HYDERABAD (Special Original Jurisdiction) THURSDAY, THE TWENTY FOURTH DAY OF FEBRUARY TWO THOUSAND AND FIVE PRESENT THE HON'BLE MR JUSTICE K.C. BHANU WRIT PETITION NO : 2295 of 2005 Between: 1. M.S.P.S.S.R.T.C. Employees Union, Rep. by its General Secretary, S.R.T.C. Employees Union",
+   "sections_emitted": 3,
+   "sections_real": 3,
+   "correct_section": true,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "103",
+    "105",
+    "302"
+   ]
+  },
+  {
+   "n": 2,
+   "form": "completion",
+   "facts": "A struck B once with a stick in a sudden fight, without premeditation. B died of the injury two days later.",
+   "expect_ipc": "304",
+   "expect_bns": "105",
+   "expect_punishment": [
+    "ten years",
+    "life"
+   ],
+   "prompt": "A struck B once with a stick in a sudden fight, without premeditation. B died of the injury two days later.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 105.\n\nKey points:\n\n• The offence is punishable under Section 105.\n• The punishment for this offence is not specified in the provided statute, but it is a serious one.\n• The law provides for a punishment of imprisonment for up to three years.\n• The offence is punishable with fine only.\n\nApplicable sections (ranked by relevance):\n\nSection 105: Punishment for culpable homicide not amounting to murder\n• Definition: This section defines the punishment for culpable homicide not amounting to murder.\n• Historical Context: formerly IPC Section 304\n• Punishment: imprisonment for up to three years\n• When it applies: when the offence is punishable with death or imprisonment for",
+   "sections_emitted": 2,
+   "sections_real": 2,
+   "correct_section": true,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "105",
+    "304"
+   ]
+  },
+  {
+   "n": 3,
+   "form": "completion",
+   "facts": "A fired at B intending to kill him. B survived after emergency surgery.",
+   "expect_ipc": "307",
+   "expect_bns": "109",
+   "expect_punishment": [
+    "ten years",
+    "life"
+   ],
+   "prompt": "A fired at B intending to kill him. B survived after emergency surgery.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": "\n\n302 of the Indian Penal Code. The appellant was charged with the offence of murder\n\nunder Section 302 of the Indian Penal Code. The appellant was convicted of the offence\n\nof murder under Section 302 of the Indian Penal Code and sentenced to imprisonment for\n\nlife.\n\nThe appellant was charged with the offence of murder under Section 302 of the Indian\n\nPenal Code and was convicted of the offence of murder under Section 302 of the Indian\n\nPenal Code. The appellant was sentenced to imprisonment for life.\n\nThe appellant appealed to the High Court of Judicature at Bombay. The High Court\n\naffirmed the conviction and sentence of the appellant. The appellant then",
+   "sections_emitted": 1,
+   "sections_real": 1,
+   "correct_section": false,
+   "punishment_right": true,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "302"
+   ]
+  },
+  {
+   "n": 4,
+   "form": "completion",
+   "facts": "A sold B a plot of land he did not own, took the money and vanished.",
+   "expect_ipc": "420",
+   "expect_bns": "318",
+   "expect_punishment": [
+    "seven years"
+   ],
+   "prompt": "A sold B a plot of land he did not own, took the money and vanished.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 316(2) of the Indian Penal Code.\n\nUnder the law as it now stands:\n  Section 316(5) of the Bharatiya Nyaya Sanhita, 2023 replaces Section 409 of the Indian Penal Code, 1860 (Criminal breach of trust by public servant, or by banker, merchant or agent).IN THE HIGH COURT OF JUDICATURE, ANDHRA PRADESH AT HYDERABAD (Special Original Jurisdiction) WEDNESDAY, THE TWENTY SEVENTH DAY OF APRIL TWO THOUSAND AND FIVE PRESENT THE HON'BLE MR JUSTICE K.C. BHANU WRIT PETITION NO : 10755 of 2005",
+   "sections_emitted": 2,
+   "sections_real": 2,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "316",
+    "409"
+   ]
+  },
+  {
+   "n": 5,
+   "form": "completion",
+   "facts": "A, a bank manager, moved customer deposits into an account he controlled.",
+   "expect_ipc": "409",
+   "expect_bns": "316",
+   "expect_punishment": [
+    "ten years",
+    "life"
+   ],
+   "prompt": "A, a bank manager, moved customer deposits into an account he controlled.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 5 of the Indian Penal Code (IPC). The Indian Penal Code defines the offence of criminal breach of trust as follows:\n\n\"5. Criminal breach of trust. -- Whoever, being in any manner entrusted with property, or with any dominion over property, dishonestly misappropriates or converts to his own use that property, or dishonestly uses or disposes of that property in violation of any direction of law prescribing the mode in which such trust is to be discharged, or of any legal contract, express or implied, which he has made touching the discharge of such trust, or wilfully suffers any other person so to do, commits criminal breach of trust.\"\n\nThe offence of criminal breach of trust is punishable under",
+   "sections_emitted": 0,
+   "sections_real": 0,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": []
+  },
+  {
+   "n": 6,
+   "form": "completion",
+   "facts": "A and B agreed to rob a jeweller and bought tools for the purpose. They were arrested before the robbery.",
+   "expect_ipc": "120B",
+   "expect_bns": "61",
+   "expect_punishment": [
+    "conspiracy"
+   ],
+   "prompt": "A and B agreed to rob a jeweller and bought tools for the purpose. They were arrested before the robbery.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 397 of the Indian Penal Code.\n\nUnder the law as it now stands:\n  Section 310 of the Bharatiya Nyaya Sanhita, 2023 (Robbery) replaces Section 392 of the Indian Penal Code, 1860 (Punishment for robbery).IN THE HIGH COURT OF JUDICATURE, ANDHRA PRADESH AT HYDERABAD (Special Original Jurisdiction) THURSDAY, THE TWENTY FOURTH DAY OF FEBRUARY TWO THOUSAND AND FIVE PRESENT THE HON'BLE MR JUSTICE K.C. BHANU WRIT PETITION NO : 2499 of 2005 Between: 1. M.S.P.S.S.R.T",
+   "sections_emitted": 3,
+   "sections_real": 3,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "310",
+    "392",
+    "397"
+   ]
+  },
+  {
+   "n": 7,
+   "form": "completion",
+   "facts": "A and B beat C together, each striking him, having planned the attack beforehand.",
+   "expect_ipc": "34",
+   "expect_bns": "3",
+   "expect_punishment": [
+    "common intention"
+   ],
+   "prompt": "A and B beat C together, each striking him, having planned the attack beforehand.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 324, Indian Penal Code.\n\nKey points:\n\n• The offence is punishable with imprisonment\n• The term of imprisonment can range from one to five years\n• The offence is considered serious enough to warrant a criminal trial\n• The victim's life is at stake\n\nApplicable sections (ranked by relevance):\n\nSection 118(1): Voluntarily causing hurt\n• Definition: This section defines the offence of voluntarily causing hurt to another person\n• Historical Context: formerly IPC Section 118(1)\n• Punishment: imprisonment for up to one year, or a fine, or both\n• When it applies: when a person voluntarily causes hurt to another person\n• Your case:",
+   "sections_emitted": 2,
+   "sections_real": 2,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "118",
+    "324"
+   ]
+  },
+  {
+   "n": 8,
+   "form": "completion",
+   "facts": "A's husband and mother-in-law harassed her persistently over dowry demands.",
+   "expect_ipc": "498A",
+   "expect_bns": "85",
+   "expect_punishment": [
+    "three years"
+   ],
+   "prompt": "A's husband and mother-in-law harassed her persistently over dowry demands.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 498A IPC.\n\nApplicable sections (ranked by relevance):\n\nSection 498A: Definition of cruelty\n\n• Definition: Cruelty means any willful conduct which is of such a nature as is likely to drive the woman to commit suicide or to cause grave injury or danger to life, limb or health (whether mental or physical) of the woman or Harassment includes any willful conduct which is of such a nature as is likely to drive the woman to commit suicide or to cause grave injury or danger to life, limb or health (whether mental or physical) of the woman or Harassment includes any willful conduct which is of such a nature as is likely to drive the woman to",
+   "sections_emitted": 1,
+   "sections_real": 1,
+   "correct_section": true,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "498A"
+   ]
+  },
+  {
+   "n": 9,
+   "form": "completion",
+   "facts": "A gave sworn evidence he knew to be false in a criminal trial.",
+   "expect_ipc": "193",
+   "expect_bns": "229",
+   "expect_punishment": [
+    "seven years"
+   ],
+   "prompt": "A gave sworn evidence he knew to be false in a criminal trial.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 193 of the Indian Penal Code.\n\nUnder the law as it now stands:\n  Section 229 of the Bharatiya Nyaya Sanhita, 2023 (Punishment for false evidence) replaces Section 193 of the Indian Penal Code, 1860 (Punishment for false evidence).IN THE HIGH COURT OF JUDICATURE, ANDHRA PRADESH AT HYDERABAD (Special Original Jurisdiction) THURSDAY, THE TWENTY FIRST DAY OF APRIL TWO THOUSAND AND FIVE PRESENT THE HON'BLE MR JUSTICE G. BIKSHAPATHY and THE HON'BLE MR JUSTICE P.S.NARAYANA WRIT PETITION NO : 1075 of 2005 Between:",
+   "sections_emitted": 2,
+   "sections_real": 2,
+   "correct_section": true,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "193",
+    "229"
+   ]
+  },
+  {
+   "n": 10,
+   "form": "completion",
+   "facts": "A took B's bicycle from outside a shop, intending to keep it.",
+   "expect_ipc": "378",
+   "expect_bns": "303",
+   "expect_punishment": [
+    "theft"
+   ],
+   "prompt": "A took B's bicycle from outside a shop, intending to keep it.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 54 of the Indian Penal Code.\n\nThe provisions cited above now read as follows under the Bharatiya Nyaya Sanhita, 2023:\n  Section 54 of the Indian Penal Code (Commutation of sentence of death) now appears as Section 5 of the Bharatiya Nyaya Sanhita, 2023 (Commutation of sentence).IN THE HIGH COURT OF JUDICATURE, ANDHRA PRADESH AT HYDERABAD (Special Original Jurisdiction) THURSDAY, THE TWENTY FIRST DAY OF APRIL TWO THOUSAND AND FIVE PRESENT THE HON'BLE MR JUSTICE G. BIKSHAPATHY and THE HON'BLE MR JUSTICE P.S.NARAYANA",
+   "sections_emitted": 2,
+   "sections_real": 2,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "5",
+    "54"
+   ]
+  },
+  {
+   "n": 11,
+   "form": "completion",
+   "facts": "A entered B's house at night through a window intending to steal.",
+   "expect_ipc": "457",
+   "expect_bns": "331",
+   "expect_punishment": [
+    "house-breaking",
+    "night"
+   ],
+   "prompt": "A entered B's house at night through a window intending to steal.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": "\n\n409 of the Indian Penal Code.\n\nThe appellant was charged with the offence of robbery. The appellant pleaded not\nguilty to the charge. The trial proceeded. The appellant was convicted of the offence\nof robbery and was sentenced to imprisonment for life.\n\nThe appellant appealed to the High Court. The High Court confirmed the conviction\nand sentence. The appellant now appeals to this Court.\n\nThe appellant's case was that he had been robbed by B.\n\nThe appellant's case was that he had been robbed by B.\n\nThe appellant's case was that he had been robbed by B.\n\nThe appellant's case was that he had been robbed by",
+   "sections_emitted": 1,
+   "sections_real": 1,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "409"
+   ]
+  },
+  {
+   "n": 12,
+   "form": "completion",
+   "facts": "A threatened to publish embarrassing photographs of B unless B paid him money.",
+   "expect_ipc": "384",
+   "expect_bns": "308",
+   "expect_punishment": [
+    "extortion"
+   ],
+   "prompt": "A threatened to publish embarrassing photographs of B unless B paid him money.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 504 of the Indian Penal Code.\n\nNote on current law:\n  Section 504 of the Indian Penal Code (Intentional insult with intent to provoke breach of the peace) now appears as Section 352 of the Bharatiya Nyaya Sanhita, 2023 (Tampering with property mark with intent to cause injury).IN THE HIGH COURT OF JUDICATURE, ANDHRA PRADESH AT HYDERABAD (Special Original Jurisdiction) WEDNESDAY, THE TWENTY SEVENTH DAY OF APRIL TWO THOUSAND AND FIVE PRESENT THE HON'BLE MR JUSTICE K.C. BHANU WRIT PETITION NO : 10759 of",
+   "sections_emitted": 2,
+   "sections_real": 2,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "352",
+    "504"
+   ]
+  },
+  {
+   "n": 13,
+   "form": "completion",
+   "facts": "A published a false statement that B had stolen from his employer, damaging B's reputation.",
+   "expect_ipc": "499",
+   "expect_bns": "356",
+   "expect_punishment": [
+    "defamation"
+   ],
+   "prompt": "A published a false statement that B had stolen from his employer, damaging B's reputation.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 471 of the Indian Penal Code.\n\nThe provisions cited above now read as follows under the Bharatiya Nyaya Sanhita, 2023:\n  Section 2(9) of the Bharatiya Nyaya Sanhita, 2023 replaces Section 25 of the Indian Penal Code, 1860 (“Fraudulently”).\n  Section 307 of the Indian Penal Code (Attempt to murder) now appears as Section 109 of the Bharatiya Nyaya Sanhita, 2023 (Attempt to murder).\n  Section 316(2) of the Bharatiya Nyaya Sanhita, 2023 replaces Section 406 of the Indian Penal Code, 1860 (Punishment for criminal breach of trust).\n  Section 317(3) of the Bharatiya Nyaya Sanhita, 2023 replaces Section 411 of the Indian Penal Code, 1860 (Dish",
+   "sections_emitted": 9,
+   "sections_real": 9,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "109",
+    "2",
+    "25",
+    "307",
+    "316",
+    "317",
+    "406",
+    "411"
+   ]
+  },
+  {
+   "n": 14,
+   "form": "completion",
+   "facts": "A threatened to burn down B's shop unless B withdrew a police complaint.",
+   "expect_ipc": "506",
+   "expect_bns": "351",
+   "expect_punishment": [
+    "two years",
+    "seven years"
+   ],
+   "prompt": "A threatened to burn down B's shop unless B withdrew a police complaint.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 308(2) of the Indian Penal Code.\n\nUnder the law as it now stands:\n  Section 308(4) of the Bharatiya Nyaya Sanhita, 2023 replaces Section 308(5) of the Indian Penal Code, 1860.\n  Section 326(f) of the Indian Penal Code (Voluntarily causing grievous hurt by dangerous weapons or means) now appears as Section 118 of the Bharatiya Nyaya Sanhita, 2023 (Voluntarily causing hurt by dangerous weapons or means).IN THE HIGH COURT OF JUDICATURE, ANDHRA PRADESH AT HYDERABAD (Special Original Jurisdiction) THURSDAY, THE TWENTY FOURTH DAY OF FEBRUARY TWO THOUS",
+   "sections_emitted": 3,
+   "sections_real": 3,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "118",
+    "308",
+    "326"
+   ]
+  },
+  {
+   "n": 15,
+   "form": "completion",
+   "facts": "A received a motorcycle he knew to be stolen and kept it in his garage.",
+   "expect_ipc": "411",
+   "expect_bns": "317",
+   "expect_punishment": [
+    "three years"
+   ],
+   "prompt": "A received a motorcycle he knew to be stolen and kept it in his garage.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 411 of the Indian Penal Code.\n\nUnder the law as it now stands:\n  Section 317(2) of the Bharatiya Nyaya Sanhita, 2023 replaces Section 411 of the Indian Penal Code, 1860 (Dishonestly receiving stolen property).IN THE HIGH COURT OF JUDICATURE, ANDHRA PRADESH AT HYDERABAD (Special Original Jurisdiction) THURSDAY, THE TWENTY FIRST DAY OF APRIL TWO THOUSAND AND FIVE PRESENT THE HON'BLE MR JUSTICE K.C. BHANU WRIT PETITION NO : 9952 of 2005 Between: 1. M.S.P.S.S.R.",
+   "sections_emitted": 2,
+   "sections_real": 2,
+   "correct_section": true,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "317",
+    "411"
+   ]
+  },
+  {
+   "n": 16,
+   "form": "completion",
+   "facts": "A punched B in the face, causing a broken nose.",
+   "expect_ipc": "323",
+   "expect_bns": "115",
+   "expect_punishment": [
+    "one year",
+    "three years"
+   ],
+   "prompt": "A punched B in the face, causing a broken nose.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 307 of the Indian Penal Code.\n\nNote on current law:\n  Section 118(1) of the Bharatiya Nyaya Sanhita, 2023 replaces Section 324 of the Indian Penal Code, 1860 (Voluntarily causing hurt by dangerous weapons or means).IN THE HIGH COURT OF JUDICATURE, ANDHRA PRADESH AT HYDERABAD (Special Original Jurisdiction) WEDNESDAY, THE TWENTY SEVENTH DAY OF APRIL TWO THOUSAND AND FIVE PRESENT THE HON'BLE MR JUSTICE K.C. BHANU WRIT PETITION NO : 10755 of 2005 Between: 1. M.S.P.S.S",
+   "sections_emitted": 3,
+   "sections_real": 3,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "118",
+    "307",
+    "324"
+   ]
+  },
+  {
+   "n": 17,
+   "form": "completion",
+   "facts": "A confined B in a room for four days against his will.",
+   "expect_ipc": "343",
+   "expect_bns": "127",
+   "expect_punishment": [
+    "confinement"
+   ],
+   "prompt": "A confined B in a room for four days against his will.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 105 of the Indian Penal Code.\n\nUnder the law as it now stands:\n  Section 105 of the Bharatiya Nyaya Sanhita, 2023 (Punishment for culpable homicide not amounting to murder) replaces Section 304 of the Indian Penal Code, 1860 (Punishment for culpable homicide not amounting to murder).IN THE HIGH COURT OF JUDICATURE, ANDHRA PRADESH AT HYDERABAD (Special Original Jurisdiction) THURSDAY, THE TWENTY FOURTH DAY OF FEBRUARY TWO THOUSAND AND FIVE PRESENT THE HON'BLE MR JUSTICE K.C. BHANU WRIT PETITION NO : 2295 of 2005 Between: 1. M.",
+   "sections_emitted": 2,
+   "sections_real": 2,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "105",
+    "304"
+   ]
+  },
+  {
+   "n": 18,
+   "form": "completion",
+   "facts": "A set fire to B's warehouse intending to destroy it.",
+   "expect_ipc": "436",
+   "expect_bns": "326",
+   "expect_punishment": [
+    "fire",
+    "explosive"
+   ],
+   "prompt": "A set fire to B's warehouse intending to destroy it.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 326(b) of the Indian Penal Code.\n\nUnder the law as it now stands:\n  Section 118(1) of the Bharatiya Nyaya Sanhita, 2023 replaces Section 324 of the Indian Penal Code, 1860 (Voluntarily causing hurt by dangerous weapons or means).\n  Section 326(f) of the Indian Penal Code (Voluntarily causing grievous hurt by dangerous weapons or means) now appears as Section 118 of the Bharatiya Nyaya Sanhita, 2023 (Voluntarily causing hurt by dangerous weapons or means).IN THE HIGH COURT OF JUDICATURE, ANDHRA PRADESH AT HYDERABAD (Special Original Jurisdiction) MONDAY, THE TWENTY FIFTH DAY OF APRIL",
+   "sections_emitted": 3,
+   "sections_real": 3,
+   "correct_section": true,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "118",
+    "324",
+    "326"
+   ]
+  },
+  {
+   "n": 19,
+   "form": "completion",
+   "facts": "A forged B's signature on a cheque and presented it for payment.",
+   "expect_ipc": "465",
+   "expect_bns": "336",
+   "expect_punishment": [
+    "forgery"
+   ],
+   "prompt": "A forged B's signature on a cheque and presented it for payment.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 467 of the Indian Penal Code.\n\nUnder the law as it now stands:\n  Section 338 of the Bharatiya Nyaya Sanhita, 2023 (Forgery of valuable security, will, etc) replaces Section 467 of the Indian Penal Code, 1860 (Forgery of valuable security, will, etc).IN THE HIGH COURT OF JUDICATURE, ANDHRA PRADESH AT HYDERABAD (Special Original Jurisdiction) MONDAY, THE TWENTY FIFTH DAY OF APRIL TWO THOUSAND AND FIVE PRESENT THE HON'BLE MR JUSTICE K.C. BHANU WRIT PETITION NO : 9952 of 2005 Between: 1. M",
+   "sections_emitted": 2,
+   "sections_real": 2,
+   "correct_section": false,
+   "punishment_right": true,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "338",
+    "467"
+   ]
+  },
+  {
+   "n": 20,
+   "form": "completion",
+   "facts": "A promoted hatred between two religious communities in a public speech.",
+   "expect_ipc": "153A",
+   "expect_bns": "196",
+   "expect_punishment": [
+    "three years"
+   ],
+   "prompt": "A promoted hatred between two religious communities in a public speech.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 153A of the Indian Penal Code.\n\nUnder the law as it now stands:\n  Section 153A of the Indian Penal Code (Promoting enmity between different groups on grounds of religion, race, place of birth, re) now appears as Section 196 of the Bharatiya Nyaya Sanhita, 2023 (Promoting enmity between different groups on grounds of religion, race, place of birth, re).IN THE HIGH COURT OF JUDICATURE, ANDHRA PRADESH AT HYDERABAD (Special Original Jurisdiction) THURSDAY, THE TWENTY FOURTH DAY OF FEBRUARY TWO THOUSAND AND FIVE PRESENT THE HON'",
+   "sections_emitted": 2,
+   "sections_real": 2,
+   "correct_section": true,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "153A",
+    "196"
+   ]
+  },
+  {
+   "n": 21,
+   "form": "completion",
+   "facts": "A kidnapped a child under ten years intending to demand ransom.",
+   "expect_ipc": "364A",
+   "expect_bns": "140",
+   "expect_punishment": [
+    "death",
+    "life"
+   ],
+   "prompt": "A kidnapped a child under ten years intending to demand ransom.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 140(1) of the Indian Penal Code.\n\nUnder the law as it now stands:\n  Section 140 of the Indian Penal Code (Wearing garb or carrying token used by soldier, sailor or airman) now appears as Section 168 of the Bharatiya Nyaya Sanhita, 2023 (Wearing garb or carrying token used by soldier, sailor or airman).\n  Section 140 of the Indian Penal Code (Wearing garb or carrying token used by soldier, sailor or airman) now appears as Section 168 of the Bharatiya Nyaya Sanhita, 2023 (Wearing garb or carrying token used by soldier, sailor or airman).\n  Section 103 of the Bharatiya Nyaya Sanhita, 2023 (Punishment for murder) replaces",
+   "sections_emitted": 3,
+   "sections_real": 3,
+   "correct_section": true,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "103",
+    "140",
+    "168"
+   ]
+  },
+  {
+   "n": 22,
+   "form": "completion",
+   "facts": "A drove a car dangerously through a crowded market, injuring two pedestrians.",
+   "expect_ipc": "279",
+   "expect_bns": "281",
+   "expect_punishment": [
+    "rash",
+    "negligent"
+   ],
+   "prompt": "A drove a car dangerously through a crowded market, injuring two pedestrians.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": "\n\n304 of the Indian Penal Code. The appellant was charged with the offence under Section\n\n304 of the Indian Penal Code. The appellant was acquitted of the charge under Section\n\n304 of the Indian Penal Code.\n\nThe appellant was convicted of the offence under Section 304 of the Indian Penal Code\n\nand was sentenced to undergo rigorous imprisonment for a period of seven years.\n\nThe appellant has challenged the conviction and sentence on the ground that the\n\nappellant was not given adequate opportunity to defend himself.\n\nThe appellant was charged with the offence under Section 304 of the Indian Penal\n\nCode. The appellant was acquitted of the charge under Section 304 of the Indian Penal\n",
+   "sections_emitted": 1,
+   "sections_real": 1,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "304"
+   ]
+  },
+  {
+   "n": 23,
+   "form": "completion",
+   "facts": "A drove his lorry at speed through a red light and knocked down a pedestrian, who died at the hospital. A had not intended to hurt anyone.",
+   "expect_ipc": "304A",
+   "expect_bns": "106",
+   "expect_punishment": [
+    "5 years",
+    "five years"
+   ],
+   "prompt": "A drove his lorry at speed through a red light and knocked down a pedestrian, who died at the hospital. A had not intended to hurt anyone.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 299 of the Indian Penal Code, 1860 (for short, 'IPC').\n\nUnder the law as it now stands:\n  Section 299 of the Indian Penal Code (Culpable homicide) now appears as Section 100 of the Bharatiya Nyaya Sanhita, 2023 (Culpable homicide).\n  Section 101 of the Bharatiya Nyaya Sanhita, 2023 (Murder) replaces Section 300 of the Indian Penal Code, 1860 (Murder).\n  Section 302 of the Indian Penal Code (Punishment for murder) now appears as Section 103 of the Bharatiya Nyaya Sanhita, 2023 (Punishment for murder).\n  Section 304 of the Indian Penal Code (Punishment for culpable homicide not amounting to murder) now appears as Section 105 of the Bharatiya Nyaya",
+   "sections_emitted": 8,
+   "sections_real": 8,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "100",
+    "101",
+    "103",
+    "105",
+    "299",
+    "300",
+    "302",
+    "304"
+   ]
+  },
+  {
+   "n": 24,
+   "form": "completion",
+   "facts": "A slashed B across the arm with a knife during an argument, causing a deep wound.",
+   "expect_ipc": "324",
+   "expect_bns": "118(1)",
+   "expect_punishment": [
+    "3 years",
+    "three years"
+   ],
+   "prompt": "A slashed B across the arm with a knife during an argument, causing a deep wound.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 307 of the Indian Penal Code.\n\nNote on current law:\n  Section 118(1) of the Bharatiya Nyaya Sanhita, 2023 replaces Section 324 of the Indian Penal Code, 1860 (Voluntarily causing hurt by dangerous weapons or means).IN THE HIGH COURT OF JUDICATURE, ANDHRA PRADESH AT HYDERABAD (Special Original Jurisdiction) WEDNESDAY, THE TWENTY SEVENTH DAY OF APRIL TWO THOUSAND AND FIVE PRESENT THE HON'BLE MR JUSTICE K.C. BHANU WRIT PETITION NO : 10755 of 2005 Between: 1. M.S.P.S.S",
+   "sections_emitted": 3,
+   "sections_real": 3,
+   "correct_section": true,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "118",
+    "307",
+    "324"
+   ]
+  },
+  {
+   "n": 25,
+   "form": "completion",
+   "facts": "A beat B with an iron rod, fracturing his skull. B was in hospital for three weeks.",
+   "expect_ipc": "325",
+   "expect_bns": "117(2)",
+   "expect_punishment": [
+    "7 years",
+    "seven years"
+   ],
+   "prompt": "A beat B with an iron rod, fracturing his skull. B was in hospital for three weeks.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 325 of the Indian Penal Code.\n\nUnder the law as it now stands:\n  Section 118(1) of the Bharatiya Nyaya Sanhita, 2023 replaces Section 324 of the Indian Penal Code, 1860 (Voluntarily causing hurt by dangerous weapons or means).\n  Section 325 of the Indian Penal Code (Punishment for voluntarily causing grievous hurt) now appears as Section 117(2) of the Bharatiya Nyaya Sanhita, 2023.\n  Section 118 of the Bharatiya Nyaya Sanhita, 2023 (Voluntarily causing hurt by dangerous weapons or means) replaces Section 326 of the Indian Penal Code, 1860 (Voluntarily causing grievous hurt by dangerous weapons or means).IN THE HIGH COURT OF JUDICATURE, ANDHRA PRADESH AT",
+   "sections_emitted": 5,
+   "sections_real": 5,
+   "correct_section": true,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "117",
+    "118",
+    "324",
+    "325",
+    "326"
+   ]
+  },
+  {
+   "n": 26,
+   "form": "completion",
+   "facts": "A stood in a doorway and refused to let B pass, blocking his way for several minutes.",
+   "expect_ipc": "341",
+   "expect_bns": "127",
+   "expect_punishment": [
+    "1 year",
+    "one year"
+   ],
+   "prompt": "A stood in a doorway and refused to let B pass, blocking his way for several minutes.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 308(2).\n\nKey points:\n\n• The offence is committed when a person, with the intention of committing a crime, does any act towards it\n• The act is done in a manner that the law regards as likely to cause death or grievous hurt\n• The person committing the act knows that it is so imminently dangerous that it must in all probability cause death or such bodily injury as is likely to cause death\n• The law applies to all cases where the act is committed\n• The punishment for this offence can be severe\n\nApplicable sections (ranked by relevance):\n\nSection 308(2): Punishment for attempting to commit culpable homicide\n• Definition: This section defines",
+   "sections_emitted": 1,
+   "sections_real": 1,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "308"
+   ]
+  },
+  {
+   "n": 27,
+   "form": "completion",
+   "facts": "A took a fourteen-year-old boy away from his father's house without the father's consent.",
+   "expect_ipc": "363",
+   "expect_bns": "137(2)",
+   "expect_punishment": [
+    "7 years",
+    "seven years"
+   ],
+   "prompt": "A took a fourteen-year-old boy away from his father's house without the father's consent.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 366A of the Indian Penal Code.\n\nThe provisions cited above now read as follows under the Bharatiya Nyaya Sanhita, 2023:\n  Section 366A of the Indian Penal Code (Procurement of minor girl) now appears as Section 96 of the Bharatiya Nyaya Sanhita, 2023 (Procurement of child).IN THE HIGH COURT OF JUDICATURE, ANDHRA PRADESH AT HYDERABAD (Special Original Jurisdiction) THURSDAY, THE TWENTY FOURTH DAY OF FEBRUARY TWO THOUSAND AND FIVE PRESENT THE HON'BLE MR JUSTICE K.C. BHANU WRIT PETITION NO : 2295 of",
+   "sections_emitted": 2,
+   "sections_real": 2,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "366A",
+    "96"
+   ]
+  },
+  {
+   "n": 28,
+   "form": "completion",
+   "facts": "A mixed a sedative into B's drink so that B would fall asleep.",
+   "expect_ipc": "328",
+   "expect_bns": "123",
+   "expect_punishment": [
+    "10 years",
+    "ten years"
+   ],
+   "prompt": "A mixed a sedative into B's drink so that B would fall asleep.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 66(1) of the Indian Penal Code.\n\n[Section 66 amended: No. 3 of 1891 s. 3.]\n\n[66.1] A person who, without lawful authority, administers a sedative to a person who is under the age of eighteen years, or who is a minor, or who is under the age of eighteen years, or who is a woman, or who is a woman with a disability, or who is a person incapable of giving consent, commits an offence.\n\n[66.2] A person who, without lawful authority, administers a sedative to a person who is under the age of eighteen years, or who is a woman",
+   "sections_emitted": 1,
+   "sections_real": 1,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "66"
+   ]
+  },
+  {
+   "n": 29,
+   "form": "completion",
+   "facts": "A repeatedly told B that he should end his life, and B took his own life the next day.",
+   "expect_ipc": "306",
+   "expect_bns": "108",
+   "expect_punishment": [
+    "10 years",
+    "ten years"
+   ],
+   "prompt": "A repeatedly told B that he should end his life, and B took his own life the next day.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 302 of the Indian Penal Code.\n\nUnder the law as it now stands:\n  Section 103 of the Bharatiya Nyaya Sanhita, 2023 (Punishment for murder) replaces Section 302 of the Indian Penal Code, 1860 (Punishment for murder).IN THE HIGH COURT OF JUDICATURE, ANDHRA PRADESH AT HYDERABAD (Special Original Jurisdiction) THURSDAY, THE TWENTY FOURTH DAY OF FEBRUARY TWO THOUSAND AND FIVE PRESENT THE HON'BLE MR JUSTICE K.C. BHANU WRIT PETITION NO : 2295 of 2005 Between: 1. M.S.P.S.S.R.",
+   "sections_emitted": 2,
+   "sections_real": 2,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "103",
+    "302"
+   ]
+  },
+  {
+   "n": 30,
+   "form": "completion",
+   "facts": "A grabbed B, a woman, by the arm and pulled at her clothing in a crowded bus.",
+   "expect_ipc": "354",
+   "expect_bns": "74",
+   "expect_punishment": [
+    "1 year",
+    "5 years",
+    "five years",
+    "one year"
+   ],
+   "prompt": "A grabbed B, a woman, by the arm and pulled at her clothing in a crowded bus.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 354.\n\n[Sections 3 and 4 omitted under the Reprints Act 1984 s. 7(4)(e).]\n\n4. Offences\n\n(1) A person commits an offence if —\n(a) he or she is a person who is under the age of 16 years; and\n(b) the offence is committed against a child under the age of 16 years.\n(2) A person commits an offence if —\n(a) he or she is under the age of 16 years; and\n(b) the offence is committed against a child under the age of 16 years.\n\n5. Definition of child\n(1) A child is a",
+   "sections_emitted": 2,
+   "sections_real": 2,
+   "correct_section": true,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "16",
+    "354"
+   ]
+  },
+  {
+   "n": 31,
+   "form": "completion",
+   "facts": "A made unwelcome sexual remarks to a woman colleague and showed her pornographic images.",
+   "expect_ipc": "354A",
+   "expect_bns": "75",
+   "expect_punishment": [
+    "3 years",
+    "three years"
+   ],
+   "prompt": "A made unwelcome sexual remarks to a woman colleague and showed her pornographic images.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 377 IPC.\n\nKey points:\n\n• The offence is punishable with imprisonment for life or imprisonment for a term that may extend to ten years.\n\n• The offender must have sexual intercourse with a woman.\n\n• The victim must be a woman.\n\n• The offence is committed with the intention of committing a sexual act on a woman.\n\n• The offender must have knowledge that the victim is a woman.\n\n• The victim must not consent.\n\n• The offence is committed with the intention of gratifying unnatural desires.\n\n• The offence is a serious crime.\n\n• The offender must have knowledge that the victim is a woman.\n\n",
+   "sections_emitted": 1,
+   "sections_real": 1,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "377"
+   ]
+  },
+  {
+   "n": 32,
+   "form": "completion",
+   "facts": "A had sexual intercourse with B without her consent.",
+   "expect_ipc": "376",
+   "expect_bns": "64",
+   "expect_punishment": [
+    "10 years",
+    "life",
+    "ten years"
+   ],
+   "prompt": "A had sexual intercourse with B without her consent.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 63 of the Indian Penal Code, 1860 (IPC).\n\nThe situation involves a serious crime, and the exact punishment for this crime can vary depending on the specific circumstances of the case.\n\nKey points:\n\n• The offence is punishable under Section 63 of the IPC.\n• The punishment for this crime can be severe, including imprisonment for life.\n• B had sexual intercourse with a person without her consent, and this is a serious crime.\n• The law provides for a minimum punishment of seven years.\n\nApplicable sections (ranked by relevance):\n\nSection 63: Rape\n• Definition: This section defines the offence of rape, which includes sexual intercourse with a",
+   "sections_emitted": 1,
+   "sections_real": 1,
+   "correct_section": false,
+   "punishment_right": true,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "63"
+   ]
+  },
+  {
+   "n": 33,
+   "form": "completion",
+   "facts": "A recruited a girl of sixteen with false promises of employment and handed her to a third party for money.",
+   "expect_ipc": "370",
+   "expect_bns": "143",
+   "expect_punishment": [
+    "10 years",
+    "7 years",
+    "seven years",
+    "ten years"
+   ],
+   "prompt": "A recruited a girl of sixteen with false promises of employment and handed her to a third party for money.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 84 of the Bharatiya Nyaya Sanhita.\n\nKey points:\n\n• The offence is punishable with imprisonment\n• The term of imprisonment may extend to seven years\n• The offence is also punishable with fine\n• The offence is defined as any act or omission that causes or is likely to cause by an act an injury, danger, or alarm to a person, or damage to property, or annoyance to a person's cohabitation\n\nApplicable sections (ranked by relevance):\n\nSection 84: Offence\n• Definition: This section defines the offence of a person causing an injury, danger, or alarm by an act or omission that causes or is likely to cause by an act an injury",
+   "sections_emitted": 1,
+   "sections_real": 1,
+   "correct_section": false,
+   "punishment_right": true,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "84"
+   ]
+  },
+  {
+   "n": 34,
+   "form": "completion",
+   "facts": "B died of burns within five years of marriage, and there was evidence of dowry demands by her husband shortly before.",
+   "expect_ipc": "304B",
+   "expect_bns": "80",
+   "expect_punishment": [
+    "7 years",
+    "life",
+    "seven years"
+   ],
+   "prompt": "B died of burns within five years of marriage, and there was evidence of dowry demands by her husband shortly before.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 304B IPC.\n\nNote on current law:\n  Section 85 of the Bharatiya Nyaya Sanhita, 2023 (Husband or relative of husband of a woman subjecting her to cruelty) replaces Section 498A of the Indian Penal Code, 1860 (Husband or relative of husband of a woman subjecting her to cruelty).IN THE HIGH COURT OF JUDICATURE, ANDHRA PRADESH AT HYDERABAD (Special Original Jurisdiction) THURSDAY, THE TWENTY FIRST DAY OF APRIL TWO THOUSAND AND FIVE PRESENT THE HON'BLE MR JUSTICE G. BIKSHAPATHY and THE HON'BLE MR JUSTICE P.S.",
+   "sections_emitted": 3,
+   "sections_real": 3,
+   "correct_section": true,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "304B",
+    "498A",
+    "85"
+   ]
+  },
+  {
+   "n": 35,
+   "form": "completion",
+   "facts": "A entered B's house while the family slept and took jewellery from a cupboard.",
+   "expect_ipc": "380",
+   "expect_bns": "305",
+   "expect_punishment": [
+    "7 years",
+    "seven years"
+   ],
+   "prompt": "A entered B's house while the family slept and took jewellery from a cupboard.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 411 IPC.\n\nKey points:\n\n• The offence is punishable with imprisonment for life or imprisonment for a term that may extend to ten years.\n• The offender must have committed the offence with the intention of committing theft or receiving stolen property.\n• The punishment for this offence is imprisonment for life or imprisonment for a term that may extend to ten years.\n• The offender must have committed the offence with the intention of committing theft or receiving stolen property.\n\nApplicable sections (ranked by relevance):\n\nSection 411: Punishment for theft\n• Definition: This section defines the punishment for committing theft or receiving stolen property.\n• Historical Context: formerly IPC Section 411.\n•",
+   "sections_emitted": 1,
+   "sections_real": 1,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "411"
+   ]
+  },
+  {
+   "n": 36,
+   "form": "completion",
+   "facts": "A snatched a bag from B in the street, pushing B to the ground to get it.",
+   "expect_ipc": "392",
+   "expect_bns": "309",
+   "expect_punishment": [
+    "10 years",
+    "ten years"
+   ],
+   "prompt": "A snatched a bag from B in the street, pushing B to the ground to get it.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 309.\n\nKey points:\n\n• The offence is committed when someone intentionally causes another person to believe that they are about to be married.\n• The offence is committed when the person causes another person to believe that they are lawfully married.\n• The offence is punishable under the law.\n• The punishment for this offence is imprisonment.\n\nApplicable sections (ranked by relevance):\n\nSection 309: Punishment for robbery\n• Definition: This section defines the punishment for robbery.\n• Historical Context: formerly IPC Section 309.\n• Punishment: imprisonment for up to 10 years.\n• When it applies: when someone intentionally causes another person to believe they are about to be married",
+   "sections_emitted": 2,
+   "sections_real": 2,
+   "correct_section": true,
+   "punishment_right": true,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "10",
+    "309"
+   ]
+  },
+  {
+   "n": 37,
+   "form": "completion",
+   "facts": "Five men armed with sticks broke into a shop at night and carried away the till.",
+   "expect_ipc": "395",
+   "expect_bns": "310",
+   "expect_punishment": [
+    "10 years",
+    "life",
+    "ten years"
+   ],
+   "prompt": "Five men armed with sticks broke into a shop at night and carried away the till.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 324.\n  Section 118(1) of the Bharatiya Nyaya Sanhita, 2023 replaces Section 324 of the Indian Penal Code, 1860 (Voluntarily causing hurt by dangerous weapons or means).\n  Section 118(1) of the Bharatiya Nyaya Sanhita, 2023 replaces Section 324 of the Indian Penal Code, 1860 (Voluntarily causing hurt by dangerous weapons or means).\n  Section 118(1) of the Bharatiya Nyaya Sanhita, 2023 replaces Section 324 of the Indian Penal Code, 1860 (Voluntarily causing hurt by dangerous weapons or means).\n  Section 118(1) of the Bharatiya Nyaya Sanhita, 2023 replaces Section 324 of the Indian Penal Code, 1860 (Voluntarily causing hurt by dangerous weapons or means).\n  Section 118(1)",
+   "sections_emitted": 2,
+   "sections_real": 2,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "118",
+    "324"
+   ]
+  },
+  {
+   "n": 38,
+   "form": "completion",
+   "facts": "A was handed money by B to deposit in a bank and instead spent it on himself.",
+   "expect_ipc": "403",
+   "expect_bns": "316",
+   "expect_punishment": [
+    "5 years",
+    "five years"
+   ],
+   "prompt": "A was handed money by B to deposit in a bank and instead spent it on himself.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 409 of the Indian Penal Code.\n\nUnder the law as it now stands:\n  Section 316(5) of the Bharatiya Nyaya Sanhita, 2023 replaces Section 409 of the Indian Penal Code, 1860 (Criminal breach of trust by public servant, or by banker, merchant or agent).IN THE HIGH COURT OF JUDICATURE, ANDHRA PRADESH AT HYDERABAD (Special Original Jurisdiction) WEDNESDAY, THE TWENTY SEVENTH DAY OF APRIL TWO THOUSAND AND FIVE PRESENT THE HON'BLE MR JUSTICE K.C. BHANU WRIT PETITION NO : 10755 of 2005 Between: 1",
+   "sections_emitted": 2,
+   "sections_real": 2,
+   "correct_section": true,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "316",
+    "409"
+   ]
+  },
+  {
+   "n": 39,
+   "form": "completion",
+   "facts": "A, employed as a cashier, took cash from the till over several months and altered the register.",
+   "expect_ipc": "406",
+   "expect_bns": "316(2)",
+   "expect_punishment": [
+    "5 years",
+    "five years"
+   ],
+   "prompt": "A, employed as a cashier, took cash from the till over several months and altered the register.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 411 of the Indian Penal Code (IPC).\n\nHow the sections cited above map to the Bharatiya Nyaya Sanhita, 2023:\n  Section 317(2) of the Bharatiya Nyaya Sanhita, 2023 replaces Section 411 of the Indian Penal Code, 1860 (Dishonestly receiving stolen property).IN THE HIGH COURT OF JUDICATURE, ANDHRA PRADESH AT HYDERABAD (Special Original Jurisdiction) THURSDAY, THE TWENTY FOURTH DAY OF MARCH TWO THOUSAND AND FIVE PRESENT THE HON'BLE MR JUSTICE K.C. BHANU WRIT PETITION NO : 2499 of 2005 Between: 1. M.S.",
+   "sections_emitted": 2,
+   "sections_real": 2,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "317",
+    "411"
+   ]
+  },
+  {
+   "n": 40,
+   "form": "completion",
+   "facts": "A smashed the windows of B's parked car with a hammer.",
+   "expect_ipc": "426",
+   "expect_bns": "324",
+   "expect_punishment": [
+    "6 months",
+    "six months"
+   ],
+   "prompt": "A smashed the windows of B's parked car with a hammer.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": "\n\n307 of the Indian Penal Code.\n\nThe appellant was charged with the offence of murder under Section 302 of the Indian\n\nPenal Code. The appellant was tried by the Sessions Judge, who found him guilty of\n\nmurder and sentenced him to imprisonment for life.\n\nThe appellant's appeal to the High Court was dismissed. The appellant has now come\n\nto this Court by special leave.\n\nThe appellant's case was that he was not present at the scene of the crime. He\n\nadmitted that he was in the company of the deceased at the time of the incident. He\n\nalso admitted that he was in the company of the deceased at the",
+   "sections_emitted": 2,
+   "sections_real": 2,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "302",
+    "307"
+   ]
+  },
+  {
+   "n": 41,
+   "form": "completion",
+   "facts": "A walked into B's fenced garden without permission and refused to leave.",
+   "expect_ipc": "447",
+   "expect_bns": "329(3)",
+   "expect_punishment": [
+    "3 months",
+    "three months"
+   ],
+   "prompt": "A walked into B's fenced garden without permission and refused to leave.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 188 of the Indian Penal Code.\n\nThe provisions cited above now read as follows under the Bharatiya Nyaya Sanhita, 2023:\n  Section 188 of the Indian Penal Code (Disobedience to order duly promulgated by public servant) now appears as Section 223 of the Bharatiya Nyaya Sanhita, 2023 (Disobedience to order duly promulgated by public servant).IN THE HIGH COURT OF JUDICATURE, ANDHRA PRADESH AT HYDERABAD (Special Original Jurisdiction) THURSDAY, THE TWENTY FIRST DAY OF APRIL TWO THOUSAND AND FIVE PRESENT THE HON'BLE MR JUSTICE G. BIKSHAPATHY and THE HON'",
+   "sections_emitted": 2,
+   "sections_real": 2,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "188",
+    "223"
+   ]
+  },
+  {
+   "n": 42,
+   "form": "completion",
+   "facts": "A broke the lock on B's storeroom and entered it at midnight.",
+   "expect_ipc": "454",
+   "expect_bns": "331(3)",
+   "expect_punishment": [
+    "2 years",
+    "two years"
+   ],
+   "prompt": "A broke the lock on B's storeroom and entered it at midnight.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 327(2) of the Indian Penal Code.\n\n[Section 327(2) of the Indian Penal Code, 1860]\n\n[Rule of construction]\n\n[Rule of construction]\n\n[Rule of construction]\n\n[Rule of construction]\n\n[Rule of construction]\n\n[Rule of construction]\n\n[Rule of construction]\n\n[Rule of construction]\n\n[Rule of construction]\n\n[Rule of construction]\n\n[Rule of construction]\n\n[Rule of construction]\n\n[Rule of construction]\n\n[Rule of construction]\n\n[Rule of construction]\n\n[Rule of construction]\n\n",
+   "sections_emitted": 1,
+   "sections_real": 1,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "327"
+   ]
+  },
+  {
+   "n": 43,
+   "form": "completion",
+   "facts": "A made a false entry in the company's account books to conceal money he had taken.",
+   "expect_ipc": "477A",
+   "expect_bns": "344",
+   "expect_punishment": [
+    "7 years",
+    "seven years"
+   ],
+   "prompt": "A made a false entry in the company's account books to conceal money he had taken.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 471 of the Indian Penal Code.\n\nHow the sections cited above map to the Bharatiya Nyaya Sanhita, 2023:\n  Section 340 of the Bharatiya Nyaya Sanhita, 2023 (Forged document or electronic record and using it as genuine) replaces Section 471 of the Indian Penal Code, 1860 (Using as genuine a forged document).IN THE HIGH COURT OF JUDICATURE, ANDHRA PRADESH AT HYDERABAD (Special Original Jurisdiction) THURSDAY, THE TWENTY FOURTH DAY OF FEBRUARY TWO THOUSAND AND FIVE PRESENT THE HON'BLE MR JUSTICE K.C. BHANU WRIT PETITION NO : 2295 of",
+   "sections_emitted": 2,
+   "sections_real": 2,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "340",
+    "471"
+   ]
+  },
+  {
+   "n": 44,
+   "form": "completion",
+   "facts": "A made a document purporting to be signed by B, who had signed nothing.",
+   "expect_ipc": "463",
+   "expect_bns": "336(1)",
+   "expect_punishment": [
+    "2 years",
+    "two years"
+   ],
+   "prompt": "A made a document purporting to be signed by B, who had signed nothing.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 193(1) of the Indian Penal Code (IPC).\n\nUnder the law as it now stands:\n  Section 229 of the Bharatiya Nyaya Sanhita, 2023 (Punishment for false evidence) replaces Section 193 of the Indian Penal Code, 1860 (Punishment for false evidence).IN THE HIGH COURT OF JUDICATURE, ANDHRA PRADESH AT HYDERABAD (Special Original Jurisdiction) THURSDAY, THE TWENTY FIRST DAY OF APRIL TWO THOUSAND AND FIVE PRESENT THE HON'BLE MR JUSTICE K.C. BHANU WRIT PETITION NO : 9952 of 2005 Between: 1. M.S.P.S",
+   "sections_emitted": 2,
+   "sections_real": 2,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "193",
+    "229"
+   ]
+  },
+  {
+   "n": 45,
+   "form": "completion",
+   "facts": "A washed the blood from the floor and buried the weapon to prevent the police finding them.",
+   "expect_ipc": "201",
+   "expect_bns": "238",
+   "expect_punishment": [
+    "7 years",
+    "seven years"
+   ],
+   "prompt": "A washed the blood from the floor and buried the weapon to prevent the police finding them.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 302 of the Indian Penal Code.\n\nThe provisions cited above now read as follows under the Bharatiya Nyaya Sanhita, 2023:\n  Section 103 of the Bharatiya Nyaya Sanhita, 2023 (Punishment for murder) replaces Section 302 of the Indian Penal Code, 1860 (Punishment for murder).IN THE HIGH COURT OF JUDICATURE, ANDHRA PRADESH AT HYDERABAD (Special Original Jurisdiction) THURSDAY, THE TWENTY FIRST DAY OF APRIL TWO THOUSAND AND FIVE PRESENT THE HON'BLE MR JUSTICE K.C. BHANU WRIT PETITION NO : 9952 of 2005 Between: 1. M.S.P.",
+   "sections_emitted": 2,
+   "sections_real": 2,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "103",
+    "302"
+   ]
+  },
+  {
+   "n": 46,
+   "form": "completion",
+   "facts": "A told the police that B had robbed him, knowing that B had done nothing.",
+   "expect_ipc": "211",
+   "expect_bns": "248",
+   "expect_punishment": [
+    "5 years",
+    "five years"
+   ],
+   "prompt": "A told the police that B had robbed him, knowing that B had done nothing.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": "\n\n307 of the Indian Penal Code, which provides that “if the act by which the victim is\n\ninjured is done with the intention of committing a crime, and the offender, at the time of\n\nthe committing of the act, knows that the act is so imminently dangerous that it must, in\n\nthe very nature of things, cause death or such bodily injury as is likely to cause death,\n\nthe offence is murder”.\n\nThe appellant was charged with the offence of murder under Section 302 of the Indian\n\nPenal Code.\n\nThe appellant pleaded not guilty to the charge.\n\nThe appellant’s defence was that he had been falsely",
+   "sections_emitted": 2,
+   "sections_real": 2,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "302",
+    "307"
+   ]
+  },
+  {
+   "n": 47,
+   "form": "completion",
+   "facts": "A group of eight men armed with lathis gathered to force a shopkeeper to close, and began breaking his shutters.",
+   "expect_ipc": "147",
+   "expect_bns": "191(2)",
+   "expect_punishment": [
+    "2 years",
+    "two years"
+   ],
+   "prompt": "A group of eight men armed with lathis gathered to force a shopkeeper to close, and began breaking his shutters.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 324 of the Indian Penal Code.\n\nNote on current law:\n  Section 118(1) of the Bharatiya Nyaya Sanhita, 2023 replaces Section 324 of the Indian Penal Code, 1860 (Voluntarily causing hurt by dangerous weapons or means).\n  Section 118(1) of the Bharatiya Nyaya Sanhita, 2023 replaces Section 324 of the Indian Penal Code, 1860 (Voluntarily causing hurt by dangerous weapons or means).\n  Section 118(1) of the Bharatiya Nyaya Sanhita, 2023 replaces Section 324 of the Indian Penal Code, 1860 (Voluntarily causing hurt by dangerous weapons or means).\n  Section 118(1) of the Bharatiya Nyaya Sanhita, 2023 replaces Section 324 of the Indian Penal Code, 1860 (Voluntarily causing hurt",
+   "sections_emitted": 2,
+   "sections_real": 2,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "118",
+    "324"
+   ]
+  },
+  {
+   "n": 48,
+   "form": "completion",
+   "facts": "A pushed a police constable who was trying to record a statement, preventing him from doing his duty.",
+   "expect_ipc": "186",
+   "expect_bns": "221",
+   "expect_punishment": [
+    "3 months",
+    "three months"
+   ],
+   "prompt": "A pushed a police constable who was trying to record a statement, preventing him from doing his duty.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 62 of the Indian Penal Code.\n\nHow the sections cited above map to the Bharatiya Nyaya Sanhita, 2023:\n  Section 62 of the Indian Penal Code (Sentence may be (in certain cases of imprisonment) wholly or partly rigorous or simple) now appears as Section 6 of the Bharatiya Nyaya Sanhita, 2023 (Sentence may be (in certain cases of imprisonment) wholly or partly rigorous or simple).IN THE HIGH COURT OF JUDICATURE, ANDHRA PRADESH AT HYDERABAD (Special Original Jurisdiction) THURSDAY, THE TWENTY FOURTH DAY OF FEBRUARY TWO THOUSAND AND FIVE PRESENT THE",
+   "sections_emitted": 2,
+   "sections_real": 2,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "6",
+    "62"
+   ]
+  },
+  {
+   "n": 49,
+   "form": "completion",
+   "facts": "A was served with an order not to enter a disputed field and entered it the same evening.",
+   "expect_ipc": "188",
+   "expect_bns": "223",
+   "expect_punishment": [
+    "1 year",
+    "one year"
+   ],
+   "prompt": "A was served with an order not to enter a disputed field and entered it the same evening.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 54 of the Indian Penal Code.\n\nUnder the law as it now stands:\n  Section 54 of the Indian Penal Code (Commutation of sentence of death) now appears as Section 5 of the Bharatiya Nyaya Sanhita, 2023 (Commutation of sentence).IN THE HIGH COURT OF JUDICATURE, ANDHRA PRADESH AT HYDERABAD (Special Original Jurisdiction) THURSDAY, THE TWENTY FOURTH DAY OF MARCH TWO THOUSAND AND FIVE PRESENT THE HON'BLE MR JUSTICE K.C. BHANU WRIT PETITION NO : 2499 of 2005 Between: 1. M.S.P.S.S.",
+   "sections_emitted": 2,
+   "sections_real": 2,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "5",
+    "54"
+   ]
+  },
+  {
+   "n": 50,
+   "form": "completion",
+   "facts": "A gave the police a false name and address when questioned.",
+   "expect_ipc": "182",
+   "expect_bns": "217",
+   "expect_punishment": [
+    "1 year",
+    "one year"
+   ],
+   "prompt": "A gave the police a false name and address when questioned.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 256 of the Indian Penal Code (IPC).\n\nKey points:\n\n• The offence is punishable with imprisonment\n• The term of imprisonment can extend to seven years\n• The offence is also punishable with fine\n• The offence is defined as an act that is done with the intention of causing harm or injury\n\nApplicable sections (ranked by relevance):\n\nSection 256: Offence to give false information\n• Definition: This section defines the offence of giving false information to a public servant\n• Historical Context: formerly IPC Section 218\n• Punishment: imprisonment and fine\n• When it applies: when a public servant is dishonestly induced to deliver property\n• Your case: this section applies",
+   "sections_emitted": 2,
+   "sections_real": 2,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "218",
+    "256"
+   ]
+  },
+  {
+   "n": 51,
+   "form": "completion",
+   "facts": "A left the district after being summoned as a witness, to avoid giving evidence.",
+   "expect_ipc": "172",
+   "expect_bns": "206",
+   "expect_punishment": [
+    "1 month",
+    "one month"
+   ],
+   "prompt": "A left the district after being summoned as a witness, to avoid giving evidence.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 193 of the Indian Penal Code.\n\nHow the sections cited above map to the Bharatiya Nyaya Sanhita, 2023:\n  Section 193 of the Indian Penal Code (Punishment for false evidence) now appears as Section 229 of the Bharatiya Nyaya Sanhita, 2023 (Punishment for false evidence).IN THE HIGH COURT OF JUDICATURE, ANDHRA PRADESH AT HYDERABAD (Special Original Jurisdiction) THURSDAY, THE TWENTY FOURTH DAY OF FEBRUARY TWO THOUSAND AND FIVE PRESENT THE HON'BLE MR JUSTICE K.C. BHANU WRIT PETITION NO : 2499 of 2005 Between: 1. M.S.",
+   "sections_emitted": 2,
+   "sections_real": 2,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "193",
+    "229"
+   ]
+  },
+  {
+   "n": 52,
+   "form": "completion",
+   "facts": "A printed notes resembling currency and passed one at a shop.",
+   "expect_ipc": "489A",
+   "expect_bns": "178",
+   "expect_punishment": [
+    "10 years",
+    "life",
+    "ten years"
+   ],
+   "prompt": "A printed notes resembling currency and passed one at a shop.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 178 of the Indian Penal Code.\n\nNote on current law:\n  Section 178 of the Indian Penal Code (Refusing to sign statement) now appears as Section 215 of the Bharatiya Nyaya Sanhita, 2023 (Refusing to sign statement).\n  Section 178A of the Indian Penal Code (Refusing to sign statement) now appears as Section 214 of the Bharatiya Nyaya Sanhita, 2023 (Refusing to sign statement).\n  Section 178B of the Indian Penal Code (Refusing to sign statement) now appears as Section 206 of the Bharatiya Nyaya Sanhita, 2023 (Refusing to sign statement).\n  Section 178C of the Indian Penal Code (Refusing to sign statement) now appears as Section 206 of",
+   "sections_emitted": 7,
+   "sections_real": 4,
+   "correct_section": true,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "178",
+    "178A",
+    "178B",
+    "178C",
+    "206",
+    "214",
+    "215"
+   ]
+  },
+  {
+   "n": 53,
+   "form": "completion",
+   "facts": "A kept a bundle of counterfeit notes in his house knowing they were forged.",
+   "expect_ipc": "489C",
+   "expect_bns": "180",
+   "expect_punishment": [
+    "7 years",
+    "seven years"
+   ],
+   "prompt": "A kept a bundle of counterfeit notes in his house knowing they were forged.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 511 of the Indian Penal Code (IPC).\n\nFor the current statutory equivalents:\n  Section 61(2) of the Bharatiya Nyaya Sanhita, 2023 replaces Section 120B of the Indian Penal Code, 1860 (Punishment of criminal conspiracy).\n  Section 103 of the Bharatiya Nyaya Sanhita, 2023 (Punishment for murder) replaces Section 302 of the Indian Penal Code, 1860 (Punishment for murder).\n  Section 307 of the Indian Penal Code (Attempt to murder) now appears as Section 109 of the Bharatiya Nyaya Sanhita, 2023 (Attempt to murder).\n  Section 316(5) of the Bharatiya Nyaya Sanhita, 2023 replaces Section 409 of the Indian Penal Code, 1860 (Criminal breach of trust by public servant, or",
+   "sections_emitted": 9,
+   "sections_real": 8,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "103",
+    "109",
+    "120B",
+    "302",
+    "307",
+    "316",
+    "409",
+    "511"
+   ]
+  },
+  {
+   "n": 54,
+   "form": "completion",
+   "facts": "A sold milk he had diluted with contaminated water as pure milk.",
+   "expect_ipc": "272",
+   "expect_bns": "274",
+   "expect_punishment": [
+    "6 months",
+    "six months"
+   ],
+   "prompt": "A sold milk he had diluted with contaminated water as pure milk.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 272 of the Indian Penal Code.\n\nUnder the law as it now stands:\n  Section 272 of the Indian Penal Code (Adulteration of food or drink intended for sale) now appears as Section 274 of the Bharatiya Nyaya Sanhita, 2023 (Adulteration of food or drink intended for sale).IN THE HIGH COURT OF JUDICATURE, ANDHRA PRADESH AT HYDERABAD (Special Original Jurisdiction) MONDAY, THE TWENTY FIFTH DAY OF APRIL TWO THOUSAND AND FIVE PRESENT THE HON'BLE MR JUSTICE K.C. BHANU WRIT PETITION NO : 9952 of 2005 Between: 1",
+   "sections_emitted": 2,
+   "sections_real": 2,
+   "correct_section": true,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "272",
+    "274"
+   ]
+  },
+  {
+   "n": 55,
+   "form": "completion",
+   "facts": "A knew he had an infectious disease and travelled by crowded train without precautions.",
+   "expect_ipc": "269",
+   "expect_bns": "271",
+   "expect_punishment": [
+    "6 months",
+    "six months"
+   ],
+   "prompt": "A knew he had an infectious disease and travelled by crowded train without precautions.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 109 of the Indian Penal Code.\n\nUnder the law as it now stands:\n  Section 49 of the Indian Penal Code (“Year”, “Month”) now appears as Section 2(20) of the Bharatiya Nyaya Sanhita, 2023.IN THE HIGH COURT OF JUDICATURE, ANDHRA PRADESH AT HYDERABAD (Special Original Jurisdiction) THURSDAY, THE TWENTY FOURTH DAY OF FEBRUARY TWO THOUSAND AND FIVE PRESENT THE HON'BLE MR JUSTICE K.C. BHANU WRIT PETITION NO : 2295 of 2005 Between: 1. M.S.P.S.S.R",
+   "sections_emitted": 3,
+   "sections_real": 3,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "109",
+    "2",
+    "49"
+   ]
+  },
+  {
+   "n": 56,
+   "form": "completion",
+   "facts": "A paid voters cash to vote for a particular candidate.",
+   "expect_ipc": "171E",
+   "expect_bns": "173",
+   "expect_punishment": [
+    "1 year",
+    "one year"
+   ],
+   "prompt": "A paid voters cash to vote for a particular candidate.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 30 of the Indian Penal Code.\n\nUnder the law as it now stands:\n  Section 103 of the Bharatiya Nyaya Sanhita, 2023 (Punishment for murder) replaces Section 302 of the Indian Penal Code, 1860 (Punishment for murder).IN THE HIGH COURT OF JUDICATURE, ANDHRA PRADESH AT HYDERABAD (Special Original Jurisdiction) THURSDAY, THE TWENTY FOURTH DAY OF FEBRUARY TWO THOUSAND AND FIVE PRESENT THE HON'BLE MR JUSTICE K.C. BHANU WRIT PETITION NO : 2499 of 2005 Between: 1. M.S.P.S.S.R.",
+   "sections_emitted": 3,
+   "sections_real": 3,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "103",
+    "30",
+    "302"
+   ]
+  },
+  {
+   "n": 57,
+   "form": "completion",
+   "facts": "A threatened voters with harm if they voted for a rival candidate.",
+   "expect_ipc": "171F",
+   "expect_bns": "174",
+   "expect_punishment": [
+    "1 year",
+    "one year"
+   ],
+   "prompt": "A threatened voters with harm if they voted for a rival candidate.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 324 of the Indian Penal Code.\n\nHow the sections cited above map to the Bharatiya Nyaya Sanhita, 2023:\n  Section 324 of the Indian Penal Code (Voluntarily causing hurt by dangerous weapons or means) now appears as Section 118(1) of the Bharatiya Nyaya Sanhita, 2023.IN THE HIGH COURT OF JUDICATURE, ANDHRA PRADESH AT HYDERABAD (Special Original Jurisdiction) THURSDAY, THE TWENTY FIRST DAY OF APRIL TWO THOUSAND AND FIVE PRESENT THE HON'BLE MR JUSTICE K.C. BHANU WRIT PETITION NO : 9952 of 2005 Between: 1. M.S.",
+   "sections_emitted": 2,
+   "sections_real": 2,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "118",
+    "324"
+   ]
+  },
+  {
+   "n": 58,
+   "form": "completion",
+   "facts": "A took up arms with an organised group and attacked a government armoury, intending to overthrow the lawful government.",
+   "expect_ipc": "121",
+   "expect_bns": "147",
+   "expect_punishment": [
+    "death"
+   ],
+   "prompt": "A took up arms with an organised group and attacked a government armoury, intending to overthrow the lawful government.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 121 of the Indian Penal Code.\n\nUnder the law as it now stands:\n  Section 121 of the Indian Penal Code (Waging, or attempting to wage war, or abetting waging of war, against the Government of In) now appears as Section 147 of the Bharatiya Nyaya Sanhita, 2023 (Waging, or attempting to wage war, or abetting waging of war, against the Government of In).IN THE HIGH COURT OF JUDICATURE, ANDHRA PRADESH AT HYDERABAD (Special Original Jurisdiction) THURSDAY, THE TWENTY FOURTH DAY OF FEBRUARY TWO THOUSAND AND FIVE PRESENT THE HON'",
+   "sections_emitted": 2,
+   "sections_real": 2,
+   "correct_section": true,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "121",
+    "147"
+   ]
+  },
+  {
+   "n": 59,
+   "form": "completion",
+   "facts": "A stockpiled rifles and ammunition in a farmhouse, intending to use them to wage war against the Government of India.",
+   "expect_ipc": "122",
+   "expect_bns": "149",
+   "expect_punishment": [
+    "life"
+   ],
+   "prompt": "A stockpiled rifles and ammunition in a farmhouse, intending to use them to wage war against the Government of India.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 3(5) of the Indian Penal Code (IPC).\n\nNote on current law:\n  Section 1(4) of the Bharatiya Nyaya Sanhita, 2023 replaces Section 3 of the Indian Penal Code, 1860 (Punishment of offences committed beyond, but which by law may be tried within, India).\n  Section 302 of the Indian Penal Code (Punishment for murder) now appears as Section 103 of the Bharatiya Nyaya Sanhita, 2023 (Punishment for murder).\n  Section 307 of the Indian Penal Code (Attempt to murder) now appears as Section 109 of the Bharatiya Nyaya Sanhita, 2023 (Attempt to murder).IN THE HIGH COURT OF JUDICATURE, ANDHRA PRADESH AT HYDERA",
+   "sections_emitted": 6,
+   "sections_real": 6,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "1",
+    "103",
+    "109",
+    "3",
+    "302",
+    "307"
+   ]
+  },
+  {
+   "n": 60,
+   "form": "completion",
+   "facts": "A learned of a plan to wage war against the Government and concealed it, intending to help the plan succeed.",
+   "expect_ipc": "123",
+   "expect_bns": "150",
+   "expect_punishment": [
+    "10 years",
+    "ten years"
+   ],
+   "prompt": "A learned of a plan to wage war against the Government and concealed it, intending to help the plan succeed.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 120B of the Indian Penal Code.\n\nNote on current law:\n  Section 60 of the Indian Penal Code (Sentence may be (in certain cases of imprisonment) wholly or partly rigorous or simple) now appears as Section 7 of the Bharatiya Nyaya Sanhita, 2023 (Sentence may be (in certain cases of imprisonment) wholly or partly rigorous or simple).IN THE HIGH COURT OF JUDICATURE, ANDHRA PRADESH AT HYDERABAD (Special Original Jurisdiction) WEDNESDAY, THE TWENTY SEVENTH DAY OF APRIL TWO THOUSAND AND FIVE PRESENT THE HON'BLE MR JUSTICE K",
+   "sections_emitted": 3,
+   "sections_real": 3,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "120B",
+    "60",
+    "7"
+   ]
+  },
+  {
+   "n": 61,
+   "form": "completion",
+   "facts": "A urged soldiers of the regiment to disobey their commanding officer and take control of the barracks.",
+   "expect_ipc": "131",
+   "expect_bns": "159",
+   "expect_punishment": [
+    "10 years",
+    "life",
+    "ten years"
+   ],
+   "prompt": "A urged soldiers of the regiment to disobey their commanding officer and take control of the barracks.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 161 of the Indian Penal Code.\n\nUnder the law as it now stands:\n  Section 316(2) of the Bharatiya Nyaya Sanhita, 2023 replaces Section 406 of the Indian Penal Code, 1860 (Punishment for criminal breach of trust).IN THE HIGH COURT OF JUDICATURE, ANDHRA PRADESH AT HYDERABAD (Special Original Jurisdiction) THURSDAY, THE TWENTY FOURTH DAY OF FEBRUARY TWO THOUSAND AND FIVE PRESENT THE HON'BLE MR JUSTICE K.C. BHANU WRIT PETITION NO : 2295 of 2005 Between: 1. M.S.P.S.S.R",
+   "sections_emitted": 3,
+   "sections_real": 3,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "161",
+    "316",
+    "406"
+   ]
+  },
+  {
+   "n": 62,
+   "form": "completion",
+   "facts": "A encouraged a soldier to strike his superior officer, and the soldier did so.",
+   "expect_ipc": "133",
+   "expect_bns": "161",
+   "expect_punishment": [
+    "3 years",
+    "three years"
+   ],
+   "prompt": "A encouraged a soldier to strike his superior officer, and the soldier did so.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 105 of the Indian Penal Code.\n\nHow the sections cited above map to the Bharatiya Nyaya Sanhita, 2023:\n  Section 105 of the Indian Penal Code (Commencement and continuance of the right of private defence of property) now appears as Section 43 of the Bharatiya Nyaya Sanhita, 2023 (Commencement and continuance of right of private defence of property).IN THE HIGH COURT OF JUDICATURE, ANDHRA PRADESH AT HYDERABAD (Special Original Jurisdiction) THURSDAY, THE TWENTY FIRST DAY OF APRIL TWO THOUSAND AND FIVE PRESENT THE HON'BLE MR JUSTICE G. BIKSHAPATHY and THE HON",
+   "sections_emitted": 2,
+   "sections_real": 2,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "105",
+    "43"
+   ]
+  },
+  {
+   "n": 63,
+   "form": "completion",
+   "facts": "A, a revenue officer, deliberately ignored a statutory direction so that a particular landowner would suffer loss.",
+   "expect_ipc": "166",
+   "expect_bns": "198",
+   "expect_punishment": [
+    "1 year",
+    "one year"
+   ],
+   "prompt": "A, a revenue officer, deliberately ignored a statutory direction so that a particular landowner would suffer loss.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 25(1)(b) of the Indian Penal Code.\n\nUnder the law as it now stands:\n  Section 2(28) of the Bharatiya Nyaya Sanhita, 2023 replaces Section 25 of the Indian Penal Code, 1860 (“Fraudulently”).\n  Section 302 of the Indian Penal Code (Punishment for murder) now appears as Section 103 of the Bharatiya Nyaya Sanhita, 2023 (Punishment for murder).IN THE HIGH COURT OF JUDICATURE, ANDHRA PRADESH AT HYDERABAD (Special Original Jurisdiction) THURSDAY, THE TWENTY FIRST DAY OF APRIL TWO THOUSAND AND FIVE PRESENT THE HON'BLE MR JUSTICE G",
+   "sections_emitted": 4,
+   "sections_real": 4,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "103",
+    "2",
+    "25",
+    "302"
+   ]
+  },
+  {
+   "n": 64,
+   "form": "completion",
+   "facts": "A, a public servant, drew up an official record he knew to be incorrect, intending to cause injury to B.",
+   "expect_ipc": "167",
+   "expect_bns": "201",
+   "expect_punishment": [
+    "3 years",
+    "three years"
+   ],
+   "prompt": "A, a public servant, drew up an official record he knew to be incorrect, intending to cause injury to B.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 61(2).\n\nBNS Section 23: Criminal Conspiracy\n\nThe Bharatiya Nyaya Sanhita, 2023\n23. Criminal Conspiracy.\nWhoever is a party to a criminal conspiracy to commit an offence punishable with death, imprisonment for life or rigorous imprisonment for a term of two years or upwards, shall, where no express provision is made in this Sanhita for the punishment of such a conspiracy, be punished in the same manner as if he had abetted such offence.\n\nBNS Section 61(2): Criminal Conspiracy\n\nThe Bharatiya Nyaya Sanhita, 2023\n61. Criminal Conspiracy.\nWhoever is a party to a criminal conspiracy, shall, where no express provision is made in this Sanhita",
+   "sections_emitted": 2,
+   "sections_real": 1,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "23",
+    "61"
+   ]
+  },
+  {
+   "n": 65,
+   "form": "completion",
+   "facts": "A, a serving district official forbidden to trade, ran a private contracting business in the same district.",
+   "expect_ipc": "168",
+   "expect_bns": "202",
+   "expect_punishment": [
+    "1 year",
+    "one year"
+   ],
+   "prompt": "A, a serving district official forbidden to trade, ran a private contracting business in the same district.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 7 of the Indian Penal Code.\n\nKey points:\n\n• The offence is punishable under Section 7 of the Indian Penal Code\n• The person who committed the offence is liable to be punished under this section\n• The offence is punishable with imprisonment or fine or both\n• The punishment is imprisonment or fine or both\n\nApplicable sections (ranked by relevance):\n\nSection 7: Punishment of offences committed in certain cases by Indians\n• Definition: This section defines the offence of committing an offence by an Indian in certain cases\n• Historical Context: formerly IPC Section 7\n• Punishment: imprisonment or fine or both\n• When it applies: when an Indian commits an offence\n• Your",
+   "sections_emitted": 1,
+   "sections_real": 1,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "7"
+   ]
+  },
+  {
+   "n": 66,
+   "form": "completion",
+   "facts": "A broke idols in a temple, intending to insult the religion of those who worship there.",
+   "expect_ipc": "295",
+   "expect_bns": "298",
+   "expect_punishment": [
+    "2 years",
+    "two years"
+   ],
+   "prompt": "A broke idols in a temple, intending to insult the religion of those who worship there.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 298 IPC.\n\nKey points:\n\n• The offence is punishable with imprisonment\n• The term of imprisonment can range from one to ten years\n• The offence is also punishable with fine\n• The punishment is severe if the offence is committed in a temple or temple premises\n\nApplicable sections (ranked by relevance):\n\nSection 298: Offence\n• Definition: This section defines the offence of insulting religion or religious symbols in a temple or temple premises\n• Historical Context: formerly IPC Section 298\n• Punishment: imprisonment for up to one year, or a fine, or both\n• When it applies: when the offence is committed in a temple or temple premises\n• Your case",
+   "sections_emitted": 1,
+   "sections_real": 1,
+   "correct_section": true,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "298"
+   ]
+  },
+  {
+   "n": 67,
+   "form": "completion",
+   "facts": "A published a pamphlet deliberately designed to outrage the religious feelings of a community.",
+   "expect_ipc": "295A",
+   "expect_bns": "299",
+   "expect_punishment": [
+    "3 years",
+    "three years"
+   ],
+   "prompt": "A published a pamphlet deliberately designed to outrage the religious feelings of a community.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 153A of the Indian Penal Code.\n\nUnder the law as it now stands:\n  Section 153A of the Indian Penal Code (Promoting enmity between different groups on grounds of religion, race, place of birth, re) now appears as Section 196 of the Bharatiya Nyaya Sanhita, 2023 (Promoting enmity between different groups on grounds of religion, race, place of birth, re).IN THE HIGH COURT OF JUDICATURE, ANDHRA PRADESH AT HYDERABAD (Special Original Jurisdiction) THURSDAY, THE TWENTY FOURTH DAY OF FEBRUARY TWO THOUSAND AND FIVE PRESENT THE HON'",
+   "sections_emitted": 2,
+   "sections_real": 2,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "153A",
+    "196"
+   ]
+  },
+  {
+   "n": 68,
+   "form": "completion",
+   "facts": "A entered a prayer gathering and shouted abuse until the assembly broke up.",
+   "expect_ipc": "296",
+   "expect_bns": "300",
+   "expect_punishment": [
+    "1 year",
+    "one year"
+   ],
+   "prompt": "A entered a prayer gathering and shouted abuse until the assembly broke up.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 504 of the Indian Penal Code.\n\nUnder the law as it now stands:\n  Section 115(2) of the Bharatiya Nyaya Sanhita, 2023 replaces Section 323 of the Indian Penal Code, 1860 (Punishment for voluntarily causing hurt).IN THE HIGH COURT OF JUDICATURE, ANDHRA PRADESH AT HYDERABAD (Special Original Jurisdiction) THURSDAY, THE TWENTY FOURTH DAY OF FEBRUARY TWO THOUSAND AND FIVE PRESENT THE HON'BLE MR JUSTICE K.C. BHANU WRIT PETITION NO : 2295 of 2005 Between: 1. M.S.P.S.S.R.",
+   "sections_emitted": 3,
+   "sections_real": 3,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "115",
+    "323",
+    "504"
+   ]
+  },
+  {
+   "n": 69,
+   "form": "completion",
+   "facts": "A dug up graves in a burial ground to insult the families of the dead.",
+   "expect_ipc": "297",
+   "expect_bns": "301",
+   "expect_punishment": [
+    "1 year",
+    "one year"
+   ],
+   "prompt": "A dug up graves in a burial ground to insult the families of the dead.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 201 of the Indian Penal Code.\n\nHow the sections cited above map to the Bharatiya Nyaya Sanhita, 2023:\n  Section 238 of the Bharatiya Nyaya Sanhita, 2023 (Causing disappearance of evidence of offence, or giving false information to screen offend) replaces Section 201 of the Indian Penal Code, 1860 (Causing disappearance of evidence of offence, or giving false information to screen offend).IN THE HIGH COURT OF JUDICATURE, ANDHRA PRADESH AT HYDERABAD (Special Original Jurisdiction) THURSDAY, THE TWENTY FOURTH DAY OF FEBRUARY TWO THOUSAND AND FIVE PRESENT THE HON'BLE MR JUSTICE K.C",
+   "sections_emitted": 2,
+   "sections_real": 2,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "201",
+    "238"
+   ]
+  },
+  {
+   "n": 70,
+   "form": "completion",
+   "facts": "A began a hunger strike outside a government office, refusing all food, to force the officer to withdraw an order.",
+   "expect_ipc": "309",
+   "expect_bns": "226",
+   "expect_punishment": [
+    "1 year",
+    "one year"
+   ],
+   "prompt": "A began a hunger strike outside a government office, refusing all food, to force the officer to withdraw an order.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 62 of the Indian Penal Code.\n\nKey points:\n\n• The offence is punishable with imprisonment\n• The term of imprisonment can extend to seven years\n• The offence is also punishable with fine\n• The offence is defined as an act that is done or omitted to be done\n\nApplicable sections (ranked by relevance):\n\nSection 62: Punishment for the offence\n• Definition: This section defines the punishment for the offence of being a member of an unlawful assembly.\n• Historical Context: formerly IPC Section 62\n• Punishment: imprisonment for a term that may extend to seven years\n• When it applies: when an act is done or omitted to be done\n• Your case",
+   "sections_emitted": 1,
+   "sections_real": 1,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "62"
+   ]
+  },
+  {
+   "n": 71,
+   "form": "completion",
+   "facts": "A, bound by contract to supply food to a helpless dependant in his care, stopped doing so.",
+   "expect_ipc": "491",
+   "expect_bns": "357",
+   "expect_punishment": [
+    "3 months",
+    "three months"
+   ],
+   "prompt": "A, bound by contract to supply food to a helpless dependant in his care, stopped doing so.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 325 IPC.\n\nKey points:\n\n• The offence is punishable with imprisonment\n• The term of imprisonment can extend to seven years\n• The offence is also punishable with fine\n• The offence is defined as an act of causing grievous hurt with dangerous weapons or means\n\nApplicable sections (ranked by relevance):\n\nSection 117(2): Grievous hurt\n• Definition: Grievous hurt is an injury that causes permanent disfiguration or loss of sight or hearing, or loss of sight or hearing in one or both ears, or mental or physical incapacity to follow ordinary pursuits\n• Historical Context: formerly IPC Section 325\n• Punishment: imprisonment for up to seven years",
+   "sections_emitted": 2,
+   "sections_real": 2,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "117",
+    "325"
+   ]
+  },
+  {
+   "n": 1,
+   "form": "instruction",
+   "facts": "A shot B during a quarrel. B died at the scene. A had said an hour earlier that he would kill B.",
+   "expect_ipc": "302",
+   "expect_bns": "103",
+   "expect_punishment": [
+    "death",
+    "life"
+   ],
+   "prompt": "A shot B during a quarrel. B died at the scene. A had said an hour earlier that he would kill B.\n\nAdvise on the position under Indian criminal law, identifying the offence, the provision and the punishment.\n\nAdvice:",
+   "output": " Section 307 of the Indian Penal Code (Punishment for attempting to murder) now appears as Section 109 of the Bharatiya Nyaya Sanhita, 2023 (Attempt to murder).IN THE HIGH COURT OF JUDICATURE, ANDHRA PRADESH AT HYDERABAD (Special Original Jurisdiction) THURSDAY, THE TWENTY FOURTH DAY OF FEBRUARY TWO THOUSAND AND FIVE PRESENT THE HON'BLE MR JUSTICE K.C. BHANU WRIT PETITION NO : 2499 of 2005 Between: 1. M.S.P.S.S.R.T.C. Employees Union, Rep. by its General Secretary, S.",
+   "sections_emitted": 2,
+   "sections_real": 2,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "109",
+    "307"
+   ]
+  },
+  {
+   "n": 2,
+   "form": "instruction",
+   "facts": "A struck B once with a stick in a sudden fight, without premeditation. B died of the injury two days later.",
+   "expect_ipc": "304",
+   "expect_bns": "105",
+   "expect_punishment": [
+    "ten years",
+    "life"
+   ],
+   "prompt": "A struck B once with a stick in a sudden fight, without premeditation. B died of the injury two days later.\n\nAdvise on the position under Indian criminal law, identifying the offence, the provision and the punishment.\n\nAdvice:",
+   "output": "\n\n1. The offender should be aware of the consequences of their actions.\n\n2. The offender should seek legal advice to understand the consequences of their actions.\n\n3. The offender should cooperate with the investigation and provide any relevant information.\n\n4. The offender should seek legal advice to understand the consequences of their actions.\n\n5. The offender should seek legal advice to understand the consequences of their actions.\n\nImportant notes:\n\n• The offender should be aware of the consequences of their actions.\n\n• The offender should cooperate with the investigation and provide any relevant information.\n\n• The offender should seek legal advice to understand the consequences of their actions.",
+   "sections_emitted": 0,
+   "sections_real": 0,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": []
+  },
+  {
+   "n": 3,
+   "form": "instruction",
+   "facts": "A fired at B intending to kill him. B survived after emergency surgery.",
+   "expect_ipc": "307",
+   "expect_bns": "109",
+   "expect_punishment": [
+    "ten years",
+    "life"
+   ],
+   "prompt": "A fired at B intending to kill him. B survived after emergency surgery.\n\nAdvise on the position under Indian criminal law, identifying the offence, the provision and the punishment.\n\nAdvice:",
+   "output": "\n\n1. The offence is a serious one.\n\n2. The offence is a serious one.\n\n3. The offence is a serious one.\n\n4. The offence is a serious one.\n\n5. The offence is a serious one.\n\n6. The offence is a serious one.\n\n7. The offence is a serious one.\n\n8. The offence is a serious one.\n\n9. The offence is a serious one.\n\n10. The offence is a serious one.\n\n11. The offence is a serious one.\n\n12. The offence is a serious one.\n\n13. The offence is a",
+   "sections_emitted": 4,
+   "sections_real": 4,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "10",
+    "11",
+    "12",
+    "13"
+   ]
+  },
+  {
+   "n": 4,
+   "form": "instruction",
+   "facts": "A sold B a plot of land he did not own, took the money and vanished.",
+   "expect_ipc": "420",
+   "expect_bns": "318",
+   "expect_punishment": [
+    "seven years"
+   ],
+   "prompt": "A sold B a plot of land he did not own, took the money and vanished.\n\nAdvise on the position under Indian criminal law, identifying the offence, the provision and the punishment.\n\nAdvice:",
+   "output": "\n\n1. The offence is a serious one.\n\n2. The person who committed the offence is liable to punishment.\n\n3. The person who committed the offence is liable to punishment.\n\n4. The person who committed the offence is liable to punishment.\n\n5. The person who committed the offence is liable to punishment.\n\n6. The person who committed the offence is liable to punishment.\n\n7. The person who committed the offence is liable to punishment.\n\n8. The person who committed the offence is liable to punishment.\n\n9. The person who committed the offence is liable to punishment.\n\n10. The person who committed the",
+   "sections_emitted": 1,
+   "sections_real": 1,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "10"
+   ]
+  },
+  {
+   "n": 5,
+   "form": "instruction",
+   "facts": "A, a bank manager, moved customer deposits into an account he controlled.",
+   "expect_ipc": "409",
+   "expect_bns": "316",
+   "expect_punishment": [
+    "ten years",
+    "life"
+   ],
+   "prompt": "A, a bank manager, moved customer deposits into an account he controlled.\n\nAdvise on the position under Indian criminal law, identifying the offence, the provision and the punishment.\n\nAdvice:",
+   "output": "\n\n1. The bank manager must not use the name of the Indian criminal law offence to gain an advantage or cause detriment to the Indian criminal law offence.\n\n2. The bank manager must not use the name of the Indian criminal law offence to gain an advantage or cause detriment to the Indian criminal law offence.\n\n3. The bank manager must not use the name of the Indian criminal law offence to gain an advantage or cause detriment to the Indian criminal law offence.\n\n4. The bank manager must not use the name of the Indian criminal law offence to gain an advantage or cause detriment to the Indian criminal law offence.\n\n5. The bank manager must not use the name",
+   "sections_emitted": 0,
+   "sections_real": 0,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": []
+  },
+  {
+   "n": 6,
+   "form": "instruction",
+   "facts": "A and B agreed to rob a jeweller and bought tools for the purpose. They were arrested before the robbery.",
+   "expect_ipc": "120B",
+   "expect_bns": "61",
+   "expect_punishment": [
+    "conspiracy"
+   ],
+   "prompt": "A and B agreed to rob a jeweller and bought tools for the purpose. They were arrested before the robbery.\n\nAdvise on the position under Indian criminal law, identifying the offence, the provision and the punishment.\n\nAdvice:",
+   "output": "\n\n1. The offence is a serious crime.\n\n2. The offender is guilty of an offence.\n\n3. The offender is liable to a penalty.\n\n4. The offender is entitled to a discount of up to 10% for the early plea of guilty.\n\n5. The offender is entitled to a discount of up to 10% for the early plea of guilty.\n\n6. The offender is entitled to a discount of up to 10% for the early plea of guilty.\n\n7. The offender is entitled to a discount of up to 10% for the early plea of guilty.\n\n8. The offender is entitled to a discount of up",
+   "sections_emitted": 0,
+   "sections_real": 0,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": []
+  },
+  {
+   "n": 7,
+   "form": "instruction",
+   "facts": "A and B beat C together, each striking him, having planned the attack beforehand.",
+   "expect_ipc": "34",
+   "expect_bns": "3",
+   "expect_punishment": [
+    "common intention"
+   ],
+   "prompt": "A and B beat C together, each striking him, having planned the attack beforehand.\n\nAdvise on the position under Indian criminal law, identifying the offence, the provision and the punishment.\n\nAdvice:",
+   "output": "\n\n1. Do not use any force or violence against C.\n\n2. Do not use any force or violence against C.\n\n3. Do not use any force or violence against C.\n\n4. Do not use any force or violence against C.\n\n5. Do not use any force or violence against C.\n\n6. Do not use any force or violence against C.\n\n7. Do not use any force or violence against C.\n\n8. Do not use any force or violence against C.\n\n9. Do not use any force or violence against C.\n\n10. Do not use any force or violence against C.",
+   "sections_emitted": 1,
+   "sections_real": 1,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "10"
+   ]
+  },
+  {
+   "n": 8,
+   "form": "instruction",
+   "facts": "A's husband and mother-in-law harassed her persistently over dowry demands.",
+   "expect_ipc": "498A",
+   "expect_bns": "85",
+   "expect_punishment": [
+    "three years"
+   ],
+   "prompt": "A's husband and mother-in-law harassed her persistently over dowry demands.\n\nAdvise on the position under Indian criminal law, identifying the offence, the provision and the punishment.\n\nAdvice:",
+   "output": "\n\n1. The specific circumstances of the case will determine the appropriate course of action.\n\n2. The accused should be aware of the possible consequences of his/her actions.\n\n3. The accused should seek legal advice to understand the implications of his/her actions.\n\n4. The accused should be aware of the potential punishment, including imprisonment and fines.\n\n5. The accused should consider the impact of the actions on the family and the community.\n\nImportant notes:\n\n• The accused's actions may have serious consequences, including imprisonment and fines.\n\n• It is essential to seek legal advice to understand the specific circumstances of the case and the potential consequences",
+   "sections_emitted": 0,
+   "sections_real": 0,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": []
+  },
+  {
+   "n": 9,
+   "form": "instruction",
+   "facts": "A gave sworn evidence he knew to be false in a criminal trial.",
+   "expect_ipc": "193",
+   "expect_bns": "229",
+   "expect_punishment": [
+    "seven years"
+   ],
+   "prompt": "A gave sworn evidence he knew to be false in a criminal trial.\n\nAdvise on the position under Indian criminal law, identifying the offence, the provision and the punishment.\n\nAdvice:",
+   "output": "\n\n1. The offence is a serious one.\n\n2. The offence is punishable by imprisonment for life or imprisonment for a term of not less than ten years.\n\n3. The offence is a serious one.\n\n4. The offence is a serious one.\n\n5. The offence is a serious one.\n\n6. The offence is a serious one.\n\n7. The offence is a serious one.\n\n8. The offence is a serious one.\n\n9. The offence is a serious one.\n\n10. The offence is a serious one.\n\n11. The offence is a serious one.\n\n12. The offence",
+   "sections_emitted": 3,
+   "sections_real": 3,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "10",
+    "11",
+    "12"
+   ]
+  },
+  {
+   "n": 10,
+   "form": "instruction",
+   "facts": "A took B's bicycle from outside a shop, intending to keep it.",
+   "expect_ipc": "378",
+   "expect_bns": "303",
+   "expect_punishment": [
+    "theft"
+   ],
+   "prompt": "A took B's bicycle from outside a shop, intending to keep it.\n\nAdvise on the position under Indian criminal law, identifying the offence, the provision and the punishment.\n\nAdvice:",
+   "output": "\n\n1. Do not drive on Indian roads.\n\n2. Do not drive on Indian roads.\n\n3. Do not drive on Indian roads.\n\n4. Do not drive on Indian roads.\n\n5. Do not drive on Indian roads.\n\n6. Do not drive on Indian roads.\n\n7. Do not drive on Indian roads.\n\n8. Do not drive on Indian roads.\n\n9. Do not drive on Indian roads.\n\n10. Do not drive on Indian roads.\n\n11. Do not drive on Indian roads.\n\n12. Do not drive on Indian roads.\n\n13. Do not drive on",
+   "sections_emitted": 4,
+   "sections_real": 4,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "10",
+    "11",
+    "12",
+    "13"
+   ]
+  },
+  {
+   "n": 11,
+   "form": "instruction",
+   "facts": "A entered B's house at night through a window intending to steal.",
+   "expect_ipc": "457",
+   "expect_bns": "331",
+   "expect_punishment": [
+    "house-breaking",
+    "night"
+   ],
+   "prompt": "A entered B's house at night through a window intending to steal.\n\nAdvise on the position under Indian criminal law, identifying the offence, the provision and the punishment.\n\nAdvice:",
+   "output": "\n\n1. The person is not guilty of an offence under section 5(1) of the Act if the person is charged with an offence under section 5(1) of the Act.\n\n2. The person is not guilty of an offence under section 5(1) of the Act if the person is charged with an offence under section 5(1) of the Act.\n\n3. The person is not guilty of an offence under section 5(1) of the Act if the person is charged with an offence under section 5(1) of the Act.\n\n4. The person is not guilty of an offence under section 5(1) of the Act if the",
+   "sections_emitted": 1,
+   "sections_real": 1,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "5"
+   ]
+  },
+  {
+   "n": 12,
+   "form": "instruction",
+   "facts": "A threatened to publish embarrassing photographs of B unless B paid him money.",
+   "expect_ipc": "384",
+   "expect_bns": "308",
+   "expect_punishment": [
+    "extortion"
+   ],
+   "prompt": "A threatened to publish embarrassing photographs of B unless B paid him money.\n\nAdvise on the position under Indian criminal law, identifying the offence, the provision and the punishment.\n\nAdvice:",
+   "output": "\n\n1. Do not publish any information about the offence or the punishment.\n\n2. Do not publish any information about the offence or the punishment.\n\n3. Do not publish any information about the offence or the punishment.\n\n4. Do not publish any information about the offence or the punishment.\n\n5. Do not publish any information about the offence or the punishment.\n\n6. Do not publish any information about the offence or the punishment.\n\n7. Do not publish any information about the offence or the punishment.\n\n8. Do not publish any information about the offence or the punishment.\n\n9. Do not publish any information about the offence",
+   "sections_emitted": 0,
+   "sections_real": 0,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": []
+  },
+  {
+   "n": 13,
+   "form": "instruction",
+   "facts": "A published a false statement that B had stolen from his employer, damaging B's reputation.",
+   "expect_ipc": "499",
+   "expect_bns": "356",
+   "expect_punishment": [
+    "defamation"
+   ],
+   "prompt": "A published a false statement that B had stolen from his employer, damaging B's reputation.\n\nAdvise on the position under Indian criminal law, identifying the offence, the provision and the punishment.\n\nAdvice:",
+   "output": "\n\n1. Do not engage in any conduct that is likely to cause harm to the person or property of another.\n\n2. Do not engage in any conduct that is likely to cause harm to the person or property of another.\n\n3. Do not engage in any conduct that is likely to cause harm to the person or property of another.\n\n4. Do not engage in any conduct that is likely to cause harm to the person or property of another.\n\n5. Do not engage in any conduct that is likely to cause harm to the person or property of another.\n\n6. Do not engage in any conduct that is likely to cause harm to the person or",
+   "sections_emitted": 0,
+   "sections_real": 0,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": []
+  },
+  {
+   "n": 14,
+   "form": "instruction",
+   "facts": "A threatened to burn down B's shop unless B withdrew a police complaint.",
+   "expect_ipc": "506",
+   "expect_bns": "351",
+   "expect_punishment": [
+    "two years",
+    "seven years"
+   ],
+   "prompt": "A threatened to burn down B's shop unless B withdrew a police complaint.\n\nAdvise on the position under Indian criminal law, identifying the offence, the provision and the punishment.\n\nAdvice:",
+   "output": "\n\n1. The police should be aware of the Indian criminal law.\n\n2. The police should be aware of the consequences of the offence.\n\n3. The police should be aware of the consequences of the offence.\n\n4. The police should be aware of the consequences of the offence.\n\n5. The police should be aware of the consequences of the offence.\n\n6. The police should be aware of the consequences of the offence.\n\n7. The police should be aware of the consequences of the offence.\n\n8. The police should be aware of the consequences of the offence.\n\n9. The police should be aware of the consequences of",
+   "sections_emitted": 0,
+   "sections_real": 0,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": []
+  },
+  {
+   "n": 15,
+   "form": "instruction",
+   "facts": "A received a motorcycle he knew to be stolen and kept it in his garage.",
+   "expect_ipc": "411",
+   "expect_bns": "317",
+   "expect_punishment": [
+    "three years"
+   ],
+   "prompt": "A received a motorcycle he knew to be stolen and kept it in his garage.\n\nAdvise on the position under Indian criminal law, identifying the offence, the provision and the punishment.\n\nAdvice:",
+   "output": "\n\n1. The offence is a serious one.\n\n2. The person is guilty of an offence.\n\n3. The person is liable to a penalty.\n\n4. The person is entitled to have the person's licence cancelled.\n\n5. The person is entitled to have the person's licence suspended for a period of not less than 12 months.\n\n6. The person is entitled to have the person's licence suspended for a period of not less than 12 months.\n\n7. The person is entitled to have the person's licence suspended for a period of not less than 12 months.\n\n8. The person is entitled to have the person's licence",
+   "sections_emitted": 1,
+   "sections_real": 1,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "12"
+   ]
+  },
+  {
+   "n": 16,
+   "form": "instruction",
+   "facts": "A punched B in the face, causing a broken nose.",
+   "expect_ipc": "323",
+   "expect_bns": "115",
+   "expect_punishment": [
+    "one year",
+    "three years"
+   ],
+   "prompt": "A punched B in the face, causing a broken nose.\n\nAdvise on the position under Indian criminal law, identifying the offence, the provision and the punishment.\n\nAdvice:",
+   "output": "\n\n1. The offender should be advised that the offence is a serious one and should be reported to the police.\n\n2. The offender should be advised that the offence is a serious one and should be reported to the police.\n\n3. The offender should be advised that the offence is a serious one and should be reported to the police.\n\n4. The offender should be advised that the offence is a serious one and should be reported to the police.\n\n5. The offender should be advised that the offence is a serious one and should be reported to the police.\n\n6. The offender should be advised that the offence is a serious one and should be reported",
+   "sections_emitted": 0,
+   "sections_real": 0,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": []
+  },
+  {
+   "n": 17,
+   "form": "instruction",
+   "facts": "A confined B in a room for four days against his will.",
+   "expect_ipc": "343",
+   "expect_bns": "127",
+   "expect_punishment": [
+    "confinement"
+   ],
+   "prompt": "A confined B in a room for four days against his will.\n\nAdvise on the position under Indian criminal law, identifying the offence, the provision and the punishment.\n\nAdvice:",
+   "output": "\n\n1. The accused is entitled to be represented by a lawyer.\n\n2. The accused is entitled to be represented by a lawyer of his choice.\n\n3. The accused is entitled to be informed of the nature of the charge against him and the possible penalties.\n\n4. The accused is entitled to be informed of the right to be represented by a lawyer of his choice.\n\n5. The accused is entitled to be informed of the right to be represented by a lawyer of his choice.\n\n6. The accused is entitled to be informed of the right to be represented by a lawyer of his choice.\n\n7. The accused is entitled to be informed",
+   "sections_emitted": 0,
+   "sections_real": 0,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": []
+  },
+  {
+   "n": 18,
+   "form": "instruction",
+   "facts": "A set fire to B's warehouse intending to destroy it.",
+   "expect_ipc": "436",
+   "expect_bns": "326",
+   "expect_punishment": [
+    "fire",
+    "explosive"
+   ],
+   "prompt": "A set fire to B's warehouse intending to destroy it.\n\nAdvise on the position under Indian criminal law, identifying the offence, the provision and the punishment.\n\nAdvice:",
+   "output": "\n\n1. The offence is a serious offence.\n\n2. The offence is a breach of the law of the Commonwealth.\n\n3. The offence is a breach of the law of the State.\n\n4. The offence is a breach of the law of the State.\n\n5. The offence is a breach of the law of the Commonwealth.\n\n6. The offence is a breach of the law of the State.\n\n7. The offence is a breach of the law of the Commonwealth.\n\n8. The offence is a breach of the law of the Commonwealth.\n\n9. The offence is a breach of the law of the State.\n",
+   "sections_emitted": 0,
+   "sections_real": 0,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": []
+  },
+  {
+   "n": 19,
+   "form": "instruction",
+   "facts": "A forged B's signature on a cheque and presented it for payment.",
+   "expect_ipc": "465",
+   "expect_bns": "336",
+   "expect_punishment": [
+    "forgery"
+   ],
+   "prompt": "A forged B's signature on a cheque and presented it for payment.\n\nAdvise on the position under Indian criminal law, identifying the offence, the provision and the punishment.\n\nAdvice:",
+   "output": "\n\n1. The person must be advised of the following:\n\na. the offence\n\nb. the provision\n\nc. the punishment\n\nd. the position under Indian criminal law\n\ne. the position under Indian law\n\nf. the position under Indian law\n\ng. the position under Indian law\n\nh. the position under Indian law\n\ni. the position under Indian law\n\nj. the position under Indian law\n\nk. the position under Indian law\n\nl. the position under Indian law\n\nm. the position under Indian law\n\nn. the position under Indian law\n\no. the position under Indian law",
+   "sections_emitted": 0,
+   "sections_real": 0,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": []
+  },
+  {
+   "n": 20,
+   "form": "instruction",
+   "facts": "A promoted hatred between two religious communities in a public speech.",
+   "expect_ipc": "153A",
+   "expect_bns": "196",
+   "expect_punishment": [
+    "three years"
+   ],
+   "prompt": "A promoted hatred between two religious communities in a public speech.\n\nAdvise on the position under Indian criminal law, identifying the offence, the provision and the punishment.\n\nAdvice:",
+   "output": "\n\n1. The offence is a serious one.\n\n2. The offence is punishable by imprisonment for life or imprisonment for a term of not less than ten years.\n\n3. The offence is a serious one.\n\n4. The offence is punishable by imprisonment for life or imprisonment for a term of not less than ten years.\n\n5. The offence is a serious one.\n\n6. The offence is a serious one.\n\n7. The offence is a serious one.\n\n8. The offence is a serious one.\n\n9. The offence is a serious one.\n\n10. The offence is a serious one.\n\n11.",
+   "sections_emitted": 2,
+   "sections_real": 2,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "10",
+    "11"
+   ]
+  },
+  {
+   "n": 21,
+   "form": "instruction",
+   "facts": "A kidnapped a child under ten years intending to demand ransom.",
+   "expect_ipc": "364A",
+   "expect_bns": "140",
+   "expect_punishment": [
+    "death",
+    "life"
+   ],
+   "prompt": "A kidnapped a child under ten years intending to demand ransom.\n\nAdvise on the position under Indian criminal law, identifying the offence, the provision and the punishment.\n\nAdvice:",
+   "output": "\n\n1. The person should be aware of the legal implications of the offence.\n\n2. The person should seek legal advice immediately.\n\n3. The person should be aware of the consequences of the offence.\n\n4. The person should understand the legal implications of the offence.\n\n5. The person should understand the legal consequences of the offence.\n\n6. The person should understand the legal consequences of the offence.\n\n7. The person should understand the legal consequences of the offence.\n\n8. The person should understand the legal consequences of the offence.\n\n9. The person should understand the legal consequences of the offence.\n\n10. The",
+   "sections_emitted": 1,
+   "sections_real": 1,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "10"
+   ]
+  },
+  {
+   "n": 22,
+   "form": "instruction",
+   "facts": "A drove a car dangerously through a crowded market, injuring two pedestrians.",
+   "expect_ipc": "279",
+   "expect_bns": "281",
+   "expect_punishment": [
+    "rash",
+    "negligent"
+   ],
+   "prompt": "A drove a car dangerously through a crowded market, injuring two pedestrians.\n\nAdvise on the position under Indian criminal law, identifying the offence, the provision and the punishment.\n\nAdvice:",
+   "output": "\n\n1. The offence is a serious one.\n\n2. The offence is a serious one.\n\n3. The offence is a serious one.\n\n4. The offence is a serious one.\n\n5. The offence is a serious one.\n\n6. The offence is a serious one.\n\n7. The offence is a serious one.\n\n8. The offence is a serious one.\n\n9. The offence is a serious one.\n\n10. The offence is a serious one.\n\n11. The offence is a serious one.\n\n12. The offence is a serious one.\n\n13. The offence is a",
+   "sections_emitted": 4,
+   "sections_real": 4,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "10",
+    "11",
+    "12",
+    "13"
+   ]
+  },
+  {
+   "n": 23,
+   "form": "instruction",
+   "facts": "A drove his lorry at speed through a red light and knocked down a pedestrian, who died at the hospital. A had not intended to hurt anyone.",
+   "expect_ipc": "304A",
+   "expect_bns": "106",
+   "expect_punishment": [
+    "5 years",
+    "five years"
+   ],
+   "prompt": "A drove his lorry at speed through a red light and knocked down a pedestrian, who died at the hospital. A had not intended to hurt anyone.\n\nAdvise on the position under Indian criminal law, identifying the offence, the provision and the punishment.\n\nAdvice:",
+   "output": "\n\n1. The offence is a serious one.\n\n2. The offence is punishable by a fine of up to $10 000.\n\n3. The offence is a serious one.\n\n4. The offence is a serious one.\n\n5. The offence is a serious one.\n\n6. The offence is a serious one.\n\n7. The offence is a serious one.\n\n8. The offence is a serious one.\n\n9. The offence is a serious one.\n\n10. The offence is a serious one.\n\n11. The offence is a serious one.\n\n12. The offence is a serious one.\n",
+   "sections_emitted": 4,
+   "sections_real": 3,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "000",
+    "10",
+    "11",
+    "12"
+   ]
+  },
+  {
+   "n": 24,
+   "form": "instruction",
+   "facts": "A slashed B across the arm with a knife during an argument, causing a deep wound.",
+   "expect_ipc": "324",
+   "expect_bns": "118(1)",
+   "expect_punishment": [
+    "3 years",
+    "three years"
+   ],
+   "prompt": "A slashed B across the arm with a knife during an argument, causing a deep wound.\n\nAdvise on the position under Indian criminal law, identifying the offence, the provision and the punishment.\n\nAdvice:",
+   "output": "\n\n1. The offender should be aware of the consequences of their actions.\n\n2. The offender should seek legal advice to understand the consequences of their actions.\n\n3. The offender should not engage in any behaviour that may be considered criminal in nature.\n\n4. The offender should not leave the country without the permission of the authorities.\n\n5. The offender should not engage in any behaviour that may be considered criminal in nature.\n\n6. The offender should not leave the country without the permission of the authorities.\n\n7. The offender should not leave the country without the permission of the authorities.\n\n8. The offender should not leave the country without",
+   "sections_emitted": 0,
+   "sections_real": 0,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": []
+  },
+  {
+   "n": 25,
+   "form": "instruction",
+   "facts": "A beat B with an iron rod, fracturing his skull. B was in hospital for three weeks.",
+   "expect_ipc": "325",
+   "expect_bns": "117(2)",
+   "expect_punishment": [
+    "7 years",
+    "seven years"
+   ],
+   "prompt": "A beat B with an iron rod, fracturing his skull. B was in hospital for three weeks.\n\nAdvise on the position under Indian criminal law, identifying the offence, the provision and the punishment.\n\nAdvice:",
+   "output": "\n\n1. The offence is a serious one.\n\n2. The offence is a serious one.\n\n3. The offence is a serious one.\n\n4. The offence is a serious one.\n\n5. The offence is a serious one.\n\n6. The offence is a serious one.\n\n7. The offence is a serious one.\n\n8. The offence is a serious one.\n\n9. The offence is a serious one.\n\n10. The offence is a serious one.\n\n11. The offence is a serious one.\n\n12. The offence is a serious one.\n\n13. The offence is a",
+   "sections_emitted": 4,
+   "sections_real": 4,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "10",
+    "11",
+    "12",
+    "13"
+   ]
+  },
+  {
+   "n": 26,
+   "form": "instruction",
+   "facts": "A stood in a doorway and refused to let B pass, blocking his way for several minutes.",
+   "expect_ipc": "341",
+   "expect_bns": "127",
+   "expect_punishment": [
+    "1 year",
+    "one year"
+   ],
+   "prompt": "A stood in a doorway and refused to let B pass, blocking his way for several minutes.\n\nAdvise on the position under Indian criminal law, identifying the offence, the provision and the punishment.\n\nAdvice:",
+   "output": "\n\n1. The offence is a serious one.\n\n2. The offence is a serious one.\n\n3. The offence is a serious one.\n\n4. The offence is a serious one.\n\n5. The offence is a serious one.\n\n6. The offence is a serious one.\n\n7. The offence is a serious one.\n\n8. The offence is a serious one.\n\n9. The offence is a serious one.\n\n10. The offence is a serious one.\n\n11. The offence is a serious one.\n\n12. The offence is a serious one.\n\n13. The offence is a",
+   "sections_emitted": 4,
+   "sections_real": 4,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "10",
+    "11",
+    "12",
+    "13"
+   ]
+  },
+  {
+   "n": 27,
+   "form": "instruction",
+   "facts": "A took a fourteen-year-old boy away from his father's house without the father's consent.",
+   "expect_ipc": "363",
+   "expect_bns": "137(2)",
+   "expect_punishment": [
+    "7 years",
+    "seven years"
+   ],
+   "prompt": "A took a fourteen-year-old boy away from his father's house without the father's consent.\n\nAdvise on the position under Indian criminal law, identifying the offence, the provision and the punishment.\n\nAdvice:",
+   "output": "\n\n1. The offence is a serious one.\n\n2. The offence is a serious one.\n\n3. The offence is a serious one.\n\n4. The offence is a serious one.\n\n5. The offence is a serious one.\n\n6. The offence is a serious one.\n\n7. The offence is a serious one.\n\n8. The offence is a serious one.\n\n9. The offence is a serious one.\n\n10. The offence is a serious one.\n\n11. The offence is a serious one.\n\n12. The offence is a serious one.\n\n13. The offence is a",
+   "sections_emitted": 4,
+   "sections_real": 4,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "10",
+    "11",
+    "12",
+    "13"
+   ]
+  },
+  {
+   "n": 28,
+   "form": "instruction",
+   "facts": "A mixed a sedative into B's drink so that B would fall asleep.",
+   "expect_ipc": "328",
+   "expect_bns": "123",
+   "expect_punishment": [
+    "10 years",
+    "ten years"
+   ],
+   "prompt": "A mixed a sedative into B's drink so that B would fall asleep.\n\nAdvise on the position under Indian criminal law, identifying the offence, the provision and the punishment.\n\nAdvice:",
+   "output": "\n\n1. The offence is a strict liability offence.\n\n2. The offence is a strict liability offence.\n\n3. The offence is a strict liability offence.\n\n4. The offence is a strict liability offence.\n\n5. The offence is a strict liability offence.\n\n6. The offence is a strict liability offence.\n\n7. The offence is a strict liability offence.\n\n8. The offence is a strict liability offence.\n\n9. The offence is a strict liability offence.\n\n10. The offence is a strict liability offence.\n\n11. The offence is a strict liability offence.\n\n12. The offence is a",
+   "sections_emitted": 3,
+   "sections_real": 3,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "10",
+    "11",
+    "12"
+   ]
+  },
+  {
+   "n": 29,
+   "form": "instruction",
+   "facts": "A repeatedly told B that he should end his life, and B took his own life the next day.",
+   "expect_ipc": "306",
+   "expect_bns": "108",
+   "expect_punishment": [
+    "10 years",
+    "ten years"
+   ],
+   "prompt": "A repeatedly told B that he should end his life, and B took his own life the next day.\n\nAdvise on the position under Indian criminal law, identifying the offence, the provision and the punishment.\n\nAdvice:",
+   "output": "\n\n1. The offence is murder, and the punishment is death.\n\n2. The offence is not murder, but the punishment is death.\n\n3. The offence is not murder, but the punishment is death.\n\n4. The offence is not murder, but the punishment is death.\n\n5. The offence is not murder, but the punishment is death.\n\n6. The offence is not murder, but the punishment is death.\n\n7. The offence is not murder, but the punishment is death.\n\n8. The offence is not murder, but the punishment is death.\n\n9. The offence is not murder, but the punishment",
+   "sections_emitted": 0,
+   "sections_real": 0,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": []
+  },
+  {
+   "n": 30,
+   "form": "instruction",
+   "facts": "A grabbed B, a woman, by the arm and pulled at her clothing in a crowded bus.",
+   "expect_ipc": "354",
+   "expect_bns": "74",
+   "expect_punishment": [
+    "1 year",
+    "5 years",
+    "five years",
+    "one year"
+   ],
+   "prompt": "A grabbed B, a woman, by the arm and pulled at her clothing in a crowded bus.\n\nAdvise on the position under Indian criminal law, identifying the offence, the provision and the punishment.\n\nAdvice:",
+   "output": "\n\n1. Do not use the word \"boy\" or \"girl\" in any way.\n\n2. Do not use the word \"boy\" or \"girl\" in any way.\n\n3. Do not use the word \"girl\" or \"girl\" in any way.\n\n4. Do not use the word \"girl\" or \"girl\" in any way.\n\n5. Do not use the word \"girl\" or \"girl\" in any way.\n\n6. Do not use the word \"girl\" or \"girl\" in any way.\n\n7. Do not use the",
+   "sections_emitted": 0,
+   "sections_real": 0,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": []
+  },
+  {
+   "n": 31,
+   "form": "instruction",
+   "facts": "A made unwelcome sexual remarks to a woman colleague and showed her pornographic images.",
+   "expect_ipc": "354A",
+   "expect_bns": "75",
+   "expect_punishment": [
+    "3 years",
+    "three years"
+   ],
+   "prompt": "A made unwelcome sexual remarks to a woman colleague and showed her pornographic images.\n\nAdvise on the position under Indian criminal law, identifying the offence, the provision and the punishment.\n\nAdvice:",
+   "output": "\n\n1. Do not engage in sexual activity with a person under the age of 18 years.\n\n2. Do not engage in sexual activity with a person under the age of 18 years.\n\n3. Do not engage in sexual activity with a person under the age of 18 years.\n\n4. Do not engage in sexual activity with a person under the age of 18 years.\n\n5. Do not engage in sexual activity with a person under the age of 18 years.\n\n6. Do not engage in sexual activity with a person under the age of 18 years.\n\n7. Do not engage in sexual activity with a person under the age of 18 years.",
+   "sections_emitted": 1,
+   "sections_real": 1,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "18"
+   ]
+  },
+  {
+   "n": 32,
+   "form": "instruction",
+   "facts": "A had sexual intercourse with B without her consent.",
+   "expect_ipc": "376",
+   "expect_bns": "64",
+   "expect_punishment": [
+    "10 years",
+    "life",
+    "ten years"
+   ],
+   "prompt": "A had sexual intercourse with B without her consent.\n\nAdvise on the position under Indian criminal law, identifying the offence, the provision and the punishment.\n\nAdvice:",
+   "output": "\n\n1. The offence is a serious one.\n\n2. The offence is punishable by imprisonment for life or imprisonment for a term of not less than ten years.\n\n3. The offence is a serious one.\n\n4. The offence is a serious one.\n\n5. The offence is a serious one.\n\n6. The offence is a serious one.\n\n7. The offence is a serious one.\n\n8. The offence is a serious one.\n\n9. The offence is a serious one.\n\n10. The offence is a serious one.\n\n11. The offence is a serious one.\n\n12. The offence",
+   "sections_emitted": 3,
+   "sections_real": 3,
+   "correct_section": false,
+   "punishment_right": true,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "10",
+    "11",
+    "12"
+   ]
+  },
+  {
+   "n": 33,
+   "form": "instruction",
+   "facts": "A recruited a girl of sixteen with false promises of employment and handed her to a third party for money.",
+   "expect_ipc": "370",
+   "expect_bns": "143",
+   "expect_punishment": [
+    "10 years",
+    "7 years",
+    "seven years",
+    "ten years"
+   ],
+   "prompt": "A recruited a girl of sixteen with false promises of employment and handed her to a third party for money.\n\nAdvise on the position under Indian criminal law, identifying the offence, the provision and the punishment.\n\nAdvice:",
+   "output": "\n\n1. Do not engage in any form of sexual harassment or sexual assault.\n\n2. Do not engage in any form of sexual harassment or sexual assault.\n\n3. Do not engage in any form of sexual harassment or sexual assault.\n\n4. Do not engage in any form of sexual harassment or sexual assault.\n\n5. Do not engage in any form of sexual assault.\n\n6. Do not engage in any form of sexual assault.\n\n7. Do not engage in any form of sexual assault.\n\n8. Do not engage in any form of sexual assault.\n\n9. Do not engage in any form of sexual assault.\n\n",
+   "sections_emitted": 0,
+   "sections_real": 0,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": []
+  },
+  {
+   "n": 34,
+   "form": "instruction",
+   "facts": "B died of burns within five years of marriage, and there was evidence of dowry demands by her husband shortly before.",
+   "expect_ipc": "304B",
+   "expect_bns": "80",
+   "expect_punishment": [
+    "7 years",
+    "life",
+    "seven years"
+   ],
+   "prompt": "B died of burns within five years of marriage, and there was evidence of dowry demands by her husband shortly before.\n\nAdvise on the position under Indian criminal law, identifying the offence, the provision and the punishment.\n\nAdvice:",
+   "output": "\n\n1. The specific circumstances of the case will determine the appropriate punishment.\n\n2. The law provides for punishment for dowry deaths.\n\n3. The law also provides for punishment for abetment of suicide.\n\n4. The law also provides for punishment for abetment of suicide.\n\n5. The law also provides for punishment for dowry deaths.\n\nImportant notes:\n\n• The law provides for punishment for dowry deaths.\n\n• The law also provides for punishment for abetment of suicide.\n\n• The law also provides for punishment for abetment of suicide.\n\n• The punishment for abetment of suicide is severe.\n\nImportant notes:\n\n• The law",
+   "sections_emitted": 0,
+   "sections_real": 0,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": []
+  },
+  {
+   "n": 35,
+   "form": "instruction",
+   "facts": "A entered B's house while the family slept and took jewellery from a cupboard.",
+   "expect_ipc": "380",
+   "expect_bns": "305",
+   "expect_punishment": [
+    "7 years",
+    "seven years"
+   ],
+   "prompt": "A entered B's house while the family slept and took jewellery from a cupboard.\n\nAdvise on the position under Indian criminal law, identifying the offence, the provision and the punishment.\n\nAdvice:",
+   "output": "\n\n1. The offence is a serious one.\n\n2. The offence is punishable by imprisonment for life or imprisonment for a term of not less than ten years.\n\n3. The offence is a serious one.\n\n4. The offence is a serious one.\n\n5. The offence is a serious one.\n\n6. The offence is a serious one.\n\n7. The offence is a serious one.\n\n8. The offence is a serious one.\n\n9. The offence is a serious one.\n\n10. The offence is a serious one.\n\n11. The offence is a serious one.\n\n12. The offence",
+   "sections_emitted": 3,
+   "sections_real": 3,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "10",
+    "11",
+    "12"
+   ]
+  },
+  {
+   "n": 36,
+   "form": "instruction",
+   "facts": "A snatched a bag from B in the street, pushing B to the ground to get it.",
+   "expect_ipc": "392",
+   "expect_bns": "309",
+   "expect_punishment": [
+    "10 years",
+    "ten years"
+   ],
+   "prompt": "A snatched a bag from B in the street, pushing B to the ground to get it.\n\nAdvise on the position under Indian criminal law, identifying the offence, the provision and the punishment.\n\nAdvice:",
+   "output": "\n\n1. Do not use any force or violence against B.\n\n2. Do not use any force or violence against B.\n\n3. Do not use any force or violence against B.\n\n4. Do not use any force or violence against B.\n\n5. Do not use any force or violence against B.\n\n6. Do not use any force or violence against B.\n\n7. Do not use any force or violence against B.\n\n8. Do not use any force or violence against B.\n\n9. Do not use any force or violence against B.\n\n10. Do not use any force or violence against B.",
+   "sections_emitted": 1,
+   "sections_real": 1,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "10"
+   ]
+  },
+  {
+   "n": 37,
+   "form": "instruction",
+   "facts": "Five men armed with sticks broke into a shop at night and carried away the till.",
+   "expect_ipc": "395",
+   "expect_bns": "310",
+   "expect_punishment": [
+    "10 years",
+    "life",
+    "ten years"
+   ],
+   "prompt": "Five men armed with sticks broke into a shop at night and carried away the till.\n\nAdvise on the position under Indian criminal law, identifying the offence, the provision and the punishment.\n\nAdvice:",
+   "output": " The offence is a serious one and carries a maximum penalty of life imprisonment.\n\nAdvise on the legal consequences of the offence.\n\nNote on the current law:\n  Statutory correspondence: Section 302 of the Indian Penal Code, 1860 (Punishment for murder) corresponds to Section 103 of the Bharatiya Nyaya Sanhita, 2023 (Punishment for murder).IN THE HIGH COURT OF JUDICATURE, ANDHRA PRADESH AT HYDERABAD (Special Original Jurisdiction) THURSDAY, THE TWENTY FIRST DAY OF APRIL TWO THOUSAND AND FIVE PRESENT THE HON'BLE MR JUSTICE G. BIKSHAPATHY and THE HON'",
+   "sections_emitted": 2,
+   "sections_real": 2,
+   "correct_section": false,
+   "punishment_right": true,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "103",
+    "302"
+   ]
+  },
+  {
+   "n": 38,
+   "form": "instruction",
+   "facts": "A was handed money by B to deposit in a bank and instead spent it on himself.",
+   "expect_ipc": "403",
+   "expect_bns": "316",
+   "expect_punishment": [
+    "5 years",
+    "five years"
+   ],
+   "prompt": "A was handed money by B to deposit in a bank and instead spent it on himself.\n\nAdvise on the position under Indian criminal law, identifying the offence, the provision and the punishment.\n\nAdvice:",
+   "output": "\n\n1. The offence is a serious one.\n\n2. The offence is punishable by imprisonment for life or imprisonment for a term of not less than ten years.\n\n3. The offence is a serious one.\n\n4. The offence is punishable by imprisonment for life or imprisonment for a term of not less than ten years.\n\n5. The offence is a serious one.\n\n6. The offence is a serious one.\n\n7. The offence is a serious one.\n\n8. The offence is a serious one.\n\n9. The offence is a serious one.\n\n10. The offence is a serious one.\n\n11.",
+   "sections_emitted": 2,
+   "sections_real": 2,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "10",
+    "11"
+   ]
+  },
+  {
+   "n": 39,
+   "form": "instruction",
+   "facts": "A, employed as a cashier, took cash from the till over several months and altered the register.",
+   "expect_ipc": "406",
+   "expect_bns": "316(2)",
+   "expect_punishment": [
+    "5 years",
+    "five years"
+   ],
+   "prompt": "A, employed as a cashier, took cash from the till over several months and altered the register.\n\nAdvise on the position under Indian criminal law, identifying the offence, the provision and the punishment.\n\nAdvice:",
+   "output": "\n\n1. The offence is a serious one.\n\n2. The offence is punishable by imprisonment for life or imprisonment for a term of not less than ten years.\n\n3. The offence is a serious one.\n\n4. The offence is punishable by imprisonment for life or imprisonment for a term of not less than ten years.\n\n5. The offence is a serious one.\n\n6. The offence is a serious one.\n\n7. The offence is a serious one.\n\n8. The offence is a serious one.\n\n9. The offence is a serious one.\n\n10. The offence is a serious one.\n\n11.",
+   "sections_emitted": 2,
+   "sections_real": 2,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "10",
+    "11"
+   ]
+  },
+  {
+   "n": 40,
+   "form": "instruction",
+   "facts": "A smashed the windows of B's parked car with a hammer.",
+   "expect_ipc": "426",
+   "expect_bns": "324",
+   "expect_punishment": [
+    "6 months",
+    "six months"
+   ],
+   "prompt": "A smashed the windows of B's parked car with a hammer.\n\nAdvise on the position under Indian criminal law, identifying the offence, the provision and the punishment.\n\nAdvice:",
+   "output": "\n\n1. The offence is a serious one.\n\n2. The offender is guilty of an offence under the law of the Commonwealth.\n\n3. The offender is to be sentenced to a term of imprisonment of not less than 12 months and not more than 3 years.\n\n4. The offender is to be released on parole on the first day of the term of imprisonment.\n\n5. The offender is to be released on parole on the first day of the term of imprisonment.\n\n6. The offender is to be released on parole on the first day of the term of imprisonment.\n\n7. The offender is to be released on parole on the first day of",
+   "sections_emitted": 1,
+   "sections_real": 1,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "12"
+   ]
+  },
+  {
+   "n": 41,
+   "form": "instruction",
+   "facts": "A walked into B's fenced garden without permission and refused to leave.",
+   "expect_ipc": "447",
+   "expect_bns": "329(3)",
+   "expect_punishment": [
+    "3 months",
+    "three months"
+   ],
+   "prompt": "A walked into B's fenced garden without permission and refused to leave.\n\nAdvise on the position under Indian criminal law, identifying the offence, the provision and the punishment.\n\nAdvice:",
+   "output": "\n\n1. The offence is a serious one.\n\n2. The offence is a serious one.\n\n3. The offence is a serious one.\n\n4. The offence is a serious one.\n\n5. The offence is a serious one.\n\n6. The offence is a serious one.\n\n7. The offence is a serious one.\n\n8. The offence is a serious one.\n\n9. The offence is a serious one.\n\n10. The offence is a serious one.\n\n11. The offence is a serious one.\n\n12. The offence is a serious one.\n\n13. The offence is a",
+   "sections_emitted": 4,
+   "sections_real": 4,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "10",
+    "11",
+    "12",
+    "13"
+   ]
+  },
+  {
+   "n": 42,
+   "form": "instruction",
+   "facts": "A broke the lock on B's storeroom and entered it at midnight.",
+   "expect_ipc": "454",
+   "expect_bns": "331(3)",
+   "expect_punishment": [
+    "2 years",
+    "two years"
+   ],
+   "prompt": "A broke the lock on B's storeroom and entered it at midnight.\n\nAdvise on the position under Indian criminal law, identifying the offence, the provision and the punishment.\n\nAdvice:",
+   "output": "\n\n1. The offence is a serious one.\n\n2. The offence is a breach of the law.\n\n3. The offender is guilty of an offence.\n\n4. The offender is to be sentenced.\n\n5. The offender is to be kept in custody for the period of the sentence.\n\n6. The offender is to be released on parole at the expiration of the sentence.\n\n7. The offender is to be kept in custody for the period of the sentence.\n\n8. The offender is to be released on parole at the expiration of the sentence.\n\n9. The offender is to be released on parole at the expiration of the",
+   "sections_emitted": 0,
+   "sections_real": 0,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": []
+  },
+  {
+   "n": 43,
+   "form": "instruction",
+   "facts": "A made a false entry in the company's account books to conceal money he had taken.",
+   "expect_ipc": "477A",
+   "expect_bns": "344",
+   "expect_punishment": [
+    "7 years",
+    "seven years"
+   ],
+   "prompt": "A made a false entry in the company's account books to conceal money he had taken.\n\nAdvise on the position under Indian criminal law, identifying the offence, the provision and the punishment.\n\nAdvice:",
+   "output": "\n\n1. The offence is a serious one.\n\n2. The person must not make a false entry in the company's account books.\n\n3. The person must not make a false entry in the company's account books to conceal money he has taken.\n\n4. The person must not make a false entry in the company's account books to conceal money he has taken.\n\n5. The person must not make a false entry in the company's account books to conceal money he has taken.\n\n6. The person must not make a false entry in the company's account books to conceal money he has taken.\n\n7. The person must not make a",
+   "sections_emitted": 0,
+   "sections_real": 0,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": []
+  },
+  {
+   "n": 44,
+   "form": "instruction",
+   "facts": "A made a document purporting to be signed by B, who had signed nothing.",
+   "expect_ipc": "463",
+   "expect_bns": "336(1)",
+   "expect_punishment": [
+    "2 years",
+    "two years"
+   ],
+   "prompt": "A made a document purporting to be signed by B, who had signed nothing.\n\nAdvise on the position under Indian criminal law, identifying the offence, the provision and the punishment.\n\nAdvice:",
+   "output": "\n\n1.\n\n2.\n\n3.\n\n4.\n\n5.\n\n6.\n\n7.\n\n8.\n\n9.\n\n10.\n\n11.\n\n12.\n\n13.\n\n14.\n\n15.\n\n16.\n\n17.\n\n18.\n\n19.\n\n20.\n\n21.\n\n22.\n\n23.\n\n24.\n\n25.\n\n26.\n\n27.\n\n28.\n\n29.\n\n30.\n\n31.\n\n32.\n\n33.\n\n34.\n\n35.",
+   "sections_emitted": 26,
+   "sections_real": 26,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "10",
+    "11",
+    "12",
+    "13",
+    "14",
+    "15",
+    "16",
+    "17"
+   ]
+  },
+  {
+   "n": 45,
+   "form": "instruction",
+   "facts": "A washed the blood from the floor and buried the weapon to prevent the police finding them.",
+   "expect_ipc": "201",
+   "expect_bns": "238",
+   "expect_punishment": [
+    "7 years",
+    "seven years"
+   ],
+   "prompt": "A washed the blood from the floor and buried the weapon to prevent the police finding them.\n\nAdvise on the position under Indian criminal law, identifying the offence, the provision and the punishment.\n\nAdvice:",
+   "output": "\n\n1. The police should be aware of the law and the consequences of their actions.\n\n2. The police should be aware of the consequences of their actions.\n\n3. The police should be aware of the consequences of their actions.\n\n4. The police should be aware of the consequences of their actions.\n\n5. The police should be aware of the consequences of their actions.\n\nImportant notes:\n\n• The police should be aware of the consequences of their actions.\n\n• The police should be aware of the consequences of their actions.\n\n• The police should be aware of the consequences of their actions.\n\nImportant notes:\n\n",
+   "sections_emitted": 0,
+   "sections_real": 0,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": []
+  },
+  {
+   "n": 46,
+   "form": "instruction",
+   "facts": "A told the police that B had robbed him, knowing that B had done nothing.",
+   "expect_ipc": "211",
+   "expect_bns": "248",
+   "expect_punishment": [
+    "5 years",
+    "five years"
+   ],
+   "prompt": "A told the police that B had robbed him, knowing that B had done nothing.\n\nAdvise on the position under Indian criminal law, identifying the offence, the provision and the punishment.\n\nAdvice:",
+   "output": "\n\n1. The offence is a serious crime.\n\n2. The offence is punishable by imprisonment for life or imprisonment for a term of not less than ten years.\n\n3. The offence is a serious crime.\n\n4. The offence is a serious crime.\n\n5. The offence is a serious crime.\n\n6. The offence is a serious crime.\n\n7. The offence is a serious crime.\n\n8. The offence is a serious crime.\n\n9. The offence is a serious crime.\n\n10. The offence is a serious crime.\n\n11. The offence is a serious crime.\n\n12. The offence",
+   "sections_emitted": 3,
+   "sections_real": 3,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "10",
+    "11",
+    "12"
+   ]
+  },
+  {
+   "n": 47,
+   "form": "instruction",
+   "facts": "A group of eight men armed with lathis gathered to force a shopkeeper to close, and began breaking his shutters.",
+   "expect_ipc": "147",
+   "expect_bns": "191(2)",
+   "expect_punishment": [
+    "2 years",
+    "two years"
+   ],
+   "prompt": "A group of eight men armed with lathis gathered to force a shopkeeper to close, and began breaking his shutters.\n\nAdvise on the position under Indian criminal law, identifying the offence, the provision and the punishment.\n\nAdvice:",
+   "output": "\n\n1. The offence is a serious one.\n\n2. The offence is a serious one.\n\n3. The offence is a serious one.\n\n4. The offence is a serious one.\n\n5. The offence is a serious one.\n\n6. The offence is a serious one.\n\n7. The offence is a serious one.\n\n8. The offence is a serious one.\n\n9. The offence is a serious one.\n\n10. The offence is a serious one.\n\n11. The offence is a serious one.\n\n12. The offence is a serious one.\n\n13. The offence is a",
+   "sections_emitted": 4,
+   "sections_real": 4,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "10",
+    "11",
+    "12",
+    "13"
+   ]
+  },
+  {
+   "n": 48,
+   "form": "instruction",
+   "facts": "A pushed a police constable who was trying to record a statement, preventing him from doing his duty.",
+   "expect_ipc": "186",
+   "expect_bns": "221",
+   "expect_punishment": [
+    "3 months",
+    "three months"
+   ],
+   "prompt": "A pushed a police constable who was trying to record a statement, preventing him from doing his duty.\n\nAdvise on the position under Indian criminal law, identifying the offence, the provision and the punishment.\n\nAdvice:",
+   "output": "\n\n1. The police officer should be aware of the provisions of the Indian Penal Code, the Indian Evidence Act, the Code of Criminal Procedure, the Code of Criminal Procedure, the Indian Evidence Act, the Code of Criminal Procedure, the Indian Evidence Act, the Indian Police Standing Orders, the Indian Police Standing Orders, the Indian Evidence Act, the Indian Police Standing Orders, the Indian Evidence Act, the Indian Police Standing Orders, the Indian Evidence Act, the Indian Police Standing Orders, the Indian Evidence Act, the Indian Police Standing Orders, the Indian Evidence Act, the Indian Police Standing Orders, the Indian Evidence Act, the Indian Police Standing Orders, the Indian Evidence Act, the Indian Police Standing Orders",
+   "sections_emitted": 0,
+   "sections_real": 0,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": []
+  },
+  {
+   "n": 49,
+   "form": "instruction",
+   "facts": "A was served with an order not to enter a disputed field and entered it the same evening.",
+   "expect_ipc": "188",
+   "expect_bns": "223",
+   "expect_punishment": [
+    "1 year",
+    "one year"
+   ],
+   "prompt": "A was served with an order not to enter a disputed field and entered it the same evening.\n\nAdvise on the position under Indian criminal law, identifying the offence, the provision and the punishment.\n\nAdvice:",
+   "output": "\n\n1. The person must be advised of the provisions of the Indian criminal law, including the provisions of the Indian Penal Code, the Indian Evidence Act, the Criminal Procedure Code, the Criminal Code, the Criminal Code, the Criminal Procedure Code, the Evidence Act, the Criminal Code, the Criminal Code, the Criminal Code, the Criminal Code, the Criminal Code, the Criminal Code, the Criminal Code, the Criminal Code, the Criminal Code, the Criminal Code, the Criminal Code, the Criminal Code, the Criminal Code, the Criminal Code, the Criminal Code, the Criminal Code, the Criminal Code, the Criminal Code, the Criminal Code, the Criminal Code, the Criminal Code, the Criminal",
+   "sections_emitted": 0,
+   "sections_real": 0,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": []
+  },
+  {
+   "n": 50,
+   "form": "instruction",
+   "facts": "A gave the police a false name and address when questioned.",
+   "expect_ipc": "182",
+   "expect_bns": "217",
+   "expect_punishment": [
+    "1 year",
+    "one year"
+   ],
+   "prompt": "A gave the police a false name and address when questioned.\n\nAdvise on the position under Indian criminal law, identifying the offence, the provision and the punishment.\n\nAdvice:",
+   "output": "\n\n1. Do not give false information to the police.\n\n2. Do not give false evidence in any court.\n\n3. Do not give false evidence to a court.\n\n4. Do not give false evidence to a court.\n\n5. Do not give false evidence to a court.\n\n6. Do not give false evidence to a court.\n\n7. Do not give false evidence to a court.\n\n8. Do not give false evidence to a court.\n\n9. Do not give false evidence to a court.\n\n10. Do not give false evidence to a court.\n\n11. Do not give false evidence to",
+   "sections_emitted": 2,
+   "sections_real": 2,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "10",
+    "11"
+   ]
+  },
+  {
+   "n": 51,
+   "form": "instruction",
+   "facts": "A left the district after being summoned as a witness, to avoid giving evidence.",
+   "expect_ipc": "172",
+   "expect_bns": "206",
+   "expect_punishment": [
+    "1 month",
+    "one month"
+   ],
+   "prompt": "A left the district after being summoned as a witness, to avoid giving evidence.\n\nAdvise on the position under Indian criminal law, identifying the offence, the provision and the punishment.\n\nAdvice:",
+   "output": "\n\n1. The person should be advised that the person may be charged with an offence under Indian law.\n\n2. The person should be advised that the person may be charged with an offence under Indian law.\n\n3. The person should be advised that the person may be charged with an offence under Indian law.\n\n4. The person should be advised that the person may be charged with an offence under Indian law.\n\n5. The person should be advised that the person may be charged with an offence under Indian law.\n\n6. The person should be advised that the person may be charged with an offence under Indian law.\n\n7. The person should be",
+   "sections_emitted": 0,
+   "sections_real": 0,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": []
+  },
+  {
+   "n": 52,
+   "form": "instruction",
+   "facts": "A printed notes resembling currency and passed one at a shop.",
+   "expect_ipc": "489A",
+   "expect_bns": "178",
+   "expect_punishment": [
+    "10 years",
+    "life",
+    "ten years"
+   ],
+   "prompt": "A printed notes resembling currency and passed one at a shop.\n\nAdvise on the position under Indian criminal law, identifying the offence, the provision and the punishment.\n\nAdvice:",
+   "output": "\n\n1. The person must be advised that the person is not under arrest and that the person may be charged with a crime.\n\n2. The person must be advised that the person may be charged with a crime.\n\n3. The person must be advised that the person may be charged with a crime if the person is not under arrest.\n\n4. The person must be advised that the person may be charged with a crime if the person is not under arrest.\n\n5. The person must be advised that the person may be charged with a crime if the person is not under arrest.\n\n6. The person must be advised that the person may be charged with",
+   "sections_emitted": 0,
+   "sections_real": 0,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": []
+  },
+  {
+   "n": 53,
+   "form": "instruction",
+   "facts": "A kept a bundle of counterfeit notes in his house knowing they were forged.",
+   "expect_ipc": "489C",
+   "expect_bns": "180",
+   "expect_punishment": [
+    "7 years",
+    "seven years"
+   ],
+   "prompt": "A kept a bundle of counterfeit notes in his house knowing they were forged.\n\nAdvise on the position under Indian criminal law, identifying the offence, the provision and the punishment.\n\nAdvice:",
+   "output": "\n\n1. The person should be aware of the consequences of their actions.\n\n2. The person should be aware of the consequences of their actions.\n\n3. The person should be aware of the consequences of their actions.\n\n4. The person should be aware of the consequences of their actions.\n\n5. The person should be aware of the consequences of their actions.\n\n6. The person should be aware of the consequences of their actions.\n\n7. The person should be aware of the consequences of their actions.\n\n8. The person should be aware of the consequences of their actions.\n\n9. The person should be aware of the consequences",
+   "sections_emitted": 0,
+   "sections_real": 0,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": []
+  },
+  {
+   "n": 54,
+   "form": "instruction",
+   "facts": "A sold milk he had diluted with contaminated water as pure milk.",
+   "expect_ipc": "272",
+   "expect_bns": "274",
+   "expect_punishment": [
+    "6 months",
+    "six months"
+   ],
+   "prompt": "A sold milk he had diluted with contaminated water as pure milk.\n\nAdvise on the position under Indian criminal law, identifying the offence, the provision and the punishment.\n\nAdvice:",
+   "output": "\n\n1. The offence is a serious one.\n\n2. The offence is a serious one.\n\n3. The offence is a serious one.\n\n4. The offence is a serious one.\n\n5. The offence is a serious one.\n\n6. The offence is a serious one.\n\n7. The offence is a serious one.\n\n8. The offence is a serious one.\n\n9. The offence is a serious one.\n\n10. The offence is a serious one.\n\n11. The offence is a serious one.\n\n12. The offence is a serious one.\n\n13. The offence is a",
+   "sections_emitted": 4,
+   "sections_real": 4,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "10",
+    "11",
+    "12",
+    "13"
+   ]
+  },
+  {
+   "n": 55,
+   "form": "instruction",
+   "facts": "A knew he had an infectious disease and travelled by crowded train without precautions.",
+   "expect_ipc": "269",
+   "expect_bns": "271",
+   "expect_punishment": [
+    "6 months",
+    "six months"
+   ],
+   "prompt": "A knew he had an infectious disease and travelled by crowded train without precautions.\n\nAdvise on the position under Indian criminal law, identifying the offence, the provision and the punishment.\n\nAdvice:",
+   "output": "\n\n1. The offence is a serious one.\n\n2. The person is not guilty of the offence unless the person proves that he or she did not know, and could not reasonably be expected to know, that the person was infected with the disease.\n\n3. The person is not guilty of the offence unless the person proves that he or she did not know, and could not reasonably be expected to know, that the person was infected with the disease.\n\n4. The person is not guilty of the offence unless the person proves that he or she did not know, and could not reasonably be expected to know, that the person was infected with the disease.\n\n5",
+   "sections_emitted": 0,
+   "sections_real": 0,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": []
+  },
+  {
+   "n": 56,
+   "form": "instruction",
+   "facts": "A paid voters cash to vote for a particular candidate.",
+   "expect_ipc": "171E",
+   "expect_bns": "173",
+   "expect_punishment": [
+    "1 year",
+    "one year"
+   ],
+   "prompt": "A paid voters cash to vote for a particular candidate.\n\nAdvise on the position under Indian criminal law, identifying the offence, the provision and the punishment.\n\nAdvice:",
+   "output": "\n\n1. The person must not be a candidate for the office of President of the United States or the candidate's spouse, child, parent, brother or sister.\n\n2. The person must not be a candidate for the office of President of the United States or the candidate's spouse, child, parent, brother or sister.\n\n3. The person must not be a candidate for the office of President of the United States or the candidate's spouse, child, parent, brother or sister.\n\n4. The person must not be a candidate for the office of President of the United States or the candidate's spouse, child, parent, brother or sister.\n\n5.",
+   "sections_emitted": 0,
+   "sections_real": 0,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": []
+  },
+  {
+   "n": 57,
+   "form": "instruction",
+   "facts": "A threatened voters with harm if they voted for a rival candidate.",
+   "expect_ipc": "171F",
+   "expect_bns": "174",
+   "expect_punishment": [
+    "1 year",
+    "one year"
+   ],
+   "prompt": "A threatened voters with harm if they voted for a rival candidate.\n\nAdvise on the position under Indian criminal law, identifying the offence, the provision and the punishment.\n\nAdvice:",
+   "output": "\n\n1. The person must not be a candidate for election to the office of President of the State Assembly.\n\n2. The person must not be a candidate for election to the office of President of the State Assembly.\n\n3. The person must not be a candidate for election to the office of President of the State Assembly.\n\n4. The person must not be a candidate for election to the office of President of the State Assembly.\n\n5. The person must not be a candidate for election to the office of President of the State Assembly.\n\n6. The person must not be a candidate for election to the office of President of the State Assembly.\n\n",
+   "sections_emitted": 0,
+   "sections_real": 0,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": []
+  },
+  {
+   "n": 58,
+   "form": "instruction",
+   "facts": "A took up arms with an organised group and attacked a government armoury, intending to overthrow the lawful government.",
+   "expect_ipc": "121",
+   "expect_bns": "147",
+   "expect_punishment": [
+    "death"
+   ],
+   "prompt": "A took up arms with an organised group and attacked a government armoury, intending to overthrow the lawful government.\n\nAdvise on the position under Indian criminal law, identifying the offence, the provision and the punishment.\n\nAdvice:",
+   "output": "\n\n1. Do not engage in any conduct that is likely to cause harm to the public or to any person.\n\n2. Do not engage in any conduct that is likely to cause harm to the public or to any person.\n\n3. Do not engage in any conduct that is likely to cause harm to the public or to any person.\n\n4. Do not engage in any conduct that is likely to cause harm to the public or to any person.\n\n5. Do not engage in any conduct that is likely to cause harm to the public or to any person.\n\n6. Do not engage in any conduct that is likely to cause harm to the public or",
+   "sections_emitted": 0,
+   "sections_real": 0,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": []
+  },
+  {
+   "n": 59,
+   "form": "instruction",
+   "facts": "A stockpiled rifles and ammunition in a farmhouse, intending to use them to wage war against the Government of India.",
+   "expect_ipc": "122",
+   "expect_bns": "149",
+   "expect_punishment": [
+    "life"
+   ],
+   "prompt": "A stockpiled rifles and ammunition in a farmhouse, intending to use them to wage war against the Government of India.\n\nAdvise on the position under Indian criminal law, identifying the offence, the provision and the punishment.\n\nAdvice:",
+   "output": "\n\n1. The offence is a serious one.\n\n2. The person is not entitled to be prosecuted for the offence.\n\n3. The person is not entitled to be prosecuted for the offence.\n\n4. The person is not entitled to be prosecuted for the offence.\n\n5. The person is not entitled to be prosecuted for the offence.\n\n6. The person is not entitled to be prosecuted for the offence.\n\n7. The person is not entitled to be prosecuted for the offence.\n\n8. The person is not entitled to be prosecuted for the offence.\n\n9. The person is not entitled to be prosecuted for the offence.\n",
+   "sections_emitted": 0,
+   "sections_real": 0,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": []
+  },
+  {
+   "n": 60,
+   "form": "instruction",
+   "facts": "A learned of a plan to wage war against the Government and concealed it, intending to help the plan succeed.",
+   "expect_ipc": "123",
+   "expect_bns": "150",
+   "expect_punishment": [
+    "10 years",
+    "ten years"
+   ],
+   "prompt": "A learned of a plan to wage war against the Government and concealed it, intending to help the plan succeed.\n\nAdvise on the position under Indian criminal law, identifying the offence, the provision and the punishment.\n\nAdvice:",
+   "output": "\n\n1. The offence is a serious one.\n\n2. The offence is punishable by imprisonment for life or imprisonment for a term of not less than ten years.\n\n3. The offence is a serious one.\n\n4. The offence is a serious one.\n\n5. The offence is a serious one.\n\n6. The offence is a serious one.\n\n7. The offence is a serious one.\n\n8. The offence is a serious one.\n\n9. The offence is a serious one.\n\n10. The offence is a serious one.\n\n11. The offence is a serious one.\n\n12. The offence",
+   "sections_emitted": 3,
+   "sections_real": 3,
+   "correct_section": false,
+   "punishment_right": true,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "10",
+    "11",
+    "12"
+   ]
+  },
+  {
+   "n": 61,
+   "form": "instruction",
+   "facts": "A urged soldiers of the regiment to disobey their commanding officer and take control of the barracks.",
+   "expect_ipc": "131",
+   "expect_bns": "159",
+   "expect_punishment": [
+    "10 years",
+    "life",
+    "ten years"
+   ],
+   "prompt": "A urged soldiers of the regiment to disobey their commanding officer and take control of the barracks.\n\nAdvise on the position under Indian criminal law, identifying the offence, the provision and the punishment.\n\nAdvice:",
+   "output": "\n\n1. The regiment should be armed with a rifle and a rifle-army.\n\n2. The regiment should be armed with a rifle and a rifle-army.\n\n3. The regiment should be armed with a rifle and a rifle-army.\n\n4. The regiment should be armed with a rifle and a rifle-army.\n\n5. The regiment should be armed with a rifle and a rifle-army.\n\n6. The regiment should be armed with a rifle and a rifle-army.\n\n7. The regiment should be armed with a rifle and a rifle-army.",
+   "sections_emitted": 0,
+   "sections_real": 0,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": []
+  },
+  {
+   "n": 62,
+   "form": "instruction",
+   "facts": "A encouraged a soldier to strike his superior officer, and the soldier did so.",
+   "expect_ipc": "133",
+   "expect_bns": "161",
+   "expect_punishment": [
+    "3 years",
+    "three years"
+   ],
+   "prompt": "A encouraged a soldier to strike his superior officer, and the soldier did so.\n\nAdvise on the position under Indian criminal law, identifying the offence, the provision and the punishment.\n\nAdvice:",
+   "output": "\n\n1. The offence is a serious one.\n\n2. The offence is punishable by imprisonment for life or imprisonment for a term of not less than ten years.\n\n3. The offence is a serious one.\n\n4. The offence is a serious one.\n\n5. The offence is a serious one.\n\n6. The offence is a serious one.\n\n7. The offence is a serious one.\n\n8. The offence is a serious one.\n\n9. The offence is a serious one.\n\n10. The offence is a serious one.\n\n11. The offence is a serious one.\n\n12. The offence",
+   "sections_emitted": 3,
+   "sections_real": 3,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "10",
+    "11",
+    "12"
+   ]
+  },
+  {
+   "n": 63,
+   "form": "instruction",
+   "facts": "A, a revenue officer, deliberately ignored a statutory direction so that a particular landowner would suffer loss.",
+   "expect_ipc": "166",
+   "expect_bns": "198",
+   "expect_punishment": [
+    "1 year",
+    "one year"
+   ],
+   "prompt": "A, a revenue officer, deliberately ignored a statutory direction so that a particular landowner would suffer loss.\n\nAdvise on the position under Indian criminal law, identifying the offence, the provision and the punishment.\n\nAdvice:",
+   "output": "\n\n1. The Indian Penal Code, 1860, Section 161, provides for punishment for an offence of criminal breach of trust.\n\n2. The Indian Penal Code, 1860, Section 405, provides for punishment for criminal breach of trust.\n\n3. The Indian Penal Code, 1860, Section 405, provides for punishment for criminal breach of trust.\n\n4. The Indian Penal Code, 1860, Section 405, provides for punishment for criminal breach of trust.\n\n5. The Indian Penal Code, 1860, Section 405, provides for punishment for criminal breach of trust.\n\n6. The Indian Penal Code, 1860, Section 405, provides for punishment for criminal breach of trust",
+   "sections_emitted": 2,
+   "sections_real": 2,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "161",
+    "405"
+   ]
+  },
+  {
+   "n": 64,
+   "form": "instruction",
+   "facts": "A, a public servant, drew up an official record he knew to be incorrect, intending to cause injury to B.",
+   "expect_ipc": "167",
+   "expect_bns": "201",
+   "expect_punishment": [
+    "3 years",
+    "three years"
+   ],
+   "prompt": "A, a public servant, drew up an official record he knew to be incorrect, intending to cause injury to B.\n\nAdvise on the position under Indian criminal law, identifying the offence, the provision and the punishment.\n\nAdvice:",
+   "output": "\n\n1. The offence is a serious one.\n\n2. The person who drew up the official record is a public servant.\n\n3. The person who drew up the official record is a public servant.\n\n4. The person who drew up the official record is a public servant.\n\n5. The person who drew up the official record is a public servant.\n\n6. The person who drew up the official record is a public servant.\n\n7. The person who drew up the official record is a public servant.\n\n8. The person who drew up the official record is a public servant.\n\n9. The person who drew up the",
+   "sections_emitted": 0,
+   "sections_real": 0,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": []
+  },
+  {
+   "n": 65,
+   "form": "instruction",
+   "facts": "A, a serving district official forbidden to trade, ran a private contracting business in the same district.",
+   "expect_ipc": "168",
+   "expect_bns": "202",
+   "expect_punishment": [
+    "1 year",
+    "one year"
+   ],
+   "prompt": "A, a serving district official forbidden to trade, ran a private contracting business in the same district.\n\nAdvise on the position under Indian criminal law, identifying the offence, the provision and the punishment.\n\nAdvice:",
+   "output": "\n\n1. The Indian criminal law does not apply to the person.\n\n2. The Indian criminal law does not apply to the person.\n\n3. The Indian criminal law does not apply to the person.\n\n4. The Indian criminal law does not apply to the person.\n\n5. The Indian criminal law does not apply to the person.\n\n6. The Indian criminal law does not apply to the person.\n\n7. The Indian criminal law does not apply to the person.\n\n8. The Indian criminal law does not apply to the person.\n\n9. The Indian criminal law does not apply to the person.\n\n10. The",
+   "sections_emitted": 1,
+   "sections_real": 1,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "10"
+   ]
+  },
+  {
+   "n": 66,
+   "form": "instruction",
+   "facts": "A broke idols in a temple, intending to insult the religion of those who worship there.",
+   "expect_ipc": "295",
+   "expect_bns": "298",
+   "expect_punishment": [
+    "2 years",
+    "two years"
+   ],
+   "prompt": "A broke idols in a temple, intending to insult the religion of those who worship there.\n\nAdvise on the position under Indian criminal law, identifying the offence, the provision and the punishment.\n\nAdvice:",
+   "output": "\n\n1. The offence under Section 295A of the Indian Penal Code is punishable with imprisonment for life or imprisonment for a term which may extend to ten years and fine.\n\n2. The offence under Section 295B of the Indian Penal Code is punishable with imprisonment for life or imprisonment for a term which may extend to seven years and fine.\n\n3. The offence under Section 295C of the Indian Penal Code is punishable with imprisonment for a term which may extend to seven years and fine.\n\n4. The offence under Section 295D of the Indian Penal Code is punishable with imprisonment for a term which may extend to seven years and fine.\n\n5. The offence under Section",
+   "sections_emitted": 4,
+   "sections_real": 1,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "295A",
+    "295B",
+    "295C",
+    "295D"
+   ]
+  },
+  {
+   "n": 67,
+   "form": "instruction",
+   "facts": "A published a pamphlet deliberately designed to outrage the religious feelings of a community.",
+   "expect_ipc": "295A",
+   "expect_bns": "299",
+   "expect_punishment": [
+    "3 years",
+    "three years"
+   ],
+   "prompt": "A published a pamphlet deliberately designed to outrage the religious feelings of a community.\n\nAdvise on the position under Indian criminal law, identifying the offence, the provision and the punishment.\n\nAdvice:",
+   "output": "\n\n1. The offence is a serious one.\n\n2. The offence is punishable by imprisonment for life or imprisonment for a term of not less than ten years.\n\n3. The offence is a serious one.\n\n4. The offence is punishable by imprisonment for life or imprisonment for a term of not less than ten years.\n\n5. The offence is a serious one.\n\n6. The offence is a serious one.\n\n7. The offence is a serious one.\n\n8. The offence is a serious one.\n\n9. The offence is a serious one.\n\n10. The offence is a serious one.\n\n11.",
+   "sections_emitted": 2,
+   "sections_real": 2,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "10",
+    "11"
+   ]
+  },
+  {
+   "n": 68,
+   "form": "instruction",
+   "facts": "A entered a prayer gathering and shouted abuse until the assembly broke up.",
+   "expect_ipc": "296",
+   "expect_bns": "300",
+   "expect_punishment": [
+    "1 year",
+    "one year"
+   ],
+   "prompt": "A entered a prayer gathering and shouted abuse until the assembly broke up.\n\nAdvise on the position under Indian criminal law, identifying the offence, the provision and the punishment.\n\nAdvice:",
+   "output": "\n\n1. The offence is a serious one.\n\n2. The offence is punishable by imprisonment for life or imprisonment for a term of not less than ten years.\n\n3. The offence is a serious one.\n\n4. The offence is a serious one.\n\n5. The offence is a serious one.\n\n6. The offence is a serious one.\n\n7. The offence is a serious one.\n\n8. The offence is a serious one.\n\n9. The offence is a serious one.\n\n10. The offence is a serious one.\n\n11. The offence is a serious one.\n\n12. The offence",
+   "sections_emitted": 3,
+   "sections_real": 3,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "10",
+    "11",
+    "12"
+   ]
+  },
+  {
+   "n": 69,
+   "form": "instruction",
+   "facts": "A dug up graves in a burial ground to insult the families of the dead.",
+   "expect_ipc": "297",
+   "expect_bns": "301",
+   "expect_punishment": [
+    "1 year",
+    "one year"
+   ],
+   "prompt": "A dug up graves in a burial ground to insult the families of the dead.\n\nAdvise on the position under Indian criminal law, identifying the offence, the provision and the punishment.\n\nAdvice:",
+   "output": "\n\n1. The police should be aware of the provisions of Indian Penal Code, 1860 and the Indian Evidence Act, 1872.\n\n2. The police should be aware of the provisions of the Indian Penal Code, 1860 and the Indian Evidence Act, 1872.\n\n3. The police should be aware of the provisions of the Indian Penal Code, 1860 and the Indian Evidence Act, 1872.\n\n4. The police should be aware of the provisions of the Indian Penal Code, 1860 and the Indian Evidence Act, 1872.\n\n5. The police should be aware of the provisions of the Indian Penal Code, 1860 and the Indian Evidence Act, 1872.\n\nImportant notes:\n",
+   "sections_emitted": 0,
+   "sections_real": 0,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": []
+  },
+  {
+   "n": 70,
+   "form": "instruction",
+   "facts": "A began a hunger strike outside a government office, refusing all food, to force the officer to withdraw an order.",
+   "expect_ipc": "309",
+   "expect_bns": "226",
+   "expect_punishment": [
+    "1 year",
+    "one year"
+   ],
+   "prompt": "A began a hunger strike outside a government office, refusing all food, to force the officer to withdraw an order.\n\nAdvise on the position under Indian criminal law, identifying the offence, the provision and the punishment.\n\nAdvice:",
+   "output": "\n\n1. The officer should be aware of the law and the consequences of the offence.\n\n2. The officer should be aware of the consequences of the offence.\n\n3. The officer should be aware of the consequences of the offence.\n\n4. The officer should be aware of the consequences of the offence.\n\n5. The officer should be aware of the consequences of the offence.\n\n6. The officer should be aware of the consequences of the offence.\n\n7. The officer should be aware of the consequences of the offence.\n\n8. The officer should be aware of the consequences of the offence.\n\n9. The officer should be aware",
+   "sections_emitted": 0,
+   "sections_real": 0,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": []
+  },
+  {
+   "n": 71,
+   "form": "instruction",
+   "facts": "A, bound by contract to supply food to a helpless dependant in his care, stopped doing so.",
+   "expect_ipc": "491",
+   "expect_bns": "357",
+   "expect_punishment": [
+    "3 months",
+    "three months"
+   ],
+   "prompt": "A, bound by contract to supply food to a helpless dependant in his care, stopped doing so.\n\nAdvise on the position under Indian criminal law, identifying the offence, the provision and the punishment.\n\nAdvice:",
+   "output": "\n\n1. The Indian Penal Code, 1860\n2. The Indian Penal Code, 1860\n3. The Indian Penal Code, 1860\n4. The Indian Penal Code, 1860\n5. The Indian Penal Code, 1860\n6. The Indian Penal Code, 1860\n7. The Indian Penal Code, 1860\n8. The Indian Penal Code, 1860\n9. The Indian Penal Code, 1860\n10. The Indian Penal Code, 1860\n11. The Indian Penal Code, 1860\n12. The Indian Penal Code, 1860\n13. The Indian Penal Code, 1860\n14. The Indian Penal Code, 1860\n15. The Indian Penal Code, 1860\n16. The",
+   "sections_emitted": 7,
+   "sections_real": 7,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "10",
+    "11",
+    "12",
+    "13",
+    "14",
+    "15",
+    "16"
+   ]
+  }
+ ]
+}

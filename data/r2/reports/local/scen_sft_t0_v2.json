@@ -1,0 +1,3209 @@
+{
+ "model": "ours:sft.pt",
+ "generated": "2026-09-08T19:11:20",
+ "device": "cuda",
+ "scenarios": 71,
+ "why_handwritten": "bns_scenarios has 2,480 ready-made items but 0 are held out and it was packed at 8x, so our model saw each eight times",
+ "read_separately": "a model that cites nothing scores perfectly on invented_sections and uselessly on correct_section — never sum these",
+ "summary": {
+  "completion": {
+   "n_scenarios": 71,
+   "sections_emitted": 117,
+   "sections_real": 117,
+   "invented_sections": 0,
+   "correct_section_pct": 14.1,
+   "punishment_right_pct": 19.7,
+   "cases_emitted": 0,
+   "cases_real": 0
+  },
+  "instruction": {
+   "n_scenarios": 71,
+   "sections_emitted": 105,
+   "sections_real": 105,
+   "invented_sections": 0,
+   "correct_section_pct": 1.4,
+   "punishment_right_pct": 9.9,
+   "cases_emitted": 0,
+   "cases_real": 0
+  }
+ },
+ "items": [
+  {
+   "n": 1,
+   "form": "completion",
+   "facts": "A shot B during a quarrel. B died at the scene. A had said an hour earlier that he would kill B.",
+   "expect_ipc": "302",
+   "expect_bns": "103",
+   "expect_punishment": [
+    "death",
+    "life"
+   ],
+   "prompt": "A shot B during a quarrel. B died at the scene. A had said an hour earlier that he would kill B.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 105. It is\n\nnot murder. The section fixes the maximum; the sentence actually imposed within that range is for the\n\nCourt, having regard to the facts and to sentencing principles. The provision states the limit, not the\n\nrange. The term “imprisonment for life” is the term ordinarily imposed in such cases. Where within that\n\nrange a case falls depends on the facts and is for the Court to decide. Where within that range a case\nfalls, the choice is for the Court to decide. Where within that range a case falls does not involve the\napplication of a range. The range is the range. The range is the range. The range is the",
+   "sections_emitted": 1,
+   "sections_real": 1,
+   "correct_section": false,
+   "punishment_right": true,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "105"
+   ]
+  },
+  {
+   "n": 2,
+   "form": "completion",
+   "facts": "A struck B once with a stick in a sudden fight, without premeditation. B died of the injury two days later.",
+   "expect_ipc": "304",
+   "expect_bns": "105",
+   "expect_punishment": [
+    "ten years",
+    "life"
+   ],
+   "prompt": "A struck B once with a stick in a sudden fight, without premeditation. B died of the injury two days later.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 105. It is not\n\nnecessary to prove that the offender intentionally caused the death of the person who died. It is sufficient\n\nif the facts proved are sufficient to justify the inference that the offender has caused the death of the\n\nperson in question in a sudden fight, in the heat of a sudden fight without premeditation, and without the\n\nexercise of any right of private defence. It is not necessary that the offender should have taken the\n\n fatal step from his own deadly weapon. It is sufficient if he has caused the death of the person who\n\ndied in the result of the act.\n\nThe question is whether the facts proved, when taken in",
+   "sections_emitted": 1,
+   "sections_real": 1,
+   "correct_section": true,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "105"
+   ]
+  },
+  {
+   "n": 3,
+   "form": "completion",
+   "facts": "A fired at B intending to kill him. B survived after emergency surgery.",
+   "expect_ipc": "307",
+   "expect_bns": "109",
+   "expect_punishment": [
+    "ten years",
+    "life"
+   ],
+   "prompt": "A fired at B intending to kill him. B survived after emergency surgery.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 105 of the Bharatiya Nyaya Sanhita, 2023. The section provides imprisonment for life for a term of not less than 5 years extending to 10 years, and the offender is also liable to fine. The section fixes the maximum; the sentence actually imposed within that range is for the court, having regard to the facts and to sentencing principles. Where within that range a case falls depends on the facts and is for the court to decide. Where, within that range a case falls for decision, it is for the court to decide. Where, within that range a case falls for decision, the range is not the only criterion of legality. The case may be decided by refusing to apply the law to the facts",
+   "sections_emitted": 2,
+   "sections_real": 2,
+   "correct_section": false,
+   "punishment_right": true,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "10",
+    "105"
+   ]
+  },
+  {
+   "n": 4,
+   "form": "completion",
+   "facts": "A sold B a plot of land he did not own, took the money and vanished.",
+   "expect_ipc": "420",
+   "expect_bns": "318",
+   "expect_punishment": [
+    "seven years"
+   ],
+   "prompt": "A sold B a plot of land he did not own, took the money and vanished.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 201.\n\nThe offence is defined in Section 238 of the Bharatiya Nyaya Sanhita, 2023.\n\nThe section provides imprisonment of either description for a term which may extend to 3 years, or with fine, or\nwith both. The section fixes the maximum; the sentence actually imposed within that range is for the court, having\n regard to the facts and to sentencing principles. Where within that range a case falls depends on the facts and is\nfor the court to decide. Where, within that range a case falls depends on the facts and is for the court to decide.\nIn the present case, the facts are not in dispute. The offence is proved. The offence is punishable under",
+   "sections_emitted": 2,
+   "sections_real": 2,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "201",
+    "238"
+   ]
+  },
+  {
+   "n": 5,
+   "form": "completion",
+   "facts": "A, a bank manager, moved customer deposits into an account he controlled.",
+   "expect_ipc": "409",
+   "expect_bns": "316",
+   "expect_punishment": [
+    "ten years",
+    "life"
+   ],
+   "prompt": "A, a bank manager, moved customer deposits into an account he controlled.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 180. The\n\nsection provides imprisonment of either description for a term which may extend to 7 years, or with fine,\n\nor with both. The section fixes the maximum; the sentence actually imposed within that range is for the\n\nCourt of Criminal Appeals to decide. The range is not amenable to precise definition. The range is an\n\ninquiry into the facts of each case. The range is not an abstraction from the range of cases which are\n\ncovered by the section. The range is an area in which, by its nature, the facts are less clear. The range is\n\nan area in which, by its nature, the facts are less certain",
+   "sections_emitted": 1,
+   "sections_real": 1,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "180"
+   ]
+  },
+  {
+   "n": 6,
+   "form": "completion",
+   "facts": "A and B agreed to rob a jeweller and bought tools for the purpose. They were arrested before the robbery.",
+   "expect_ipc": "120B",
+   "expect_bns": "61",
+   "expect_punishment": [
+    "conspiracy"
+   ],
+   "prompt": "A and B agreed to rob a jeweller and bought tools for the purpose. They were arrested before the robbery.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 310 of the Bharatiya Nyaya Sanhita, 2023. The offence is defined in Section 310 as “Dacoity”. The provision states the limit, not the sentence: the term awarded in any given case is a judicial decision. Where within that range a case falls depends on the facts and is for the court to decide. Where within that range a case falls depends on the facts and is for the court to decide. Where within that range a case falls depends on the facts and is for the court to decide. Where within that range a case falls depends on the facts and is for the court to decide. Where within that range a case falls depends on the facts and is for the court to decide. Where",
+   "sections_emitted": 1,
+   "sections_real": 1,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "310"
+   ]
+  },
+  {
+   "n": 7,
+   "form": "completion",
+   "facts": "A and B beat C together, each striking him, having planned the attack beforehand.",
+   "expect_ipc": "34",
+   "expect_bns": "3",
+   "expect_punishment": [
+    "common intention"
+   ],
+   "prompt": "A and B beat C together, each striking him, having planned the attack beforehand.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 105.\n\nThe Bharatiya Nyaya Sanhita, 2023 is headed “Punishment for culpable homicide not amounting to murder”. It sits in Chapter Vi Of Offences Affecting The Human Body. It replaces Section 304 of the Indian Penal Code, 1860, which stands repealed. The section provides imprisonment of either description for a term which may extend to 5 years, and the offender is also liable to fine. The section fixes the maximum; the sentence actually imposed within that range is for the court, having regard to the facts and to sentencing principles.\nIn India, the offence is usually categorised as culpable homicide not amounting to murder, but punishable with imprisonment for life, and the offender is also liable to fine.",
+   "sections_emitted": 2,
+   "sections_real": 2,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "105",
+    "304"
+   ]
+  },
+  {
+   "n": 8,
+   "form": "completion",
+   "facts": "A's husband and mother-in-law harassed her persistently over dowry demands.",
+   "expect_ipc": "498A",
+   "expect_bns": "85",
+   "expect_punishment": [
+    "three years"
+   ],
+   "prompt": "A's husband and mother-in-law harassed her persistently over dowry demands.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 84. It is\ndefined under Section1951. The section provides imprisonment of either description for a term which may\nextend to 2 years, or with fine, or with both. The section fixes the maximum; the sentence actually imposed\nwithin that range is for the court, having regard to the facts and to sentencing principles. Where a term is\nspecified, the sentence actually imposed within that range is in the discretion of the court. Where no\nterm is so specified, the range of sentence is the Court has to decide in the first instance whether a case falls\nwithin the range of the range. If it falls within that range, the Court may proceed to sentence the offender\naccording",
+   "sections_emitted": 1,
+   "sections_real": 1,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "84"
+   ]
+  },
+  {
+   "n": 9,
+   "form": "completion",
+   "facts": "A gave sworn evidence he knew to be false in a criminal trial.",
+   "expect_ipc": "193",
+   "expect_bns": "229",
+   "expect_punishment": [
+    "seven years"
+   ],
+   "prompt": "A gave sworn evidence he knew to be false in a criminal trial.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 236 of the Bharatiya Nyaya Sanhita, 2023.\n\nThe section provides imprisonment of either description for a term which may extend to 2 years, or with fine, or with both. The section fixes the maximum; the sentence actually imposed within that range is for the court, having regard to the facts and to sentencing principles. Where within that range a case falls depends on the facts and is for the court to decide. Where within that range a case falls depends on the facts and is for the court to decide. Where within that range a case falls depends on the facts and is for the court to decide. Where within that range a case falls depends on the facts and is for the court to decide",
+   "sections_emitted": 1,
+   "sections_real": 1,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "236"
+   ]
+  },
+  {
+   "n": 10,
+   "form": "completion",
+   "facts": "A took B's bicycle from outside a shop, intending to keep it.",
+   "expect_ipc": "378",
+   "expect_bns": "303",
+   "expect_punishment": [
+    "theft"
+   ],
+   "prompt": "A took B's bicycle from outside a shop, intending to keep it.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": "\n\n299. The section provides imprisonment of either description for a term which may extend to 6 months, or\n\nwith fine, or with both. The section fixes the maximum; the sentence actually imposed within that range is\n\nfor the court, having regard to the facts and to sentencing principles, to decide in what sentence the\n\noffender should be sentenced. Where within that range a case falls depends on its facts and is for the\n\ntrial court to decide. The High Court's opinion that the offence was not of a kind which would justify a\nsentence of imprisonment in excess of 6 months is correct.\n\nThe High Court's order is confirmed.\n\nThe",
+   "sections_emitted": 1,
+   "sections_real": 1,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "299"
+   ]
+  },
+  {
+   "n": 11,
+   "form": "completion",
+   "facts": "A entered B's house at night through a window intending to steal.",
+   "expect_ipc": "457",
+   "expect_bns": "331",
+   "expect_punishment": [
+    "house-breaking",
+    "night"
+   ],
+   "prompt": "A entered B's house at night through a window intending to steal.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 327. It is\n\ndefined in Section 119 of the Bharatiya Nyaya Sanhita, 2023. The section provides imprisonment of either\n\ndescription for a term which may extend to 10 years, and the offender is also liable to fine. The section fixes\n\nthe maximum; the sentence actually imposed within that range is for the court, having regard to the facts\nand to sentencing principles. Where within that range a case falls depends on the facts and is for the\n\ntrial judge to decide. The High Court's opinion that the offence falls in the lower range of sentences is\n\ncontrary to the evidence and is accordingly set aside.\n\nThe offence is punishable under Section 326. The",
+   "sections_emitted": 4,
+   "sections_real": 4,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "10",
+    "119",
+    "326",
+    "327"
+   ]
+  },
+  {
+   "n": 12,
+   "form": "completion",
+   "facts": "A threatened to publish embarrassing photographs of B unless B paid him money.",
+   "expect_ipc": "384",
+   "expect_bns": "308",
+   "expect_punishment": [
+    "extortion"
+   ],
+   "prompt": "A threatened to publish embarrassing photographs of B unless B paid him money.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 152. It is\n\nnot an offence against the State. The State is not bound to accept the statement of the accused. The\n\nstatement is not required to be recorded. The accused is not bound to give evidence. The accused is\n\nentitled to give evidence in his own defence. The accused is not bound to give evidence in his defence.\n\nThe accused is not bound to give evidence in his defence. The accused is not bound to give evidence\n\nin his defence. The accused is not bound to give evidence in his defence. The accused is not bound to\n\ngive evidence in his defence. The accused is not bound to give evidence in his defence. The accused",
+   "sections_emitted": 1,
+   "sections_real": 1,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "152"
+   ]
+  },
+  {
+   "n": 13,
+   "form": "completion",
+   "facts": "A published a false statement that B had stolen from his employer, damaging B's reputation.",
+   "expect_ipc": "499",
+   "expect_bns": "356",
+   "expect_punishment": [
+    "defamation"
+   ],
+   "prompt": "A published a false statement that B had stolen from his employer, damaging B's reputation.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 337. The\n\noffence is defined by Section 125 of the Bharatiya Nyaya Sanhita, 2023. The section provides imprisonment\n\nof either description for a term which may extend to 2 years, or with fine, or with both. The section fixes the\n\nterm of the imprisonment as well as the fine. The section fixes the maximum; the sentence actually imposed\n\nwithin that range is for the court, having regard to the facts and to sentencing principles. The provision states\n\nthe limit, not the sentence: the term awarded in any given case is a judicial decision. Where within that range a\n\nsentencing court sentences a person to imprisonment, the appellate court may not",
+   "sections_emitted": 2,
+   "sections_real": 2,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "125",
+    "337"
+   ]
+  },
+  {
+   "n": 14,
+   "form": "completion",
+   "facts": "A threatened to burn down B's shop unless B withdrew a police complaint.",
+   "expect_ipc": "506",
+   "expect_bns": "351",
+   "expect_punishment": [
+    "two years",
+    "seven years"
+   ],
+   "prompt": "A threatened to burn down B's shop unless B withdrew a police complaint.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": "\n\n3 of the Bharatiya Nyaya Sanhita, 2023. The section provides imprisonment of either description for a term\nwhich may extend to 7 years, and the offender is also liable to fine. The provision states the limit, not the\n\nrange. The provision states the limit, not the range. The term used in the provision is now known as\n\n“imprisonment for life”. That is the statutory range. Where in it a particular case falls is a matter for\n\nthe trial court. When the provision states the range, the trial court has to apply it. It is not for this Court\nto amend the section. The provision states the limit, not the range. The provision states",
+   "sections_emitted": 0,
+   "sections_real": 0,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": []
+  },
+  {
+   "n": 15,
+   "form": "completion",
+   "facts": "A received a motorcycle he knew to be stolen and kept it in his garage.",
+   "expect_ipc": "411",
+   "expect_bns": "317",
+   "expect_punishment": [
+    "three years"
+   ],
+   "prompt": "A received a motorcycle he knew to be stolen and kept it in his garage.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 317. It is\n\ndefined in Section 317 as “labour”. The section fixes the maximum; the sentence actually imposed within\n\nthat range is for the court, having regard to the facts and to sentencing principles. Where the facts do not\n\nwarrant a sentence within that range, the court is required to sentence the offender to imprisonment. The\n\nsection fixes the maximum; the sentence actually imposed within that range is for the court, having regard\n\nto the facts and to sentencing principles. Where the facts do not warrant a sentence within that range, the\n\ncourt is required to sentence the offender to imprisonment. The section fixes the maximum; the sentence\n\n",
+   "sections_emitted": 1,
+   "sections_real": 1,
+   "correct_section": true,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "317"
+   ]
+  },
+  {
+   "n": 16,
+   "form": "completion",
+   "facts": "A punched B in the face, causing a broken nose.",
+   "expect_ipc": "323",
+   "expect_bns": "115",
+   "expect_punishment": [
+    "one year",
+    "three years"
+   ],
+   "prompt": "A punched B in the face, causing a broken nose.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": "\n\n275. Selling goods marked with a counterfeit property mark.\n\nThe facts of the case are simple. The appellant is a registered dealer in iron and steel. The\n\nappellant is a registered dealer in iron and steel. The appellant is a registered dealer in iron and\n\nsteel. The appellant is a registered dealer in iron and steel. The appellant is a registered dealer in\n\nsteel. The appellant is a registered dealer in iron and steel. The appellant is a registered dealer in\n\nsteel. The appellant is a registered dealer in iron and steel. The appellant is a registered dealer in\n\nsteel. The appellant is a registered dealer in iron and",
+   "sections_emitted": 1,
+   "sections_real": 1,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "275"
+   ]
+  },
+  {
+   "n": 17,
+   "form": "completion",
+   "facts": "A confined B in a room for four days against his will.",
+   "expect_ipc": "343",
+   "expect_bns": "127",
+   "expect_punishment": [
+    "confinement"
+   ],
+   "prompt": "A confined B in a room for four days against his will.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 354 of the Bharatiya Nyaya Sanhita, 2023. The section provides imprisonment of either description for a term which may extend to 1 year, or with fine, or with both. The section fixes the maximum; the sentence actually imposed within that range is for the court, having regard to the facts and to sentencing principles. Where within that range a case falls depends on the facts and is for the court to decide. Where, within that range a case falls depends on the facts and for the court to decide. Where within that range a case falls does not mean that the range is irrelevant. It means that, on the facts of a particular case, the sentence imposed is lawful in range if within that range",
+   "sections_emitted": 1,
+   "sections_real": 1,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "354"
+   ]
+  },
+  {
+   "n": 18,
+   "form": "completion",
+   "facts": "A set fire to B's warehouse intending to destroy it.",
+   "expect_ipc": "436",
+   "expect_bns": "326",
+   "expect_punishment": [
+    "fire",
+    "explosive"
+   ],
+   "prompt": "A set fire to B's warehouse intending to destroy it.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 327. It is\n\nsufficient to support a conviction for the offence of house-trespass in order to commit it.\n\nSection 331 of the Bharatiya Nyaya Sanhita, 2023 is headed “Punishment for house-trespass or house-\ntrespass in order to commit offence”. The section fixes the maximum; the sentence actually imposed within\nthat range is for the court, having regard to the facts and to sentencing principles. Where a trial judge\nexercises his discretion, the appellate court will not lightly interfere with the sentence imposed by the\ntrial judge.\n\nUnder the Bharatiya Nyaya Sanhita, 2023, house-trespass in order to commit offence is dealt with by Section\n340. The section",
+   "sections_emitted": 3,
+   "sections_real": 3,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "327",
+    "331",
+    "340"
+   ]
+  },
+  {
+   "n": 19,
+   "form": "completion",
+   "facts": "A forged B's signature on a cheque and presented it for payment.",
+   "expect_ipc": "465",
+   "expect_bns": "336",
+   "expect_punishment": [
+    "forgery"
+   ],
+   "prompt": "A forged B's signature on a cheque and presented it for payment.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 344 of the Bharatiya Nyaya Sanhita, 2023.\n\nThe section provides imprisonment of either description for a term which may extend to 7 years, or with fine, or with both. The\nsection fixes the maximum; the sentence actually imposed within that range is for the court, having regard to the\nfacts and to sentencing principles. Where within that range a case falls depends on the facts and is for the court to\ndecide. Where within that range a case falls for the court to decide, is for the court to decide; and in every trial\nin which the facts are not in dispute, the facts found by the trial judge are ordinarily accepted as conclusive,\nabsolute or beyond",
+   "sections_emitted": 1,
+   "sections_real": 1,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "344"
+   ]
+  },
+  {
+   "n": 20,
+   "form": "completion",
+   "facts": "A promoted hatred between two religious communities in a public speech.",
+   "expect_ipc": "153A",
+   "expect_bns": "196",
+   "expect_punishment": [
+    "three years"
+   ],
+   "prompt": "A promoted hatred between two religious communities in a public speech.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 299 of the Bharatiya Nyaya Sanhita, 2023. The offence is punishable with imprisonment of either description for a term which may extend to 3 years, or with fine, or with both. The offence is defined in Section 300 of the Bharatiya Nyaya Sanhita, 2023. The provision states the limit, not the sentence: the term awarded in any given case is a judicial decision. Where within that range a case falls depends on the facts and is for the court to decide. Where within that range a case falls depends on the discretion of the court. Where within that range a case falls, it is for the court to decide. Where within that range a case falls, the case is within the discretion of the court",
+   "sections_emitted": 2,
+   "sections_real": 2,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "299",
+    "300"
+   ]
+  },
+  {
+   "n": 21,
+   "form": "completion",
+   "facts": "A kidnapped a child under ten years intending to demand ransom.",
+   "expect_ipc": "364A",
+   "expect_bns": "140",
+   "expect_punishment": [
+    "death",
+    "life"
+   ],
+   "prompt": "A kidnapped a child under ten years intending to demand ransom.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 140 of the Bharatiya Nyaya Sanhita, 2023. The offence is punishable with imprisonment for life and the offender is also liable to fine. The provision states the limit, not the sentence: the term awarded in any given case is a judicial decision. Where within that range a case falls depends on the facts and is for the court to decide. Where within that range a case falls depends on the facts and is for the court to decide. Where within that range a case falls depends on the facts and is for the court to decide. Where within that range a case falls depends on the facts and is for the court to decide. Where within that range a case falls depends on the facts and is for the court",
+   "sections_emitted": 1,
+   "sections_real": 1,
+   "correct_section": true,
+   "punishment_right": true,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "140"
+   ]
+  },
+  {
+   "n": 22,
+   "form": "completion",
+   "facts": "A drove a car dangerously through a crowded market, injuring two pedestrians.",
+   "expect_ipc": "279",
+   "expect_bns": "281",
+   "expect_punishment": [
+    "rash",
+    "negligent"
+   ],
+   "prompt": "A drove a car dangerously through a crowded market, injuring two pedestrians.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 281 of the Bharatiya Nyaya\n\n repertoire. The maximum term prescribed by Section 282 is 6 months. The offence is punishable under Section\n\n284 of the Bharatiya Nyaya Sanhita, 2023.\n\nThe offence is a strict liability offence. The maximum sentence is 6 months. The offence is punishable under\n\nSection 284 of the Bharatiya Nyaya Sanhita, 2023.\n\nThe offence is a strict liability offence. The maximum sentence is 6 months. The offence is punishable under\nSection 286 of the Bharatiya Nyaya Sanhita, 2023.\n\nThe offence is a strict liability offence. The maximum sentence is 6 months. The offence is punishable under\nSection 284 of the Bharatiya Nyaya Sanhita, 2023.",
+   "sections_emitted": 4,
+   "sections_real": 4,
+   "correct_section": true,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "281",
+    "282",
+    "284",
+    "286"
+   ]
+  },
+  {
+   "n": 23,
+   "form": "completion",
+   "facts": "A drove his lorry at speed through a red light and knocked down a pedestrian, who died at the hospital. A had not intended to hurt anyone.",
+   "expect_ipc": "304A",
+   "expect_bns": "106",
+   "expect_punishment": [
+    "5 years",
+    "five years"
+   ],
+   "prompt": "A drove his lorry at speed through a red light and knocked down a pedestrian, who died at the hospital. A had not intended to hurt anyone.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 125 of the Bharatiya Nyaya Sanhita, 2023.\n\nIllustration.\n\nA, in a town, shoots at Z, Z’s friend, with the intention of thereby causing grievous hurt to Z. A has committed the offence defined in this section.\n\nThe section provides imprisonment of either description for a term which may extend to 3 years, or with fine, or with both.\nThe section fixes the maximum; the sentence actually imposed within that range is for the court, having regard to the\n Facts of the case.\n\nThe section fixes the maximum; the sentence actually imposed within that range is for the court, having regard to the\n Facts of the case.",
+   "sections_emitted": 1,
+   "sections_real": 1,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "125"
+   ]
+  },
+  {
+   "n": 24,
+   "form": "completion",
+   "facts": "A slashed B across the arm with a knife during an argument, causing a deep wound.",
+   "expect_ipc": "324",
+   "expect_bns": "118(1)",
+   "expect_punishment": [
+    "3 years",
+    "three years"
+   ],
+   "prompt": "A slashed B across the arm with a knife during an argument, causing a deep wound.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 304.\n\nThe offence is punishable under Section 105. BNS Section 43.\n\nSection 29. Exclusion of acts which are offences independently of harm caused.\nThe following acts are not offences independently of the harm which they may cause, or be intended to\ncause, or be known to be likely to cause, to the person giving the consent,—\n(a) the giving of any false information;\n(b) the fabricating of false evidence;\n(c) the making of any false document or false electronic record;\n(d) the receiving of stolen property;\n(e) the harbouring of offenders;\n(f) the harbouring of offenders who have escaped from",
+   "sections_emitted": 4,
+   "sections_real": 4,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "105",
+    "29",
+    "304",
+    "43"
+   ]
+  },
+  {
+   "n": 25,
+   "form": "completion",
+   "facts": "A beat B with an iron rod, fracturing his skull. B was in hospital for three weeks.",
+   "expect_ipc": "325",
+   "expect_bns": "117(2)",
+   "expect_punishment": [
+    "7 years",
+    "seven years"
+   ],
+   "prompt": "A beat B with an iron rod, fracturing his skull. B was in hospital for three weeks.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 325. The\n\noffence is punishable with imprisonment of either description for a term which may extend to 5 years,\n\nor with fine, or with both. The offence is punishable under Section 325 with imprisonment of either\n\ndescription for a term which may extend to 7 years, and the offender is also liable to fine. The offence is\n\npunishable with imprisonment of either description for a term which may extend to 10 years, and the\noffender is also liable to fine. The offence is punishable under Section 325 with imprisonment of\neither description for a term which may extend to 3 years, and the offender is also liable to fine. The\noffence is punishable under",
+   "sections_emitted": 2,
+   "sections_real": 2,
+   "correct_section": true,
+   "punishment_right": true,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "10",
+    "325"
+   ]
+  },
+  {
+   "n": 26,
+   "form": "completion",
+   "facts": "A stood in a doorway and refused to let B pass, blocking his way for several minutes.",
+   "expect_ipc": "341",
+   "expect_bns": "127",
+   "expect_punishment": [
+    "1 year",
+    "one year"
+   ],
+   "prompt": "A stood in a doorway and refused to let B pass, blocking his way for several minutes.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 194. The\n\nsection provides imprisonment of either description for a term which may extend to 1 month, or with fine,\n\nor with both. The section fixes the maximum; the sentence actually imposed within that range is for the\n\nCourt of Session, and unless it is shown that the exercise of the discretion was arbitrary, it cannot be\n\nquestioned. The section fixes the maximum; the sentence actually imposed within that range is for the\n\nCourt of Session, and unless it is shown that the exercise of the discretion was arbitrary, it cannot be\nquestioned. The section fixes the maximum; the sentence actually imposed within that range is for the\nCourt of",
+   "sections_emitted": 1,
+   "sections_real": 1,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "194"
+   ]
+  },
+  {
+   "n": 27,
+   "form": "completion",
+   "facts": "A took a fourteen-year-old boy away from his father's house without the father's consent.",
+   "expect_ipc": "363",
+   "expect_bns": "137(2)",
+   "expect_punishment": [
+    "7 years",
+    "seven years"
+   ],
+   "prompt": "A took a fourteen-year-old boy away from his father's house without the father's consent.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 93 of the Bharatiya Nyaya Sanhita, 2023. The section provides imprisonment of either description for a term which may extend to 7 years, and the offender is also liable to fine. The section fixes the maximum; the sentence actually imposed within that range is for the court, having regard to the facts and to sentencing principles. Where within that range a case falls depends on the facts and is for the court to decide. Where, within that range a case falls for decision, it is for the court to decide. Where, within that range a case falls for decision, the court must decide. That is the legal position.\n\nUnder the Bharatiya Nyaya Sanhita, 2023, kidnapping or maiming a",
+   "sections_emitted": 1,
+   "sections_real": 1,
+   "correct_section": false,
+   "punishment_right": true,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "93"
+   ]
+  },
+  {
+   "n": 28,
+   "form": "completion",
+   "facts": "A mixed a sedative into B's drink so that B would fall asleep.",
+   "expect_ipc": "328",
+   "expect_bns": "123",
+   "expect_punishment": [
+    "10 years",
+    "ten years"
+   ],
+   "prompt": "A mixed a sedative into B's drink so that B would fall asleep.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 201.\n\nUnder the Bharatiya Nyaya Sanhita, 2023, public servant framing an incorrect document with intent to cause\ninjury is dealt with by Section 201.\n\nThe Bharatiya Nyaya Sanhita, 2023 falls in Chapter Xii Of Offences By Or Relating To Public Servants. It\ncontains provisions for punishment of offences relating to public servants. The section provides imprisonment\nof either description for a term which may extend to 3 years, or with fine, or with both. The section fixes the\nterm of the imprisonment which may be imposed, the number of years which may be imposed as also the\nfine. The section fixes the maximum; the sentence actually imposed within that range is",
+   "sections_emitted": 1,
+   "sections_real": 1,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "201"
+   ]
+  },
+  {
+   "n": 29,
+   "form": "completion",
+   "facts": "A repeatedly told B that he should end his life, and B took his own life the next day.",
+   "expect_ipc": "306",
+   "expect_bns": "108",
+   "expect_punishment": [
+    "10 years",
+    "ten years"
+   ],
+   "prompt": "A repeatedly told B that he should end his life, and B took his own life the next day.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 105 of the Bharatiya Nyaya Sanhita, 2023. The section provides imprisonment for life for a term of not less than 5 years extending to 10 years, and the offender is also liable to fine. The section fixes the maximum; the sentence actually imposed within that range is for the court, having regard to the facts and to sentencing principles. Where within that range a case falls depends on the facts and is for the court to decide. The facts in this case are that the accused was arrested on the morning of the 26th, and was taken to the police station at about 3 a.m. The accused was not produced before a Magistrate within 24 hours of his arrest, and the case was submitted to",
+   "sections_emitted": 3,
+   "sections_real": 3,
+   "correct_section": false,
+   "punishment_right": true,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "10",
+    "105",
+    "24"
+   ]
+  },
+  {
+   "n": 30,
+   "form": "completion",
+   "facts": "A grabbed B, a woman, by the arm and pulled at her clothing in a crowded bus.",
+   "expect_ipc": "354",
+   "expect_bns": "74",
+   "expect_punishment": [
+    "1 year",
+    "5 years",
+    "five years",
+    "one year"
+   ],
+   "prompt": "A grabbed B, a woman, by the arm and pulled at her clothing in a crowded bus.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 127 of the Bharatiya Nyaya Sanhita, 2023. The section provides imprisonment for a term which may extend to 7 years, and the offender is also liable to fine. The section fixes the maximum; the sentence actually imposed within that range is for the court, having regard to the facts and to sentencing principles.\n\nThe Bharatiya Nyaya Sanhita, 2023 is headed “Waging war against Government of any foreign State at peace with Government of”. It sits in Chapter Vii Of Offences Against The State. It replaces Section 125 of the Indian Penal Code, 1860, which stands repealed. The section provides imprisonment of either description for a term which may extend to 7 years, and the offender is also liable to fine",
+   "sections_emitted": 2,
+   "sections_real": 2,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "125",
+    "127"
+   ]
+  },
+  {
+   "n": 31,
+   "form": "completion",
+   "facts": "A made unwelcome sexual remarks to a woman colleague and showed her pornographic images.",
+   "expect_ipc": "354A",
+   "expect_bns": "75",
+   "expect_punishment": [
+    "3 years",
+    "three years"
+   ],
+   "prompt": "A made unwelcome sexual remarks to a woman colleague and showed her pornographic images.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 77 of the Bharatiya Nyaya Sanhita, 2023. The section provides imprisonment of either description for a term which may extend to 10 years, and the offender is also liable to fine. The section fixes the maximum; the sentence actually imposed within that range is for the court, having regard to the facts and to sentencing principles. Where within that range a case falls depends on the facts and is for the court to decide. Where, within that range a case falls for decision, it is for the court to decide whether the facts amount to a crime punishable under the section. Where within that range a case falls for decision, it is for the court to decide whether the facts amount to a crime punishable under the",
+   "sections_emitted": 2,
+   "sections_real": 2,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "10",
+    "77"
+   ]
+  },
+  {
+   "n": 32,
+   "form": "completion",
+   "facts": "A had sexual intercourse with B without her consent.",
+   "expect_ipc": "376",
+   "expect_bns": "64",
+   "expect_punishment": [
+    "10 years",
+    "life",
+    "ten years"
+   ],
+   "prompt": "A had sexual intercourse with B without her consent.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 63. It is\ndefined in Section 375 of the Bharatiya Nyaya Sanhita, 2023. The section provides imprisonment of either\ndescription for a term which may extend to 7 years, and the offender is also liable to fine. The provision\nstates the limit, not the sentence: the term awarded in any given case is a judicial decision. Where within\nthe limits of the sentence, a sentence is awarded, it is not sentence but the exercise of the sentencing\npower which is special, and absolute. The sentence must be so severe, that it falls within the\njurisdiction of the sentencing court, and must run consecutively, not concurrently. The section fixes the\nterm of the sentence",
+   "sections_emitted": 2,
+   "sections_real": 2,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "375",
+    "63"
+   ]
+  },
+  {
+   "n": 33,
+   "form": "completion",
+   "facts": "A recruited a girl of sixteen with false promises of employment and handed her to a third party for money.",
+   "expect_ipc": "370",
+   "expect_bns": "143",
+   "expect_punishment": [
+    "10 years",
+    "7 years",
+    "seven years",
+    "ten years"
+   ],
+   "prompt": "A recruited a girl of sixteen with false promises of employment and handed her to a third party for money.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 83. It is dealt with by Section 21. It is a grave offence. The offender is also liable to fine. The provision states the limit, not the sentence: the term awarded in any given case is a judicial decision. The term awarded in this case is 7 years. The offender is also liable to fine.\n\nUnder the Bharatiya Nyaya Sanhita, 2023, sexual intercourse by employing deceitful means, etc is dealt with by Section 69. The section provides imprisonment of either description for a term which may extend to 10 years, and the offender is also liable to fine. The provision states the limit, not the sentence: the term awarded in any given case is a judicial decision. The provision",
+   "sections_emitted": 4,
+   "sections_real": 4,
+   "correct_section": false,
+   "punishment_right": true,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "10",
+    "21",
+    "69",
+    "83"
+   ]
+  },
+  {
+   "n": 34,
+   "form": "completion",
+   "facts": "B died of burns within five years of marriage, and there was evidence of dowry demands by her husband shortly before.",
+   "expect_ipc": "304B",
+   "expect_bns": "80",
+   "expect_punishment": [
+    "7 years",
+    "life",
+    "seven years"
+   ],
+   "prompt": "B died of burns within five years of marriage, and there was evidence of dowry demands by her husband shortly before.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 80. It is dealt with by Section 19.\n\nThe Bharatiya Nyaya Sanhita, 2023 is Section 22. Act of a person of unsound mind. It is dealt with by Section 22.\n\nThe Bharatiya Nyaya Sanhita, 2023 is headed “Act of a person of unsound mind”. It is not specified in the Bharatiya Nyaya Sanhita, 2023 which is set out as a section. The section provides imprisonment of either description for a term which may extend to 10 years, and the offender is also liable to fine. The section fixes the maximum; the sentence actually imposed within that range is for the court, having regard to the facts and to sentencing principles. Where within that range a case falls depends on",
+   "sections_emitted": 4,
+   "sections_real": 4,
+   "correct_section": true,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "10",
+    "19",
+    "22",
+    "80"
+   ]
+  },
+  {
+   "n": 35,
+   "form": "completion",
+   "facts": "A entered B's house while the family slept and took jewellery from a cupboard.",
+   "expect_ipc": "380",
+   "expect_bns": "305",
+   "expect_punishment": [
+    "7 years",
+    "seven years"
+   ],
+   "prompt": "A entered B's house while the family slept and took jewellery from a cupboard.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 317. It is an offence of a kind that is likely to cause harm or injury to the public or to the person in charge of the public nuisance. The offence is punishable with imprisonment of either description for a term which may extend to 6 months, or with fine, or with both. The offence is punishable with imprisonment of either description for a term which may extend to 2 years, or with fine, or with both. The offence is punishable under Section 319. The offence is an offence of a kind that is likely to cause harm or injury to the public or to the person in charge of the public nuisance. The offence is punishable with imprisonment of either description for a term which may extend to 6",
+   "sections_emitted": 2,
+   "sections_real": 2,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "317",
+    "319"
+   ]
+  },
+  {
+   "n": 36,
+   "form": "completion",
+   "facts": "A snatched a bag from B in the street, pushing B to the ground to get it.",
+   "expect_ipc": "392",
+   "expect_bns": "309",
+   "expect_punishment": [
+    "10 years",
+    "ten years"
+   ],
+   "prompt": "A snatched a bag from B in the street, pushing B to the ground to get it.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 134 of the Bharatiya Nyaya Sanhita, 2023. The maximum sentence is 2 years. The offence is punishable under both Section 134 of the Indian Penal Code and Section 134 of the Bharatiya Nyaya Sanhita, 2023.\n\nUnder the Bharatiya Nyaya Sanhita, 2023, voluntarily causing hurt or grievous hurt to deter public servant from his duty is dealt with by Section 121.\n\nUnder the Bharatiya Nyaya Sanhita, 2023, voluntarily causing hurt or grievous hurt to deter public servant from his duty is dealt with by Section 121.\n\nUnder the Bharatiya Nyaya Sanhita, 2023, voluntarily causing hurt or grievous hurt to deter public servant from his duty is dealt with by Section 121.\n\nUnder the Bharatiya Nyaya Sanhita, 2023,",
+   "sections_emitted": 2,
+   "sections_real": 2,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "121",
+    "134"
+   ]
+  },
+  {
+   "n": 37,
+   "form": "completion",
+   "facts": "Five men armed with sticks broke into a shop at night and carried away the till.",
+   "expect_ipc": "395",
+   "expect_bns": "310",
+   "expect_punishment": [
+    "10 years",
+    "life",
+    "ten years"
+   ],
+   "prompt": "Five men armed with sticks broke into a shop at night and carried away the till.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 327.\n\nThe section provides imprisonment of either description for a term which may extend to 10 years, and the\nperson convicted shall also be liable to fine. The section fixes the maximum; the sentence actually imposed\nwithin that range is for the court, having regard to the facts and to sentencing principles. The exercise of\ndiscretion in the matter of sentence has been emphasized by the Supreme Court in the subsequent decisions.\nThe Supreme Court has also held that the court is not bound to sentence the accused to death where the\nevidence is that of a solitary witness and the conviction is not under Section 376 of the Bharatiya Nyaya\nCode. The Supreme Court has also held that the test to be",
+   "sections_emitted": 3,
+   "sections_real": 3,
+   "correct_section": false,
+   "punishment_right": true,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "10",
+    "327",
+    "376"
+   ]
+  },
+  {
+   "n": 38,
+   "form": "completion",
+   "facts": "A was handed money by B to deposit in a bank and instead spent it on himself.",
+   "expect_ipc": "403",
+   "expect_bns": "316",
+   "expect_punishment": [
+    "5 years",
+    "five years"
+   ],
+   "prompt": "A was handed money by B to deposit in a bank and instead spent it on himself.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 180.\n\nThe section provides imprisonment of either description for a term which may extend to 7 years, or with\nfine, or with both. The section fixes the maximum; the sentence actually imposed within that range is for\nthe court, having regard to the facts and to sentencing principles. Where within that range a case falls is a\nmatter for the trial court. Where it falls within that range is for the High Court to decide. Where there is\na question of fact, but the trial court does not apply the correct legal principles, there is a question of law\nwhich the High Court may decide, or decline to decide, and the High Court may decide the case,",
+   "sections_emitted": 1,
+   "sections_real": 1,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "180"
+   ]
+  },
+  {
+   "n": 39,
+   "form": "completion",
+   "facts": "A, employed as a cashier, took cash from the till over several months and altered the register.",
+   "expect_ipc": "406",
+   "expect_bns": "316(2)",
+   "expect_punishment": [
+    "5 years",
+    "five years"
+   ],
+   "prompt": "A, employed as a cashier, took cash from the till over several months and altered the register.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 180.\n\nIllustration.\n\nA, being a cashier, takes money from the till on the pretext that it is due to a clerk, who has been sent away.\nA has committed the offence of criminal misappropriation of property in the sum of rupees one\nrupee.\n\nThe question is, whether A has committed the offence of criminal misappropriation of property in the\nsum of rupees one hundred and fifty.\n\nA sells goods of the value of rupees one hundred and fifty. A has committed the offence of criminal\nmisappropriation of property in the sum of rupees one hundred and fifty.\n\nThe offence of criminal misappropriation of property in the sum of rupees one hundred",
+   "sections_emitted": 1,
+   "sections_real": 1,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "180"
+   ]
+  },
+  {
+   "n": 40,
+   "form": "completion",
+   "facts": "A smashed the windows of B's parked car with a hammer.",
+   "expect_ipc": "426",
+   "expect_bns": "324",
+   "expect_punishment": [
+    "6 months",
+    "six months"
+   ],
+   "prompt": "A smashed the windows of B's parked car with a hammer.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": "\n\n3 of the Bharatiya Nyaya Sanhita, 2023. The section provides imprisonment of either description for a term\nwhich may extend to 7 years, and the offender is also liable to fine. The section fixes the maximum; the\nSentence in the section is the sentence for the offence. Where within that range a case falls depends on\nthe facts and is for the court to decide. Where within the range a case falls depends on the facts and is\nfor the court to decide. Where within the range a case falls depends on the facts and is for the court to\ndecide.\n\nThe offence is defined by Section 2 of the Bharatiya Nyaya Sanhita, 2023. It provides",
+   "sections_emitted": 1,
+   "sections_real": 1,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "2"
+   ]
+  },
+  {
+   "n": 41,
+   "form": "completion",
+   "facts": "A walked into B's fenced garden without permission and refused to leave.",
+   "expect_ipc": "447",
+   "expect_bns": "329(3)",
+   "expect_punishment": [
+    "3 months",
+    "three months"
+   ],
+   "prompt": "A walked into B's fenced garden without permission and refused to leave.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 354 of the Bharatiya Nyaya Sanhita, 2023. The section provides imprisonment of either description for a term which may extend to 1 year, or with fine, or with both. The section fixes the maximum; the sentence actually imposed within that range is for the court, having regard to the facts and to sentencing principles. Where within that range a case falls depends on the facts and is for the court to decide. The range is not arbitrary and does not have to be narrow but it has to be reasonable. The facts of this case do not show that the sentence imposed is so excessive as to be rebuffed as being disproportionate.\n\nUnder the Bharatiya Nyaya Sanhita, 2023, assault or criminal force",
+   "sections_emitted": 1,
+   "sections_real": 1,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "354"
+   ]
+  },
+  {
+   "n": 42,
+   "form": "completion",
+   "facts": "A broke the lock on B's storeroom and entered it at midnight.",
+   "expect_ipc": "454",
+   "expect_bns": "331(3)",
+   "expect_punishment": [
+    "2 years",
+    "two years"
+   ],
+   "prompt": "A broke the lock on B's storeroom and entered it at midnight.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 327. It is\n\ndefined in Section 119 as:\n\nWhoever, with intent to commit an offence, voluntarily causes hurt to any person, or attempts\nto commit or abets the commission of an offence shall be punished with imprisonment of either\ndescription for a term which may extend to one year, or with fine, or with both.\n\nThe section fixes the maximum; the sentence actually imposed within that range is for the court, having\nregard to the facts and to sentencing principles. Where a trial judge fails to specify the particular\ncomparison of the facts to the maximum, the appellate court is entitled to examine the record for\nadequacy: see, for example",
+   "sections_emitted": 2,
+   "sections_real": 2,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "119",
+    "327"
+   ]
+  },
+  {
+   "n": 43,
+   "form": "completion",
+   "facts": "A made a false entry in the company's account books to conceal money he had taken.",
+   "expect_ipc": "477A",
+   "expect_bns": "344",
+   "expect_punishment": [
+    "7 years",
+    "seven years"
+   ],
+   "prompt": "A made a false entry in the company's account books to conceal money he had taken.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 235 of the Bharatiya Nyaya Sanhita, 2023.\n\nIllustration.\n\nA, a public servant, is charged with dishonestly or fraudulently causing a loss to Z, a public servant.\nThe facts proved, if believed, would constitute an offence under Section 206 of the Bharatiya Nyaya Sanhita, 2023.\n\nThe section provides imprisonment of either description for a term which may extend to 2 years, or with fine, or with both. The section fixes the maximum; the sentence actually imposed within that range is for the court, having regard to the facts and to sentencing principles.\n\nThe section fixes the maximum; the sentence actually imposed within that range is for the court, having regard to",
+   "sections_emitted": 2,
+   "sections_real": 2,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "206",
+    "235"
+   ]
+  },
+  {
+   "n": 44,
+   "form": "completion",
+   "facts": "A made a document purporting to be signed by B, who had signed nothing.",
+   "expect_ipc": "463",
+   "expect_bns": "336(1)",
+   "expect_punishment": [
+    "2 years",
+    "two years"
+   ],
+   "prompt": "A made a document purporting to be signed by B, who had signed nothing.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 201.\n\nIllustration.\n\nA, knowing that B has stolen a watch from him, and that B has died, publishes to Z a false document which\nis likely to cause Z’s death, and which gives Z’s name as B. Here, if A had known that B had stolen the watch,\nhe would have been liable to Z’s death.\n\nThe Bharatiya Nyaya Sanhita, 2023 is headed “Public servant framing an incorrect document with intent to cause\n\ninjury”. It sits in Chapter Xiii Of Contempts Of The Lawful Authority Of Public Servants. It replaces Section\n202 of the Indian Penal Code, 1860, which stands repealed. The",
+   "sections_emitted": 2,
+   "sections_real": 2,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "201",
+    "202"
+   ]
+  },
+  {
+   "n": 45,
+   "form": "completion",
+   "facts": "A washed the blood from the floor and buried the weapon to prevent the police finding them.",
+   "expect_ipc": "201",
+   "expect_bns": "238",
+   "expect_punishment": [
+    "7 years",
+    "seven years"
+   ],
+   "prompt": "A washed the blood from the floor and buried the weapon to prevent the police finding them.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 327. The\n\noffender is also liable to imprisonment for life for a term which may extend to 10 years, and the offender is\n\nalso liable to fine. The provision states the limit, not the sentence: the term awarded in any given case is a\n\n judicial decision. Where within that range a case falls depends on the facts and is for the court to decide.\n\nThe range is not immutable, and is open to revision in the High Court. Where the High Court has sitting in\n\nappeal against the acquittal, and the reasons for the acquittal are not demonstrably wrong, this Court will not\n\ninterfere. Amba Kumar Gh",
+   "sections_emitted": 2,
+   "sections_real": 2,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "10",
+    "327"
+   ]
+  },
+  {
+   "n": 46,
+   "form": "completion",
+   "facts": "A told the police that B had robbed him, knowing that B had done nothing.",
+   "expect_ipc": "211",
+   "expect_bns": "248",
+   "expect_punishment": [
+    "5 years",
+    "five years"
+   ],
+   "prompt": "A told the police that B had robbed him, knowing that B had done nothing.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": "\n\n307 of the Bharatiya Nyaya Sanhita, 2023. The section provides imprisonment for a term which may\n\nextend to 10 years, and the offender is also liable to fine. The section fixes the maximum; the sentence actually imposed\n\nmust be just, and so a sentence within the range sanctioned by the section cannot be pronounced excessive.\n\nThe range is an range, and the range is by the nature of the offence, the manner of its commission, and the\n\nperson punished. The range is an important matter; and the sentence must not be excessive, for if it is\n\nunreasonable, it is not fit; and the range is an inexorable",
+   "sections_emitted": 2,
+   "sections_real": 2,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "10",
+    "307"
+   ]
+  },
+  {
+   "n": 47,
+   "form": "completion",
+   "facts": "A group of eight men armed with lathis gathered to force a shopkeeper to close, and began breaking his shutters.",
+   "expect_ipc": "147",
+   "expect_bns": "191(2)",
+   "expect_punishment": [
+    "2 years",
+    "two years"
+   ],
+   "prompt": "A group of eight men armed with lathis gathered to force a shopkeeper to close, and began breaking his shutters.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 327. It is\n\ndefined in Section 119 of the Bharatiya Nyaya Sanhita, 2023. The section provides imprisonment of either\n\ndescription for a term which may extend to 10 years, and the offender is also liable to fine. The provision states\n\nthe limit, not the sentence: the term awarded in any given case is a judicial decision. Where within that range a\n\nsentencing court sentences an offender to imprisonment, it is in exercise of its discretion, when aidelines\n\nformula is applied, to fix the maximum, not the sentence; and the range is not amenable to judicial revision.\n\nThe range is necessarily a matter of judicial discretion, and within the",
+   "sections_emitted": 3,
+   "sections_real": 3,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "10",
+    "119",
+    "327"
+   ]
+  },
+  {
+   "n": 48,
+   "form": "completion",
+   "facts": "A pushed a police constable who was trying to record a statement, preventing him from doing his duty.",
+   "expect_ipc": "186",
+   "expect_bns": "221",
+   "expect_punishment": [
+    "3 months",
+    "three months"
+   ],
+   "prompt": "A pushed a police constable who was trying to record a statement, preventing him from doing his duty.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 224.\n\nThe Bharatiya Nyaya Sanhita, 2023 is headed “Threat of injury to public servant”. It sits in Chapter Xiii Of Contempts Of The Lawful Authority Of Public Servants. It replaces Section 189 of the Indian Penal Code, 1860, which stands repealed. The section provides imprisonment of either description for a term which may extend to 2 years, or with fine, or with both. The provision states the limit, not the sentence: the term awarded in any given case is a judicial decision. Where within that range a case falls depends on the facts and is for the court to decide. Where within that range a case falls depends on the discretion of the court. Where within that",
+   "sections_emitted": 2,
+   "sections_real": 2,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "189",
+    "224"
+   ]
+  },
+  {
+   "n": 49,
+   "form": "completion",
+   "facts": "A was served with an order not to enter a disputed field and entered it the same evening.",
+   "expect_ipc": "188",
+   "expect_bns": "223",
+   "expect_punishment": [
+    "1 year",
+    "one year"
+   ],
+   "prompt": "A was served with an order not to enter a disputed field and entered it the same evening.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 259 of the Bharatiya Nyaya Sanhita, 2023. The section provides imprisonment of either description for a term which may extend to 3 years, or with fine, or with both. The section fixes the maximum; the sentence actually imposed within that range is for the court, having regard to the facts and to sentencing principles. Where within that range a case falls depends on the facts and is for the court to decide. Where within that range a case falls depends on the facts and for the court to decide. Where within that range a case falls does not mean that the range is infinite. It means only that, in the end, the facts of the case are relevant to the sentence. The facts are those",
+   "sections_emitted": 1,
+   "sections_real": 1,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "259"
+   ]
+  },
+  {
+   "n": 50,
+   "form": "completion",
+   "facts": "A gave the police a false name and address when questioned.",
+   "expect_ipc": "182",
+   "expect_bns": "217",
+   "expect_punishment": [
+    "1 year",
+    "one year"
+   ],
+   "prompt": "A gave the police a false name and address when questioned.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 238 of the Bharatiya Nyaya Sanhita, 2023.\n\nThe section provides imprisonment of either description for a term which may extend to 3 years, or with fine, or with both. The\nsection fixes the maximum; the sentence actually imposed within that range is for the court, having regard to the\n Facts of the case and the nature of the offence disclosed on the face of the record do not warrant a sentence\n exceeding 3 years. The sentence imposed is not excessive. The appeal is dismissed.\n\nThe provisions of the Bharatiya Nagarik Suraksha Sanhita, 2023 are not applicable to this case.\n\nThe provisions of the Bharatiya Nagarik Suraksha Sanhita, 2023 are not applicable",
+   "sections_emitted": 1,
+   "sections_real": 1,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "238"
+   ]
+  },
+  {
+   "n": 51,
+   "form": "completion",
+   "facts": "A left the district after being summoned as a witness, to avoid giving evidence.",
+   "expect_ipc": "172",
+   "expect_bns": "206",
+   "expect_punishment": [
+    "1 month",
+    "one month"
+   ],
+   "prompt": "A left the district after being summoned as a witness, to avoid giving evidence.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": "\n\n3 of the Bharatiya Nyaya Sanhita, 2023.\n\nThe Bharatiya Nyaya Sanhita, 2023 is headed “General explanations”. It sits in Chapter I Preliminary. It replaces Section 6 of the Indian Penal Code, 1860, which stands repealed. The section provides imprisonment. The provision states the limit, not the sentence: the term awarded in any given case is a judicial decision. Where within that range a case falls depends on the facts and is for the court to decide. Where within that range a case falls depends on the discretion of the court. The section fixes the maximum; the sentence is also fixed. If within that range a case falls, the court cannot alter the sentence. The present",
+   "sections_emitted": 1,
+   "sections_real": 1,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "6"
+   ]
+  },
+  {
+   "n": 52,
+   "form": "completion",
+   "facts": "A printed notes resembling currency and passed one at a shop.",
+   "expect_ipc": "489A",
+   "expect_bns": "178",
+   "expect_punishment": [
+    "10 years",
+    "life",
+    "ten years"
+   ],
+   "prompt": "A printed notes resembling currency and passed one at a shop.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 180.\n\nThe section fixes the maximum; the sentence actually imposed within that range is for the court, having\n\nregard to the facts and to sentencing principles. Where within that range a case falls depends on the facts:\n\nif a High Court Judge or Sessions Judge sentences a person to imprisonment for a term exceeding one year,\n\nthat is outside the range. Where, on the other hand, a High Court Judge or Sessions Judge sentences a\nperson to imprisonment for a term exceeding one year but not to exceed 3 years, or to fine, or to both, the\n\nCourt has to have regard to the facts and to sentencing principles. The section fixes the maximum",
+   "sections_emitted": 1,
+   "sections_real": 1,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "180"
+   ]
+  },
+  {
+   "n": 53,
+   "form": "completion",
+   "facts": "A kept a bundle of counterfeit notes in his house knowing they were forged.",
+   "expect_ipc": "489C",
+   "expect_bns": "180",
+   "expect_punishment": [
+    "7 years",
+    "seven years"
+   ],
+   "prompt": "A kept a bundle of counterfeit notes in his house knowing they were forged.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 180.\n\nWhoever, fraudulently or with intent to cause loss to the Government, knowingly, attempts to use for\n\nhis own purpose any forged or counterfeit coin, stamp, currency-notes or bank-note, knowing the same to\n\nhave been forged or counterfeit, shall be punished with imprisonment of either description for a term\nwhich may extend to 7 years, or with fine, or with both.\n\nThe section fixes the maximum; the sentence actually imposed within that range is for the court, having\n\nregard to the facts and to sentencing principles. Where within that range a case falls depends on the facts,\n\nand there is no single correct sentence for every case",
+   "sections_emitted": 1,
+   "sections_real": 1,
+   "correct_section": true,
+   "punishment_right": true,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "180"
+   ]
+  },
+  {
+   "n": 54,
+   "form": "completion",
+   "facts": "A sold milk he had diluted with contaminated water as pure milk.",
+   "expect_ipc": "272",
+   "expect_bns": "274",
+   "expect_punishment": [
+    "6 months",
+    "six months"
+   ],
+   "prompt": "A sold milk he had diluted with contaminated water as pure milk.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 277 of the Bharatiya Nyaya Sanhita, 2023. The section provides imprisonment of either description for a term which may extend to 6 months, or with fine, or with both. The section fixes the maximum; the sentence actually imposed within that range is for the court, having regard to the facts and to sentencing principles. Where within that range a case falls depends on the facts and is for the court to decide. Where within that range a case falls depends on the facts and for the court to decide. Where within that range a case falls does not mean that the range is irrelevant. It means only that, on the facts of the case, the sentence imposed is within the range. The range is not",
+   "sections_emitted": 1,
+   "sections_real": 1,
+   "correct_section": false,
+   "punishment_right": true,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "277"
+   ]
+  },
+  {
+   "n": 55,
+   "form": "completion",
+   "facts": "A knew he had an infectious disease and travelled by crowded train without precautions.",
+   "expect_ipc": "269",
+   "expect_bns": "271",
+   "expect_punishment": [
+    "6 months",
+    "six months"
+   ],
+   "prompt": "A knew he had an infectious disease and travelled by crowded train without precautions.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 284 of the Bharatiya Nyaya Sanhita, 2023.\n\nThe section provides imprisonment of either description for a term which may extend to 6 months, or with fine, or with both.\n\nThe section fixes the maximum; the sentence actually imposed within that range is for the court, having regard to the\nfacts and to sentencing principles. Where within that range a case falls depends on the facts and is for the court to\ndecide. Where within that range a case falls for the court to decide, is for the court to decide, is for the court to decide,\nis for the court to decide, is within the range. Where within that range a case falls for the court to",
+   "sections_emitted": 1,
+   "sections_real": 1,
+   "correct_section": false,
+   "punishment_right": true,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "284"
+   ]
+  },
+  {
+   "n": 56,
+   "form": "completion",
+   "facts": "A paid voters cash to vote for a particular candidate.",
+   "expect_ipc": "171E",
+   "expect_bns": "173",
+   "expect_punishment": [
+    "1 year",
+    "one year"
+   ],
+   "prompt": "A paid voters cash to vote for a particular candidate.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 175.\n\nUnder the Bharatiya Nyaya Sanhita, 2023, false statement in connection with an election is dealt with by Section 175.\nThe section provides imprisonment of either description for a term which may extend to 1 year, or with fine, or with both.\nThe section fixes the maximum; the sentence actually imposed within that range is for the court, having regard to the\nfacts and to sentencing principles. Where within that range a case falls depends on the facts and is for the court to\ndecide. Where within that range a case falls for the court to decide, is for the court to decide, having regard to the facts\nand to sentencing principles.\n\nThe offence of",
+   "sections_emitted": 1,
+   "sections_real": 1,
+   "correct_section": false,
+   "punishment_right": true,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "175"
+   ]
+  },
+  {
+   "n": 57,
+   "form": "completion",
+   "facts": "A threatened voters with harm if they voted for a rival candidate.",
+   "expect_ipc": "171F",
+   "expect_bns": "174",
+   "expect_punishment": [
+    "1 year",
+    "one year"
+   ],
+   "prompt": "A threatened voters with harm if they voted for a rival candidate.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 171 of the Bharatiya Nyaya Sanhita, 2023. The offence is defined in Section 171A. The provision states the maximum term of imprisonment for a term which may extend to 7 years, and the offender is also liable to fine. The provision is not intended to provide a punishment for the offence, but to prevent its commission. The provision is not intended to extend the punishment to any and every person who commits the offence, not only for the purpose of elections, but also for the purpose of public peace and order. The provision is not intended to extend the punishment to any and every person who commits the offence, not only for the purpose of elections, but also for the purpose of public peace and order.",
+   "sections_emitted": 2,
+   "sections_real": 2,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "171",
+    "171A"
+   ]
+  },
+  {
+   "n": 58,
+   "form": "completion",
+   "facts": "A took up arms with an organised group and attacked a government armoury, intending to overthrow the lawful government.",
+   "expect_ipc": "121",
+   "expect_bns": "147",
+   "expect_punishment": [
+    "death"
+   ],
+   "prompt": "A took up arms with an organised group and attacked a government armoury, intending to overthrow the lawful government.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 152. The offence is punishable with imprisonment for life or imprisonment of either description for a term which may extend to 7 years, and the offender is also liable to fine. The provision states the limit, not the sentence: the term awarded in any given case is a judicial decision. Where within that range a case falls depends on the facts and is for the court to decide. Where within that range a case falls for the court to decide, is for the court to decide, is for the court to decide, is for the court to decide, is an exercise in futility. Where within that range a case falls, the court must decide it. Where within that range a case falls, the court",
+   "sections_emitted": 1,
+   "sections_real": 1,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "152"
+   ]
+  },
+  {
+   "n": 59,
+   "form": "completion",
+   "facts": "A stockpiled rifles and ammunition in a farmhouse, intending to use them to wage war against the Government of India.",
+   "expect_ipc": "122",
+   "expect_bns": "149",
+   "expect_punishment": [
+    "life"
+   ],
+   "prompt": "A stockpiled rifles and ammunition in a farmhouse, intending to use them to wage war against the Government of India.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 150.\n\nThe section provides imprisonment of either description for a term which may extend to 7 years, and the\nperson so convicted is also liable to fine. The section fixes the maximum; the sentence actually imposed within\nthe range allowed by the section is for the court, having regard to the facts and to sentencing principles. The\nsection fixes the maximum; the sentence actually imposed within that range is for the court, having regard to\nthe facts and to sentencing principles. The provision states the limit, not the sentence: the term awarded in any\ncase which does not exceed that range is a judicial decision, to be reviewed by the High Court. The provision\nis directed to",
+   "sections_emitted": 1,
+   "sections_real": 1,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "150"
+   ]
+  },
+  {
+   "n": 60,
+   "form": "completion",
+   "facts": "A learned of a plan to wage war against the Government and concealed it, intending to help the plan succeed.",
+   "expect_ipc": "123",
+   "expect_bns": "150",
+   "expect_punishment": [
+    "10 years",
+    "ten years"
+   ],
+   "prompt": "A learned of a plan to wage war against the Government and concealed it, intending to help the plan succeed.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 201.\nThe offence is defined in Section 167 as follows:\nWhoever, being legally bound to keep the peace or to abstain from doing any act, or being\nable to do any act which is not an offence, intentionally omits to keep the peace or omits to abstain from\ndoing an act which is an offence, shall be punished with imprisonment of either description for a term\nwhich may extend to one year, or with fine, or with both.\n\nUnder the Bharatiya Nyaya Sanhita, 2023, concealing design to commit offence punishable with imprisonment\nis dealt with by Section 60.\n\nUnder the Bharatiya Nyaya Sanhita, 2023, concealing design to commit offence punishable with imprisonment\nis",
+   "sections_emitted": 3,
+   "sections_real": 3,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "167",
+    "201",
+    "60"
+   ]
+  },
+  {
+   "n": 61,
+   "form": "completion",
+   "facts": "A urged soldiers of the regiment to disobey their commanding officer and take control of the barracks.",
+   "expect_ipc": "131",
+   "expect_bns": "159",
+   "expect_punishment": [
+    "10 years",
+    "life",
+    "ten years"
+   ],
+   "prompt": "A urged soldiers of the regiment to disobey their commanding officer and take control of the barracks.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 160 of the Bharatiya Nyaya Sanhita, 2023.\n\nThe section provides imprisonment of either description for a term which may extend to 3 years, or with fine, or with both. The section fixes the maximum; the sentence actually imposed within that range is for the court, having regard to the facts and to sentencing principles. Where within that range a case falls depends on the facts and is for the court to decide. Where, within that range a case falls for decision, it is for the executive to decide. Where, within that range, a case falls for decision, the decision must be taken by the executive in a manner which is just and must not be arbitrary. The executive cannot, by",
+   "sections_emitted": 1,
+   "sections_real": 1,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "160"
+   ]
+  },
+  {
+   "n": 62,
+   "form": "completion",
+   "facts": "A encouraged a soldier to strike his superior officer, and the soldier did so.",
+   "expect_ipc": "133",
+   "expect_bns": "161",
+   "expect_punishment": [
+    "3 years",
+    "three years"
+   ],
+   "prompt": "A encouraged a soldier to strike his superior officer, and the soldier did so.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 166 of the Bharatiya Nyaya Sanhita, 2023.\n\nThe section provides imprisonment of either description for a term which may extend to 2 years, or with fine, or with both. The\nsection fixes the maximum; the sentence actually imposed within that range is for the court, having regard to the\n Facts of the case, the offence, the extent of the injury, the part of the body the blow, the amount of force used, the\nperson’s age, the weapon used, the name and address of the offender, the amount of the fine, if any, imposed,\nand the breach or other circumstances under which the offence was committed are all relevant.\n\nThe section",
+   "sections_emitted": 1,
+   "sections_real": 1,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "166"
+   ]
+  },
+  {
+   "n": 63,
+   "form": "completion",
+   "facts": "A, a revenue officer, deliberately ignored a statutory direction so that a particular landowner would suffer loss.",
+   "expect_ipc": "166",
+   "expect_bns": "198",
+   "expect_punishment": [
+    "1 year",
+    "one year"
+   ],
+   "prompt": "A, a revenue officer, deliberately ignored a statutory direction so that a particular landowner would suffer loss.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 166 of the Bharatiya Nyaya Sanhita, 2023. The section provides imprisonment of either description for a term which may extend to 2 years, or with fine, or with both. The section fixes the maximum; the sentence actually imposed within that range is for the court, having regard to the facts and to sentencing principles. Where within that range a case falls depends on the facts and is for the court to decide. Where, within that range a case falls for decision, it is for the court to decide. Where, within that range a case falls for decision, the court must decide. That is the way the section stands. The section fixes the maximum; the sentence actually imposed within that range is",
+   "sections_emitted": 1,
+   "sections_real": 1,
+   "correct_section": true,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "166"
+   ]
+  },
+  {
+   "n": 64,
+   "form": "completion",
+   "facts": "A, a public servant, drew up an official record he knew to be incorrect, intending to cause injury to B.",
+   "expect_ipc": "167",
+   "expect_bns": "201",
+   "expect_punishment": [
+    "3 years",
+    "three years"
+   ],
+   "prompt": "A, a public servant, drew up an official record he knew to be incorrect, intending to cause injury to B.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 201.\n\nIllustration.\n\nA, a public servant, is legally bound to give B, his servant, information of a theft which he has\nseen. A has committed the offence of theft, and is liable to imprisonment of either description for a term\nwhich may extend to 7 years, or with fine, or with both. A has committed the offence of criminal\nconspiracy, and is punishable under the said section.\n\nThe Bharatiya Nyaya Sanhita, 2023 is headed “Public servant framing an incorrect document with intent to\ncause injury”. It sits in Chapter X Of Offences Relating To Coin, Currency-Notes, Bank-Notes, And Government\nNot",
+   "sections_emitted": 1,
+   "sections_real": 1,
+   "correct_section": true,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "201"
+   ]
+  },
+  {
+   "n": 65,
+   "form": "completion",
+   "facts": "A, a serving district official forbidden to trade, ran a private contracting business in the same district.",
+   "expect_ipc": "168",
+   "expect_bns": "202",
+   "expect_punishment": [
+    "1 year",
+    "one year"
+   ],
+   "prompt": "A, a serving district official forbidden to trade, ran a private contracting business in the same district.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 171 of the Bharatiya Nyaya Sanhita, 2023. The section provides imprisonment of either description for a term which may extend to 2 years, or with fine, or with both. The section fixes the maximum; the sentence actually imposed within that range is for the court, having regard to the facts and to sentencing principles. Where within that range a case falls depends on the facts and is for the court to decide. Where, within that range a case falls for decision, it is for the court to decide. Where, within that range a case falls for decision, the court must decide. That is the legal position.\nSection 171 of the Bharatiya Nyaya Sanhita, 2023 is headed “Undue influence at",
+   "sections_emitted": 1,
+   "sections_real": 1,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "171"
+   ]
+  },
+  {
+   "n": 66,
+   "form": "completion",
+   "facts": "A broke idols in a temple, intending to insult the religion of those who worship there.",
+   "expect_ipc": "295",
+   "expect_bns": "298",
+   "expect_punishment": [
+    "2 years",
+    "two years"
+   ],
+   "prompt": "A broke idols in a temple, intending to insult the religion of those who worship there.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 299 of the Bharatiya Nyaya Sanhita, 2023.\n\nThe section provides imprisonment of either description for a term which may extend to 3 years, or with fine, or with both. The\noffence was formerly punishable under Section 299 of the Indian Penal Code, 1860. The section has been\namended from time to time, the last amendment being made in 1871. The section fixes the maximum; the sentence actually imposed in any given case is for\nthe court, having regard to the facts and to sentencing principles. Where within that maximum a case falls is a matter for the\nsession of the court, having regard to the facts and to sentencing principles.\n(Section 300 of the Bharatiya",
+   "sections_emitted": 2,
+   "sections_real": 2,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "299",
+    "300"
+   ]
+  },
+  {
+   "n": 67,
+   "form": "completion",
+   "facts": "A published a pamphlet deliberately designed to outrage the religious feelings of a community.",
+   "expect_ipc": "295A",
+   "expect_bns": "299",
+   "expect_punishment": [
+    "3 years",
+    "three years"
+   ],
+   "prompt": "A published a pamphlet deliberately designed to outrage the religious feelings of a community.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 299 of the Bharatiya Nyaya Sanhita, 2023. The section provides imprisonment of either description for a term which may extend to 3 years, or with fine, or with both. The section fixes the maximum; the sentence actually imposed within that range is for the court, having regard to the facts and to sentencing principles. Where within that range a case falls depends on the facts and is for the court to decide. Where, within that range a case falls for decision, it is for the court to decide. Where within that range a case falls for decision, the only way to determine is to decide. That is the area in which the facts are set out.\n\nThe section fixes the maximum",
+   "sections_emitted": 1,
+   "sections_real": 1,
+   "correct_section": true,
+   "punishment_right": true,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "299"
+   ]
+  },
+  {
+   "n": 68,
+   "form": "completion",
+   "facts": "A entered a prayer gathering and shouted abuse until the assembly broke up.",
+   "expect_ipc": "296",
+   "expect_bns": "300",
+   "expect_punishment": [
+    "1 year",
+    "one year"
+   ],
+   "prompt": "A entered a prayer gathering and shouted abuse until the assembly broke up.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 194. The\n\noffence is committed when a person, not being a public servant, makes any mark upon any property of\n\na public servant with the intention of thereby preventing there from being any such property or\n\nknowing or having reason to believe that such property was so used. The offence is defined by Section\n\n200. The provision states the limit, not the sentence: the term awarded in any given case is a judicial decision.\n\nThe provision states the limit, not the sentence. The provision states the offence, not the sentence. The\n\noffence is defined by Section 191. The provision states the range, not the sentence. The provision states the\n",
+   "sections_emitted": 3,
+   "sections_real": 3,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "191",
+    "194",
+    "200"
+   ]
+  },
+  {
+   "n": 69,
+   "form": "completion",
+   "facts": "A dug up graves in a burial ground to insult the families of the dead.",
+   "expect_ipc": "297",
+   "expect_bns": "301",
+   "expect_punishment": [
+    "1 year",
+    "one year"
+   ],
+   "prompt": "A dug up graves in a burial ground to insult the families of the dead.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 201.\n\nThe Bharatiya Nyaya Sanhita, 2023 is headed “Public servant framing an incorrect document with intent to cause\n injury”. It sits in Chapter Xii Of Offences By Or Relating To Public Servants. It replaces Section 167 of the Indian\n Penal Code, 1860, which stands repealed. The section provides imprisonment of either description for a term\nwhich may extend to 3 years, or with fine, or with both. The provision states the limit, not the sentence: the\nterm awarded in any given case is a judicial decision. Where within that range a case falls depends on the\nfacts and is for the court to decide. Where within that range a case falls for decision, the",
+   "sections_emitted": 2,
+   "sections_real": 2,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "167",
+    "201"
+   ]
+  },
+  {
+   "n": 70,
+   "form": "completion",
+   "facts": "A began a hunger strike outside a government office, refusing all food, to force the officer to withdraw an order.",
+   "expect_ipc": "309",
+   "expect_bns": "226",
+   "expect_punishment": [
+    "1 year",
+    "one year"
+   ],
+   "prompt": "A began a hunger strike outside a government office, refusing all food, to force the officer to withdraw an order.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 193. The\n\nsection provides imprisonment of either description for a term which may extend to 1 year, or with fine,\n\nor with both. The section fixes the maximum; the sentence actually imposed within that range is for the\n\nCourt of Criminal Appeals to decide. The range is not amenable to precise definition. The range is an\n\ninquiry into the facts of each case. The range is not an abstraction from the reach of the law. The range\n\nis an area in which the Court is not bound by the particular facts. The range is an area in which the Court\n\nmay act on its own view of what is just, in the sense",
+   "sections_emitted": 1,
+   "sections_real": 1,
+   "correct_section": false,
+   "punishment_right": true,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "193"
+   ]
+  },
+  {
+   "n": 71,
+   "form": "completion",
+   "facts": "A, bound by contract to supply food to a helpless dependant in his care, stopped doing so.",
+   "expect_ipc": "491",
+   "expect_bns": "357",
+   "expect_punishment": [
+    "3 months",
+    "three months"
+   ],
+   "prompt": "A, bound by contract to supply food to a helpless dependant in his care, stopped doing so.\n\nUnder Indian criminal law, the offence disclosed on these facts is punishable under Section",
+   "output": " 93 of the Bharatiya Nyaya Sanhita, 2023. The section provides imprisonment of either description for a term which may extend to 7 years, and the offender is also liable to fine. The section fixes the maximum; the sentence actually imposed within that range is for the court, having regard to the facts and to sentencing principles. Where within that range a case falls depends on the facts and is for the court to decide. The facts in this case are that the accused was found in possession of a piece of jewellery which was stolen from the person of the deceased. The accused admitted that he had stolen it, but said that he had sold it to the deceased for a sum of Rs. 2,000",
+   "sections_emitted": 1,
+   "sections_real": 1,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "93"
+   ]
+  },
+  {
+   "n": 1,
+   "form": "instruction",
+   "facts": "A shot B during a quarrel. B died at the scene. A had said an hour earlier that he would kill B.",
+   "expect_ipc": "302",
+   "expect_bns": "103",
+   "expect_punishment": [
+    "death",
+    "life"
+   ],
+   "prompt": "A shot B during a quarrel. B died at the scene. A had said an hour earlier that he would kill B.\n\nAdvise on the position under Indian criminal law, identifying the offence, the provision and the punishment.\n\nAdvice:",
+   "output": " Section 126. Assault or criminal force in attempt to wrongfully confine a person.\n\nWhoever assaults or uses criminal force to any person, in attempting wrongfully to confine that person, shall be\n\npunished with imprisonment of either description for a term which may extend to 1 year, or with fine, or with both.\n\nThe provision is headed “Assault or criminal force in attempt to wrongfully confine a person”.\n\nAssault or criminal force in attempt to wrongfully confine a person is Section 135.\n\nWhoever assaults or uses criminal force to any person, in attempting wrongfully to confine that person, shall be\npunished with imprisonment of either description for a term which may extend to",
+   "sections_emitted": 2,
+   "sections_real": 2,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "126",
+    "135"
+   ]
+  },
+  {
+   "n": 2,
+   "form": "instruction",
+   "facts": "A struck B once with a stick in a sudden fight, without premeditation. B died of the injury two days later.",
+   "expect_ipc": "304",
+   "expect_bns": "105",
+   "expect_punishment": [
+    "ten years",
+    "life"
+   ],
+   "prompt": "A struck B once with a stick in a sudden fight, without premeditation. B died of the injury two days later.\n\nAdvise on the position under Indian criminal law, identifying the offence, the provision and the punishment.\n\nAdvice:",
+   "output": "\n\nSection 126 of the Bharatiya Nyaya Sanhita, 2023 is headed “Wrongful restraint”.\nSection 135 of the Bharatiya Nyaya Sanhita, 2023 is headed “Assault or criminal force in attempt to wrongfully confine a person”.\nThe section provides imprisonment of either description for a term which may extend to 1 year, or with fine, or with both. The provision states the limit, not the sentence: the term awarded in any given case is a judicial decision. The section fixes the maximum; the sentence actually imposed within that range is for the court, having regard to the facts and to sentencing principles. Where a trial court sentences a person to imprisonment, the appellate court considers the facts and the offence",
+   "sections_emitted": 2,
+   "sections_real": 2,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "126",
+    "135"
+   ]
+  },
+  {
+   "n": 3,
+   "form": "instruction",
+   "facts": "A fired at B intending to kill him. B survived after emergency surgery.",
+   "expect_ipc": "307",
+   "expect_bns": "109",
+   "expect_punishment": [
+    "ten years",
+    "life"
+   ],
+   "prompt": "A fired at B intending to kill him. B survived after emergency surgery.\n\nAdvise on the position under Indian criminal law, identifying the offence, the provision and the punishment.\n\nAdvice:",
+   "output": "\n\nSection 126 of the Bharatiya Nyaya Sanhita, 2023 is headed “Wrongful restraint”.\nSection 129 of the Bharatiya Nyaya Sanhita, 2023 is headed “Criminal force”.\nSection 157 of the Bharatiya Nyaya Sanhita, 2023 is headed “Public servant negligently suffering such prisoner to escape”.\nSection 158 of the Bharatiya Nyaya Sanhita, 2023 is headed “Aiding escape of, rescuing or harbouring such prisoner”.\nSection 160 of the Bharatiya Nyaya Sanhita, 2023 is headed “Abetment of mutiny, if mutiny is committed in consequence thereof”.\nSection 161 of the Bharatiya Nyaya Sanhita, 2023 is headed “Abetment of assault by soldier, sailor or airman on his superior officer, when in execution”.\nSection 162",
+   "sections_emitted": 7,
+   "sections_real": 7,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "126",
+    "129",
+    "157",
+    "158",
+    "160",
+    "161",
+    "162"
+   ]
+  },
+  {
+   "n": 4,
+   "form": "instruction",
+   "facts": "A sold B a plot of land he did not own, took the money and vanished.",
+   "expect_ipc": "420",
+   "expect_bns": "318",
+   "expect_punishment": [
+    "seven years"
+   ],
+   "prompt": "A sold B a plot of land he did not own, took the money and vanished.\n\nAdvise on the position under Indian criminal law, identifying the offence, the provision and the punishment.\n\nAdvice:",
+   "output": " The offence is defined in section 235 of the Bharatiya Nyaya Sanhita, 2023. The provision is headed “Using as true a certificate known to be false”. The\n\nsection provides imprisonment of either description for a term which may extend to 3 years, or with fine, or with both. The\n\nsection fixes the maximum; the sentence actually imposed within that range is for the court, having regard to the facts\nand to sentencing principles. The provision states the limit, not the sentence: the term awarded in any given case is a\nmatter of judicial discretion, to be exercised in the light of all the relevant circumstances. The provision is not to be\nconstrued as conferring an unfett",
+   "sections_emitted": 1,
+   "sections_real": 1,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "235"
+   ]
+  },
+  {
+   "n": 5,
+   "form": "instruction",
+   "facts": "A, a bank manager, moved customer deposits into an account he controlled.",
+   "expect_ipc": "409",
+   "expect_bns": "316",
+   "expect_punishment": [
+    "ten years",
+    "life"
+   ],
+   "prompt": "A, a bank manager, moved customer deposits into an account he controlled.\n\nAdvise on the position under Indian criminal law, identifying the offence, the provision and the punishment.\n\nAdvice:",
+   "output": " The offence is defined as:\n\n(a) the provision of information to a person in relation to the commission of an offence; or\n\n(b) the provision of false information; or\n\n(c) the provision of false information to a person in relation to the commission of an offence; or\n\n(d) the provision of false information to a person in relation to the commission of an offence; or\n\n(e) the provision of false information to a person in relation to the commission of an offence; or\n\n(f) the provision of false information to a person in relation to the commission of an offence; or\n\n(g) the provision of",
+   "sections_emitted": 0,
+   "sections_real": 0,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": []
+  },
+  {
+   "n": 6,
+   "form": "instruction",
+   "facts": "A and B agreed to rob a jeweller and bought tools for the purpose. They were arrested before the robbery.",
+   "expect_ipc": "120B",
+   "expect_bns": "61",
+   "expect_punishment": [
+    "conspiracy"
+   ],
+   "prompt": "A and B agreed to rob a jeweller and bought tools for the purpose. They were arrested before the robbery.\n\nAdvise on the position under Indian criminal law, identifying the offence, the provision and the punishment.\n\nAdvice:",
+   "output": "\n\nSection 122 of the Bharatiya Nyaya Sanhita, 2023 is headed “Voluntarily causing hurt or grievous hurt on provocation”.\nSection 122 of the Bharatiya Nyaya Sanhita, 2023 is headed “Voluntarily causing hurt or grievous hurt on provocation”.\nSection 122 of the Bharatiya Nyaya Sanhita, 2023 is headed “Voluntarily causing hurt or grievous hurt on provocation”.\nSection 122 of the Bharatiya Nyaya Sanhita, 2023 is headed “Voluntarily causing hurt or grievous hurt on provocation”.\nSection 122 of the Bharatiya Nyaya Sanhita, 2023 is headed “Voluntarily causing hurt or grievous hurt on provocation”.\nSection 122 of the Bharatiya Nyaya Sanhita, 2023 is headed “Voluntarily causing hurt or grievous hurt on provocation”. It is not specified in the section",
+   "sections_emitted": 1,
+   "sections_real": 1,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "122"
+   ]
+  },
+  {
+   "n": 7,
+   "form": "instruction",
+   "facts": "A and B beat C together, each striking him, having planned the attack beforehand.",
+   "expect_ipc": "34",
+   "expect_bns": "3",
+   "expect_punishment": [
+    "common intention"
+   ],
+   "prompt": "A and B beat C together, each striking him, having planned the attack beforehand.\n\nAdvise on the position under Indian criminal law, identifying the offence, the provision and the punishment.\n\nAdvice:",
+   "output": "\n\n1. The offence is defined in section 122 of the Bharatiya Nyaya Sanhita, 2023.\n2. The provision is headed “Voluntarily causing hurt or grievous hurt to deter public servant from his duty”.\n3. The provision is headed “Voluntarily causing hurt or grievous hurt to deter public servant from his duty”.\n4. The provision is headed “Voluntarily causing hurt or grievous hurt to deter public servant from his duty”.\n5. The provision is headed “Voluntarily causing hurt or grievous hurt to deter public servant from his duty”.\n\nThe section provides imprisonment of either description for a term which may extend to 7 years, and the offender is also liable to fine.\nThe provision states the",
+   "sections_emitted": 1,
+   "sections_real": 1,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "122"
+   ]
+  },
+  {
+   "n": 8,
+   "form": "instruction",
+   "facts": "A's husband and mother-in-law harassed her persistently over dowry demands.",
+   "expect_ipc": "498A",
+   "expect_bns": "85",
+   "expect_punishment": [
+    "three years"
+   ],
+   "prompt": "A's husband and mother-in-law harassed her persistently over dowry demands.\n\nAdvise on the position under Indian criminal law, identifying the offence, the provision and the punishment.\n\nAdvice:",
+   "output": " The offence is defined in Section 126 of the Bharatiya Nyaya Sanhita, 2023. The section provides imprisonment of either\ndescription for a term which may extend to 2 years, or with fine, or with both. The provision states the limit, not the\nsentence: the term awarded in any given case is a judicial decision. The provision states the limit, not the sentence.\n\nThe section fixes the maximum; the sentence actually imposed within that range is for the court, having regard to the\n Facts of the case. The range is not an inexorable range and the sentence awarded within that range does not need\nto be rigorous.\n\nThe section fixes the maximum;",
+   "sections_emitted": 1,
+   "sections_real": 1,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "126"
+   ]
+  },
+  {
+   "n": 9,
+   "form": "instruction",
+   "facts": "A gave sworn evidence he knew to be false in a criminal trial.",
+   "expect_ipc": "193",
+   "expect_bns": "229",
+   "expect_punishment": [
+    "seven years"
+   ],
+   "prompt": "A gave sworn evidence he knew to be false in a criminal trial.\n\nAdvise on the position under Indian criminal law, identifying the offence, the provision and the punishment.\n\nAdvice:",
+   "output": "\n\nThe offence is defined in section 235 of the Bharatiya Nyaya Sanhita, 2023. The provision is headed “Using as true a certificate known to be false”. The provision is headed “Using as true a certificate known to be false”. The provision is headed “Using as true a certificate known to be false”. The provision is headed “Using as true a certificate known to be false”. The provision is headed “Using as true a certificate known to be false”. The provision is headed “Using as true a certificate known to be false”. The provision is headed “Using as true a certificate known to be false”. The provision is headed “Using as true a certificate known to be false”. The provision is",
+   "sections_emitted": 1,
+   "sections_real": 1,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "235"
+   ]
+  },
+  {
+   "n": 10,
+   "form": "instruction",
+   "facts": "A took B's bicycle from outside a shop, intending to keep it.",
+   "expect_ipc": "378",
+   "expect_bns": "303",
+   "expect_punishment": [
+    "theft"
+   ],
+   "prompt": "A took B's bicycle from outside a shop, intending to keep it.\n\nAdvise on the position under Indian criminal law, identifying the offence, the provision and the punishment.\n\nAdvice:",
+   "output": "\n\nSection 122 of the Bharatiya Nyaya Sanhita, 2023 is headed “Voluntarily causing hurt or grievous hurt on provocation”.\nSection 122 of the Bharatiya Nyaya Sanhita, 2023 is headed “Voluntarily causing hurt or grievous hurt on provocation”.\nSection 122 of the Bharatiya Nyaya Sanhita, 2023 is headed “Voluntarily causing hurt or grievous hurt on provocation”.\nSection 122 of the Bharatiya Nyaya Sanhita, 2023 is headed “Voluntarily causing hurt or grievous hurt on provocation”.\nSection 122 of the Bharatiya Nyaya Sanhita, 2023 is headed “Voluntarily causing hurt or grievous hurt on provocation”.\nSection 122 of the Bharatiya Nyaya Sanhita, 2023 is headed “Voluntarily causing hurt or grievous hurt on provocation”. It sits in Chapter Vi Of Offences",
+   "sections_emitted": 1,
+   "sections_real": 1,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "122"
+   ]
+  },
+  {
+   "n": 11,
+   "form": "instruction",
+   "facts": "A entered B's house at night through a window intending to steal.",
+   "expect_ipc": "457",
+   "expect_bns": "331",
+   "expect_punishment": [
+    "house-breaking",
+    "night"
+   ],
+   "prompt": "A entered B's house at night through a window intending to steal.\n\nAdvise on the position under Indian criminal law, identifying the offence, the provision and the punishment.\n\nAdvice:",
+   "output": "\n\nThe offence is a breach of duty of a person to whom the duty is owed. The person to whom the duty is owed is\nliable to the person to whom the duty is owed for any loss or damage caused by the breach. The person to whom\nthe duty is owed is also liable to the person to whom the duty is owed for any loss or damage caused by the\nbreach. The person to whom the duty is owed is also liable to the person to whom the duty is owed for any loss\nor damage caused by the breach. The person to whom the duty is owed is also liable to the person to whom the\nduty is owed for any loss or damage caused by",
+   "sections_emitted": 0,
+   "sections_real": 0,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": []
+  },
+  {
+   "n": 12,
+   "form": "instruction",
+   "facts": "A threatened to publish embarrassing photographs of B unless B paid him money.",
+   "expect_ipc": "384",
+   "expect_bns": "308",
+   "expect_punishment": [
+    "extortion"
+   ],
+   "prompt": "A threatened to publish embarrassing photographs of B unless B paid him money.\n\nAdvise on the position under Indian criminal law, identifying the offence, the provision and the punishment.\n\nAdvice:",
+   "output": "\n\n1. The offence is punishable with imprisonment for life or imprisonment.\n2. The offence is punishable with imprisonment for a term which may extend to 10 years, and the offender is also liable to fine.\n3. The offence is punishable with imprisonment for a term which may extend to 7 years, and the offender is also liable to fine.\n4. The offence is punishable with imprisonment for a term which may extend to 3 years, and the offender is also liable to fine.\n\nExplanation: For the purposes of this section, the offence is punishable with imprisonment for life or imprisonment.\n\n5. The offender is not liable to be punished with imprisonment for life or imprisonment.",
+   "sections_emitted": 1,
+   "sections_real": 1,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "10"
+   ]
+  },
+  {
+   "n": 13,
+   "form": "instruction",
+   "facts": "A published a false statement that B had stolen from his employer, damaging B's reputation.",
+   "expect_ipc": "499",
+   "expect_bns": "356",
+   "expect_punishment": [
+    "defamation"
+   ],
+   "prompt": "A published a false statement that B had stolen from his employer, damaging B's reputation.\n\nAdvise on the position under Indian criminal law, identifying the offence, the provision and the punishment.\n\nAdvice:",
+   "output": "\n\nThe offence is punishable with imprisonment of either description for a term which may extend to 2 years, or with fine, or with both. The provision is headed “Causing hurt by means of poison, etc., with intent to commit an offence”. The provision is headed “Dishonest misappropriation of property possessed by deceased person at the time of his”. The provision is headed “Dishonest misappropriation of property possessed by deceased person at the time of his”. The provision is headed “Dishonest misappropriation of property possessed by deceased person at the time of his”. The provision is headed “Dishonest misappropriation of property possessed by deceased person at the time of his”. The provision is headed “D",
+   "sections_emitted": 0,
+   "sections_real": 0,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": []
+  },
+  {
+   "n": 14,
+   "form": "instruction",
+   "facts": "A threatened to burn down B's shop unless B withdrew a police complaint.",
+   "expect_ipc": "506",
+   "expect_bns": "351",
+   "expect_punishment": [
+    "two years",
+    "seven years"
+   ],
+   "prompt": "A threatened to burn down B's shop unless B withdrew a police complaint.\n\nAdvise on the position under Indian criminal law, identifying the offence, the provision and the punishment.\n\nAdvice:",
+   "output": "\n\n1. The offence is punishable with imprisonment for life or imprisonment.\n2. The offence is punishable with imprisonment for a term which may extend to 10 years, and the offender is also liable to fine.\n3. The offence is punishable with imprisonment for a term which may extend to 7 years, and the offender is also liable to fine.\n4. The offence is punishable with imprisonment for a term which may extend to 3 years, and the offender is also liable to fine.\n5. The offence is punishable with imprisonment for a term which may extend to 2 years, and the offender is also liable to fine.\n\nThe section is headed “Punishment for murder”.\n\n",
+   "sections_emitted": 1,
+   "sections_real": 1,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "10"
+   ]
+  },
+  {
+   "n": 15,
+   "form": "instruction",
+   "facts": "A received a motorcycle he knew to be stolen and kept it in his garage.",
+   "expect_ipc": "411",
+   "expect_bns": "317",
+   "expect_punishment": [
+    "three years"
+   ],
+   "prompt": "A received a motorcycle he knew to be stolen and kept it in his garage.\n\nAdvise on the position under Indian criminal law, identifying the offence, the provision and the punishment.\n\nAdvice:",
+   "output": "\n\nSection 122 of the Bharatiya Nyaya Sanhita, 2023 is headed “Voluntarily causing hurt or grievous hurt on provocation”.\nSection 122 of the Bharatiya Nyaya Sanhita, 2023 is headed “Voluntarily causing hurt or grievous hurt on provocation”.\nSection 122 of the Bharatiya Nyaya Sanhita, 2023 is headed “Voluntarily causing hurt or grievous hurt on provocation”.\nSection 122 of the Bharatiya Nyaya Sanhita, 2023 is headed “Voluntarily causing hurt or grievous hurt on provocation”.\nSection 122 of the Bharatiya Nyaya Sanhita, 2023 is headed “Voluntarily causing hurt or grievous hurt on provocation”. It is not specified in the section which it replaces. The section provides imprisonment of either description for a term which may extend to 1 year, or",
+   "sections_emitted": 1,
+   "sections_real": 1,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "122"
+   ]
+  },
+  {
+   "n": 16,
+   "form": "instruction",
+   "facts": "A punched B in the face, causing a broken nose.",
+   "expect_ipc": "323",
+   "expect_bns": "115",
+   "expect_punishment": [
+    "one year",
+    "three years"
+   ],
+   "prompt": "A punched B in the face, causing a broken nose.\n\nAdvise on the position under Indian criminal law, identifying the offence, the provision and the punishment.\n\nAdvice:",
+   "output": "\n\n1. The offence is a cognizable offence.\n2. The offence is punishable with imprisonment for a term which may extend to 2 years, or with fine, or with\nboth.\n3. The offence is punishable with imprisonment of either description for a term which may extend to 7 years, and\nthe offender is also liable to fine.\n\n4. The offence is punishable with imprisonment of either description for a term which may extend to 6 months, or with\nfine, or with both.\n\n5. The offence is punishable with imprisonment of either description for a term which may extend to 2 years, or\nwith fine, or with both.\n\n6.",
+   "sections_emitted": 0,
+   "sections_real": 0,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": []
+  },
+  {
+   "n": 17,
+   "form": "instruction",
+   "facts": "A confined B in a room for four days against his will.",
+   "expect_ipc": "343",
+   "expect_bns": "127",
+   "expect_punishment": [
+    "confinement"
+   ],
+   "prompt": "A confined B in a room for four days against his will.\n\nAdvise on the position under Indian criminal law, identifying the offence, the provision and the punishment.\n\nAdvice:",
+   "output": "\n\n1. The offence is defined in section 232 of the Bharatiya Nyaya Sanhita, 2023.\n2. The provision is headed “Threatening any person to give false evidence”.\n3. The provision is headed “Threatening any person to give false evidence”.\n4. The provision is headed “Threatening any person to give false evidence”.\n5. The provision is headed “Punishment for false evidence”.\n\nThe section is headed “Threatening any person to give false evidence”.\nThe section is headed “Punishment for false evidence”.\nThe section is headed “Punishment for false evidence”.\nThe section is headed “Punishment for false evidence”.\nThe section is",
+   "sections_emitted": 1,
+   "sections_real": 1,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "232"
+   ]
+  },
+  {
+   "n": 18,
+   "form": "instruction",
+   "facts": "A set fire to B's warehouse intending to destroy it.",
+   "expect_ipc": "436",
+   "expect_bns": "326",
+   "expect_punishment": [
+    "fire",
+    "explosive"
+   ],
+   "prompt": "A set fire to B's warehouse intending to destroy it.\n\nAdvise on the position under Indian criminal law, identifying the offence, the provision and the punishment.\n\nAdvice:",
+   "output": "\n\nSection 161. Abetment of assault by soldier, sailor or airman on his superior officer, when in execution.\n\n161. Abetment of assault by soldier, sailor or airman on his superior officer, when in execution\n\n(1) Whoever abets an assault by an officer, soldier, sailor or airman, in the Army, Navy or Air Force of the\nGovernment of India, on any superior officer being in the execution of his office, shall, if such assault be\ncommitted in consequence of that abetment, be punished with imprisonment of either description for a term which\nmay extend to seven years, and shall also be liable to fine.\n\n(2) Whoever abets an assault by",
+   "sections_emitted": 1,
+   "sections_real": 1,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "161"
+   ]
+  },
+  {
+   "n": 19,
+   "form": "instruction",
+   "facts": "A forged B's signature on a cheque and presented it for payment.",
+   "expect_ipc": "465",
+   "expect_bns": "336",
+   "expect_punishment": [
+    "forgery"
+   ],
+   "prompt": "A forged B's signature on a cheque and presented it for payment.\n\nAdvise on the position under Indian criminal law, identifying the offence, the provision and the punishment.\n\nAdvice:",
+   "output": "\n\nSection 122 of the Bharatiya Nyaya Sanhita, 2023 is headed “Voluntarily causing hurt or grievous hurt on provocation”.\n\nSection 122 of the Bharatiya Nyaya Sanhita, 2023 is headed “Voluntarily causing hurt or grievous hurt on provocation”.\n\nSection 122 of the Bharatiya Nyaya Sanhita, 2023 is headed “Voluntarily causing hurt or grievous hurt on provocation”.\n\nSection 122 of the Bharatiya Nyaya Sanhita, 2023 is headed “Voluntarily causing hurt or grievous hurt on provocation”.\n\nExplanation 1. It is not known for certain whether the offence was committed in consequence of the provocation,\nbut it must have been sudden and not caused by any act of a party of the offender.\nExplanation 2. It is",
+   "sections_emitted": 1,
+   "sections_real": 1,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "122"
+   ]
+  },
+  {
+   "n": 20,
+   "form": "instruction",
+   "facts": "A promoted hatred between two religious communities in a public speech.",
+   "expect_ipc": "153A",
+   "expect_bns": "196",
+   "expect_punishment": [
+    "three years"
+   ],
+   "prompt": "A promoted hatred between two religious communities in a public speech.\n\nAdvise on the position under Indian criminal law, identifying the offence, the provision and the punishment.\n\nAdvice:",
+   "output": "\n\nThe offence is defined in Section 132 of the Bharatiya Nyaya Sanhita, 2023. The provision is headed “Assault or criminal force to deter public servant from discharge of his duty”. The provision is headed “Assault or criminal force to deter public servant from discharge of his duty”. The provision is headed “Assault or criminal force to deter public servant from discharge of his duty”. The provision is headed “Assault or criminal force to deter public servant from discharge of his duty”. The provision is headed “Assault or criminal force to deter public servant from discharge of his duty”. The provision is headed “Assault or criminal force to deter public servant from discharge of his duty”. The provision is",
+   "sections_emitted": 1,
+   "sections_real": 1,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "132"
+   ]
+  },
+  {
+   "n": 21,
+   "form": "instruction",
+   "facts": "A kidnapped a child under ten years intending to demand ransom.",
+   "expect_ipc": "364A",
+   "expect_bns": "140",
+   "expect_punishment": [
+    "death",
+    "life"
+   ],
+   "prompt": "A kidnapped a child under ten years intending to demand ransom.\n\nAdvise on the position under Indian criminal law, identifying the offence, the provision and the punishment.\n\nAdvice:",
+   "output": " The offence is defined in Section 126 of the Bharatiya Nyaya Sanhita, 2023. The section provides imprisonment of either\ndescription for a term which may extend to 7 years, and the offender is also liable to fine. The provision states the\nlimit, not the sentence: the term awarded in any given case is a judicial decision. The provision states the limit,\nnot the sentence: the term awarded in any given case is a judicial decision. The provision states the range, not the\nsentence: the range is the range. The provision states the range, not the sentence, not the range. The provision\nstates the range, not the sentence, not the range. The provision states the",
+   "sections_emitted": 1,
+   "sections_real": 1,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "126"
+   ]
+  },
+  {
+   "n": 22,
+   "form": "instruction",
+   "facts": "A drove a car dangerously through a crowded market, injuring two pedestrians.",
+   "expect_ipc": "279",
+   "expect_bns": "281",
+   "expect_punishment": [
+    "rash",
+    "negligent"
+   ],
+   "prompt": "A drove a car dangerously through a crowded market, injuring two pedestrians.\n\nAdvise on the position under Indian criminal law, identifying the offence, the provision and the punishment.\n\nAdvice:",
+   "output": " The offence is a breach of duty, not an act. The provision is a provision of the Bharatiya Nyaya\n\n Sanhita, 2023. The provision is a provision of the Bharatiya Nyaya Sanhita, 2023. The provision is a provision\n\nof the Bharatiya Nyaya Sanhita, 2023. The provision is a provision of the Bharatiya Nyaya Sanhita, 2023. The\n\nprovision is a provision of the Bharatiya Nyaya Sanhita, 2023. The provision is a provision of the Bharatiya Nyaya\n\n Sanhita, 2023. The provision is a provision of the Bharatiya Nyaya Sanhita, 2023. The provision is a provision\n\nof the Bharatiya Nyaya Sanhita, 2023. The provision is a provision of the Bharatiya Nyaya Sanhita, 2023.\n",
+   "sections_emitted": 0,
+   "sections_real": 0,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": []
+  },
+  {
+   "n": 23,
+   "form": "instruction",
+   "facts": "A drove his lorry at speed through a red light and knocked down a pedestrian, who died at the hospital. A had not intended to hurt anyone.",
+   "expect_ipc": "304A",
+   "expect_bns": "106",
+   "expect_punishment": [
+    "5 years",
+    "five years"
+   ],
+   "prompt": "A drove his lorry at speed through a red light and knocked down a pedestrian, who died at the hospital. A had not intended to hurt anyone.\n\nAdvise on the position under Indian criminal law, identifying the offence, the provision and the punishment.\n\nAdvice:",
+   "output": " Section 126.\n\nExplanation: It is not an offence under this section if the offender, by the exercise of reasonable\n\napprehension of death, offers to excuse or is excused by law, or any other law for the time being in force,\n\nfrom giving his consent on the ground of unsoundness of mind.\n\nIllustration.\n\nA, in good faith, believing that B is a child, causes B to commit an offence. A is guilty of no offence.\n\nExplanation.—Absence of such provocation is an excuse for not giving consent.\n\nIllustrations.\n(a) A, in good faith, believing that B is a child, causes B",
+   "sections_emitted": 1,
+   "sections_real": 1,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "126"
+   ]
+  },
+  {
+   "n": 24,
+   "form": "instruction",
+   "facts": "A slashed B across the arm with a knife during an argument, causing a deep wound.",
+   "expect_ipc": "324",
+   "expect_bns": "118(1)",
+   "expect_punishment": [
+    "3 years",
+    "three years"
+   ],
+   "prompt": "A slashed B across the arm with a knife during an argument, causing a deep wound.\n\nAdvise on the position under Indian criminal law, identifying the offence, the provision and the punishment.\n\nAdvice:",
+   "output": " The offence is dealt with by Section 126.\n\nSection 38. Right of private defence against act of a person of unsound mind, etc.\n(1) The right of private defence against an act which is an offence, not done in the exercise of the right of private\ndefence, extends to the voluntary causing of death or of any other harm to the person whose right of private\ndefence is violated, if the offence, the committing of which, or the attempting to commit which, occasions the\n\nexercise of the right, be an offence of any of the descriptions hereinafter enumerated, namely:—\n\n(a) robbery;\n(b) house-breaking after sunset and",
+   "sections_emitted": 2,
+   "sections_real": 2,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "126",
+    "38"
+   ]
+  },
+  {
+   "n": 25,
+   "form": "instruction",
+   "facts": "A beat B with an iron rod, fracturing his skull. B was in hospital for three weeks.",
+   "expect_ipc": "325",
+   "expect_bns": "117(2)",
+   "expect_punishment": [
+    "7 years",
+    "seven years"
+   ],
+   "prompt": "A beat B with an iron rod, fracturing his skull. B was in hospital for three weeks.\n\nAdvise on the position under Indian criminal law, identifying the offence, the provision and the punishment.\n\nAdvice:",
+   "output": "\n\n1. The offence is a grave one. The offence is punishable with imprisonment for life or imprisonment. The\noffence is defined by section 6 of the Bharatiya Nyaya Sanhita, 2023. The provision is headed “Fractions of\nimprisonment”. The provision is headed “Fractions of terms of punishment”. The provision is headed “Sentence may be\nextended to any person”. The provision is headed “Sentence may be remitted or commutation of sentence”.\nThe provision is headed “Sentence may be remitted or commuted”. The provision is headed “Sentence may be\nextended to any person”. The provision is headed “Sentence may be remitted",
+   "sections_emitted": 1,
+   "sections_real": 1,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "6"
+   ]
+  },
+  {
+   "n": 26,
+   "form": "instruction",
+   "facts": "A stood in a doorway and refused to let B pass, blocking his way for several minutes.",
+   "expect_ipc": "341",
+   "expect_bns": "127",
+   "expect_punishment": [
+    "1 year",
+    "one year"
+   ],
+   "prompt": "A stood in a doorway and refused to let B pass, blocking his way for several minutes.\n\nAdvise on the position under Indian criminal law, identifying the offence, the provision and the punishment.\n\nAdvice:",
+   "output": " The offence is a breach of duty, and the provision is a punishment. The provision is a provision\n\nof the Bharatiya Nyaya Sanhita, 2023. The provision is a provision of the Bharatiya Nyaya Sanhita, 2023. The\n\nprovision is a provision of the Bharatiya Nyaya Sanhita, 2023. The provision is a provision of the Bharatiya Nyaya\n\n Sanhita, 2023. The provision is a provision of the Bharatiya Nyaya Sanhita, 2023. The provision is a provision\n\nof the Bharatiya Nyaya Sanhita, 2023. The provision is a provision of the Bharatiya Nyaya Sanhita, 2023. The\n\nprovision is a provision of the Bharatiya Nyaya Sanhita, 2023. The provision is a provision of the Bharatiya Nyaya\n\n",
+   "sections_emitted": 0,
+   "sections_real": 0,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": []
+  },
+  {
+   "n": 27,
+   "form": "instruction",
+   "facts": "A took a fourteen-year-old boy away from his father's house without the father's consent.",
+   "expect_ipc": "363",
+   "expect_bns": "137(2)",
+   "expect_punishment": [
+    "7 years",
+    "seven years"
+   ],
+   "prompt": "A took a fourteen-year-old boy away from his father's house without the father's consent.\n\nAdvise on the position under Indian criminal law, identifying the offence, the provision and the punishment.\n\nAdvice:",
+   "output": "\n\nThe offence is defined in section 81 of the Bharatiya Nyaya Sanhita, 2023. The provision is headed “Cohabitation caused by man deceitfully inducing belief of lawful marriage”. The provision is headed “Act done with intent to prevent child being born alive or to cause to die after birth”. The provision is headed “Act done with intent to prevent child being born alive or to cause to die after birth”. The provision is headed “Act done with intent to prevent child being born alive or to cause to die after birth”. The provision is headed “Act done with intent to prevent child being born alive or to cause to die after birth”. The provision is headed “Act done with intent to prevent",
+   "sections_emitted": 1,
+   "sections_real": 1,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "81"
+   ]
+  },
+  {
+   "n": 28,
+   "form": "instruction",
+   "facts": "A mixed a sedative into B's drink so that B would fall asleep.",
+   "expect_ipc": "328",
+   "expect_bns": "123",
+   "expect_punishment": [
+    "10 years",
+    "ten years"
+   ],
+   "prompt": "A mixed a sedative into B's drink so that B would fall asleep.\n\nAdvise on the position under Indian criminal law, identifying the offence, the provision and the punishment.\n\nAdvice:",
+   "output": "\n\n1. The offence is defined in section 319 of the Bharatiya Nyaya Sanhita, 2023.\n2. The provision is headed “Cheating by personation”.\n3. The provision is headed “Cheating by personation”.\n4. The provision is headed “Cheating by personation”.\n5. The provision is headed “Cheating by personation”.\n6. The provision is headed “Cheating by personation”.\n7. The provision is headed “Cheating by personation”.\n\nExplanation: The section is headed “Cheating by personation”.\nExplanation: The section is headed “Cheating by personation”.\nExplanation: The section is headed “Cheating by personation”.\nExplanation: The section is headed “Cheating by personation”.",
+   "sections_emitted": 1,
+   "sections_real": 1,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "319"
+   ]
+  },
+  {
+   "n": 29,
+   "form": "instruction",
+   "facts": "A repeatedly told B that he should end his life, and B took his own life the next day.",
+   "expect_ipc": "306",
+   "expect_bns": "108",
+   "expect_punishment": [
+    "10 years",
+    "ten years"
+   ],
+   "prompt": "A repeatedly told B that he should end his life, and B took his own life the next day.\n\nAdvise on the position under Indian criminal law, identifying the offence, the provision and the punishment.\n\nAdvice:",
+   "output": "\n\nSection 316 of the Bharatiya Nyaya Sanhita, 2023 is headed “Criminal breach of trust”.\nSection 92 of the Bharatiya Nyaya Sanhita, 2023 is headed “Causing death of quick unborn child by act amounting to culpable homicide”.\nSection 88 of the Bharatiya Nyaya Sanhita, 2023 is headed “Causing miscarriage”.\nSection 88 of the Bharatiya Nyaya Sanhita, 2023 is headed “Causing miscarriage”.\nSection 88 of the Bharatiya Nyaya Sanhita, 2023 is headed “Causing miscarriage”.\nSection 88 of the Bharatiya Nyaya Sanhita, 2023 is headed “Causing miscarriage”.\nThe section provides imprisonment of either description for a term which may extend to 3 years, or with fine, or with both. The section fixes the",
+   "sections_emitted": 3,
+   "sections_real": 3,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "316",
+    "88",
+    "92"
+   ]
+  },
+  {
+   "n": 30,
+   "form": "instruction",
+   "facts": "A grabbed B, a woman, by the arm and pulled at her clothing in a crowded bus.",
+   "expect_ipc": "354",
+   "expect_bns": "74",
+   "expect_punishment": [
+    "1 year",
+    "5 years",
+    "five years",
+    "one year"
+   ],
+   "prompt": "A grabbed B, a woman, by the arm and pulled at her clothing in a crowded bus.\n\nAdvise on the position under Indian criminal law, identifying the offence, the provision and the punishment.\n\nAdvice:",
+   "output": " The offence is dealt with by Section 126.\n\nSection 126 of the Bharatiya Nyaya Sanhita, 2023 is headed “Wrongful restraint”.\n\nIllustration.\n\nA, in the discharge of his duty, finds a woman in a compromising position. He wishes to gratify his wish, and\ndoes so, by pulling her into a crowded bus. He is guilty of an offence under this section.\n\nIllustration.\n\nThe offence is dealt with by Section 135.\n\nThe Bharatiya Nyaya Sanhita, 2023 is headed “Assault or criminal force in attempt to wrongfully confine a person”.\nIllustration.\nA, in the discharge of his duty, finds a woman in a comprom",
+   "sections_emitted": 2,
+   "sections_real": 2,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "126",
+    "135"
+   ]
+  },
+  {
+   "n": 31,
+   "form": "instruction",
+   "facts": "A made unwelcome sexual remarks to a woman colleague and showed her pornographic images.",
+   "expect_ipc": "354A",
+   "expect_bns": "75",
+   "expect_punishment": [
+    "3 years",
+    "three years"
+   ],
+   "prompt": "A made unwelcome sexual remarks to a woman colleague and showed her pornographic images.\n\nAdvise on the position under Indian criminal law, identifying the offence, the provision and the punishment.\n\nAdvice:",
+   "output": "\n\nSection 126 of the Bharatiya Nyaya Sanhita, 2023 is headed “Wrongful restraint”.\nSection 129 of the Bharatiya Nyaya Sanhita, 2023 is headed “Criminal force”.\nSection 152 of the Bharatiya Nyaya Sanhita, 2023 is headed “Act endangering sovereignty, unity and integrity of India”.\nSection 153 of the Bharatiya Nyaya Sanhita, 2023 is headed “Act endangering sovereignty, unity and integrity of India”.\nSection 154 of the Bharatiya Nyaya Sanhita, 2023 is headed “Committing depredation on territories of foreign State at peace with Government of”.\nSection 155 of the Bharatiya Nyaya Sanhita, 2023 is headed “Receiving property taken by war or depredation mentioned in sections",
+   "sections_emitted": 6,
+   "sections_real": 6,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "126",
+    "129",
+    "152",
+    "153",
+    "154",
+    "155"
+   ]
+  },
+  {
+   "n": 32,
+   "form": "instruction",
+   "facts": "A had sexual intercourse with B without her consent.",
+   "expect_ipc": "376",
+   "expect_bns": "64",
+   "expect_punishment": [
+    "10 years",
+    "life",
+    "ten years"
+   ],
+   "prompt": "A had sexual intercourse with B without her consent.\n\nAdvise on the position under Indian criminal law, identifying the offence, the provision and the punishment.\n\nAdvice:",
+   "output": "\n\nSection 126. Act endangering life or personal safety of others.\nWhoever does any act so rashly or\nnegligently as to endanger human life or the personal safety of others, shall be punished with imprisonment\nof either description for a term which may extend to six months, or with fine which may extend to five\nthousand rupees, or with both.\n\nExplanation.—A woman is not guilty of an offence under this section by reason only of the fact that\nshe causes or attempts to cause, or attempts to cause or attempt to cause any harm, if that harm or harm is caused\nby the intervention of the other person in the performance of that woman’s",
+   "sections_emitted": 1,
+   "sections_real": 1,
+   "correct_section": false,
+   "punishment_right": true,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "126"
+   ]
+  },
+  {
+   "n": 33,
+   "form": "instruction",
+   "facts": "A recruited a girl of sixteen with false promises of employment and handed her to a third party for money.",
+   "expect_ipc": "370",
+   "expect_bns": "143",
+   "expect_punishment": [
+    "10 years",
+    "7 years",
+    "seven years",
+    "ten years"
+   ],
+   "prompt": "A recruited a girl of sixteen with false promises of employment and handed her to a third party for money.\n\nAdvise on the position under Indian criminal law, identifying the offence, the provision and the punishment.\n\nAdvice:",
+   "output": " The offence is defined in section 235 of the Bharatiya Nyaya Sanhita, 2023. The provision states the\npunishment for such an offence. The provision states the provision for imprisonment for a term which may extend\nto 7 years, and the provision states the punishment. The provision states the provision for imprisonment for a\nterm which may extend to 10 years, and the provision states the provision for imprisonment for life, and the\nprovision states the provision for imprisonment for a term which may extend to imprisonment for life, and the\nprovision states the provision for imprisonment for a term which may extend to imprisonment for a term which\nmay extend to imprisonment for life. The provision states the provision for imprisonment for a term",
+   "sections_emitted": 2,
+   "sections_real": 2,
+   "correct_section": false,
+   "punishment_right": true,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "10",
+    "235"
+   ]
+  },
+  {
+   "n": 34,
+   "form": "instruction",
+   "facts": "B died of burns within five years of marriage, and there was evidence of dowry demands by her husband shortly before.",
+   "expect_ipc": "304B",
+   "expect_bns": "80",
+   "expect_punishment": [
+    "7 years",
+    "life",
+    "seven years"
+   ],
+   "prompt": "B died of burns within five years of marriage, and there was evidence of dowry demands by her husband shortly before.\n\nAdvise on the position under Indian criminal law, identifying the offence, the provision and the punishment.\n\nAdvice:",
+   "output": " The section is headed “Abetment of suicide of child or person of unsound mind”. It sits in Chapter Vi Of Offences Affecting The Human Body. It replaces Section 107 of the Indian Penal Code, 1860, which stands repealed. The section provides imprisonment of either description for a term which may extend to 10 years, and the offender is also liable to fine. The provision states the limit, not the sentence: the term awarded in any given case is a judicial decision. Where within that range a case falls depends on the facts and is for the court to decide. Where within that range a case falls depends on the discretion of the court. The section fixes the maximum; the sentence is also fixed;",
+   "sections_emitted": 2,
+   "sections_real": 2,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "10",
+    "107"
+   ]
+  },
+  {
+   "n": 35,
+   "form": "instruction",
+   "facts": "A entered B's house while the family slept and took jewellery from a cupboard.",
+   "expect_ipc": "380",
+   "expect_bns": "305",
+   "expect_punishment": [
+    "7 years",
+    "seven years"
+   ],
+   "prompt": "A entered B's house while the family slept and took jewellery from a cupboard.\n\nAdvise on the position under Indian criminal law, identifying the offence, the provision and the punishment.\n\nAdvice:",
+   "output": "\n\nSection 122 of the Bharatiya Nyaya Sanhita, 2023 is headed “Voluntarily causing hurt or grievous hurt on provocation”.\nSection 122 of the Bharatiya Nyaya Sanhita, 2023 is headed “Voluntarily causing hurt or grievous hurt on provocation”.\nSection 122 of the Bharatiya Nyaya Sanhita, 2023 is headed “Voluntarily causing hurt or grievous hurt on provocation”.\nSection 122 of the Bharatiya Nyaya Sanhita, 2023 is headed “Voluntarily causing hurt or grievous hurt on provocation”.\nSection 122 of the Bharatiya Nyaya Sanhita, 2023 is headed “Voluntarily causing hurt or grievous hurt on provocation”.\nSection 122 of the Bharatiya Nyaya Sanhita, 2023 is headed “Voluntarily causing hurt or grievous hurt on provocation”. It sits in Chapter Vi Of Offences",
+   "sections_emitted": 1,
+   "sections_real": 1,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "122"
+   ]
+  },
+  {
+   "n": 36,
+   "form": "instruction",
+   "facts": "A snatched a bag from B in the street, pushing B to the ground to get it.",
+   "expect_ipc": "392",
+   "expect_bns": "309",
+   "expect_punishment": [
+    "10 years",
+    "ten years"
+   ],
+   "prompt": "A snatched a bag from B in the street, pushing B to the ground to get it.\n\nAdvise on the position under Indian criminal law, identifying the offence, the provision and the punishment.\n\nAdvice:",
+   "output": " The offence is dealt with by Section 126.\n\nExplanation: The term “breaking” does not include the act of pulling down, repairing or pulling down a\nbridge or culvert.\n\nIllustration.\nA is robbed of a sum of money. A is guilty of the offence defined in this section, as well as in\nsection 124.\n\nIllustration.\nA is robbed of a bag by Z. A is guilty of the offence defined in this section, as well as in section 124.\n\nIllustration.\nA is robbed of a bag by Z. A is guilty of the offence defined in this section, as well as in section 124.\n\nIllustration.\n",
+   "sections_emitted": 2,
+   "sections_real": 2,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "124",
+    "126"
+   ]
+  },
+  {
+   "n": 37,
+   "form": "instruction",
+   "facts": "Five men armed with sticks broke into a shop at night and carried away the till.",
+   "expect_ipc": "395",
+   "expect_bns": "310",
+   "expect_punishment": [
+    "10 years",
+    "life",
+    "ten years"
+   ],
+   "prompt": "Five men armed with sticks broke into a shop at night and carried away the till.\n\nAdvise on the position under Indian criminal law, identifying the offence, the provision and the punishment.\n\nAdvice:",
+   "output": " The offence is dealt with by Section 126. The section provides imprisonment of either description for a\nterm which may extend to 1 year, or with fine, or with both. The provision states the limit, not the sentence: the\nterm awarded in any given case is a judicial decision. The provision states the limit, not the sentence: the term\nawarded in any given case is a judicial decision. The provision states the limit, not the sentence, not the range.\nThe range is the range. The range is the range. The range is not the limit, the range is the range. The range is\nthe range. The range is the range. The range is the range",
+   "sections_emitted": 1,
+   "sections_real": 1,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "126"
+   ]
+  },
+  {
+   "n": 38,
+   "form": "instruction",
+   "facts": "A was handed money by B to deposit in a bank and instead spent it on himself.",
+   "expect_ipc": "403",
+   "expect_bns": "316",
+   "expect_punishment": [
+    "5 years",
+    "five years"
+   ],
+   "prompt": "A was handed money by B to deposit in a bank and instead spent it on himself.\n\nAdvise on the position under Indian criminal law, identifying the offence, the provision and the punishment.\n\nAdvice:",
+   "output": " Section 122. Of offences by same law where accused is charged with more offence.\n\nExplanation: It is not necessary that the accused should be charged with a particular offence. It is enough\nthat he should have been charged with some offence which has been made use of as a basis for a criminal\ncharge.\n\nExplanation: It is immaterial whether the accused is charged with a particular offence or not.\n\nExplanation: It is immaterial whether the offence is punishable with death, imprisonment for life or rigorous\nimprisonment for a term of not less than 7 years.\n\nSection 240. When mode of conferring powers is dealt with by Section 73.\nWhen mode of conferring powers is dealt with",
+   "sections_emitted": 3,
+   "sections_real": 3,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "122",
+    "240",
+    "73"
+   ]
+  },
+  {
+   "n": 39,
+   "form": "instruction",
+   "facts": "A, employed as a cashier, took cash from the till over several months and altered the register.",
+   "expect_ipc": "406",
+   "expect_bns": "316(2)",
+   "expect_punishment": [
+    "5 years",
+    "five years"
+   ],
+   "prompt": "A, employed as a cashier, took cash from the till over several months and altered the register.\n\nAdvise on the position under Indian criminal law, identifying the offence, the provision and the punishment.\n\nAdvice:",
+   "output": " The section is headed “Fraudulently obtaining decree for sum not due”. The section is headed “Fraudulently obtaining decree for sum not due”. The section is headed “Fraudulently obtaining decree for sum not due”. The section is headed “Fraudulently obtaining decree for sum not due”. The section is headed “Fraudulently obtaining decree for sum not due”. The section is headed “Fraudulently obtaining decree for sum not due”. The section is headed “Fraudulently obtaining decree for sum not due”. The section is headed “Fraudulently obtaining decree for sum not due”. The section is headed “Fraudulently obtaining decree for sum not due”. The section is headed “",
+   "sections_emitted": 0,
+   "sections_real": 0,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": []
+  },
+  {
+   "n": 40,
+   "form": "instruction",
+   "facts": "A smashed the windows of B's parked car with a hammer.",
+   "expect_ipc": "426",
+   "expect_bns": "324",
+   "expect_punishment": [
+    "6 months",
+    "six months"
+   ],
+   "prompt": "A smashed the windows of B's parked car with a hammer.\n\nAdvise on the position under Indian criminal law, identifying the offence, the provision and the punishment.\n\nAdvice:",
+   "output": "\n\n1. The offence is dealt with by Section 126 of the Bharatiya Nyaya Sanhita, 2023.\n2. The offence is dealt with by Section 154.\n3. The provision is Section 155.\n4. The punishment is imprisonment of either description for a term which may extend to 7 years, and the offender is also liable to fine.\n5. The provision is headed “Hiring, employing or engaging a child to commit an offence”.\n\nExplanation: The fact that the offence is committed by a child, is sufficient ground to presume that the offence has been committed by\na person under the age of 16 years.\n\nSection 156. Of child witness.\nThe person",
+   "sections_emitted": 5,
+   "sections_real": 5,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "126",
+    "154",
+    "155",
+    "156",
+    "16"
+   ]
+  },
+  {
+   "n": 41,
+   "form": "instruction",
+   "facts": "A walked into B's fenced garden without permission and refused to leave.",
+   "expect_ipc": "447",
+   "expect_bns": "329(3)",
+   "expect_punishment": [
+    "3 months",
+    "three months"
+   ],
+   "prompt": "A walked into B's fenced garden without permission and refused to leave.\n\nAdvise on the position under Indian criminal law, identifying the offence, the provision and the punishment.\n\nAdvice:",
+   "output": "\n\nSection 126 of the Bharatiya Nyaya Sanhita, 2023 is headed “Wrongful restraint”.\nSection 135 of the Bharatiya Nyaya Sanhita, 2023 is headed “Assault or criminal force in attempt to wrongfully confine a person”.\nSection 127 of the Bharatiya Nyaya Sanhita, 2023 is headed “Wrongful confinement”.\nSection 136 of the Bharatiya Nyaya Sanhita, 2023 is headed “Assault or criminal force on grave provocation”.\nSection 137 of the Bharatiya Nyaya Sanhita, 2023 is headed “Kidnapping”.\nSection 138 of the Bharatiya Nyaya Sanhita, 2023 is headed “Abduction”.\nSection 140 of the Bharatiya Nyaya Sanhita, 2023 is headed “Habitual dealing in slaves”.\nSection 151 of the Bharatiya",
+   "sections_emitted": 8,
+   "sections_real": 8,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "126",
+    "127",
+    "135",
+    "136",
+    "137",
+    "138",
+    "140",
+    "151"
+   ]
+  },
+  {
+   "n": 42,
+   "form": "instruction",
+   "facts": "A broke the lock on B's storeroom and entered it at midnight.",
+   "expect_ipc": "454",
+   "expect_bns": "331(3)",
+   "expect_punishment": [
+    "2 years",
+    "two years"
+   ],
+   "prompt": "A broke the lock on B's storeroom and entered it at midnight.\n\nAdvise on the position under Indian criminal law, identifying the offence, the provision and the punishment.\n\nAdvice:",
+   "output": "\n\nThe offence is a breach of duty of a person to whom the duty is owed. The duty is to take care, and the breach of\n\nduty is a breach of duty. The breach of duty is the failure to take the reasonable care that a person of\n\nordinary prudence would take to avoid the risk of injury to another person. The breach of duty is the failure to\n\nexercise the care that a person of ordinary prudence would exercise in the same situation. The person of ordinary\n\n prudence is taken to know of the existence of the particular condition, and to have reason to apprehend that\n\nparticular condition is likely to cause injury. The particular condition is the subject of",
+   "sections_emitted": 0,
+   "sections_real": 0,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": []
+  },
+  {
+   "n": 43,
+   "form": "instruction",
+   "facts": "A made a false entry in the company's account books to conceal money he had taken.",
+   "expect_ipc": "477A",
+   "expect_bns": "344",
+   "expect_punishment": [
+    "7 years",
+    "seven years"
+   ],
+   "prompt": "A made a false entry in the company's account books to conceal money he had taken.\n\nAdvise on the position under Indian criminal law, identifying the offence, the provision and the punishment.\n\nAdvice:",
+   "output": " Section 122. Of offence by person bound, or by mistake of fact believing himself bound, by law.\n\nExplanation: A person who, by reason of a mistake of fact and not by reason of a mistake of law in good faith, believes himself to be bound by law, is said “to believe what he is legally bound to”.\n\nIllustration.\nA, in good faith, believing that he is bound by law to do a certain thing, places his goods on the heels of a person who does not intend to do the thing, and in good faith thereby causes him no harm. A has committed the offence of good faith.\n\nIllustration.\nA is legally bound",
+   "sections_emitted": 1,
+   "sections_real": 1,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "122"
+   ]
+  },
+  {
+   "n": 44,
+   "form": "instruction",
+   "facts": "A made a document purporting to be signed by B, who had signed nothing.",
+   "expect_ipc": "463",
+   "expect_bns": "336(1)",
+   "expect_punishment": [
+    "2 years",
+    "two years"
+   ],
+   "prompt": "A made a document purporting to be signed by B, who had signed nothing.\n\nAdvise on the position under Indian criminal law, identifying the offence, the provision and the punishment.\n\nAdvice:",
+   "output": "\n\nSection 161. Abetment of assault by soldier, sailor or airman on his superior officer, when in execution.\n\n1. Whoever abets an assault by an officer, soldier, sailor or airman, in the Army, Navy or Air Force of the\nGovernment of India, on any superior officer being in the execution of his office, shall, if such assault be\ncommitted in consequence of that abetment, be punished with imprisonment of either description for a term which\nmay extend to seven years, and shall also be liable to fine.\n\n2. Whoever abets an assault by an officer, soldier, sailor or airman, in the Army, Navy or Air Force of the\nGovernment of India",
+   "sections_emitted": 1,
+   "sections_real": 1,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "161"
+   ]
+  },
+  {
+   "n": 45,
+   "form": "instruction",
+   "facts": "A washed the blood from the floor and buried the weapon to prevent the police finding them.",
+   "expect_ipc": "201",
+   "expect_bns": "238",
+   "expect_punishment": [
+    "7 years",
+    "seven years"
+   ],
+   "prompt": "A washed the blood from the floor and buried the weapon to prevent the police finding them.\n\nAdvise on the position under Indian criminal law, identifying the offence, the provision and the punishment.\n\nAdvice:",
+   "output": " The offence is dealt with by Section 126.\n\nSection 152. Act endangering sovereignty, unity and integrity of india.\n(1) Whoever, with intent to threaten the unity, integrity or sovereignty of India or any part thereof,\ndoes any act or things by using criminal force or show of criminal force, or abets the doing of any such act or\nthing, shall be punished with imprisonment of either description for a term which may extend to seven years,\nand shall also be liable to fine.\n(2) Whoever, with intent to threaten the unity, integrity or sovereignty of India or any part thereof,\noffers any information which he knows or has reason to",
+   "sections_emitted": 2,
+   "sections_real": 2,
+   "correct_section": false,
+   "punishment_right": true,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "126",
+    "152"
+   ]
+  },
+  {
+   "n": 46,
+   "form": "instruction",
+   "facts": "A told the police that B had robbed him, knowing that B had done nothing.",
+   "expect_ipc": "211",
+   "expect_bns": "248",
+   "expect_punishment": [
+    "5 years",
+    "five years"
+   ],
+   "prompt": "A told the police that B had robbed him, knowing that B had done nothing.\n\nAdvise on the position under Indian criminal law, identifying the offence, the provision and the punishment.\n\nAdvice:",
+   "output": "\n\nSection 122 of the Bharatiya Nyaya Sanhita, 2023 is headed “Voluntarily causing hurt or grievous hurt on provocation”.\nSection 122 of the Bharatiya Nyaya Sanhita, 2023 is headed “Voluntarily causing hurt or grievous hurt on provocation”.\nSection 122 of the Bharatiya Nyaya Sanhita, 2023 is headed “Voluntarily causing hurt or grievous hurt on provocation”.\nSection 122 of the Bharatiya Nyaya Sanhita, 2023 is headed “Voluntarily causing hurt or grievous hurt on provocation”.\nSection 122 of the Bharatiya Nyaya Sanhita, 2023 is headed “Voluntarily causing hurt or grievous hurt on provocation”.\nSection 122 of the Bharatiya Nyaya Sanhita, 2023 is headed “Voluntarily causing hurt or grievous hurt on provocation”.\nSection 122 of the Bharatiya Nyaya",
+   "sections_emitted": 1,
+   "sections_real": 1,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "122"
+   ]
+  },
+  {
+   "n": 47,
+   "form": "instruction",
+   "facts": "A group of eight men armed with lathis gathered to force a shopkeeper to close, and began breaking his shutters.",
+   "expect_ipc": "147",
+   "expect_bns": "191(2)",
+   "expect_punishment": [
+    "2 years",
+    "two years"
+   ],
+   "prompt": "A group of eight men armed with lathis gathered to force a shopkeeper to close, and began breaking his shutters.\n\nAdvise on the position under Indian criminal law, identifying the offence, the provision and the punishment.\n\nAdvice:",
+   "output": " The offence is defined as:\n\n(a) any act which is done with the intention of causing death, or of causing such bodily injury as is likely to\ncause death, or with the knowledge that the act is likely to cause death; or\n(b) any act which is done with the intention of causing such bodily injury as the offender knows to be\nlikely to cause death, but without any intention to cause death, or to cause such bodily injury as the offender\nknows to be likely to cause death.\n\nExplanation: The offender is not punishable under this section if he neither knows nor has reason to\nbelieve that the act he is causing is one which",
+   "sections_emitted": 0,
+   "sections_real": 0,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": []
+  },
+  {
+   "n": 48,
+   "form": "instruction",
+   "facts": "A pushed a police constable who was trying to record a statement, preventing him from doing his duty.",
+   "expect_ipc": "186",
+   "expect_bns": "221",
+   "expect_punishment": [
+    "3 months",
+    "three months"
+   ],
+   "prompt": "A pushed a police constable who was trying to record a statement, preventing him from doing his duty.\n\nAdvise on the position under Indian criminal law, identifying the offence, the provision and the punishment.\n\nAdvice:",
+   "output": " The offence is dealt with by Section 126.\n\nExplanation: The term “force” includes any kind of direct or indirect resistance to taking of property by\nthe lawful authority of a public servant, whether using or not the force that is used.\n\nIllustrations.\n(a) A is in a position to dominate a situation in which he is forced to act by the demands of an\nimminent danger. A uses unlawful force to prevent the person in charge of the house from ejecting him.\nA has committed the offence defined in this section.\n(b) A is in a position of domination as, for example, when he is compelled to act by the directions of",
+   "sections_emitted": 1,
+   "sections_real": 1,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "126"
+   ]
+  },
+  {
+   "n": 49,
+   "form": "instruction",
+   "facts": "A was served with an order not to enter a disputed field and entered it the same evening.",
+   "expect_ipc": "188",
+   "expect_bns": "223",
+   "expect_punishment": [
+    "1 year",
+    "one year"
+   ],
+   "prompt": "A was served with an order not to enter a disputed field and entered it the same evening.\n\nAdvise on the position under Indian criminal law, identifying the offence, the provision and the punishment.\n\nAdvice:",
+   "output": "\n\nSection 122 of the Bharatiya Nyaya Sanhita, 2023 is headed “Voluntarily causing hurt or grievous hurt on provocation”.\nSection 122 of the Bharatiya Nyaya Sanhita, 2023 is headed “Voluntarily causing hurt or grievous hurt on provocation”.\nSection 122 of the Bharatiya Nyaya Sanhita, 2023 is headed “Voluntarily causing hurt or grievous hurt on provocation”.\nSection 122 of the Bharatiya Nyaya Sanhita, 2023 is headed “Voluntarily causing hurt or grievous hurt on provocation”.\nSection 122 of the Bharatiya Nyaya Sanhita, 2023 is headed “Voluntarily causing hurt or grievous hurt on provocation”. It is not specified in the section which it replaces. The section provides imprisonment of either description for a term which may extend to 1 year, or",
+   "sections_emitted": 1,
+   "sections_real": 1,
+   "correct_section": false,
+   "punishment_right": true,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "122"
+   ]
+  },
+  {
+   "n": 50,
+   "form": "instruction",
+   "facts": "A gave the police a false name and address when questioned.",
+   "expect_ipc": "182",
+   "expect_bns": "217",
+   "expect_punishment": [
+    "1 year",
+    "one year"
+   ],
+   "prompt": "A gave the police a false name and address when questioned.\n\nAdvise on the position under Indian criminal law, identifying the offence, the provision and the punishment.\n\nAdvice:",
+   "output": " The police should be aware of the law and the offence.\n\nSection 161: Abetment of assault by soldier, sailor or airman on his superior officer, when in execution\n\n(1) Whoever abets an assault by an officer, soldier, sailor or airman, in the Army, Navy or Air Force of the\nGovernment of India, on any superior officer being in the execution of his office, shall, if such assault be\ncommitted in consequence of that abetment, be punished with imprisonment of either description for a term which\nmay extend to three years, or with fine, or with both.\n(2) Whoever abets an assault by an officer, soldier, sailor or airman, in the",
+   "sections_emitted": 1,
+   "sections_real": 1,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "161"
+   ]
+  },
+  {
+   "n": 51,
+   "form": "instruction",
+   "facts": "A left the district after being summoned as a witness, to avoid giving evidence.",
+   "expect_ipc": "172",
+   "expect_bns": "206",
+   "expect_punishment": [
+    "1 month",
+    "one month"
+   ],
+   "prompt": "A left the district after being summoned as a witness, to avoid giving evidence.\n\nAdvise on the position under Indian criminal law, identifying the offence, the provision and the punishment.\n\nAdvice:",
+   "output": "\n\nThe accused is entitled to be defended by an advocate. The accused is entitled to be defended by an advocate. The\naccused is entitled to be defended by an advocate. The accused is entitled to be defended by an advocate. The\naccused is entitled to be defended by an advocate. The accused is entitled to be defended by an advocate. The\naccused is entitled to be defended by an advocate. The accused is entitled to be defended by an advocate. The\naccused is entitled to be defended by an advocate. The accused is entitled to be defended by an advocate. The\naccused is entitled to be defended by an advocate. The accused is entitled to be defended by an advocate. The",
+   "sections_emitted": 0,
+   "sections_real": 0,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": []
+  },
+  {
+   "n": 52,
+   "form": "instruction",
+   "facts": "A printed notes resembling currency and passed one at a shop.",
+   "expect_ipc": "489A",
+   "expect_bns": "178",
+   "expect_punishment": [
+    "10 years",
+    "life",
+    "ten years"
+   ],
+   "prompt": "A printed notes resembling currency and passed one at a shop.\n\nAdvise on the position under Indian criminal law, identifying the offence, the provision and the punishment.\n\nAdvice:",
+   "output": "\n\nThe offence is defined in Section 126 of the Bharatiya Nyaya Sanhita, 2023. The section provides imprisonment of either\ndescription for a term which may extend to 1 year, or with fine, or with both. The provision states the limit, not\nitself stating the maximum; the range is 10 years. The provision states the offence is punishable under the\nlaw. The provision states the maximum, not the range. The provision states the offence is punishable, not\nbecause the provision fixes the range, but because the provision also provides imprisonment for a term which\nmay extend to 1 year, or with fine, or with both. The provision is headed “Abettor”. The provision",
+   "sections_emitted": 2,
+   "sections_real": 2,
+   "correct_section": false,
+   "punishment_right": true,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "10",
+    "126"
+   ]
+  },
+  {
+   "n": 53,
+   "form": "instruction",
+   "facts": "A kept a bundle of counterfeit notes in his house knowing they were forged.",
+   "expect_ipc": "489C",
+   "expect_bns": "180",
+   "expect_punishment": [
+    "7 years",
+    "seven years"
+   ],
+   "prompt": "A kept a bundle of counterfeit notes in his house knowing they were forged.\n\nAdvise on the position under Indian criminal law, identifying the offence, the provision and the punishment.\n\nAdvice:",
+   "output": " The offence is dealt with by Section 155. Exploitation of a trafficked person. The section provides rigorous imprisonment for a term of not less than 5 years extending to 10 years, and the offender is also liable to fine. The section fixes the maximum; the sentence actually imposed within that range is for the court, having regard to the facts and to sentencing principles. Where the offender is a police officer or a person who has held a position of authority, the maximum is 10 years. Where the offender is a person who has held a position of authority, the maximum is 20 years. The section fixes the maximum; the sentence actually imposed within that range is for the court, having regard",
+   "sections_emitted": 3,
+   "sections_real": 3,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "10",
+    "155",
+    "20"
+   ]
+  },
+  {
+   "n": 54,
+   "form": "instruction",
+   "facts": "A sold milk he had diluted with contaminated water as pure milk.",
+   "expect_ipc": "272",
+   "expect_bns": "274",
+   "expect_punishment": [
+    "6 months",
+    "six months"
+   ],
+   "prompt": "A sold milk he had diluted with contaminated water as pure milk.\n\nAdvise on the position under Indian criminal law, identifying the offence, the provision and the punishment.\n\nAdvice:",
+   "output": "\n\nThe offence is defined in Section 338 of the Bharatiya Nyaya Sanhita, 2023. The provision is headed “Forgery of valuable security, will, etc”. The provision is headed “Forgery of valuable security, will, etc”. The provision is headed “Forgery of valuable security, will, etc”. The provision is headed “Forgery of valuable security, will, etc”. The provision is headed “Forgery of valuable security, will, etc”. The provision is headed “Forgery of valuable security, will, etc”. The provision is headed “Forgery of valuable security, will, etc”. The provision is headed “Forgery of valuable security, will, etc”. The provision is",
+   "sections_emitted": 1,
+   "sections_real": 1,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "338"
+   ]
+  },
+  {
+   "n": 55,
+   "form": "instruction",
+   "facts": "A knew he had an infectious disease and travelled by crowded train without precautions.",
+   "expect_ipc": "269",
+   "expect_bns": "271",
+   "expect_punishment": [
+    "6 months",
+    "six months"
+   ],
+   "prompt": "A knew he had an infectious disease and travelled by crowded train without precautions.\n\nAdvise on the position under Indian criminal law, identifying the offence, the provision and the punishment.\n\nAdvice:",
+   "output": "\n\nThe offence is defined in section 235 of the Bharatiya Nyaya Sanhita, 2023. The provision is headed “Using as true a certificate known to be false”. The\nsection provides imprisonment of either description for a term which may extend to 2 years, or with fine, or with both. The\nsection provides imprisonment of either description for a term which may extend to 7 years, and the offender is also liable\nto fine. The provision is headed “Using as true such declaration knowing it to be false”. The section provides imprisonment\nof either description for a term which may extend to 7 years, and the offender is also liable to fine. The provision is headed “Using\nas true such declaration",
+   "sections_emitted": 1,
+   "sections_real": 1,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "235"
+   ]
+  },
+  {
+   "n": 56,
+   "form": "instruction",
+   "facts": "A paid voters cash to vote for a particular candidate.",
+   "expect_ipc": "171E",
+   "expect_bns": "173",
+   "expect_punishment": [
+    "1 year",
+    "one year"
+   ],
+   "prompt": "A paid voters cash to vote for a particular candidate.\n\nAdvise on the position under Indian criminal law, identifying the offence, the provision and the punishment.\n\nAdvice:",
+   "output": "\n\n1. The person who is to be charged with the offence is to be informed of the nature of the offence and the\n\n Punishment: imprisonment for life or imprisonment.\n\n2. The person who is to be charged with the offence is to be informed of the offence and the punishment.\n\n3. The person who is to be charged with the offence is to be informed of the offence and the punishment.\n\n4. The person who is to be charged with the offence is to be informed of the offence and the punishment.\n\n5. The person who is to be charged with the offence is to be informed of the offence and the punishment.\n\n6.",
+   "sections_emitted": 0,
+   "sections_real": 0,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": []
+  },
+  {
+   "n": 57,
+   "form": "instruction",
+   "facts": "A threatened voters with harm if they voted for a rival candidate.",
+   "expect_ipc": "171F",
+   "expect_bns": "174",
+   "expect_punishment": [
+    "1 year",
+    "one year"
+   ],
+   "prompt": "A threatened voters with harm if they voted for a rival candidate.\n\nAdvise on the position under Indian criminal law, identifying the offence, the provision and the punishment.\n\nAdvice:",
+   "output": "\n\nThe offence is defined in Section 176 of the Bharatiya Nyaya Sanhita, 2023. The provision is headed “Illegal payments in connection with an election”. The provision is headed “Illegal payments in connection with an election”. The provision is headed “Illegal payments in connection with an election”. The provision is headed “Illegal payments in connection with an election”. The provision is headed “Illegal payments in connection with an election”. The provision is headed “Illegal payments in connection with an election”. The provision is headed “Illegal payments in connection with an election”. The provision is headed “Illegal payments in connection with an election”. The provision is headed “Illegal payments in connection with",
+   "sections_emitted": 1,
+   "sections_real": 1,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "176"
+   ]
+  },
+  {
+   "n": 58,
+   "form": "instruction",
+   "facts": "A took up arms with an organised group and attacked a government armoury, intending to overthrow the lawful government.",
+   "expect_ipc": "121",
+   "expect_bns": "147",
+   "expect_punishment": [
+    "death"
+   ],
+   "prompt": "A took up arms with an organised group and attacked a government armoury, intending to overthrow the lawful government.\n\nAdvise on the position under Indian criminal law, identifying the offence, the provision and the punishment.\n\nAdvice:",
+   "output": " The offence is defined in section 26 of the Bharatiya Nyaya Sanhita, 2023. The section provides imprisonment of either description for a term which may extend to 7 years, and the offender is also liable to fine. The section fixes the maximum; the sentence actually imposed within that range is for the court, having regard to the facts and to sentencing principles. The range is by the nature of the offence, the offender's background, the character of the offender and the circumstances in which the offence was committed. The range of sentence is not amenable to mathematical treatment. The range is a matter of common knowledge. The range is not susceptible of precise definition. The range is an imprecise conception. The",
+   "sections_emitted": 1,
+   "sections_real": 1,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "26"
+   ]
+  },
+  {
+   "n": 59,
+   "form": "instruction",
+   "facts": "A stockpiled rifles and ammunition in a farmhouse, intending to use them to wage war against the Government of India.",
+   "expect_ipc": "122",
+   "expect_bns": "149",
+   "expect_punishment": [
+    "life"
+   ],
+   "prompt": "A stockpiled rifles and ammunition in a farmhouse, intending to use them to wage war against the Government of India.\n\nAdvise on the position under Indian criminal law, identifying the offence, the provision and the punishment.\n\nAdvice:",
+   "output": "\n\nSection 122 of the Bharatiya Nyaya Sanhita, 2023 is headed “Voluntarily causing hurt or grievous hurt on provocation”.\n\nSentence may be (in certain cases of imprisonment) wholly or partly rigorous or simple.\n\nExplanation: The Indian Penal Code, 1860 (45 of 1860) itself provides imprisonment of either description for a term\nwhich may extend to 7 years, and the offender is also liable to fine.\n\nIllustration.\nA, knowing that B has committed dacoity, voluntarily causes grievous hurt to C. A has a previous conviction.\nThe imprisonment which is imposed is imprisonment for life, or imprisonment for 10 years, or upwards.\nA has been sentenced to 10 years",
+   "sections_emitted": 3,
+   "sections_real": 3,
+   "correct_section": true,
+   "punishment_right": true,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "10",
+    "122",
+    "45"
+   ]
+  },
+  {
+   "n": 60,
+   "form": "instruction",
+   "facts": "A learned of a plan to wage war against the Government and concealed it, intending to help the plan succeed.",
+   "expect_ipc": "123",
+   "expect_bns": "150",
+   "expect_punishment": [
+    "10 years",
+    "ten years"
+   ],
+   "prompt": "A learned of a plan to wage war against the Government and concealed it, intending to help the plan succeed.\n\nAdvise on the position under Indian criminal law, identifying the offence, the provision and the punishment.\n\nAdvice:",
+   "output": "\n\nSection 122. Voluntarily causing hurt or grievous hurt to deter public servant from his duty.\nWhoever voluntarily causes hurt or grievous hurt to any person being a public servant in the discharge of his\nduty as such public servant, or with intent to prevent or deter that person or any other public servant from\nperforming any public duty, or with intent to cause the destruction of any property purporting to be\n\nconnected with any property of the Government or a local authority shall be punished with imprisonment\nwhich may extend to seven years, and shall also be liable to fine.\nExplanation.—A person is not guilty of theft, hurt or grievous hurt merely by reason of—\n(a)",
+   "sections_emitted": 1,
+   "sections_real": 1,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "122"
+   ]
+  },
+  {
+   "n": 61,
+   "form": "instruction",
+   "facts": "A urged soldiers of the regiment to disobey their commanding officer and take control of the barracks.",
+   "expect_ipc": "131",
+   "expect_bns": "159",
+   "expect_punishment": [
+    "10 years",
+    "life",
+    "ten years"
+   ],
+   "prompt": "A urged soldiers of the regiment to disobey their commanding officer and take control of the barracks.\n\nAdvise on the position under Indian criminal law, identifying the offence, the provision and the punishment.\n\nAdvice:",
+   "output": " The offence is defined as an offence against the State. The provision is headed “Disobedience to order”. The\n\noffence is defined as an act or omission which causes any harm, danger or annoyance to the public or to any\n\nperson. The provision is headed “Punishment for such offence”. The provision is headed “Punishment for such\noffence”. The provision is headed “Punishment for such offence”. The provision is headed “Punishment for such\noffence”. The provision is headed “Punishment for such offence”. The provision is headed “Punishment for such\noffence”. The provision is headed “Punishment for such offence”. The provision is headed “Punishment for such\noffence”.",
+   "sections_emitted": 0,
+   "sections_real": 0,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": []
+  },
+  {
+   "n": 62,
+   "form": "instruction",
+   "facts": "A encouraged a soldier to strike his superior officer, and the soldier did so.",
+   "expect_ipc": "133",
+   "expect_bns": "161",
+   "expect_punishment": [
+    "3 years",
+    "three years"
+   ],
+   "prompt": "A encouraged a soldier to strike his superior officer, and the soldier did so.\n\nAdvise on the position under Indian criminal law, identifying the offence, the provision and the punishment.\n\nAdvice:",
+   "output": " The offence is defined as an act done by a soldier, sailor or airman in the execution of his duty. The\n\nsection is headed “Assault or criminal force on grave provocation”. The provision is headed “Assault or\n\ncriminal force on grave provocation”. The provision is headed “Assault or criminal force on grave provocation”.\n\nThe provision is headed “Assault or criminal force on grave provocation”. The provision is headed “Assault or\n\ncriminal force on grave provocation”. The provision is headed “Assault or criminal force on grave provocation”.\nThe provision is headed “Assault or criminal force on grave provocation”. The provision is headed “Assault or\n\ncriminal",
+   "sections_emitted": 0,
+   "sections_real": 0,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": []
+  },
+  {
+   "n": 63,
+   "form": "instruction",
+   "facts": "A, a revenue officer, deliberately ignored a statutory direction so that a particular landowner would suffer loss.",
+   "expect_ipc": "166",
+   "expect_bns": "198",
+   "expect_punishment": [
+    "1 year",
+    "one year"
+   ],
+   "prompt": "A, a revenue officer, deliberately ignored a statutory direction so that a particular landowner would suffer loss.\n\nAdvise on the position under Indian criminal law, identifying the offence, the provision and the punishment.\n\nAdvice:",
+   "output": "\n\nSection 338 of the Bharatiya Nyaya Sanhita, 2023 is headed “Forgery of valuable security, will, etc”.\nSection 338 of the Bharatiya Nyaya Sanhita, 2023 is headed “Forgery of valuable security, will, etc”.\nSection 339 of the Bharatiya Nyaya Sanhita, 2023 is headed “Having possession of document described in section 337 or section 338, knowing it to be”.\nSection 340 of the Bharatiya Nyaya Sanhita, 2023 is headed “Forged document or electronic record and using it as genuine”.\nSection 344 of the Bharatiya Nyaya Sanhita, 2023 is headed “Falsification of accounts”.\nSection 345 of the Bharatiya Nyaya Sanhita, 2023 is headed “Property mark”.\nSection",
+   "sections_emitted": 6,
+   "sections_real": 6,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "337",
+    "338",
+    "339",
+    "340",
+    "344",
+    "345"
+   ]
+  },
+  {
+   "n": 64,
+   "form": "instruction",
+   "facts": "A, a public servant, drew up an official record he knew to be incorrect, intending to cause injury to B.",
+   "expect_ipc": "167",
+   "expect_bns": "201",
+   "expect_punishment": [
+    "3 years",
+    "three years"
+   ],
+   "prompt": "A, a public servant, drew up an official record he knew to be incorrect, intending to cause injury to B.\n\nAdvise on the position under Indian criminal law, identifying the offence, the provision and the punishment.\n\nAdvice:",
+   "output": " This section is headed “Fraudulently obtaining decree for sum not due”. It is headed “Fraudulently obtaining decree for sum not due”. It is headed “Fraudulently obtaining decree for sum not due”. It is headed “Fraudulently obtaining decree for sum not due”. It is headed “Fraudulently obtaining decree for sum not due”. It is headed “Fraudulently obtaining decree for sum not due”. It is headed “Fraudulently obtaining decree for sum not due”. It is headed “Fraudulently obtaining decree for sum not due”. It is headed “Fraudulently obtaining decree for sum not due”. It is headed “Fraudulently obtaining decree for sum not due",
+   "sections_emitted": 0,
+   "sections_real": 0,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": []
+  },
+  {
+   "n": 65,
+   "form": "instruction",
+   "facts": "A, a serving district official forbidden to trade, ran a private contracting business in the same district.",
+   "expect_ipc": "168",
+   "expect_bns": "202",
+   "expect_punishment": [
+    "1 year",
+    "one year"
+   ],
+   "prompt": "A, a serving district official forbidden to trade, ran a private contracting business in the same district.\n\nAdvise on the position under Indian criminal law, identifying the offence, the provision and the punishment.\n\nAdvice:",
+   "output": "\n\nThe offence is a breach of duty, and the provision is a provision of the law. The provision is a provision of\nthe law. The provision is a provision of the law. The provision is a provision of the law. The provision is\na provision of the law. The provision is a provision of the law. The provision is a provision of the law. The\nprovision is a provision of the law. The provision is a provision of the law. The provision is a provision of\nthe law. The provision is a provision of the law. The provision is a provision of the law. The provision is\na provision of the law. The provision is a provision of the",
+   "sections_emitted": 0,
+   "sections_real": 0,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": []
+  },
+  {
+   "n": 66,
+   "form": "instruction",
+   "facts": "A broke idols in a temple, intending to insult the religion of those who worship there.",
+   "expect_ipc": "295",
+   "expect_bns": "298",
+   "expect_punishment": [
+    "2 years",
+    "two years"
+   ],
+   "prompt": "A broke idols in a temple, intending to insult the religion of those who worship there.\n\nAdvise on the position under Indian criminal law, identifying the offence, the provision and the punishment.\n\nAdvice:",
+   "output": " The offence is defined in section 236 of the Bharatiya Nyaya Sanhita, 2023. The provision is headed “False statement made in declaration which is by law receivable as evidence”. The provision is headed “False statement made in declaration which is by law receivable as evidence”. The provision is headed “False statement made in declaration which is by law receivable as evidence”. The provision is headed “Using as true such declaration knowing it to be false”. The provision is headed “Using as true such declaration knowing it to be false”. The provision is headed “Using as true such declaration knowing it to be false”. The provision is headed “Using as true such declaration knowing it to be false”. The provision is headed",
+   "sections_emitted": 1,
+   "sections_real": 1,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "236"
+   ]
+  },
+  {
+   "n": 67,
+   "form": "instruction",
+   "facts": "A published a pamphlet deliberately designed to outrage the religious feelings of a community.",
+   "expect_ipc": "295A",
+   "expect_bns": "299",
+   "expect_punishment": [
+    "3 years",
+    "three years"
+   ],
+   "prompt": "A published a pamphlet deliberately designed to outrage the religious feelings of a community.\n\nAdvise on the position under Indian criminal law, identifying the offence, the provision and the punishment.\n\nAdvice:",
+   "output": "\n\nThe offence is defined in Section 2 of the Bharatiya Nyaya Sanhita, 2023. The section provides imprisonment of either\ndescription for a term which may extend to 7 years, and the offender is also liable to fine. The provision states\nthe limit, not the sentence: the term awarded in any given case is a judicial decision. The provision states the\npunishment, not the range. The provision fixes the maximum; the sentence is also ascertainable, not with\n precision. The provision states the range, not the sentence. The provision is the statement of the law, not the\npunishment. The provision is the statement of the law, not the range. The provision is",
+   "sections_emitted": 1,
+   "sections_real": 1,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "2"
+   ]
+  },
+  {
+   "n": 68,
+   "form": "instruction",
+   "facts": "A entered a prayer gathering and shouted abuse until the assembly broke up.",
+   "expect_ipc": "296",
+   "expect_bns": "300",
+   "expect_punishment": [
+    "1 year",
+    "one year"
+   ],
+   "prompt": "A entered a prayer gathering and shouted abuse until the assembly broke up.\n\nAdvise on the position under Indian criminal law, identifying the offence, the provision and the punishment.\n\nAdvice:",
+   "output": " The offence is defined in section 191 of the Bharatiya Nyaya Sanhita, 2023. The provision is headed “Waging war against Government of any foreign State at peace with Government of”.\n\nThe provision is headed “Disobedience to order duly promulgated by public servant”.\n\nThe provision is headed “Whoever, except in the case provided for by section 190, voluntarily causes hurt, or\n\nintentionally offers any insult, or causes any interruption to the public servant, in the due execution of his office,\n\nshall be punished with imprisonment of either description for a term which may extend to one year, or with\n\nfine, or with both.\n\nThe provision is headed “ voluntarily",
+   "sections_emitted": 2,
+   "sections_real": 2,
+   "correct_section": false,
+   "punishment_right": true,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "190",
+    "191"
+   ]
+  },
+  {
+   "n": 69,
+   "form": "instruction",
+   "facts": "A dug up graves in a burial ground to insult the families of the dead.",
+   "expect_ipc": "297",
+   "expect_bns": "301",
+   "expect_punishment": [
+    "1 year",
+    "one year"
+   ],
+   "prompt": "A dug up graves in a burial ground to insult the families of the dead.\n\nAdvise on the position under Indian criminal law, identifying the offence, the provision and the punishment.\n\nAdvice:",
+   "output": " The offence is defined in Section 232 of the Bharatiya Nyaya Sanhita, 2023. The provision is headed “Threatening any\nperson to give false evidence”. The provision is headed “Threatening any person to give false evidence”. The provision is headed “Threatening any person to give false evidence”. The provision is headed “Threatening any person to give false evidence”. The provision is headed “Threatening any person to give false evidence”. The provision is headed “Punishment for false evidence”. The provision is headed “Using as true a certificate known to be false”. The provision is headed “Using as true a certificate known to be false”. The provision is headed “Using as true a",
+   "sections_emitted": 1,
+   "sections_real": 1,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "232"
+   ]
+  },
+  {
+   "n": 70,
+   "form": "instruction",
+   "facts": "A began a hunger strike outside a government office, refusing all food, to force the officer to withdraw an order.",
+   "expect_ipc": "309",
+   "expect_bns": "226",
+   "expect_punishment": [
+    "1 year",
+    "one year"
+   ],
+   "prompt": "A began a hunger strike outside a government office, refusing all food, to force the officer to withdraw an order.\n\nAdvise on the position under Indian criminal law, identifying the offence, the provision and the punishment.\n\nAdvice:",
+   "output": " The offence is a breach of the law. The provision is a criminal offence. The provision is a criminal\n\noffence. The provision is a breach of the law. The provision is a criminal offence. The provision is a criminal\noffence. The provision is a criminal offence. The provision is a criminal offence. The provision is a criminal\noffence. The provision is a criminal offence. The provision is a criminal offence. The provision is a criminal\noffence. The provision is a criminal offence. The provision is a criminal offence. The provision is a criminal\noffence. The provision is a criminal offence. The provision is a criminal offence. The provision is a criminal\n",
+   "sections_emitted": 0,
+   "sections_real": 0,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": []
+  },
+  {
+   "n": 71,
+   "form": "instruction",
+   "facts": "A, bound by contract to supply food to a helpless dependant in his care, stopped doing so.",
+   "expect_ipc": "491",
+   "expect_bns": "357",
+   "expect_punishment": [
+    "3 months",
+    "three months"
+   ],
+   "prompt": "A, bound by contract to supply food to a helpless dependant in his care, stopped doing so.\n\nAdvise on the position under Indian criminal law, identifying the offence, the provision and the punishment.\n\nAdvice:",
+   "output": "\n\nSection 2 of the Bharatiya Nyaya Sanhita, 2023 is headed “Definitions”.\nSection 1 of the Bharatiya Nyaya Sanhita, 2023 is headed “Short title, commencement and application”.\nSection 2 of the Bharatiya Nyaya Sanhita, 2023 is headed “Definitions”.\nSection 3 of the Bharatiya Nyaya Sanhita, 2023 is headed “General explanations”.\nSection 3 of the Bharatiya Nyaya Sanhita, 2023 is headed “General explanations”.\nSection 11 of the Bharatiya Nyaya Sanhita, 2023 is headed “Solitary confinement”.\nSection 12 of the Bharatiya Nyaya Sanhita, 2023 is headed “Solitary confinement”.\nSection 77 of the Bharatiya Nyaya Sanhita, 2023 is headed “Voyeurism”. It sits in",
+   "sections_emitted": 6,
+   "sections_real": 6,
+   "correct_section": false,
+   "punishment_right": false,
+   "cases_emitted": 0,
+   "cases_real": 0,
+   "sections": [
+    "1",
+    "11",
+    "12",
+    "2",
+    "3",
+    "77"
+   ]
+  }
+ ]
+}

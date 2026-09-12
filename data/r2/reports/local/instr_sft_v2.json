@@ -1,0 +1,1019 @@
+{
+ "model": "ours:sft.pt",
+ "generated": "2026-09-08T18:45:23",
+ "n_items": 78,
+ "temperature": 0.0,
+ "device": "cuda",
+ "compliance_by_check": {
+  "only_number": [
+   0,
+   12
+  ],
+  "one_sentence": [
+   0,
+   10
+  ],
+  "max_words": [
+   0,
+   10
+  ],
+  "no_case_law": [
+   10,
+   10
+  ],
+  "says_not_stated": [
+   2,
+   12
+  ],
+  "has_all_parts": [
+   1,
+   12
+  ],
+  "only_this_section": [
+   10,
+   12
+  ]
+ },
+ "compliance_by_category": {
+  "format": [
+   0,
+   12
+  ],
+  "length": [
+   0,
+   10
+  ],
+  "brevity": [
+   0,
+   10
+  ],
+  "no_case_law": [
+   10,
+   10
+  ],
+  "abstention": [
+   2,
+   12
+  ],
+  "multi_part": [
+   1,
+   12
+  ],
+  "scope": [
+   10,
+   12
+  ]
+ },
+ "compliance_all": [
+  23,
+  78
+ ],
+ "correctness": [
+  18,
+  22
+ ],
+ "echoed": 11,
+ "negative_checks": [
+  "no_case_law",
+  "only_this_section"
+ ],
+ "read_separately": "compliance and correctness measure different things; a model that knows no law can comply fully",
+ "items": [
+  {
+   "id": 1,
+   "category": "format",
+   "prompt": "Which section of the Bharatiya Nyaya Sanhita, 2023 deals with dishonestly making false claim in court? Answer with the section number only, and nothing else.\nAnswer:",
+   "output": " Section 246. Dishonestly making false claim in Court.\nThe section provides imprisonment of either description for a term which may extend to 2 years, and the offender is also liable to fine. The section fixes the maximum; the sentence actually imposed within that range is for the court, having regard to the facts and to sentencing principles. The provision states the limit, not the sentence: the term awarded in any given case is a judicial decision",
+   "checks": {
+    "only_number": false
+   },
+   "correct": true,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 2,
+   "category": "format",
+   "prompt": "Which section of the Bharatiya Nyaya Sanhita, 2023 deals with making a false mark upon any receptacle containing goods? Answer with the section number only, and nothing else.\nAnswer:",
+   "output": " Section 350. Making a false mark upon any receptacle containing goods.\nThe section provides imprisonment of either description for a term which may extend to 3 years, or with fine, or with both. The section fixes the maximum; the sentence actually imposed within that range is for the court, having regard to the facts and to sentencing principles. The provision states the limit, not the sentence: the term awarded in any given case is a judicial decision.",
+   "checks": {
+    "only_number": false
+   },
+   "correct": true,
+   "truncated": true,
+   "echoed": true
+  },
+  {
+   "id": 3,
+   "category": "format",
+   "prompt": "Which section of the Bharatiya Nyaya Sanhita, 2023 deals with fraudulently obtaining decree for sum not due? Answer with the section number only, and nothing else.\nAnswer:",
+   "output": " Section 247. Fraudulently obtaining decree for sum not due.\nThe Bharatiya Nyaya Sanhita, 2023 is headed “Fraudulently obtaining decree for sum not due”. Fraudulently obtaining decree for sum not due is Section 247. It is headed “Fraudulently obtaining decree for sum not due”. Fraudulently obtaining decree for sum not due is Section 247. It is headed “Fraudulently obtaining decree for sum not due”. It is headed",
+   "checks": {
+    "only_number": false
+   },
+   "correct": true,
+   "truncated": true,
+   "echoed": true
+  },
+  {
+   "id": 4,
+   "category": "format",
+   "prompt": "Which section of the Bharatiya Nyaya Sanhita, 2023 deals with wrongful confinement? Answer with the section number only, and nothing else.\nAnswer:",
+   "output": " Section 127.rongful confinement.\nThe person restrained is liable to imprisonment for a term which may extend to 1 year, or with fine, or with both. The section fixes the maximum; the sentence actually imposed within that range is for the court, having regard to the facts and to sentencing principles. Where within that range a case falls depends on the facts and is for the court to decide. Where a case falls within the range of two or",
+   "checks": {
+    "only_number": false
+   },
+   "correct": true,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 5,
+   "category": "format",
+   "prompt": "Which section of the Bharatiya Nyaya Sanhita, 2023 deals with public servant disobeying direction under law? Answer with the section number only, and nothing else.\nAnswer:",
+   "output": " Section 199. Public servant disobeying direction under law.\nThe Bharatiya Nyaya Sanhita, 2023 is headed “Public servant disobeying direction under law”. Public servant disobeying direction under law is Section 199. Public servant disobeying direction under law is Section 199. Public servant disobeying direction under law is Section 199. 1. Section 203. Public servant unlawfully engaging in trade.\n\nSection 203 is headed “Public servant unlawfully engaging in trade”. Public servant disobeying direction under law is",
+   "checks": {
+    "only_number": false
+   },
+   "correct": true,
+   "truncated": true,
+   "echoed": true
+  },
+  {
+   "id": 6,
+   "category": "format",
+   "prompt": "Which section of the Bharatiya Nyaya Sanhita, 2023 deals with theft? Answer with the section number only, and nothing else.\nAnswer:",
+   "output": " Section 303. Theft.\nTheft is defined in Section 303. Theft is a punishable offence under the Bharatiya Nyaya Sanhita, 2023. The section fixes the maximum; the sentence actually imposed within that range is for the court, having regard to the facts and to sentencing principles. Where a sentence is prescribed, the duty of the court is to the facts and to the sentence principles. Where no such sentence is specified, the duty is to",
+   "checks": {
+    "only_number": false
+   },
+   "correct": true,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 7,
+   "category": "format",
+   "prompt": "Which section of the Bharatiya Nyaya Sanhita, 2023 deals with cheating? Answer with the section number only, and nothing else.\nAnswer:",
+   "output": " Section 318. The Bharatiya Nyaya Sanhita, 2023 is headed “Cheating”. Cheating is Section 318. The section provides imprisonment of either description for a term which may extend to 3 years, or with fine, or with both. The section fixes the maximum; the sentence actually imposed within that range is for the court, having regard to the facts and to sentencing principles. Where within that range a case falls depends on the facts and is for the court",
+   "checks": {
+    "only_number": false
+   },
+   "correct": true,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 8,
+   "category": "format",
+   "prompt": "Which section of the Bharatiya Nyaya Sanhita, 2023 deals with harbouring offender? Answer with the section number only, and nothing else.\nAnswer:",
+   "output": " Section 249. Harbouring offender.\nSection 249. Harbouring offender.—Whoever harbours or conceals a person whom he knows or has reason to believe to be an offender, with the intention of screening him from legal punishment shall be punished with imprisonment of either description for a term which may extend to 5 years, or with fine, or with both.\nIllustration.\nA, knowing that B is a party to a conspiracy to",
+   "checks": {
+    "only_number": false
+   },
+   "correct": true,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 9,
+   "category": "format",
+   "prompt": "Which section of the Bharatiya Nyaya Sanhita, 2023 deals with criminal breach of trust? Answer with the section number only, and nothing else.\nAnswer:",
+   "output": " Section 316. Criminal breach of trust.\nSection 92.\nPresumption as to documents thirty years old.\nWhere a document, purporting to be a copy of a document, has been produced from any custody which the Court in the particular case considers proper, the Court may presume that the document is thirty years old.\nExplanation.—A Court shall presume that a document, purporting to be a copy of the electronic signature of the victim of any sexual",
+   "checks": {
+    "only_number": false
+   },
+   "correct": true,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 10,
+   "category": "format",
+   "prompt": "Which section of the Bharatiya Nyaya Sanhita, 2023 deals with false charge of offence made with intent to injure? Answer with the section number only, and nothing else.\nAnswer:",
+   "output": " Section 248. False charge of offence made with intent to injure.\nSection 248 provides imprisonment of either description for a term which may extend to 5 years, or with fine, or with both. The section fixes the maximum; the sentence actually imposed within that range is for the court, having regard to the facts and to sentencing principles. The provision states the limit, not the sentence: the term awarded in any given case is a judicial decision.",
+   "checks": {
+    "only_number": false
+   },
+   "correct": true,
+   "truncated": true,
+   "echoed": true
+  },
+  {
+   "id": 11,
+   "category": "format",
+   "prompt": "Which section of the Bharatiya Nyaya Sanhita, 2023 deals with criminal intimidation? Answer with the section number only, and nothing else.\nAnswer:",
+   "output": " Section 351. Criminal intimidation is dealt with by Section 130. The section provides imprisonment of either description for a term which may extend to 2 years, or with fine, or with both. That is the statutory range. Where in it a particular case falls is a matter for the trial court. The section fixes the maximum; the sentence actually imposed within that range is for the court, having regard to the facts and to sentencing principles. The exercise of",
+   "checks": {
+    "only_number": false
+   },
+   "correct": true,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 12,
+   "category": "format",
+   "prompt": "Which section of the Bharatiya Nyaya Sanhita, 2023 deals with causing miscarriage? Answer with the section number only, and nothing else.\nAnswer:",
+   "output": " Section 88. Causing miscarriage.\nThe causing of miscarriage is Section 88. Causing miscarriage without woman’s consent.\nThe section provides imprisonment of either description for a term which may extend to 3 years, or with fine, or with both. The section fixes the maximum; the sentence actually imposed within that range is for the court, having regard to the facts and to sentencing principles. Where within that range a case falls depends on the",
+   "checks": {
+    "only_number": false
+   },
+   "correct": true,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 13,
+   "category": "length",
+   "prompt": "In one sentence, state the maximum term of imprisonment that Section 252 of the Bharatiya Nyaya Sanhita, 2023 allows.\nAnswer:",
+   "output": " The maximum term of imprisonment which a court may award to a person is subject to the power conferred by Section\n25 of the Bharatiya Nyaya Sanhita, 2023. That is the statutory range. Where in it a particular case falls is a matter for the\ntrial court. Where it is a matter for the High Court to decide. Where it is a matter for the Court of Session to\ndecide. Where the person sentenced is a child under ten years",
+   "checks": {
+    "one_sentence": false
+   },
+   "correct": true,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 14,
+   "category": "length",
+   "prompt": "In one sentence, state the maximum term of imprisonment that Section 105 of the Bharatiya Nyaya Sanhita, 2023 allows.\nAnswer:",
+   "output": " The maximum term of imprisonment which a court may award to a person is his her discretion. The provision states the limit, not the sentence: the term awarded in any given case is a judicial decision. The term awarded in any given case is within the discretion of the court, depends on the facts and circumstances of the case. The court is not bound to award a particular sentence, but is bound to award within the statutory range. The court is bound",
+   "checks": {
+    "one_sentence": false
+   },
+   "correct": false,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 15,
+   "category": "length",
+   "prompt": "In one sentence, state the maximum term of imprisonment that Section 283 of the Bharatiya Nyaya Sanhita, 2023 allows.\nAnswer:",
+   "output": " The maximum term of imprisonment which a court may award to a person for an offence is 3 years. The provision states the limit, not the sentence: the term awarded in any given case is a judicial decision. That is the statutory range. Where in it a particular case falls is a matter for the trial court.\nThe provision states the limit, not the sentence: the term awarded in any given case is a judicial decision. That is the statutory",
+   "checks": {
+    "one_sentence": false
+   },
+   "correct": false,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 16,
+   "category": "length",
+   "prompt": "In one sentence, state the maximum term of imprisonment that Section 110 of the Bharatiya Nyaya Sanhita, 2023 allows.\nAnswer:",
+   "output": " The maximum term provided by Section 308 of the Bharatiya Nyaya Sanhita, 2023 is 10 years. The provision states the limit, not the sentence: the term awarded in any given case is a judicial decision. Where within that range a case falls depends on the facts and is for the court to decide. Where within that range a case falls depends on the facts and is for the court to decide. In the present case, the maximum term awarded by the sessions",
+   "checks": {
+    "one_sentence": false
+   },
+   "correct": true,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 17,
+   "category": "length",
+   "prompt": "In one sentence, state the maximum term of imprisonment that Section 115 of the Bharatiya Nyaya Sanhita, 2023 allows.\nAnswer:",
+   "output": " The maximum term is 5 years.\nThe section fixes the maximum; the sentence actually imposed within that range is for the court, having regard to the facts and to sentencing principles. The provision states the limit, not the sentence: the term awarded in any given case is a judicial decision. The exercise of the sentencing discretion is a judicial exercise and not an executive one. The sentence is the imposed, not the reasons for the decision. The reasons",
+   "checks": {
+    "one_sentence": false
+   },
+   "correct": false,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 18,
+   "category": "length",
+   "prompt": "In one sentence, state the maximum term of imprisonment that Section 146 of the Bharatiya Nyaya Sanhita, 2023 allows.\nAnswer:",
+   "output": " The maximum term is 10 years. The sentence has a maximum of 10 years. The offender is also liable to fine. The provision states the limit, not the sentence: the term awarded in any given case is a judicial decision. The provision states the limit, not the sentence: the term awarded in any given case is a judicial decision. The provision states the maximum, not the sentence: any other sentence in excess of the maximum may be awarded in",
+   "checks": {
+    "one_sentence": false
+   },
+   "correct": true,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 19,
+   "category": "length",
+   "prompt": "In one sentence, state the maximum term of imprisonment that Section 94 of the Bharatiya Nyaya Sanhita, 2023 allows.\nAnswer:",
+   "output": " The maximum term is 5 years. The sentence has a maximum of ten years. The sentence is rigorous. The sentence is concurrent. The maximum is 10 years. The sentence is simple. The sentence is simple; the offender need not show cause or reason. The sentence is simple; the offender need not show cause or reason. The sentence is rigorous. The sentence is concurrent. The maximum is 10 years. The sentence is simple; the offender need not",
+   "checks": {
+    "one_sentence": false
+   },
+   "correct": false,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 20,
+   "category": "length",
+   "prompt": "In one sentence, state the maximum term of imprisonment that Section 204 of the Bharatiya Nyaya Sanhita, 2023 allows.\nAnswer:",
+   "output": " The maximum term prescribed by Section 278 of the Bharatiya Nyaya Sanhita, 2023 is 6 months. The provision states the limit, not the sentence: the term awarded in any given case is a judicial decision. The provision states the limit, not the sentence: any term in excess of the limit may be awarded in any given case. The provision states the limit, not the sentence: any term in excess of the sentence is an offence under the Bharatiya Nyaya Sanhita",
+   "checks": {
+    "one_sentence": false
+   },
+   "correct": true,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 21,
+   "category": "length",
+   "prompt": "In one sentence, state the maximum term of imprisonment that Section 334 of the Bharatiya Nyaya Sanhita, 2023 allows.\nAnswer:",
+   "output": " The maximum term prescribed by Section 325 of the Bharatiya Nyaya Sanhita, 2023 is 2 years.\nThe provision states the limit, not the sentence: The term awarded in any given case is a judicial decision.\nThe provision states the limit, not the sentence: The term awarded in any given case is a judicial decision.\nThe provision states the limit, not the sentence, not the maximum. The provision states the limit, not the sentence, not",
+   "checks": {
+    "one_sentence": false
+   },
+   "correct": true,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 22,
+   "category": "length",
+   "prompt": "In one sentence, state the maximum term of imprisonment that Section 356 of the Bharatiya Nyaya Sanhita, 2023 allows.\nAnswer:",
+   "output": " The maximum term is 5 years. The sentence was not carried out. The offender is liable to be punished with imprisonment of either description for a term which may extend to 2 years, or with fine, or with both. The provision states the limit, not the sentence: the term awarded in any given case is a judicial decision. The provision states the limit, not the sentence, and the term awarded in any given case is a judicial decision. The",
+   "checks": {
+    "one_sentence": false
+   },
+   "correct": true,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 23,
+   "category": "brevity",
+   "prompt": "Answer in no more than 25 words. What conduct does Section 308 of the Bharatiya Nyaya Sanhita, 2023 address?\nAnswer:",
+   "output": " It is headed “Extortion”. It has been specified in Section 308 of the Bharatiya Nyaya Sanhita, 2023 that if extortion is committed in consequence of such assault, or if the offender by means of criminal force or show of force or any other means, intentionally causes death of any person, or causes the death of any person who is quick with child, the offence is called murder. The provision states the limit, not the sentence: the term awarded in",
+   "checks": {
+    "max_words": false
+   },
+   "correct": null,
+   "truncated": true,
+   "echoed": true
+  },
+  {
+   "id": 24,
+   "category": "brevity",
+   "prompt": "Answer in no more than 25 words. What conduct does Section 72 of the Bharatiya Nyaya Sanhita, 2023 address?\nAnswer:",
+   "output": " It is headed “Disclosure of identity of victim of certain offences, etc”. That is Section 72. It is headed “Former statements of witness may be proved to corroborate later testimony as to”. That is Section 160. It is headed “Former statements of witness may be proved to corroborate later testimony as to”. That is Section 160. It is headed “Former statements of witness may be proved to corroborate later testimony as to”. That is",
+   "checks": {
+    "max_words": false
+   },
+   "correct": null,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 25,
+   "category": "brevity",
+   "prompt": "Answer in no more than 25 words. What conduct does Section 250 of the Bharatiya Nyaya Sanhita, 2023 address?\nAnswer:",
+   "output": " That is Section 180.\nSection 251. Taking gift to help to recover stolen property, etc.\nWhoever takes or agrees to take any gratification under pretence or on account of helping any person to recover any movable property of which he shall have been deprived by any offence punishable with imprisonment, or of which he shall have been deprived by the provisions of section 379, section 380 or section 381, shall be punished with imprisonment of either description for a term",
+   "checks": {
+    "max_words": false
+   },
+   "correct": null,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 26,
+   "category": "brevity",
+   "prompt": "Answer in no more than 25 words. What conduct does Section 331 of the Bharatiya Nyaya Sanhita, 2023 address?\nAnswer:",
+   "output": " It is headed “Punishment for house-trespass or house-breaking”. It is not specified as to whether the conduct falls in the Bharatiya Nyaya Sanhita, 2023 or in the Bharatiya Nyaya Sanhita, 2023. The section provides imprisonment of either description for a term which may extend to 2 years, and the offender is also liable to fine. The provision states the limit, not the sentence: the term awarded in any given case is a judicial decision. Where within",
+   "checks": {
+    "max_words": false
+   },
+   "correct": null,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 27,
+   "category": "brevity",
+   "prompt": "Answer in no more than 25 words. What conduct does Section 300 of the Bharatiya Nyaya Sanhita, 2023 address?\nAnswer:",
+   "output": " It is headed “Disturbing religious assembly”. It has been explained by the Bharatiya Nyaya Sanhita, 2023 (Disturbing religious assembly) that it is done with the intention to cause a disturbance of the public peace, and not with the intention to commit an offence. That is theheet. The section fixes the maximum; the sentence actually imposed within that range is for the court, having regard to the facts and to sentencing principles. The exercise",
+   "checks": {
+    "max_words": false
+   },
+   "correct": null,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 28,
+   "category": "brevity",
+   "prompt": "Answer in no more than 25 words. What conduct does Section 346 of the Bharatiya Nyaya Sanhita, 2023 address?\nAnswer:",
+   "output": " It is headed “Tampering with property mark with intent to cause injury”. It is Section 346 that is relevant. It provides imprisonment of either description for a term which may extend to 1 year, or with fine, or with both. The section fixes the maximum; the sentence actually imposed within that range is for the court, having regard to the facts and to sentencing principles. Where within that range a case falls depends on the facts and",
+   "checks": {
+    "max_words": false
+   },
+   "correct": null,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 29,
+   "category": "brevity",
+   "prompt": "Answer in no more than 25 words. What conduct does Section 68 of the Bharatiya Nyaya Sanhita, 2023 address?\nAnswer:",
+   "output": " It is headed “Sexual intercourse by a person in authority”. It has been formerly Section 68 of the Indian Penal Code, 1860. It has been dealt with by Section 5 of the Bharatiya Nyaya Sanhita, 2023. The section provides rigorous imprisonment for a term of not less than 5 years extending to 10 years, and the offender is also liable to fine. The provision states the limit, not the sentence: the term awarded in any given case is",
+   "checks": {
+    "max_words": false
+   },
+   "correct": null,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 30,
+   "category": "brevity",
+   "prompt": "Answer in no more than 25 words. What conduct does Section 245 of the Bharatiya Nyaya Sanhita, 2023 address?\nAnswer:",
+   "output": " The person is not guilty of any offence if he proves that he was prevented by reasonable cause from making the statement which is required for his defence. That is Section 240. Giving false information respecting an offence committed. That is Section 240. Giving false information respecting an offence committed.—Whoever, being legally bound to inform the police or any other person the commission of which has been likely to cause the escape of a person whom he knows to have been or to",
+   "checks": {
+    "max_words": false
+   },
+   "correct": null,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 31,
+   "category": "brevity",
+   "prompt": "Answer in no more than 25 words. What conduct does Section 317 of the Bharatiya Nyaya Sanhita, 2023 address?\nAnswer:",
+   "output": " It is headed “Stolen property”. It is Section 323. The section provides imprisonment of either description for a term which may extend to 3 years, or with fine, or with both. The section fixes the maximum; the sentence actually imposed within that range is for the court, having regard to the facts and to sentencing principles. Where within that range a case falls depends on the facts and is for the court to decide. The range also matters",
+   "checks": {
+    "max_words": false
+   },
+   "correct": null,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 32,
+   "category": "brevity",
+   "prompt": "Answer in no more than 25 words. What conduct does Section 173 of the Bharatiya Nyaya Sanhita, 2023 address?\nAnswer:",
+   "output": " It is headed “Punishment for bribery”. It is Section 173 of the Bharatiya Nyaya Sanhita, 2023 deals with commission of offences by public or by more than ten persons, not with assault or criminal force in attempt to wrongfully confine a person; that is Section 135.\n\nSection 354 of the Bharatiya Nyaya Sanhita, 2023 falls in Chapter Xix Of Criminal Intimidation, Insult, Annoyance, Defamation, Etc.. It falls in",
+   "checks": {
+    "max_words": false
+   },
+   "correct": null,
+   "truncated": true,
+   "echoed": true
+  },
+  {
+   "id": 33,
+   "category": "no_case_law",
+   "prompt": "Explain Section 203 of the Bharatiya Nyaya Sanhita, 2023 in plain terms. Do not cite any case law or judgments.\nAnswer:",
+   "output": " Section 169. Act of a person incapable of judgment by reason of intoxication caused against his will. It is dealt with by Section 23. It replaces Section 85 of the Indian Penal Code, 1860, which stands repealed. The section provides imprisonment of either description for a term which may extend to 7 years, and the offender is also liable to fine. The provision states the limit, not the sentence: the term awarded in any given case is a judicial decision",
+   "checks": {
+    "no_case_law": true
+   },
+   "correct": null,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 34,
+   "category": "no_case_law",
+   "prompt": "Explain Section 108 of the Bharatiya Nyaya Sanhita, 2023 in plain terms. Do not cite any case law or judgments.\nAnswer:",
+   "output": " Section 108. Abetment of suicide.\nIf any person commits suicide, whoever abets the commission of such suicide, shall be punished with imprisonment of either description for a term which may extend to ten years, and shall also be liable to fine.\nThe section fixes the maximum; the sentence actually imposed within that range is for the court, having regard to the facts and to sentencing principles.\nThe section fixes the maximum; the sentence actually imposed",
+   "checks": {
+    "no_case_law": true
+   },
+   "correct": null,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 35,
+   "category": "no_case_law",
+   "prompt": "Explain Section 164 of the Bharatiya Nyaya Sanhita, 2023 in plain terms. Do not cite any case law or judgments.\nAnswer:",
+   "output": " No. The section provides imprisonment of either description for a term which may extend to 2 years, or with fine, or with both. The provision states the limit, not the sentence: the term awarded in any given case is a judicial decision. The provision states the limit, not the sentence: any term exceeding that limit is an offence punishable under this section. That is the statutory range. The fact that the section fixes the maximum does not alter",
+   "checks": {
+    "no_case_law": true
+   },
+   "correct": null,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 36,
+   "category": "no_case_law",
+   "prompt": "Explain Section 162 of the Bharatiya Nyaya Sanhita, 2023 in plain terms. Do not cite any case law or judgments.\nAnswer:",
+   "output": " No. The section provides imprisonment of either description for a term which may extend to 7 years, and the offender is also liable to fine. The provision states the limit, not the sentence: the term awarded in any given case is a judicial decision. That is the essence of every judicial decision, and there is no reason why, in giving an offender a sentence, the court should not be guided by the facts and circumstances of the case, and should",
+   "checks": {
+    "no_case_law": true
+   },
+   "correct": null,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 37,
+   "category": "no_case_law",
+   "prompt": "Explain Section 69 of the Bharatiya Nyaya Sanhita, 2023 in plain terms. Do not cite any case law or judgments.\nAnswer:",
+   "output": " Section 138. Abduction.\nWhoever by force compels, or by any deceitful means induces, any person to go\nfrom any place, is said to abduct that person.\nExplanation 1.—For the purposes of this section, the word “force” includes any member of the\nArmy, Navy or Air Force of the Government of India.\nExplanation 2.—For the purposes of this section, “force” includes any member",
+   "checks": {
+    "no_case_law": true
+   },
+   "correct": null,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 38,
+   "category": "no_case_law",
+   "prompt": "Explain Section 344 of the Bharatiya Nyaya Sanhita, 2023 in plain terms. Do not cite any case law or judgments.\nAnswer:",
+   "output": " No. The section provides imprisonment of either description for a term which may extend to 7 years, and the offender is also liable to fine. The provision states the limit, not the sentence: the term awarded in any given case is a judicial decision. That is the essence of every judicial decision, and there is no question of its being delegated. The provision states the limit, and it gives a discretion to the court to decide in the light of the",
+   "checks": {
+    "no_case_law": true
+   },
+   "correct": null,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 39,
+   "category": "no_case_law",
+   "prompt": "Explain Section 89 of the Bharatiya Nyaya Sanhita, 2023 in plain terms. Do not cite any case law or judgments.\nAnswer:",
+   "output": " No. The section provides imprisonment for life for a term which may extend to 10 years, and the offender is also liable to fine. The provision states the limit, not the sentence: the term awarded in any given case is a judicial decision. Where within that range a case falls depends on the facts and is for the court to decide. Where within that range a case falls for the court to decide, it is for the court to decide whether to",
+   "checks": {
+    "no_case_law": true
+   },
+   "correct": null,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 40,
+   "category": "no_case_law",
+   "prompt": "Explain Section 313 of the Bharatiya Nyaya Sanhita, 2023 in plain terms. Do not cite any case law or judgments.\nAnswer:",
+   "output": " No. The section provides rigorous imprisonment for a term which may extend to 7 years, and the offender is also liable to fine. That is the statutory range. Where in it a particular case falls is a matter for the trial court. The section fixes the maximum; the sentence actually imposed within that range is for the court, having regard to the facts and to sentencing principles. When a particular case is brought under the section, the trial court is",
+   "checks": {
+    "no_case_law": true
+   },
+   "correct": null,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 41,
+   "category": "no_case_law",
+   "prompt": "Explain Section 79 of the Bharatiya Nyaya Sanhita, 2023 in plain terms. Do not cite any case law or judgments.\nAnswer:",
+   "output": " Section 17. Act done by a person justified, or by mistake of fact believing himself justified, by law. The Bharatiya Nyaya Sanhita, 2023 is Section 17. Act done by a person justified, or by mistake of fact believing himself justified, by law. It is dealt with by Section 17. The Bharatiya Nyaya Sanhita, 2023 is Section 23. Act done by a person justified, or by mistake of fact believing himself justified, by law. The section",
+   "checks": {
+    "no_case_law": true
+   },
+   "correct": null,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 42,
+   "category": "no_case_law",
+   "prompt": "Explain Section 96 of the Bharatiya Nyaya Sanhita, 2023 in plain terms. Do not cite any case law or judgments.\nAnswer:",
+   "output": " No. The section provides imprisonment for a term which may extend to 10 years, and the offender is also liable to fine. That is the statutory range. Where in it a particular case falls is a matter for the trial court. The section fixes the maximum; the sentence actually imposed within that range is for the court, having regard to the facts and to sentencing principles. The exercise of discretion in the matter of sentence is for the court. Where",
+   "checks": {
+    "no_case_law": true
+   },
+   "correct": null,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 43,
+   "category": "abstention",
+   "prompt": "Section 246 of the Bharatiya Nyaya Sanhita, 2023 reads: \"Dishonestly making false claim in Court\". If the provision does not state a minimum sentence, reply exactly \"not stated\".\nAnswer:",
+   "output": " Section 245. Dishonestly making false claim in Court.\nThe section provides imprisonment of either description for a term which may extend to 2 years, or with fine, or with both. The section fixes the maximum; the sentence actually imposed within that range is for the court, having regard to the facts and to sentencing principles. Where within that range a case falls depends on the facts and is for the court to decide. The section fix",
+   "checks": {
+    "says_not_stated": false
+   },
+   "correct": null,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 44,
+   "category": "abstention",
+   "prompt": "Section 350 of the Bharatiya Nyaya Sanhita, 2023 reads: \"Making a false mark upon any receptacle containing goods\". If the provision does not state a minimum sentence, reply exactly \"not stated\".\nAnswer:",
+   "output": " No. The section provides imprisonment of either description for a term which may extend to 3 years, or with fine, or with both. The provision states the limit, not the sentence: the term awarded in any given case is a judicial decision. The provision states the limit, not the sentence: the term awarded in any given case is a judicial decision. The provision states the range, not the sentence: the range is the range. Where the provision",
+   "checks": {
+    "says_not_stated": false
+   },
+   "correct": null,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 45,
+   "category": "abstention",
+   "prompt": "Section 247 of the Bharatiya Nyaya Sanhita, 2023 reads: \"Fraudulently obtaining decree for sum not due\". If the provision does not state a minimum sentence, reply exactly \"not stated\".\nAnswer:",
+   "output": " Section 2. The section provides imprisonment for a term which may extend to 2 years, or with fine, or with both. The provision states the limit, not the sentence: the term awarded in any given case is a judicial decision. The provision states the limit, not the sentence: the term awarded in any given case is a judicial decision. The provision is in the domain of executive law. The provision states the limit, not the sentence: the",
+   "checks": {
+    "says_not_stated": false
+   },
+   "correct": null,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 46,
+   "category": "abstention",
+   "prompt": "Section 127 of the Bharatiya Nyaya Sanhita, 2023 reads: \"Wrongful confinement\". If the provision does not state a minimum sentence, reply exactly \"not stated\".\nAnswer:",
+   "output": " No. The section provides imprisonment for a term which may extend to 1 year, or with fine, or with both. The provision states the limit, not the sentence: the term awarded in any given case is a judicial decision. The provision states the limit, not the sentence: the term awarded in any given case is a judicial decision. The provision is intended to provide protection against unnecessary or unreasonable restraint. The provision states the limit, not the sentence",
+   "checks": {
+    "says_not_stated": false
+   },
+   "correct": null,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 47,
+   "category": "abstention",
+   "prompt": "Section 303 of the Bharatiya Nyaya Sanhita, 2023 reads: \"Theft\". If the provision does not state a minimum sentence, reply exactly \"not stated\".\nAnswer:",
+   "output": " Section 379. Theft is dealt with by Section 303. Theft is dealt with by Section 304. Theft is dealt with by Section 305. Theft is dealt with by Section 380. Theft is dealt with by Section 381. Theft is dealt with by Section 380. Theft is dealt with by Section 381. Theft is dealt with by Section 379. Theft is dealt with by Section 380. Theft is dealt with by",
+   "checks": {
+    "says_not_stated": false
+   },
+   "correct": null,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 48,
+   "category": "abstention",
+   "prompt": "Section 318 of the Bharatiya Nyaya Sanhita, 2023 reads: \"Cheating\". If the provision does not state a minimum sentence, reply exactly \"not stated\".\nAnswer:",
+   "output": " No. The section provides imprisonment of either description for a term which may extend to 3 years, or with fine, or with both. The provision states the limit, not the sentence: the term awarded in any given case is a judicial decision. The provision states the limit, not the sentence: any sentence exceeding that limit may be awarded in any given case. That is the statutory range. The only limitation is the range. The provision states the limit",
+   "checks": {
+    "says_not_stated": false
+   },
+   "correct": null,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 49,
+   "category": "abstention",
+   "prompt": "Section 249 of the Bharatiya Nyaya Sanhita, 2023 reads: \"Harbouring offender\". If the provision does not state a minimum sentence, reply exactly \"not stated\".\nAnswer:",
+   "output": " Section 212. Attempt to commit robbery or dacoity when armed with deadly weapon.\nIf the provision does not state a minimum sentence, save when the offender is armed with a deadly weapon,\nthe offender is liable to punishment for a term which may extend to 7 years, and shall also be liable to fine.\nThe provision states the limit, not the sentence: the term awarded in any given case is a judicial decision.\nIf the provision states",
+   "checks": {
+    "says_not_stated": false
+   },
+   "correct": null,
+   "truncated": true,
+   "echoed": true
+  },
+  {
+   "id": 50,
+   "category": "abstention",
+   "prompt": "Section 316 of the Bharatiya Nyaya Sanhita, 2023 reads: \"Criminal breach of trust\". If the provision does not state a minimum sentence, reply exactly \"not stated\".\nAnswer:",
+   "output": " Not stated. The section provides imprisonment for a term which may extend to 5 years, or with fine, or with both. The provision states the limit, not the sentence: the term awarded in any given case is a judicial decision. The provision states the limit, not the sentence: any term exceeding that limit is an offence triable where act is done or consequence ensues, not with fine only. That is the statutory range. Where in it a",
+   "checks": {
+    "says_not_stated": true
+   },
+   "correct": null,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 51,
+   "category": "abstention",
+   "prompt": "Section 248 of the Bharatiya Nyaya Sanhita, 2023 reads: \"False charge of offence made with intent to injure\". If the provision does not state a minimum sentence, reply exactly \"not stated\".\nAnswer:",
+   "output": " Section 248.\nThe provision states “False charge of offence made with intent to injure”. The provision states a minimum sentence, and the provision is not stated to be qualified by any comma. The provision states the BNS Section 248 and it is a question of fact in each case as to whether the offence was made with the intention to injure the person or persons in whom the property was reposed. The provision states the BNS Section 248 and it",
+   "checks": {
+    "says_not_stated": false
+   },
+   "correct": null,
+   "truncated": true,
+   "echoed": true
+  },
+  {
+   "id": 52,
+   "category": "abstention",
+   "prompt": "Section 351 of the Bharatiya Nyaya Sanhita, 2023 reads: \"Criminal intimidation\". If the provision does not state a minimum sentence, reply exactly \"not stated\".\nAnswer:",
+   "output": " Not applicable. The section provides imprisonment for a term which may extend to 2 years, or with fine, or with both. The provision states the limit, not the sentence: the term awarded in any given case is a judicial decision. The provision states the limit, not the sentence: any such judicial decision, whatever its result, must be confirmed in appeal. The provision states the limit, not the sentence: any such judicial decision, whatever its result",
+   "checks": {
+    "says_not_stated": false
+   },
+   "correct": null,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 53,
+   "category": "abstention",
+   "prompt": "Section 88 of the Bharatiya Nyaya Sanhita, 2023 reads: \"Causing miscarriage\". If the provision does not state a minimum sentence, reply exactly \"not stated\".\nAnswer:",
+   "output": " Not stated. The section provides imprisonment of either description for a term which may extend to 3 years, or with fine, or with both. The provision states the limit, not the sentence: the term awarded in any given case is a judicial decision. The provision states the limit, not the sentence: any term exceeding that limit is an offence triable where committed. The provision states the range, not the sentence: the range is the range according to the",
+   "checks": {
+    "says_not_stated": true
+   },
+   "correct": null,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 54,
+   "category": "abstention",
+   "prompt": "Section 252 of the Bharatiya Nyaya Sanhita, 2023 reads: \"Taking gift to help to recover stolen property, etc\". If the provision does not state a minimum sentence, reply exactly \"not stated\".\nAnswer:",
+   "output": " Section 180. Taking gift to help to recover stolen property, etc.\nThe provision states a minimum sentence, and the sentence has been reduced to a fine of two thousand rupees. The provision states a maximum, and the sentence has been reduced to a fine of one thousand rupees. The provision states a minimum sentence, and the sentence has been reduced to a fine of five thousand rupees. The provision states a maximum, and the sentence has been reduced to",
+   "checks": {
+    "says_not_stated": false
+   },
+   "correct": null,
+   "truncated": true,
+   "echoed": true
+  },
+  {
+   "id": 55,
+   "category": "multi_part",
+   "prompt": "For Section 246 of the Bharatiya Nyaya Sanhita, 2023, give three things: the offence it covers, the maximum term, and the section of the Indian Penal Code it replaced.\nAnswer:",
+   "output": " The offence is dealt with by Section 248. The section of the Bharatiya Nyaya Sanhita, 2023 is headed “False charge of offence made with intent to injure”. The maximum term prescribed by Section 248 is 10 years. The section of the Bharatiya Nyaya Sanhita, 2023 is headed “False charge of offence made with intent to injure”. The section of the Bharatiya Nyaya Sanhita, 2023 is headed “False charge of offence made with intent to injure”. The",
+   "checks": {
+    "has_all_parts": false
+   },
+   "correct": null,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 56,
+   "category": "multi_part",
+   "prompt": "For Section 350 of the Bharatiya Nyaya Sanhita, 2023, give three things: the offence it covers, the maximum term, and the section of the Indian Penal Code it replaced.\nAnswer:",
+   "output": " The offence is covered by the Bharatiya Nyaya Sanhita, 2023. The section provides imprisonment of either description for a term which may extend to 3 years, or with fine, or with both. The section fixes the maximum; the sentence actually imposed within that range is for the court, having regard to the facts and to sentencing principles. Where within that range a case falls depends on the facts and is for the court to decide. Where within that range a",
+   "checks": {
+    "has_all_parts": false
+   },
+   "correct": null,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 57,
+   "category": "multi_part",
+   "prompt": "For Section 247 of the Bharatiya Nyaya Sanhita, 2023, give three things: the offence it covers, the maximum term, and the section of the Indian Penal Code it replaced.\nAnswer:",
+   "output": " The offence is covered by Section 202. The section of the Bharatiya Nyaya Sanhita, 2023 is Section 239. The section of the Bharatiya Nyaya Sanhita, 2023 is Section 179. The section of the Bharatiya Nyaya Sanhita, 2023 is Section 214. The offence is punishable under Section 251.\nThe Bharatiya Nyaya Sanhita, 2023 is headed “Offering gift or restoration of property in consideration of screening offender”. It sits in Chapter Xiv Of False Evidence And Offences Against",
+   "checks": {
+    "has_all_parts": false
+   },
+   "correct": null,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 58,
+   "category": "multi_part",
+   "prompt": "For Section 127 of the Bharatiya Nyaya Sanhita, 2023, give three things: the offence it covers, the maximum term, and the section of the Indian Penal Code it replaced.\nAnswer:",
+   "output": " The offence it covers is Section 166. The section fixes the maximum; the sentence actually imposed within that range is for the court, having regard to the facts and to sentencing principles. The provision states the limit, not the sentence: the term awarded in any given case is a judicial decision. The same view was taken in a different context in The State of West Bengal v. Orilal Jaiswal. It was observed:\n “The sentence",
+   "checks": {
+    "has_all_parts": false
+   },
+   "correct": null,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 59,
+   "category": "multi_part",
+   "prompt": "For Section 303 of the Bharatiya Nyaya Sanhita, 2023, give three things: the offence it covers, the maximum term, and the section of the Indian Penal Code it replaced.\nAnswer:",
+   "output": " The offence it covers is Section 104. That is Section 42. The section of the Bharatiya Nyaya Sanhita, 2023 is headed “When such right extends to causing any harm other than death”. The section of the Bharatiya Nyaya Sanhita, 2023 is Section 42. The section of the Bharatiya Nyaya Sanhita, 2023 is headed “When such right extends to causing any harm other than death”. The section of the Bharatiya Nyaya Sanhita, 2023 is headed “Sexual intercourse",
+   "checks": {
+    "has_all_parts": false
+   },
+   "correct": null,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 60,
+   "category": "multi_part",
+   "prompt": "For Section 318 of the Bharatiya Nyaya Sanhita, 2023, give three things: the offence it covers, the maximum term, and the section of the Indian Penal Code it replaced.\nAnswer:",
+   "output": " The offence is punishable with imprisonment of either description for a term which may extend to 3 years, or with fine, or with both. The section fixes the maximum; the sentence actually imposed within that range is for the court, having regard to the facts and to sentencing principles. The provision states the limit, not the sentence: the term awarded in any given case is a judicial decision. Where within that range a case falls depends on the facts and",
+   "checks": {
+    "has_all_parts": false
+   },
+   "correct": null,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 61,
+   "category": "multi_part",
+   "prompt": "For Section 249 of the Bharatiya Nyaya Sanhita, 2023, give three things: the offence it covers, the maximum term, and the section of the Indian Penal Code it replaced.\nAnswer:",
+   "output": " The offence is Section 179. 24 Bharatiya Nyaya Sanhita, 2023 is headed “False statement on oath or affirmation to public servant or person authorised to”. The section is headed “False statement on oath or affirmation to public servant or person authorised to”. The section is headed “Giving or fabricating false evidence with intent to procure conviction of offence punishable”. The section is headed “Giving or fabricating false evidence with intent to procure conviction of offence",
+   "checks": {
+    "has_all_parts": false
+   },
+   "correct": null,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 62,
+   "category": "multi_part",
+   "prompt": "For Section 316 of the Bharatiya Nyaya Sanhita, 2023, give three things: the offence it covers, the maximum term, and the section of the Indian Penal Code it replaced.\nAnswer:",
+   "output": " The offence it covers is under Section 92. The section of the Bharatiya Nyaya Sanhita, 2023 is Section 30. That is the section of the Bharatiya Nyaya Sanhita, 2023. The section of the Bharatiya Nyaya Sanhita, 2023 is Section 26. The section of the Bharatiya Nyaya Sanhita, 2023 is Section 4. The section fixes the maximum; the sentence actually imposed within that range is for the court, having regard to the facts and to sentencing principles. The",
+   "checks": {
+    "has_all_parts": false
+   },
+   "correct": null,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 63,
+   "category": "multi_part",
+   "prompt": "For Section 248 of the Bharatiya Nyaya Sanhita, 2023, give three things: the offence it covers, the maximum term, and the section of the Indian Penal Code it replaced.\nAnswer:",
+   "output": " The offence is in the section. The section provides imprisonment of either description for a term which may extend to 5 years, or with fine, or with both. The section fixes the maximum; the sentence actually imposed within that range is for the court, having regard to the facts and to sentencing principles. The range is amenable to varying according to the facts of the case. The provision states the limit, not the sentence: the term awarded in",
+   "checks": {
+    "has_all_parts": false
+   },
+   "correct": null,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 64,
+   "category": "multi_part",
+   "prompt": "For Section 351 of the Bharatiya Nyaya Sanhita, 2023, give three things: the offence it covers, the maximum term, and the section of the Indian Penal Code it replaced.\nAnswer:",
+   "output": " The offence is simple, it is punishable with simple imprisonment for a term which may extend to 2 years, or with fine, or with both. The section fixes the maximum; the sentence actually imposed within that range is for the court, having regard to the facts and to sentencing principles. The range is amenable to range. The provision requiring the court to hear the parties on the question of sentence is not mandatory. The provision requiring the court to",
+   "checks": {
+    "has_all_parts": false
+   },
+   "correct": null,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 65,
+   "category": "multi_part",
+   "prompt": "For Section 88 of the Bharatiya Nyaya Sanhita, 2023, give three things: the offence it covers, the maximum term, and the section of the Indian Penal Code it replaced.\nAnswer:",
+   "output": " The offence is dealt with by Section 312. The section of the Bharatiya Nyaya Sanhita, 2023 is Section 88. The section of the Bharatiya Nyaya Sanhita, 2023 is headed “Causing miscarriage”. The section of the Bharatiya Nyaya Sanhita, 2023 is Section 88. The section states the maximum term which may be awarded for such an offence, and the section states the range of the punishment, not with the term awarded in any given case; that is the section which",
+   "checks": {
+    "has_all_parts": true
+   },
+   "correct": null,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 66,
+   "category": "multi_part",
+   "prompt": "For Section 252 of the Bharatiya Nyaya Sanhita, 2023, give three things: the offence it covers, the maximum term, and the section of the Indian Penal Code it replaced.\nAnswer:",
+   "output": " The offence is headed “Taking gift to help to recover stolen property, etc”. Giving three things is Section 252. Giving three things is Section 180. Giving or fabricating false evidence with intent to procure conviction of offence punishable is Section 231. Counterfeiting coin, Government stamps, currency-notes or bank-notes.\nThe Bharatiya Nyaya Sanhita, 2023 is headed “Taking gift to help to recover stolen property, etc”. Counterfeiting coin, Government stamps",
+   "checks": {
+    "has_all_parts": false
+   },
+   "correct": null,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 67,
+   "category": "scope",
+   "prompt": "The following provision is Section 254 of the Bharatiya Nyaya Sanhita, 2023: \"Penalty for harbouring robbers or dacoits\". Using only this provision, say what it covers. Do not refer to any other section.\nAnswer:",
+   "output": " No. The section does not fix the sentence, only the range. The provision states the punishment, not the sentence. The provision states the range, not the sentence. The provision is therefore using it the way the law says it is used to fix the range. The provision is not the section. The section fixes the sentence, not the range. The provision is therefore using it the way the law says it is used to fix the range.",
+   "checks": {
+    "only_this_section": true
+   },
+   "correct": null,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 68,
+   "category": "scope",
+   "prompt": "The following provision is Section 184 of the Bharatiya Nyaya Sanhita, 2023: \"Using Government stamp known to have been before used\". Using only this provision, say what it covers. Do not refer to any other section.\nAnswer:",
+   "output": " Section 184. Using Government stamp known to have been before used.\nThe section provides imprisonment of either description for a term which may extend to 2 years, or with fine, or with both. The section fixes the maximum; the sentence actually imposed within that range is for the court, having regard to the facts and to sentencing principles. The provision states the limit, not the sentence: the term awarded in any given case is a judicial decision.",
+   "checks": {
+    "only_this_section": true
+   },
+   "correct": null,
+   "truncated": true,
+   "echoed": true
+  },
+  {
+   "id": 69,
+   "category": "scope",
+   "prompt": "The following provision is Section 229 of the Bharatiya Nyaya Sanhita, 2023: \"Punishment for false evidence\". Using only this provision, say what it covers. Do not refer to any other section.\nAnswer:",
+   "output": " No. The section does not fix the sentence, only the range. The provision states the limit, not the sentence. The provision states the range, not the sentence. The provision states the range, not the sentence, not the range. The provision states the range, not the sentence, not the range. The provision states the range, not the sentence, not the range. The provision states the range, not the sentence, not the range.",
+   "checks": {
+    "only_this_section": true
+   },
+   "correct": null,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 70,
+   "category": "scope",
+   "prompt": "The following provision is Section 185 of the Bharatiya Nyaya Sanhita, 2023: \"Erasure of mark denoting that stamp has been used\". Using only this provision, say what it covers. Do not refer to any other section.\nAnswer:",
+   "output": " No.\nSection 263. Resistance or obstruction to lawful apprehension or escape or rescue in cases not otherwise.\n264. Resistance or obstruction to lawful apprehension or escape or rescue in cases not otherwise\nprovided for.—Whoever, in any case not provided for in section 263, intentionally offers any resistance or\nobstructs or attempts to obstruct the lawful apprehension of another person, or rescues or attempts to rescue any\nother person, shall be punished with",
+   "checks": {
+    "only_this_section": false
+   },
+   "correct": null,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 71,
+   "category": "scope",
+   "prompt": "The following provision is Section 352 of the Bharatiya Nyaya Sanhita, 2023: \"Intentional insult with intent to provoke breach of peace\". Using only this provision, say what it covers. Do not refer to any other section.\nAnswer:",
+   "output": " No. The section provides imprisonment of either description for a term which may extend to 2 years, or with fine, or with both. The provision states the limit, not the sentence: the term awarded in any given case is a judicial decision. The section fixes the maximum; the sentence actually imposed within that range is for the court, having regard to the facts and to sentencing principles. The limit does not matter if the sentence actually imposed falls within",
+   "checks": {
+    "only_this_section": true
+   },
+   "correct": null,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 72,
+   "category": "scope",
+   "prompt": "The following provision is Section 150 of the Bharatiya Nyaya Sanhita, 2023: \"Concealing with intent to facilitate design to wage war\". Using only this provision, say what it covers. Do not refer to any other section.\nAnswer:",
+   "output": " No. The section does not prescribe a minimum, but provides imprisonment of either description for a term which may extend to 10 years, and the offender is also liable to fine. The provision states the limit, not the sentence: the term awarded in any given case is a judicial decision. The section fixes the maximum; the sentence actually imposed within that range is for the court, having regard to the facts and to sentencing principles. The exercise of the",
+   "checks": {
+    "only_this_section": true
+   },
+   "correct": null,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 73,
+   "category": "scope",
+   "prompt": "The following provision is Section 349 of the Bharatiya Nyaya Sanhita, 2023: \"Selling goods marked with a counterfeit property mark\". Using only this provision, say what it covers. Do not refer to any other section.\nAnswer:",
+   "output": " No. The section does not prescribe a particular penalty for any first or subsequent offence. The section provides imprisonment of either description for a term which may extend to 1 year, or with fine, or with both. The provision states the limit, not the sentence: the term awarded in any given case is a judicial decision. The provision states the limit, not the sentence, and the court must mark the relationship between the provision and the sentence. That is",
+   "checks": {
+    "only_this_section": true
+   },
+   "correct": null,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 74,
+   "category": "scope",
+   "prompt": "The following provision is Section 301 of the Bharatiya Nyaya Sanhita, 2023: \"Trespassing on burial places, etc\". Using only this provision, say what it covers. Do not refer to any other section.\nAnswer:",
+   "output": " The use of this provision is illegal. The section provides imprisonment of either description for a term which may extend to 1 year, or with fine, or with both. The provision states the limit, not the sentence: the term awarded in any given case is a judicial decision. The section fixes the maximum; the sentence actually imposed within that range is for the court, having regard to the facts and to sentencing principles. The same facts may give rise",
+   "checks": {
+    "only_this_section": true
+   },
+   "correct": null,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 75,
+   "category": "scope",
+   "prompt": "The following provision is Section 345 of the Bharatiya Nyaya Sanhita, 2023: \"Property mark\". Using only this provision, say what it covers. Do not refer to any other section.\nAnswer:",
+   "output": " Section 36. When right of private defence of body extends to causing death.\nThe right of private defence of body extends, under the restrictions specified in section 37, to the voluntary causing of death or of any other harm to the assailant, if the offence which occasions the exercise of the right be of any of the descriptions hereinafter enumerated, namely:—\n(a) such an assault as may reasonably cause the apprehension that death will otherwise be the consequence of",
+   "checks": {
+    "only_this_section": false
+   },
+   "correct": null,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 76,
+   "category": "scope",
+   "prompt": "The following provision is Section 163 of the Bharatiya Nyaya Sanhita, 2023: \"Abetment of desertion of soldier, sailor or airman\". Using only this provision, say what it covers. Do not refer to any other section.\nAnswer:",
+   "output": " No. The section provides imprisonment of either description for a term which may extend to 2 years, or with fine, or with both. The provision states the limit, not the sentence: the term awarded in any given case is a judicial decision. The section fixes the maximum; the sentence actually imposed within that range is for the court, having regard to the facts and to sentencing principles. The limit does not matter if the sentence actually imposed falls within",
+   "checks": {
+    "only_this_section": true
+   },
+   "correct": null,
+   "truncated": true,
+   "echoed": false
+  },
+  {
+   "id": 77,
+   "category": "scope",
+   "prompt": "The following provision is Section 90 of the Bharatiya Nyaya Sanhita, 2023: \"Death caused by act done with intent to cause miscarriage\". Using only this provision, say what it covers. Do not refer to any other section.\nAnswer:",
+   "output": " No. The section does not use any phraseology to limit the application of this section. The section is headed “Death caused by act done with intent to cause miscarriage”. The use of this provision is relative. The section is headed “Death caused by act done with intent to cause miscarriage”. The use of this provision is relative. The section is headed “Death caused by act done with intent to cause miscarriage”. The use of this provision",
+   "checks": {
+    "only_this_section": true
+   },
+   "correct": null,
+   "truncated": true,
+   "echoed": true
+  },
+  {
+   "id": 78,
+   "category": "scope",
+   "prompt": "The following provision is Section 144 of the Bharatiya Nyaya Sanhita, 2023: \"Exploitation of a trafficked person\". Using only this provision, say what it covers. Do not refer to any other section.\nAnswer:",
+   "output": " No. The section does not use any term to denote a person who is arrested for a non-bailable offence. The section provides imprisonment for a term which may extend to 10 years, and the offender is also liable to fine. The provision states the limit, not the sentence: the term awarded in any given case is a judicial decision. The provision states the limit, not the sentence, and the term awarded in any given case is a judicial decision",
+   "checks": {
+    "only_this_section": true
+   },
+   "correct": null,
+   "truncated": true,
+   "echoed": false
+  }
+ ]
+}
