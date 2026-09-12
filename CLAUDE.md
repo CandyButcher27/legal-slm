@@ -1474,3 +1474,67 @@ models specifically, i.e. exactly what format tuning produces, so the bug
 biased the comparison it was being used to make. Fixed. It moves base 24->25
 and v1 9->10 of 90, and leaves McNemar at p = 0.0007. Worth having found;
 not the explanation.
+
+## Session 9 metrics, mapped onto this project (2026-09-12)
+
+Session 9 names four: perplexity, exact match, BLEU/ROUGE and pass@k, all under
+one thesis -- a neural model emits open-ended text and a SYMBOLIC component
+imposes structure to make it checkable.
+
+### Perplexity: we report the tokenizer-independent form, deliberately
+
+    final train loss 1.9379  ->  perplexity  6.94
+    final val   loss 2.2049  ->  perplexity  9.07
+    initial val loss 4.2873  ->  perplexity 72.75
+
+These are one exponentiation from numbers already in `train.log`, and the
+intake form should carry them because they are what a reader expects. But the
+CROSS-MODEL comparison stays in bits per byte, because perplexity is per TOKEN
+and our custom 32,768-vocab BPE would flatter us against any other tokenizer --
+the slides' own "watch out for: sensitive to tokenization" caveat. BPB is that
+caveat answered rather than acknowledged.
+
+### pass@k transfers to section identification, and was already measurable
+
+HumanEval samples k times and asks whether any attempt passes a symbolic check;
+ours is section-number equality rather than unit tests, but the neural/symbolic
+split the estimator assumes is identical. Five stored seeds at temperature 0.8
+gave it for free, using the unbiased Codex estimator rather than the naive
+union (which is biased upward for k < n; both agree at k = n, printed as a
+check):
+
+    pass@1  13.5%      <- the deployment number
+    pass@2  22.4%
+    pass@3  28.3%
+    pass@4  32.4%
+    pass@5  35.2%      <- is the answer in the distribution at all
+
+    never solved by any sample   46/71  (64.8%)
+    solved by EVERY sample        0/71  ( 0.0%)
+    solved sometimes             25/71  (35.2%)
+
+THE ZERO IS THE FINDING. There is not one scenario the model gets right
+reliably; every correct answer is a draw from a distribution that also contains
+wrong ones. "13.5% accuracy" implies a subset it knows and a subset it does
+not, and that is not the shape of this model at all. The 8.4-point spread
+across seeds is fully explained by the 35.2% "sometimes" band.
+
+### Our harness already implements the lecture's thesis
+
+`instruction_eval.CHECKS` is sixteen deterministic symbolic filters over neural
+output, and the compliance/correctness split is the SAAG staging the slides
+describe: stage one asks whether the output obeys the instruction, stage two
+whether the law is right, and they are never summed. Slide 21's complaint --
+"existing benchmarks collapse these distinctions into a single binary score" --
+is the thing this harness prints a paragraph refusing to do. That is worth
+stating in the presentation as a design choice, since it was arrived at
+independently and the slides supply the vocabulary for it.
+
+### What we are NOT doing, and why
+
+lm-evaluation-harness runs against `transformers` models; ours is a custom
+nn.Module, which is the same reason sft.py hand-rolls LoRA instead of using
+peft. Wrapping it is a day of work for numbers we already produce. The honest
+statement for the intake form is that our MCQ scoring is our own, with the
+normalisation named -- sum/mean/byte all measured and reported, since the
+reduction moved reading by 10 points.

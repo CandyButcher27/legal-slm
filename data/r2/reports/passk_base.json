@@ -1,0 +1,21 @@
+{
+ "runs": [
+  "data/r2/reports\\scen_base_t08_s1.json",
+  "data/r2/reports\\scen_base_t08_s2.json",
+  "data/r2/reports\\scen_base_t08_s3.json",
+  "data/r2/reports\\scen_base_t08_s4.json",
+  "data/r2/reports\\scen_base_t08_s5.json"
+ ],
+ "n_samples": 5,
+ "n_problems": 71,
+ "field": "correct_section",
+ "pass_at_k": {
+  "pass@1": 0.1352,
+  "pass@2": 0.2239,
+  "pass@3": 0.2831,
+  "pass@4": 0.3239,
+  "pass@5": 0.3521
+ },
+ "never_solved": 46,
+ "always_solved": 0
+}
