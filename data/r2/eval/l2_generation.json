@@ -1,0 +1,92 @@
+[
+ {
+  "id": 1,
+  "kind": "continuation",
+  "prompt": "The harbour had been quiet for three days when the first ship appeared on the horizon."
+ },
+ {
+  "id": 2,
+  "kind": "continuation",
+  "prompt": "Every Tuesday, the bakery on Neal Street sold out before nine in the morning, and"
+ },
+ {
+  "id": 3,
+  "kind": "continuation",
+  "prompt": "She had read the letter twice before she understood what it was actually asking her to do."
+ },
+ {
+  "id": 4,
+  "kind": "continuation",
+  "prompt": "The engine made a sound no mechanic in the town had heard before."
+ },
+ {
+  "id": 5,
+  "kind": "summarization",
+  "prompt": "Summarize the following in one sentence.\n\nRainfall in the region has declined by roughly a fifth over thirty years, while the area under irrigation has doubled. Wells that once reached water at twenty metres now run to sixty. Several villages have begun trucking in drinking water during April and May, a practice that was unknown a generation ago.\n\nSummary:"
+ },
+ {
+  "id": 6,
+  "kind": "summarization",
+  "prompt": "Summarize the following in one sentence.\n\nThe library began lending tools in 2019, starting with garden equipment. Demand was highest for items people needed once a year. By 2023 the collection held over four hundred tools and had been copied by eleven other branches, though staff note that repair costs rose faster than expected.\n\nSummary:"
+ },
+ {
+  "id": 7,
+  "kind": "summarization",
+  "prompt": "Summarize the following in one sentence.\n\nMigrating birds increasingly overwinter further north than they did in the 1980s. Ringing data show the shift is strongest in species that feed on invertebrates rather than seeds. Researchers caution that the pattern varies by flyway and that two decades is short for a trend of this kind.\n\nSummary:"
+ },
+ {
+  "id": 8,
+  "kind": "qa",
+  "prompt": "Q: Why does bread rise when it is baked?\nA:"
+ },
+ {
+  "id": 9,
+  "kind": "qa",
+  "prompt": "Q: What is the difference between weather and climate?\nA:"
+ },
+ {
+  "id": 10,
+  "kind": "qa",
+  "prompt": "Q: Why is the sea salty?\nA:"
+ },
+ {
+  "id": 11,
+  "kind": "qa",
+  "prompt": "Q: How does a bicycle stay upright when it is moving?\nA:"
+ },
+ {
+  "id": 12,
+  "kind": "qa",
+  "prompt": "Q: What causes the phases of the moon?\nA:"
+ },
+ {
+  "id": 13,
+  "kind": "writing",
+  "prompt": "Write a short paragraph describing a railway station early in the morning."
+ },
+ {
+  "id": 14,
+  "kind": "writing",
+  "prompt": "Write a short note explaining to a neighbour why the water will be off on Thursday."
+ },
+ {
+  "id": 15,
+  "kind": "writing",
+  "prompt": "Write a short paragraph about learning to cook as an adult."
+ },
+ {
+  "id": 16,
+  "kind": "writing",
+  "prompt": "Write a short description of a second-hand bookshop."
+ },
+ {
+  "id": 17,
+  "kind": "writing",
+  "prompt": "Write a brief account of a walk taken in heavy rain."
+ },
+ {
+  "id": 18,
+  "kind": "writing",
+  "prompt": "Write a short paragraph about why people keep houseplants."
+ }
+]

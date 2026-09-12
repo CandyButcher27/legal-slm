@@ -118,3 +118,11 @@ data/r2/reports/returned/*
 !data/r2/reports/returned/*/
 data/r2/reports/returned/*/*
 !data/r2/reports/returned/*/*.json
+
+# The Round-2 item files are small and must reach Colab by `git pull` rather
+# than a manual upload -- l2_instructions.json going missing cost a run.
+# `data/r2/*` excludes the directories too, so each parent is re-included
+# before the files inside it can be.
+!data/r2/format_v1.jsonl
+!data/r2/eval/
+!data/r2/eval/*.json

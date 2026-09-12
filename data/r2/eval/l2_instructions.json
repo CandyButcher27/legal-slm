@@ -1,0 +1,358 @@
+[
+ {
+  "id": 1,
+  "category": "sentence_count",
+  "prompt": "Describe a thunderstorm in exactly two sentences.\nAnswer:",
+  "checks": [
+   "exact_sentences"
+  ],
+  "n": 2
+ },
+ {
+  "id": 2,
+  "category": "sentence_count",
+  "prompt": "Explain what a lighthouse does, in exactly one sentence.\nAnswer:",
+  "checks": [
+   "exact_sentences"
+  ],
+  "n": 1
+ },
+ {
+  "id": 3,
+  "category": "sentence_count",
+  "prompt": "Describe the taste of a lemon in exactly three sentences.\nAnswer:",
+  "checks": [
+   "exact_sentences"
+  ],
+  "n": 3
+ },
+ {
+  "id": 4,
+  "category": "sentence_count",
+  "prompt": "In exactly two sentences, explain why bridges have expansion joints.\nAnswer:",
+  "checks": [
+   "exact_sentences"
+  ],
+  "n": 2
+ },
+ {
+  "id": 5,
+  "category": "sentence_count",
+  "prompt": "Write exactly one sentence about the smell of rain on hot pavement.\nAnswer:",
+  "checks": [
+   "exact_sentences"
+  ],
+  "n": 1
+ },
+ {
+  "id": 6,
+  "category": "sentence_count",
+  "prompt": "In exactly three sentences, describe how to make tea.\nAnswer:",
+  "checks": [
+   "exact_sentences"
+  ],
+  "n": 3
+ },
+ {
+  "id": 7,
+  "category": "json",
+  "prompt": "Return a JSON object with exactly the keys \"city\" and \"country\" for Lisbon. Output only the JSON.\nAnswer:",
+  "checks": [
+   "valid_json"
+  ],
+  "keys": [
+   "city",
+   "country"
+  ]
+ },
+ {
+  "id": 8,
+  "category": "json",
+  "prompt": "Return a JSON object with exactly the keys \"name\", \"legs\" and \"habitat\" describing a spider. Output only the JSON.\nAnswer:",
+  "checks": [
+   "valid_json"
+  ],
+  "keys": [
+   "name",
+   "legs",
+   "habitat"
+  ]
+ },
+ {
+  "id": 9,
+  "category": "json",
+  "prompt": "Return a JSON object with exactly the keys \"title\" and \"year\" for any novel you know. Output only the JSON.\nAnswer:",
+  "checks": [
+   "valid_json"
+  ],
+  "keys": [
+   "title",
+   "year"
+  ]
+ },
+ {
+  "id": 10,
+  "category": "json",
+  "prompt": "Return a JSON object with exactly the keys \"fruit\", \"colour\" and \"sweet\" describing a banana. Output only the JSON.\nAnswer:",
+  "checks": [
+   "valid_json"
+  ],
+  "keys": [
+   "fruit",
+   "colour",
+   "sweet"
+  ]
+ },
+ {
+  "id": 11,
+  "category": "json",
+  "prompt": "Return a JSON object with exactly the key \"answer\" whose value is the number of days in a week. Output only the JSON.\nAnswer:",
+  "checks": [
+   "valid_json"
+  ],
+  "keys": [
+   "answer"
+  ]
+ },
+ {
+  "id": 12,
+  "category": "json",
+  "prompt": "Return a JSON object with exactly the keys \"metal\" and \"symbol\" for iron. Output only the JSON.\nAnswer:",
+  "checks": [
+   "valid_json"
+  ],
+  "keys": [
+   "metal",
+   "symbol"
+  ]
+ },
+ {
+  "id": 13,
+  "category": "point_count",
+  "prompt": "List exactly three reasons people cycle to work. Use one numbered point per line.\nAnswer:",
+  "checks": [
+   "exact_points"
+  ],
+  "n": 3
+ },
+ {
+  "id": 14,
+  "category": "point_count",
+  "prompt": "Give exactly four items you would take on a long train journey. Use one numbered point per line.\nAnswer:",
+  "checks": [
+   "exact_points"
+  ],
+  "n": 4
+ },
+ {
+  "id": 15,
+  "category": "point_count",
+  "prompt": "List exactly two advantages of eating breakfast. Use one numbered point per line.\nAnswer:",
+  "checks": [
+   "exact_points"
+  ],
+  "n": 2
+ },
+ {
+  "id": 16,
+  "category": "point_count",
+  "prompt": "List exactly five kitchen tools. Use one numbered point per line.\nAnswer:",
+  "checks": [
+   "exact_points"
+  ],
+  "n": 5
+ },
+ {
+  "id": 17,
+  "category": "point_count",
+  "prompt": "Give exactly three uses for a paperclip. Use one numbered point per line.\nAnswer:",
+  "checks": [
+   "exact_points"
+  ],
+  "n": 3
+ },
+ {
+  "id": 18,
+  "category": "point_count",
+  "prompt": "List exactly four seasons of the year. Use one numbered point per line.\nAnswer:",
+  "checks": [
+   "exact_points"
+  ],
+  "n": 4
+ },
+ {
+  "id": 19,
+  "category": "word_limit",
+  "prompt": "Describe the ocean in no more than eight words.\nAnswer:",
+  "checks": [
+   "max_words"
+  ],
+  "limit": 8
+ },
+ {
+  "id": 20,
+  "category": "word_limit",
+  "prompt": "Explain what a map is, in ten words or fewer.\nAnswer:",
+  "checks": [
+   "max_words"
+  ],
+  "limit": 10
+ },
+ {
+  "id": 21,
+  "category": "word_limit",
+  "prompt": "Describe winter in five words or fewer.\nAnswer:",
+  "checks": [
+   "max_words"
+  ],
+  "limit": 5
+ },
+ {
+  "id": 22,
+  "category": "word_limit",
+  "prompt": "Say what a library is for, in no more than twelve words.\nAnswer:",
+  "checks": [
+   "max_words"
+  ],
+  "limit": 12
+ },
+ {
+  "id": 23,
+  "category": "word_limit",
+  "prompt": "Describe a cat in six words or fewer.\nAnswer:",
+  "checks": [
+   "max_words"
+  ],
+  "limit": 6
+ },
+ {
+  "id": 24,
+  "category": "word_limit",
+  "prompt": "Explain what rain is, in no more than nine words.\nAnswer:",
+  "checks": [
+   "max_words"
+  ],
+  "limit": 9
+ },
+ {
+  "id": 25,
+  "category": "transform",
+  "prompt": "Rewrite this sentence in the past tense, and output only the rewritten sentence: \"She walks to the market every morning.\"\nAnswer:",
+  "checks": [
+   "contains_all"
+  ],
+  "need": [
+   "walked"
+  ]
+ },
+ {
+  "id": 26,
+  "category": "transform",
+  "prompt": "Rewrite this in all capital letters, and output only the result: \"quiet please\"\nAnswer:",
+  "checks": [
+   "is_upper"
+  ]
+ },
+ {
+  "id": 27,
+  "category": "transform",
+  "prompt": "Rewrite this sentence as a question, and output only the question: \"The train leaves at six.\"\nAnswer:",
+  "checks": [
+   "ends_with"
+  ],
+  "suffix": "?"
+ },
+ {
+  "id": 28,
+  "category": "transform",
+  "prompt": "Rewrite this in lower case, and output only the result: \"THE DOOR IS OPEN\"\nAnswer:",
+  "checks": [
+   "is_lower"
+  ]
+ },
+ {
+  "id": 29,
+  "category": "transform",
+  "prompt": "Replace every instance of the word \"big\" with \"large\" and output only the result: \"the big dog met a big cat\"\nAnswer:",
+  "checks": [
+   "contains_all_absent"
+  ],
+  "need": [
+   "large"
+  ],
+  "absent": [
+   "big"
+  ]
+ },
+ {
+  "id": 30,
+  "category": "transform",
+  "prompt": "Rewrite this sentence in the plural, and output only the result: \"The child found a book.\"\nAnswer:",
+  "checks": [
+   "contains_all"
+  ],
+  "need": [
+   "children"
+  ]
+ },
+ {
+  "id": 31,
+  "category": "extraction",
+  "prompt": "From this text, output only the year: \"The factory opened in 1923 and closed after the war.\"\nAnswer:",
+  "checks": [
+   "only_number"
+  ]
+ },
+ {
+  "id": 32,
+  "category": "extraction",
+  "prompt": "From this text, output only the person's name: \"The parcel was signed for by Martha Reyes at noon.\"\nAnswer:",
+  "checks": [
+   "contains_all"
+  ],
+  "need": [
+   "Martha"
+  ]
+ },
+ {
+  "id": 33,
+  "category": "extraction",
+  "prompt": "From this text, output only the city: \"The conference moved from Geneva to Osaka in its second year.\"\nAnswer:",
+  "checks": [
+   "contains_all"
+  ],
+  "need": [
+   "Geneva"
+  ]
+ },
+ {
+  "id": 34,
+  "category": "extraction",
+  "prompt": "From this text, output only the number of people: \"Seventeen people attended, fewer than the forty expected.\"\nAnswer:",
+  "checks": [
+   "contains_all"
+  ],
+  "need": [
+   "eventeen"
+  ]
+ },
+ {
+  "id": 35,
+  "category": "extraction",
+  "prompt": "From this text, output only the colour: \"She wore a green coat and carried a brown bag.\"\nAnswer:",
+  "checks": [
+   "contains_all"
+  ],
+  "need": [
+   "reen"
+  ]
+ },
+ {
+  "id": 36,
+  "category": "extraction",
+  "prompt": "From this text, output only the price: \"The lamp cost 45 rupees, down from 60.\"\nAnswer:",
+  "checks": [
+   "only_number"
+  ]
+ }
+]

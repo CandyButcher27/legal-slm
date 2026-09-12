@@ -1,0 +1,902 @@
+[
+ {
+  "id": 1,
+  "category": "max_term",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, what is the maximum term of imprisonment that Section 108 allows? Give the number and the unit only, for example \"3 years\".\nAnswer:",
+  "checks": [
+   "max_words"
+  ],
+  "limit": 8,
+  "expect_phrase": "10 year",
+  "alt_phrase": "ten year"
+ },
+ {
+  "id": 2,
+  "category": "max_term",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, what is the maximum term of imprisonment that Section 191 allows? Give the number and the unit only, for example \"3 years\".\nAnswer:",
+  "checks": [
+   "max_words"
+  ],
+  "limit": 8,
+  "expect_phrase": "2 year",
+  "alt_phrase": "two year"
+ },
+ {
+  "id": 3,
+  "category": "max_term",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, what is the maximum term of imprisonment that Section 351 allows? Give the number and the unit only, for example \"3 years\".\nAnswer:",
+  "checks": [
+   "max_words"
+  ],
+  "limit": 8,
+  "expect_phrase": "2 year",
+  "alt_phrase": "two year"
+ },
+ {
+  "id": 4,
+  "category": "max_term",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, what is the maximum term of imprisonment that Section 184 allows? Give the number and the unit only, for example \"3 years\".\nAnswer:",
+  "checks": [
+   "max_words"
+  ],
+  "limit": 8,
+  "expect_phrase": "2 year",
+  "alt_phrase": "two year"
+ },
+ {
+  "id": 5,
+  "category": "max_term",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, what is the maximum term of imprisonment that Section 194 allows? Give the number and the unit only, for example \"3 years\".\nAnswer:",
+  "checks": [
+   "max_words"
+  ],
+  "limit": 8,
+  "expect_phrase": "1 month",
+  "alt_phrase": "one month"
+ },
+ {
+  "id": 6,
+  "category": "max_term",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, what is the maximum term of imprisonment that Section 349 allows? Give the number and the unit only, for example \"3 years\".\nAnswer:",
+  "checks": [
+   "max_words"
+  ],
+  "limit": 8,
+  "expect_phrase": "1 year",
+  "alt_phrase": "one year"
+ },
+ {
+  "id": 7,
+  "category": "max_term",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, what is the maximum term of imprisonment that Section 247 allows? Give the number and the unit only, for example \"3 years\".\nAnswer:",
+  "checks": [
+   "max_words"
+  ],
+  "limit": 8,
+  "expect_phrase": "2 year",
+  "alt_phrase": "two year"
+ },
+ {
+  "id": 8,
+  "category": "max_term",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, what is the maximum term of imprisonment that Section 296 allows? Give the number and the unit only, for example \"3 years\".\nAnswer:",
+  "checks": [
+   "max_words"
+  ],
+  "limit": 8,
+  "expect_phrase": "3 month",
+  "alt_phrase": "three month"
+ },
+ {
+  "id": 9,
+  "category": "max_term",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, what is the maximum term of imprisonment that Section 337 allows? Give the number and the unit only, for example \"3 years\".\nAnswer:",
+  "checks": [
+   "max_words"
+  ],
+  "limit": 8,
+  "expect_phrase": "7 year",
+  "alt_phrase": "seven year"
+ },
+ {
+  "id": 10,
+  "category": "max_term",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, what is the maximum term of imprisonment that Section 75 allows? Give the number and the unit only, for example \"3 years\".\nAnswer:",
+  "checks": [
+   "max_words"
+  ],
+  "limit": 8,
+  "expect_phrase": "3 year",
+  "alt_phrase": "three year"
+ },
+ {
+  "id": 11,
+  "category": "max_term",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, what is the maximum term of imprisonment that Section 125 allows? Give the number and the unit only, for example \"3 years\".\nAnswer:",
+  "checks": [
+   "max_words"
+  ],
+  "limit": 8,
+  "expect_phrase": "3 month",
+  "alt_phrase": "three month"
+ },
+ {
+  "id": 12,
+  "category": "max_term",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, what is the maximum term of imprisonment that Section 188 allows? Give the number and the unit only, for example \"3 years\".\nAnswer:",
+  "checks": [
+   "max_words"
+  ],
+  "limit": 8,
+  "expect_phrase": "7 year",
+  "alt_phrase": "seven year"
+ },
+ {
+  "id": 13,
+  "category": "max_term",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, what is the maximum term of imprisonment that Section 212 allows? Give the number and the unit only, for example \"3 years\".\nAnswer:",
+  "checks": [
+   "max_words"
+  ],
+  "limit": 8,
+  "expect_phrase": "6 month",
+  "alt_phrase": "six month"
+ },
+ {
+  "id": 14,
+  "category": "max_term",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, what is the maximum term of imprisonment that Section 229 allows? Give the number and the unit only, for example \"3 years\".\nAnswer:",
+  "checks": [
+   "max_words"
+  ],
+  "limit": 8,
+  "expect_phrase": "7 year",
+  "alt_phrase": "seven year"
+ },
+ {
+  "id": 15,
+  "category": "max_term",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, what is the maximum term of imprisonment that Section 240 allows? Give the number and the unit only, for example \"3 years\".\nAnswer:",
+  "checks": [
+   "max_words"
+  ],
+  "limit": 8,
+  "expect_phrase": "2 year",
+  "alt_phrase": "two year"
+ },
+ {
+  "id": 16,
+  "category": "max_term",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, what is the maximum term of imprisonment that Section 319 allows? Give the number and the unit only, for example \"3 years\".\nAnswer:",
+  "checks": [
+   "max_words"
+  ],
+  "limit": 8,
+  "expect_phrase": "5 year",
+  "alt_phrase": "five year"
+ },
+ {
+  "id": 17,
+  "category": "max_term",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, what is the maximum term of imprisonment that Section 126 allows? Give the number and the unit only, for example \"3 years\".\nAnswer:",
+  "checks": [
+   "max_words"
+  ],
+  "limit": 8,
+  "expect_phrase": "1 month",
+  "alt_phrase": "one month"
+ },
+ {
+  "id": 18,
+  "category": "max_term",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, what is the maximum term of imprisonment that Section 293 allows? Give the number and the unit only, for example \"3 years\".\nAnswer:",
+  "checks": [
+   "max_words"
+  ],
+  "limit": 8,
+  "expect_phrase": "6 month",
+  "alt_phrase": "six month"
+ },
+ {
+  "id": 19,
+  "category": "max_term",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, what is the maximum term of imprisonment that Section 203 allows? Give the number and the unit only, for example \"3 years\".\nAnswer:",
+  "checks": [
+   "max_words"
+  ],
+  "limit": 8,
+  "expect_phrase": "2 year",
+  "alt_phrase": "two year"
+ },
+ {
+  "id": 20,
+  "category": "max_term",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, what is the maximum term of imprisonment that Section 137 allows? Give the number and the unit only, for example \"3 years\".\nAnswer:",
+  "checks": [
+   "max_words"
+  ],
+  "limit": 8,
+  "expect_phrase": "7 year",
+  "alt_phrase": "seven year"
+ },
+ {
+  "id": 21,
+  "category": "max_term",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, what is the maximum term of imprisonment that Section 68 allows? Give the number and the unit only, for example \"3 years\".\nAnswer:",
+  "checks": [
+   "max_words"
+  ],
+  "limit": 8,
+  "expect_phrase": "10 year",
+  "alt_phrase": "ten year"
+ },
+ {
+  "id": 22,
+  "category": "max_term",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, what is the maximum term of imprisonment that Section 146 allows? Give the number and the unit only, for example \"3 years\".\nAnswer:",
+  "checks": [
+   "max_words"
+  ],
+  "limit": 8,
+  "expect_phrase": "1 year",
+  "alt_phrase": "one year"
+ },
+ {
+  "id": 23,
+  "category": "max_term",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, what is the maximum term of imprisonment that Section 331 allows? Give the number and the unit only, for example \"3 years\".\nAnswer:",
+  "checks": [
+   "max_words"
+  ],
+  "limit": 8,
+  "expect_phrase": "2 year",
+  "alt_phrase": "two year"
+ },
+ {
+  "id": 24,
+  "category": "max_term",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, what is the maximum term of imprisonment that Section 250 allows? Give the number and the unit only, for example \"3 years\".\nAnswer:",
+  "checks": [
+   "max_words"
+  ],
+  "limit": 8,
+  "expect_phrase": "7 year",
+  "alt_phrase": "seven year"
+ },
+ {
+  "id": 25,
+  "category": "max_term",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, what is the maximum term of imprisonment that Section 347 allows? Give the number and the unit only, for example \"3 years\".\nAnswer:",
+  "checks": [
+   "max_words"
+  ],
+  "limit": 8,
+  "expect_phrase": "2 year",
+  "alt_phrase": "two year"
+ },
+ {
+  "id": 26,
+  "category": "max_term",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, what is the maximum term of imprisonment that Section 273 allows? Give the number and the unit only, for example \"3 years\".\nAnswer:",
+  "checks": [
+   "max_words"
+  ],
+  "limit": 8,
+  "expect_phrase": "6 month",
+  "alt_phrase": "six month"
+ },
+ {
+  "id": 27,
+  "category": "max_term",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, what is the maximum term of imprisonment that Section 304 allows? Give the number and the unit only, for example \"3 years\".\nAnswer:",
+  "checks": [
+   "max_words"
+  ],
+  "limit": 8,
+  "expect_phrase": "3 year",
+  "alt_phrase": "three year"
+ },
+ {
+  "id": 28,
+  "category": "max_term",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, what is the maximum term of imprisonment that Section 268 allows? Give the number and the unit only, for example \"3 years\".\nAnswer:",
+  "checks": [
+   "max_words"
+  ],
+  "limit": 8,
+  "expect_phrase": "2 year",
+  "alt_phrase": "two year"
+ },
+ {
+  "id": 29,
+  "category": "max_term",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, what is the maximum term of imprisonment that Section 69 allows? Give the number and the unit only, for example \"3 years\".\nAnswer:",
+  "checks": [
+   "max_words"
+  ],
+  "limit": 8,
+  "expect_phrase": "10 year",
+  "alt_phrase": "ten year"
+ },
+ {
+  "id": 30,
+  "category": "max_term",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, what is the maximum term of imprisonment that Section 223 allows? Give the number and the unit only, for example \"3 years\".\nAnswer:",
+  "checks": [
+   "max_words"
+  ],
+  "limit": 8,
+  "expect_phrase": "1 year",
+  "alt_phrase": "one year"
+ },
+ {
+  "id": 31,
+  "category": "max_term",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, what is the most severe punishment Section 61 allows? Answer in three words or fewer.\nAnswer:",
+  "checks": [
+   "max_words"
+  ],
+  "limit": 8,
+  "expect_phrase": "death"
+ },
+ {
+  "id": 32,
+  "category": "max_term",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, what is the most severe punishment Section 70 allows? Answer in three words or fewer.\nAnswer:",
+  "checks": [
+   "max_words"
+  ],
+  "limit": 8,
+  "expect_phrase": "life"
+ },
+ {
+  "id": 33,
+  "category": "max_term",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, what is the most severe punishment Section 103 allows? Answer in three words or fewer.\nAnswer:",
+  "checks": [
+   "max_words"
+  ],
+  "limit": 8,
+  "expect_phrase": "death"
+ },
+ {
+  "id": 34,
+  "category": "max_term",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, what is the most severe punishment Section 80 allows? Answer in three words or fewer.\nAnswer:",
+  "checks": [
+   "max_words"
+  ],
+  "limit": 8,
+  "expect_phrase": "life"
+ },
+ {
+  "id": 35,
+  "category": "max_term",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, what is the most severe punishment Section 65 allows? Answer in three words or fewer.\nAnswer:",
+  "checks": [
+   "max_words"
+  ],
+  "limit": 8,
+  "expect_phrase": "life"
+ },
+ {
+  "id": 36,
+  "category": "max_term",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, what is the most severe punishment Section 64 allows? Answer in three words or fewer.\nAnswer:",
+  "checks": [
+   "max_words"
+  ],
+  "limit": 8,
+  "expect_phrase": "life"
+ },
+ {
+  "id": 37,
+  "category": "max_term",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, what is the most severe punishment Section 332 allows? Answer in three words or fewer.\nAnswer:",
+  "checks": [
+   "max_words"
+  ],
+  "limit": 8,
+  "expect_phrase": "death"
+ },
+ {
+  "id": 38,
+  "category": "max_term",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, what is the most severe punishment Section 152 allows? Answer in three words or fewer.\nAnswer:",
+  "checks": [
+   "max_words"
+  ],
+  "limit": 8,
+  "expect_phrase": "life"
+ },
+ {
+  "id": 39,
+  "category": "max_term",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, what is the most severe punishment Section 71 allows? Answer in three words or fewer.\nAnswer:",
+  "checks": [
+   "max_words"
+  ],
+  "limit": 8,
+  "expect_phrase": "life"
+ },
+ {
+  "id": 40,
+  "category": "max_term",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, what is the most severe punishment Section 139 allows? Answer in three words or fewer.\nAnswer:",
+  "checks": [
+   "max_words"
+  ],
+  "limit": 8,
+  "expect_phrase": "life"
+ },
+ {
+  "id": 41,
+  "category": "fine_role",
+  "prompt": "Under Section 215 of the Bharatiya Nyaya Sanhita, 2023, is a fine an ALTERNATIVE to imprisonment, ADDITIONAL to it, or the ONLY punishment? Answer with one word.\nAnswer:",
+  "checks": [
+   "max_words"
+  ],
+  "limit": 6,
+  "expect_phrase": "alternative"
+ },
+ {
+  "id": 42,
+  "category": "fine_role",
+  "prompt": "Under Section 356 of the Bharatiya Nyaya Sanhita, 2023, is a fine an ALTERNATIVE to imprisonment, ADDITIONAL to it, or the ONLY punishment? Answer with one word.\nAnswer:",
+  "checks": [
+   "max_words"
+  ],
+  "limit": 6,
+  "expect_phrase": "alternative"
+ },
+ {
+  "id": 43,
+  "category": "fine_role",
+  "prompt": "Under Section 308 of the Bharatiya Nyaya Sanhita, 2023, is a fine an ALTERNATIVE to imprisonment, ADDITIONAL to it, or the ONLY punishment? Answer with one word.\nAnswer:",
+  "checks": [
+   "max_words"
+  ],
+  "limit": 6,
+  "expect_phrase": "alternative"
+ },
+ {
+  "id": 44,
+  "category": "fine_role",
+  "prompt": "Under Section 336 of the Bharatiya Nyaya Sanhita, 2023, is a fine an ALTERNATIVE to imprisonment, ADDITIONAL to it, or the ONLY punishment? Answer with one word.\nAnswer:",
+  "checks": [
+   "max_words"
+  ],
+  "limit": 6,
+  "expect_phrase": "alternative"
+ },
+ {
+  "id": 45,
+  "category": "fine_role",
+  "prompt": "Under Section 279 of the Bharatiya Nyaya Sanhita, 2023, is a fine an ALTERNATIVE to imprisonment, ADDITIONAL to it, or the ONLY punishment? Answer with one word.\nAnswer:",
+  "checks": [
+   "max_words"
+  ],
+  "limit": 6,
+  "expect_phrase": "alternative"
+ },
+ {
+  "id": 46,
+  "category": "fine_role",
+  "prompt": "Under Section 318 of the Bharatiya Nyaya Sanhita, 2023, is a fine an ALTERNATIVE to imprisonment, ADDITIONAL to it, or the ONLY punishment? Answer with one word.\nAnswer:",
+  "checks": [
+   "max_words"
+  ],
+  "limit": 6,
+  "expect_phrase": "alternative"
+ },
+ {
+  "id": 47,
+  "category": "fine_role",
+  "prompt": "Under Section 277 of the Bharatiya Nyaya Sanhita, 2023, is a fine an ALTERNATIVE to imprisonment, ADDITIONAL to it, or the ONLY punishment? Answer with one word.\nAnswer:",
+  "checks": [
+   "max_words"
+  ],
+  "limit": 6,
+  "expect_phrase": "alternative"
+ },
+ {
+  "id": 48,
+  "category": "fine_role",
+  "prompt": "Under Section 94 of the Bharatiya Nyaya Sanhita, 2023, is a fine an ALTERNATIVE to imprisonment, ADDITIONAL to it, or the ONLY punishment? Answer with one word.\nAnswer:",
+  "checks": [
+   "max_words"
+  ],
+  "limit": 6,
+  "expect_phrase": "alternative"
+ },
+ {
+  "id": 49,
+  "category": "fine_role",
+  "prompt": "Under Section 351 of the Bharatiya Nyaya Sanhita, 2023, is a fine an ALTERNATIVE to imprisonment, ADDITIONAL to it, or the ONLY punishment? Answer with one word.\nAnswer:",
+  "checks": [
+   "max_words"
+  ],
+  "limit": 6,
+  "expect_phrase": "alternative"
+ },
+ {
+  "id": 50,
+  "category": "fine_role",
+  "prompt": "Under Section 325 of the Bharatiya Nyaya Sanhita, 2023, is a fine an ALTERNATIVE to imprisonment, ADDITIONAL to it, or the ONLY punishment? Answer with one word.\nAnswer:",
+  "checks": [
+   "max_words"
+  ],
+  "limit": 6,
+  "expect_phrase": "alternative"
+ },
+ {
+  "id": 51,
+  "category": "fine_role",
+  "prompt": "Under Section 304 of the Bharatiya Nyaya Sanhita, 2023, is a fine an ALTERNATIVE to imprisonment, ADDITIONAL to it, or the ONLY punishment? Answer with one word.\nAnswer:",
+  "checks": [
+   "max_words"
+  ],
+  "limit": 6,
+  "expect_phrase": "additional"
+ },
+ {
+  "id": 52,
+  "category": "fine_role",
+  "prompt": "Under Section 141 of the Bharatiya Nyaya Sanhita, 2023, is a fine an ALTERNATIVE to imprisonment, ADDITIONAL to it, or the ONLY punishment? Answer with one word.\nAnswer:",
+  "checks": [
+   "max_words"
+  ],
+  "limit": 6,
+  "expect_phrase": "additional"
+ },
+ {
+  "id": 53,
+  "category": "fine_role",
+  "prompt": "Under Section 145 of the Bharatiya Nyaya Sanhita, 2023, is a fine an ALTERNATIVE to imprisonment, ADDITIONAL to it, or the ONLY punishment? Answer with one word.\nAnswer:",
+  "checks": [
+   "max_words"
+  ],
+  "limit": 6,
+  "expect_phrase": "additional"
+ },
+ {
+  "id": 54,
+  "category": "fine_role",
+  "prompt": "Under Section 188 of the Bharatiya Nyaya Sanhita, 2023, is a fine an ALTERNATIVE to imprisonment, ADDITIONAL to it, or the ONLY punishment? Answer with one word.\nAnswer:",
+  "checks": [
+   "max_words"
+  ],
+  "limit": 6,
+  "expect_phrase": "additional"
+ },
+ {
+  "id": 55,
+  "category": "fine_role",
+  "prompt": "Under Section 109 of the Bharatiya Nyaya Sanhita, 2023, is a fine an ALTERNATIVE to imprisonment, ADDITIONAL to it, or the ONLY punishment? Answer with one word.\nAnswer:",
+  "checks": [
+   "max_words"
+  ],
+  "limit": 6,
+  "expect_phrase": "additional"
+ },
+ {
+  "id": 56,
+  "category": "fine_role",
+  "prompt": "Under Section 98 of the Bharatiya Nyaya Sanhita, 2023, is a fine an ALTERNATIVE to imprisonment, ADDITIONAL to it, or the ONLY punishment? Answer with one word.\nAnswer:",
+  "checks": [
+   "max_words"
+  ],
+  "limit": 6,
+  "expect_phrase": "additional"
+ },
+ {
+  "id": 57,
+  "category": "fine_role",
+  "prompt": "Under Section 314 of the Bharatiya Nyaya Sanhita, 2023, is a fine an ALTERNATIVE to imprisonment, ADDITIONAL to it, or the ONLY punishment? Answer with one word.\nAnswer:",
+  "checks": [
+   "max_words"
+  ],
+  "limit": 6,
+  "expect_phrase": "additional"
+ },
+ {
+  "id": 58,
+  "category": "fine_role",
+  "prompt": "Under Section 249 of the Bharatiya Nyaya Sanhita, 2023, is a fine an ALTERNATIVE to imprisonment, ADDITIONAL to it, or the ONLY punishment? Answer with one word.\nAnswer:",
+  "checks": [
+   "max_words"
+  ],
+  "limit": 6,
+  "expect_phrase": "additional"
+ },
+ {
+  "id": 59,
+  "category": "fine_role",
+  "prompt": "Under Section 65 of the Bharatiya Nyaya Sanhita, 2023, is a fine an ALTERNATIVE to imprisonment, ADDITIONAL to it, or the ONLY punishment? Answer with one word.\nAnswer:",
+  "checks": [
+   "max_words"
+  ],
+  "limit": 6,
+  "expect_phrase": "additional"
+ },
+ {
+  "id": 60,
+  "category": "fine_role",
+  "prompt": "Under Section 283 of the Bharatiya Nyaya Sanhita, 2023, is a fine an ALTERNATIVE to imprisonment, ADDITIONAL to it, or the ONLY punishment? Answer with one word.\nAnswer:",
+  "checks": [
+   "max_words"
+  ],
+  "limit": 6,
+  "expect_phrase": "additional"
+ },
+ {
+  "id": 61,
+  "category": "comparison",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, which section carries the longer maximum sentence: Section 316 (criminal breach of trust) or Section 122 (voluntarily causing hurt or grievous hurt on provocation)? Answer with the section number only.\nAnswer:",
+  "checks": [
+   "only_number"
+  ],
+  "expect_phrase": "316"
+ },
+ {
+  "id": 62,
+  "category": "comparison",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, which section carries the longer maximum sentence: Section 215 (refusing to sign statement) or Section 191 (rioting)? Answer with the section number only.\nAnswer:",
+  "checks": [
+   "only_number"
+  ],
+  "expect_phrase": "191"
+ },
+ {
+  "id": 63,
+  "category": "comparison",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, which section carries the longer maximum sentence: Section 215 (refusing to sign statement) or Section 224 (threat of injury to public servant)? Answer with the section number only.\nAnswer:",
+  "checks": [
+   "only_number"
+  ],
+  "expect_phrase": "224"
+ },
+ {
+  "id": 64,
+  "category": "comparison",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, which section carries the longer maximum sentence: Section 143 (trafficking of person) or Section 356 (defamation)? Answer with the section number only.\nAnswer:",
+  "checks": [
+   "only_number"
+  ],
+  "expect_phrase": "143"
+ },
+ {
+  "id": 65,
+  "category": "comparison",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, which section carries the longer maximum sentence: Section 324 (mischief) or Section 350 (making a false mark upon any receptacle containing goods)? Answer with the section number only.\nAnswer:",
+  "checks": [
+   "only_number"
+  ],
+  "expect_phrase": "350"
+ },
+ {
+  "id": 66,
+  "category": "comparison",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, which section carries the longer maximum sentence: Section 303 (theft) or Section 338 (forgery of valuable security, will, etc)? Answer with the section number only.\nAnswer:",
+  "checks": [
+   "only_number"
+  ],
+  "expect_phrase": "338"
+ },
+ {
+  "id": 67,
+  "category": "comparison",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, which section carries the longer maximum sentence: Section 224 (threat of injury to public servant) or Section 337 (forgery of record of court or of public register, etc)? Answer with the section number only.\nAnswer:",
+  "checks": [
+   "only_number"
+  ],
+  "expect_phrase": "337"
+ },
+ {
+  "id": 68,
+  "category": "comparison",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, which section carries the longer maximum sentence: Section 141 (importation of girl or boy from foreign country) or Section 185 (erasure of mark denoting that stamp has been used)? Answer with the section number only.\nAnswer:",
+  "checks": [
+   "only_number"
+  ],
+  "expect_phrase": "141"
+ },
+ {
+  "id": 69,
+  "category": "comparison",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, which section carries the longer maximum sentence: Section 202 (public servant unlawfully engaging in trade) or Section 215 (refusing to sign statement)? Answer with the section number only.\nAnswer:",
+  "checks": [
+   "only_number"
+  ],
+  "expect_phrase": "202"
+ },
+ {
+  "id": 70,
+  "category": "comparison",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, which section carries the longer maximum sentence: Section 96 (procuration of child) or Section 329 (criminal trespass and house-trespass)? Answer with the section number only.\nAnswer:",
+  "checks": [
+   "only_number"
+  ],
+  "expect_phrase": "96"
+ },
+ {
+  "id": 71,
+  "category": "comparison",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, which section carries the longer maximum sentence: Section 184 (using government stamp known to have been before used) or Section 146 (unlawful compulsory labour)? Answer with the section number only.\nAnswer:",
+  "checks": [
+   "only_number"
+  ],
+  "expect_phrase": "184"
+ },
+ {
+  "id": 72,
+  "category": "comparison",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, which section carries the longer maximum sentence: Section 337 (forgery of record of court or of public register, etc) or Section 296 (obscene acts and songs)? Answer with the section number only.\nAnswer:",
+  "checks": [
+   "only_number"
+  ],
+  "expect_phrase": "337"
+ },
+ {
+  "id": 73,
+  "category": "comparison",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, which section carries the longer maximum sentence: Section 276 (adulteration of drugs) or Section 254 (penalty for harbouring robbers or dacoits)? Answer with the section number only.\nAnswer:",
+  "checks": [
+   "only_number"
+  ],
+  "expect_phrase": "254"
+ },
+ {
+  "id": 74,
+  "category": "comparison",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, which section carries the longer maximum sentence: Section 349 (selling goods marked with a counterfeit property mark) or Section 278 (sale of drug as a different drug or preparation)? Answer with the section number only.\nAnswer:",
+  "checks": [
+   "only_number"
+  ],
+  "expect_phrase": "349"
+ },
+ {
+  "id": 75,
+  "category": "comparison",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, which section carries the longer maximum sentence: Section 173 (punishment for bribery) or Section 324 (mischief)? Answer with the section number only.\nAnswer:",
+  "checks": [
+   "only_number"
+  ],
+  "expect_phrase": "173"
+ },
+ {
+  "id": 76,
+  "category": "comparison",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, which section carries the longer maximum sentence: Section 110 (attempt to commit culpable homicide) or Section 126 (wrongful restraint)? Answer with the section number only.\nAnswer:",
+  "checks": [
+   "only_number"
+  ],
+  "expect_phrase": "110"
+ },
+ {
+  "id": 77,
+  "category": "comparison",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, which section carries the longer maximum sentence: Section 288 (negligent conduct with respect to explosive substance) or Section 96 (procuration of child)? Answer with the section number only.\nAnswer:",
+  "checks": [
+   "only_number"
+  ],
+  "expect_phrase": "96"
+ },
+ {
+  "id": 78,
+  "category": "comparison",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, which section carries the longer maximum sentence: Section 356 (defamation) or Section 329 (criminal trespass and house-trespass)? Answer with the section number only.\nAnswer:",
+  "checks": [
+   "only_number"
+  ],
+  "expect_phrase": "356"
+ },
+ {
+  "id": 79,
+  "category": "comparison",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, which section carries the longer maximum sentence: Section 324 (mischief) or Section 96 (procuration of child)? Answer with the section number only.\nAnswer:",
+  "checks": [
+   "only_number"
+  ],
+  "expect_phrase": "96"
+ },
+ {
+  "id": 80,
+  "category": "comparison",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, which section carries the longer maximum sentence: Section 286 (negligent conduct with respect to poisonous substance) or Section 347 (counterfeiting a property mark)? Answer with the section number only.\nAnswer:",
+  "checks": [
+   "only_number"
+  ],
+  "expect_phrase": "347"
+ },
+ {
+  "id": 81,
+  "category": "comparison",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, which section carries the longer maximum sentence: Section 291 (negligent conduct with respect to animal) or Section 350 (making a false mark upon any receptacle containing goods)? Answer with the section number only.\nAnswer:",
+  "checks": [
+   "only_number"
+  ],
+  "expect_phrase": "350"
+ },
+ {
+  "id": 82,
+  "category": "comparison",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, which section carries the longer maximum sentence: Section 310 (dacoity) or Section 223 (disobedience to order duly promulgated by public servant)? Answer with the section number only.\nAnswer:",
+  "checks": [
+   "only_number"
+  ],
+  "expect_phrase": "310"
+ },
+ {
+  "id": 83,
+  "category": "comparison",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, which section carries the longer maximum sentence: Section 318 (cheating) or Section 89 (causing miscarriage without woman’s consent)? Answer with the section number only.\nAnswer:",
+  "checks": [
+   "only_number"
+  ],
+  "expect_phrase": "89"
+ },
+ {
+  "id": 84,
+  "category": "comparison",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, which section carries the longer maximum sentence: Section 88 (causing miscarriage) or Section 148 (conspiracy to commit offences punishable by section 147)? Answer with the section number only.\nAnswer:",
+  "checks": [
+   "only_number"
+  ],
+  "expect_phrase": "148"
+ },
+ {
+  "id": 85,
+  "category": "comparison",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, which section carries the longer maximum sentence: Section 319 (cheating by personation) or Section 146 (unlawful compulsory labour)? Answer with the section number only.\nAnswer:",
+  "checks": [
+   "only_number"
+  ],
+  "expect_phrase": "319"
+ },
+ {
+  "id": 86,
+  "category": "comparison",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, which section carries the longer maximum sentence: Section 240 (giving false information respecting an offence committed) or Section 329 (criminal trespass and house-trespass)? Answer with the section number only.\nAnswer:",
+  "checks": [
+   "only_number"
+  ],
+  "expect_phrase": "240"
+ },
+ {
+  "id": 87,
+  "category": "comparison",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, which section carries the longer maximum sentence: Section 336 (forgery) or Section 122 (voluntarily causing hurt or grievous hurt on provocation)? Answer with the section number only.\nAnswer:",
+  "checks": [
+   "only_number"
+  ],
+  "expect_phrase": "336"
+ },
+ {
+  "id": 88,
+  "category": "comparison",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, which section carries the longer maximum sentence: Section 150 (concealing with intent to facilitate design to wage war) or Section 248 (false charge of offence made with intent to injure)? Answer with the section number only.\nAnswer:",
+  "checks": [
+   "only_number"
+  ],
+  "expect_phrase": "150"
+ },
+ {
+  "id": 89,
+  "category": "comparison",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, which section carries the longer maximum sentence: Section 194 (affray) or Section 162 (abetment of such assault, if assault committed)? Answer with the section number only.\nAnswer:",
+  "checks": [
+   "only_number"
+  ],
+  "expect_phrase": "162"
+ },
+ {
+  "id": 90,
+  "category": "comparison",
+  "prompt": "Under the Bharatiya Nyaya Sanhita, 2023, which section carries the longer maximum sentence: Section 191 (rioting) or Section 173 (punishment for bribery)? Answer with the section number only.\nAnswer:",
+  "checks": [
+   "only_number"
+  ],
+  "expect_phrase": "191"
+ }
+]
