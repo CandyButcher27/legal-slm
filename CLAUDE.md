@@ -1391,3 +1391,60 @@ string convention that silently never happens.
 OPEN QUESTION FOR THE ORGANISERS: what stopping criterion does the official
 Level-2 harness use? If it cuts at a newline or takes the first sentence, our
 own 11.1% is pessimistic against it. Ours scores the whole generation.
+
+## format_v1 repeated A4's mistake, and the paired test found it (2026-09-12)
+
+`sft_fmt_v1.pt` (full FT, 3 epochs, lr 3e-5, 2,531 items) against the
+pre-registered base:
+
+    truncated            100%  ->   0%     the end-of-text fix, complete
+    L2 instruction      11.1%  -> 30.6%    z = +2.03
+    extraction POSITIVE  0/90  -> 63/90    max_words 65%, only_number 80%
+
+    extraction correct  27.8%  -> 11.1%    McNemar EXACT two-sided p = 0.0007
+    scenario section    25.4%  -> 19.7%
+    scenario punishment 33.8%  ->  7.0%
+    sections invented       0  ->     2
+
+The format deficit is fixable. The recipe as run is not shippable.
+
+### The cause, found by reading the 17 items the base got right and v1 lost
+
+Their mean output fell from 66.1 words to 7.6. One example is the whole story:
+
+    Q  most severe punishment Section 152 allows? Three words or fewer.
+    base  "...the punishment of death."                            RIGHT
+    v1    'Section 152 ... is headed "Assault or criminal force
+           in attempt to wrongfully confine a person".'            WRONG
+
+That is the TRAINING TEMPLATE emitted verbatim for an unrelated question.
+`build_format_sft.py` generated 2,109 legal items from ONE sentence schema --
+`Section N of the ACT is headed "X"` -- spread across five constraint
+categories, so the model learned "when asked anything legal, emit that
+sentence". Exactly the uniform-template failure this project recorded against
+A4 v4 a few hours earlier, reproduced in a different guise by the file whose
+own docstring criticises it.
+
+Fixed in v2: five paraphrase forms for the heading sentence and three each for
+chapter and commencement, selected by hashing the section id so a given section
+reads the same way in every category. Distinct four-word openings across the
+legal half went from about one to 369, largest cluster 180 of 2,093.
+
+### PER-ITEM REPORTS ARE WHAT MADE THIS FINDABLE
+
+The unpaired two-proportion z gave -2.89. The exact McNemar on the same 90
+items gives p = 0.0007 (17 lost, 2 gained), because pairing discards the 64
+items both models fail and the 7 both get right. Aggregates alone could not
+have produced that, and could never have shown WHICH items moved or what the
+model actually emitted. `push_reports.py` now sends reports to the Hub for this
+reason.
+
+### A scorer bug found on the way, which changed nothing
+
+`correctness()` tested `expect_phrase` and ignored `alt_phrase`, which the
+items carry ("ten year" beside "10 year"). A model answering "ten years" was
+scored wrong for a correct answer -- and that penalises terse, prose-number
+models specifically, i.e. exactly what format tuning produces, so the bug
+biased the comparison it was being used to make. Fixed. It moves base 24->25
+and v1 9->10 of 90, and leaves McNemar at p = 0.0007. Worth having found;
+not the explanation.

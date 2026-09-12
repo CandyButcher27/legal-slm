@@ -279,7 +279,16 @@ def correctness(out, it):
     if it.get("expect_section"):
         return it["expect_section"] in {m.group(1) for m in SECTION.finditer(out)}
     if it.get("expect_phrase"):
-        return it["expect_phrase"].lower() in out.lower()
+        # ACCEPT THE SPELLED-OUT FORM. The items carry `alt_phrase` ("ten year"
+        # beside "10 year") and this function ignored it, so a model answering
+        # "ten years" was scored wrong for a correct answer. That silently
+        # penalises exactly the models that write prose numbers, which is what
+        # a format-tuned model starts doing -- the bug therefore biased the
+        # comparison it was being used to make.
+        lo = out.lower()
+        cands = [it["expect_phrase"]] + [it[k] for k in ("alt_phrase", "alt_phrase2")
+                                         if it.get(k)]
+        return any(c.lower() in lo for c in cands)
     return None
 
 

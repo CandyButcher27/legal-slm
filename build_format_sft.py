@@ -48,7 +48,7 @@ memorisation of the test.
 Usage:
     python build_format_sft.py --out data/r2/format_v1.jsonl
 """
-import argparse, json, random, re, sys, io
+import argparse, hashlib, json, random, re, sys, io
 from pathlib import Path
 
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -237,14 +237,41 @@ def build(kg, rng, want_legal=True):
              if e.get("code") in ("bns", "bnss", "bsa") and e.get("heading")]
     rng.shuffle(legal)
 
+    # PARAPHRASE, BECAUSE ONE TEMPLATE REPEATED 2,109 TIMES IS WHAT BROKE v1.
+    # Every legal item in v1 opened with the same sentence form, so the model
+    # learned "when asked anything legal, emit that sentence" -- and answered
+    # "most severe punishment Section 152 allows?" with section 152's HEADING,
+    # verbatim in the training pattern. Extraction fell 27.8% -> 11.1%,
+    # McNemar p = 0.0007. That is the same uniform-template failure this file's
+    # own docstring criticises A4 for, reproduced here in a different guise.
+    #
+    # The variant is chosen by hashing the section id, so it is deterministic
+    # and a given section always reads the same way across categories.
+
     def legal_bank(e):
         """Sentences built ONLY from graph fields, so no item asserts a fact the
         graph does not hold -- the same rule A4 follows."""
-        b = ['Section %s of the %s is headed "%s"' % (e["section"], act_of(e), e["heading"])]
+        sec, act, hd = e["section"], act_of(e), e["heading"]
+        h = int(hashlib.blake2b(("%s:%s" % (act, sec)).encode(),
+                                digest_size=4).hexdigest(), 16)
+        forms = [
+            'Section %s of the %s is headed "%s"' % (sec, act, hd),
+            'The heading of section %s of the %s is "%s"' % (sec, act, hd),
+            'Section %s of the %s carries the title "%s"' % (sec, act, hd),
+            'Under the %s, section %s is titled "%s"' % (act, sec, hd),
+            'In the %s, "%s" is the heading of section %s' % (act, hd, sec),
+        ]
+        b = [forms[h % len(forms)]]
         if e.get("chapter"):
-            b.append("It falls within " + re.sub(r"\s+", " ", e["chapter"]).strip())
+            ch = re.sub(r"\s+", " ", e["chapter"]).strip()
+            b.append([("It falls within " + ch),
+                      ("The section sits in " + ch),
+                      (ch + " is the chapter containing it")][h % 3])
         if e.get("in_force_from"):
-            b.append("The provision has effect from " + e["in_force_from"])
+            d = e["in_force_from"]
+            b.append([("The provision has effect from " + d),
+                      ("It came into force on " + d),
+                      ("Commencement was on " + d)][h % 3])
         b.append("It is part of the 2023 recodification of Indian criminal law")
         return b
 
