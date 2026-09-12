@@ -174,20 +174,20 @@ fi
 echo "  all checks passed"
 
 if [ "${1:-}" = "--go" ]; then
-cat <<CMD
-
-  Run inside tmux. NEVER 'tmux kill-server' on this box -- it is shared.
-
-    tmux new -s slot2
-    python train.py \\
-      --resume $CK --reset-data-position \\
-      --shards $SHARDS --tokenizer $TOKJSON \\
-      --end-by 2026-09-13T15:45 --decay-frac 0.18 \
-      --eval-dir $WORK/eval \\
-      --compile --out $WORK/ckpt --ckpt-prefix r2_ \\
-      --hf-repo $REPO_MODEL
-
-  --compile was worth 69% throughput and 30 GB in Round 1; a short test
-  understates it because compilation time sits inside the average.
-CMD
+    # Printed as ONE line on purpose. A backslash-continued block inside an
+    # unquoted heredoc has its continuations eaten before it reaches the
+    # terminal, so the pretty version arrives mangled and half-joined. One
+    # line copies and pastes correctly every time.
+    echo
+    echo "  Run inside tmux. NEVER 'tmux kill-server' on this box -- it is shared."
+    echo
+    echo "    tmux new -s slot2"
+    echo
+    printf '    python train.py --resume %s --reset-data-position --shards %s --tokenizer %s --end-by 2026-09-13T15:45 --decay-frac 0.18 --eval-dir %s --compile --out %s --ckpt-prefix r2_ --hf-repo %s
+'         "$CK" "$SHARDS" "$TOKJSON" "$WORK/eval" "$WORK/ckpt" "$REPO_MODEL"
+    echo
+    echo "  --compile was worth 69% throughput and 30 GB in Round 1; a short"
+    echo "  test understates it because compilation sits inside the average."
+    echo "  --ckpt-prefix r2_ keeps Round 1's predecay.pt/final.pt untouched:"
+    echo "  push() uses the basename as the filename in the Hub repo."
 fi
