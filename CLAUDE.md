@@ -1600,3 +1600,50 @@ number of that day -- while emitting judgment boilerplate for every criminal
 scenario. Selection on the aggregate metric would have shipped it. That is
 Session 9's "one number collapses very different failure modes", measured on
 this project's own model, and it stands without the memorisation claim.
+
+## Slot-2 CPU rehearsal — passed, and found two things (2026-09-13)
+
+Run on the laptop against `predecay.pt` with the optimizer state stripped
+(3.99 GB -> 1.33 GB; the resume guards it with `if "optimizer" in ck`), one
+shard, two minutes, CPU only.
+
+    resumed ...: step 55,999, 11.01B tokens seen
+    tok    shard head verified: <|doc:commentary|> <|court:na|> ...
+    [resume] data_progress 90.2% -> 0.0% (--reset-data-position)
+    resume state: data at 0.0% of the corpus, RNG streams restored
+    clock  decay starts at +00:01:38 | end at +00:02:00     (0.82 x 120s, correct)
+    PRE-DECAY checkpoint -> rehearsal_predecay.pt (3.99 GB)
+
+`predecay.pt` carries `data_progress = 0.9018`. Without the flag a six-hour
+resume therefore walks 0.9018 -> 1.00 and spends the WHOLE slot on the last
+9.8% of the corpus -- the anneal region -- when Round 1's 1h45 of anneal
+already cost 8 points on outcome prediction.
+
+### train.py has no --device flag
+
+It auto-detects, so on this laptop it takes the MX450 -- the GPU that has
+hard-reset this machine twice under load. Force CPU with
+`CUDA_VISIBLE_DEVICES=""` on the command. (That restriction on not touching
+the variable applies to the shared H200 box, not here.) Note the banner still
+prints "gpu cuda:0 = NVIDIA GeForce MX450" while reporting "0 device(s)
+visible"; 22 tok/s and 6.9 GB RSS confirm it really ran on CPU.
+
+### THE OVERLAY IS EFFECTIVELY A NO-OP
+
+Loss on the overlay shard is 0.4922, against Round 1's final 1.9966 on the
+general corpus. The model already predicts that content almost perfectly --
+statutes it saw at 12x and format items repeated 30x are close to memorised --
+so the gradient is small. The overlay is not merely 0.09% of the run by volume;
+it carries little signal per token on top of that.
+
+State this rather than let the overlay stand as a reason for the slot. The
+slot's value is the CORRECTED DECAY: --reset-data-position plus --decay-frac
+0.18, fixing a measured regression. The overlay is a rounding error.
+
+### The eval-dir warning appeared exactly as predicted
+
+    bpb    no per-slice sets found — forgetting cannot be tracked
+
+Confirming that a missing --eval-dir silently drops per-slice bits-per-byte,
+which is the trace that made Round 1's anneal transition visible at all.
+`bootstrap_slot2.sh` now checks for it.
