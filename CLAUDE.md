@@ -1314,3 +1314,36 @@ same phrasing. Collisions are dropped and printed; above 1% of the set the build
 refuses outright, because that would mean the file is mirroring the test rather
 than teaching the skill. Hold out PHRASING, not subject matter: the eval's
 topics may recur, its exact prompts may not.
+
+## A4 v4 SFT is a NET NEGATIVE — measured 2026-09-12
+
+`sft_a4v4.pt` (full fine-tune, lr 3e-5, 3 epochs, 17,164 A4 v4 items, stopped at
+step ~6000/6309 when Colab disconnected) scored against the pre-registered
+base-model numbers:
+
+                            base      sft_a4v4
+    extraction  correct    26.7%       14.4%     -12.3 points
+    extraction  all checks  0.0%        0.0%     unchanged
+    scenario    correct sec 25.4%       25.4%    18/71 both
+    scenario    punishment     -        33.8%    no pre-registered baseline
+
+Roughly 2 sigma on the extraction drop (n=90, unpaired estimate). NOT an
+undertraining artefact: the checkpoint is 95% through with the LR at its floor.
+NOT a mis-loaded checkpoint either -- extraction moved, so the SFT weights were
+certainly in place; the scenario flatness is real.
+
+Every format check stayed at zero (`max_words` 0/60, `only_number` 0/30), so
+17k items of answer-shaped training taught nothing transferable about obeying a
+format. A4's templates are uniform, which is what makes them safe (no item
+asserts a fact the graph does not hold) and also what makes them useless as
+format instruction: there is only one shape in the whole set.
+
+THE ONE POSITIVE: 121 sections emitted, ZERO invented. The model retrieves the
+wrong real provision rather than fabricating one -- the better failure mode for
+a legal model, and worth stating whenever the 25.4% is quoted.
+
+CONSEQUENCE: A4 v4 does not earn weight in the Round 2 pretraining mix. This is
+the SAME divergence Round 1 recorded -- BPB improved on all four slices while
+outcome prediction lost 8 points. Two independent instances now, in opposite
+directions, of the training objective and the downstream task disagreeing.
+Score any post-training on the downstream tasks, never on held-out loss alone.
