@@ -126,7 +126,7 @@ class LoRALinear:
         return n
 
 
-def build(items, tok, seq_len, mask_prompt, strict=True):
+def build(items, tok, seq_len, mask_prompt, strict=True, add_eot=True):
     """Tokenise each item, returning ids and a per-token loss mask.
 
     THE MARKER IS A STRING CONVENTION, NOT A TOKEN, so it can drift without
@@ -143,6 +143,18 @@ def build(items, tok, seq_len, mask_prompt, strict=True):
         against its own intent
     """
     out, no_mark, unexpected, too_long = [], [], [], 0
+    # THE MODEL WAS NEVER TAUGHT TO STOP. Measured on the Level-2 set, 36 of 36
+    # generations ran to --max-new without once emitting <|endoftext|>, and the
+    # extraction set asked for 5-12 words and got 56-77. Pretraining appended
+    # eot, but only between DOCUMENTS, so the model learned it as "a long
+    # document ended", never as "the answer is complete". Nothing in this file
+    # referenced the token at all, so no amount of format data fed through here
+    # could have taught the behaviour that every length and count constraint
+    # depends on.
+    eot = tok.token_to_id("<|endoftext|>") if add_eot else None
+    if add_eot and eot is None:
+        raise SystemExit("sft: tokenizer has no <|endoftext|> id; pass --no-eot "
+                         "only if you intend to train a model that never stops")
     for it in items:
         kind = it.get("kind")
         qa = is_qa(kind)
@@ -154,6 +166,8 @@ def build(items, tok, seq_len, mask_prompt, strict=True):
             unexpected.append(kind)
         text = (TAGS_QA if qa else TAGS) + it["text"]
         ids = tok.encode(text, add_special_tokens=False).ids
+        if eot is not None:
+            ids = ids + [eot]          # trained on, never masked -- see below
         if len(ids) > seq_len:
             too_long += 1
             continue                       # skip rather than truncate an answer
@@ -224,6 +238,12 @@ def main():
                          "tied weights that is the output head as well, so it "
                          "adds 33.5M trainable parameters and stops being LoRA "
                          "in any meaningful sense.")
+    ap.add_argument("--no-eot", dest="add_eot", action="store_false",
+                    default=True,
+                    help="do NOT append <|endoftext|> to each item. The default "
+                         "appends it and trains on it, which is what teaches the "
+                         "model to stop; without it every length-constrained "
+                         "check fails by construction.")
     ap.add_argument("--mask-prompt", action="store_true", default=True)
     ap.add_argument("--no-mask-prompt", dest="mask_prompt", action="store_false")
     ap.add_argument("--no-strict-mask", dest="strict_mask",
@@ -298,8 +318,8 @@ def main():
     if a.limit:
         rows = rows[:a.limit]
     held, rows = rows[:a.holdout], rows[a.holdout:]
-    data = build(rows, tok, a.seq_len, a.mask_prompt, a.strict_mask)
-    hold = build(held, tok, a.seq_len, a.mask_prompt, a.strict_mask)
+    data = build(rows, tok, a.seq_len, a.mask_prompt, a.strict_mask, a.add_eot)
+    hold = build(held, tok, a.seq_len, a.mask_prompt, a.strict_mask, a.add_eot)
     print(f"  {len(data):,} training items, {len(hold):,} held out "
           f"({'answer-only loss' if a.mask_prompt else 'whole-sequence loss'})")
 

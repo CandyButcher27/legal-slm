@@ -1347,3 +1347,47 @@ the SAME divergence Round 1 recorded -- BPB improved on all four slices while
 outcome prediction lost 8 points. Two independent instances now, in opposite
 directions, of the training objective and the downstream task disagreeing.
 Score any post-training on the downstream tasks, never on held-out loss alone.
+
+## The eval was sound; interrogating it found a training bug (2026-09-12)
+
+A fair challenge to the 0/90 and 11.1% results: did the harness actually run?
+Checked rather than defended, and the answer is in two halves.
+
+### The harness is correct
+
+`instruction_eval.gen()` breaks on `<|endoftext|>`, so `truncated` reflects the
+model, not a failure to stop generating. Re-scoring every base-model row with
+the truncation guard FORCED OFF changes nothing -- every zero stays zero:
+
+    word_limit   max_words        0/6 -> 0/6      asked 5-12 words, got 56-77
+    sentence_count exact_sentences 0/6 -> 0/6
+    point_count  exact_points     0/6 -> 0/6
+    json         valid_json       0/6 -> 0/6     (no truncation guard anyway)
+    transform    is_upper/is_lower 0/1 each      (no truncation guard anyway)
+
+The model overshot the word limits by 5-11x. Truncation was never the story.
+
+### But 36 of 36 generations were truncated, and THAT is the finding
+
+The model never once emitted `<|endoftext|>` within 90 tokens. It has never
+been taught to stop -- and stopping is a prerequisite for every length and
+count constraint.
+
+`sft.py` CONTAINED NO REFERENCE TO THE TOKEN AT ALL. Items were tokenised as
+`TAGS + text` with no terminator, so the loss never trained the behaviour.
+`pack_corpus` does append eot, but only between DOCUMENTS, so pretraining
+taught "a long document ended", never "the answer is complete".
+
+Consequence, and the reason this matters more than the A4 result: feeding
+`format_v1.jsonl` through the unfixed `sft.py` would ALSO have taught nothing
+about stopping, and every length-constrained check would have stayed at zero
+however much format data we added. The generator would have looked broken.
+
+Fixed: `build()` appends `<|endoftext|>` to every item and leaves it UNMASKED,
+so it is trained on; `--no-eot` opts out. Verified on five items: last id is
+the eot id with mask 1. Same bug class as the answer-marker mismatch -- a
+string convention that silently never happens.
+
+OPEN QUESTION FOR THE ORGANISERS: what stopping criterion does the official
+Level-2 harness use? If it cuts at a newline or takes the first sentence, our
+own 11.1% is pessimistic against it. Ours scores the whole generation.
