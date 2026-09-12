@@ -6,10 +6,22 @@
 # the cost of a check that never fires is a few seconds and the cost of a
 # missing one is the whole slot.
 #
-#   bash bootstrap_slot2.sh          # verify only, changes nothing
-#   bash bootstrap_slot2.sh --go     # verify, then print the exact train command
+#   bash bootstrap_slot2.sh --data-only   # BEFORE the slot: stage and verify data,
+#                                         # skipping every GPU check
+#   bash bootstrap_slot2.sh               # verify everything, changes nothing
+#   bash bootstrap_slot2.sh --go          # verify, then print the train command
+#
+# --data-only exists because the 28 GB download does not need the GPU and should
+# not be paid for out of a six-hour slot. The allocation is a systemd cgroup
+# DeviceAllow, not a login restriction -- /dev/nvidia* read crw-rw-rw- while
+# access was denied -- so the box is reachable beforehand and the transfer can
+# run then. Without this flag the GPU check fails first and exits before saying
+# anything about the data.
 #
 set -uo pipefail
+
+DATA_ONLY=0
+for arg in "$@"; do [ "$arg" = "--data-only" ] && DATA_ONLY=1; done
 
 REPO_MODEL=legalslm/legal-slm-336m
 REPO_SHARDS=legalslm/legal-slm-shards
@@ -26,6 +38,9 @@ echo "=== slot 2 bootstrap ==="
 echo
 
 # --------------------------------------------------------------- 1. the GPU
+if [ "$DATA_ONLY" -eq 1 ]; then
+    say "GPU checks" "SKIPPED (--data-only); re-run without it once the slot opens"
+else
 # The allocation is a systemd cgroup DeviceAllow, not file permissions:
 # /dev/nvidia* read crw-rw-rw- while access was denied. nvidia-smi succeeding
 # is NOT proof that torch can allocate.
@@ -54,6 +69,8 @@ if [ -n "${CUDA_VISIBLE_DEVICES:-}" ]; then
     bad "CUDA_VISIBLE_DEVICES" "set to '$CUDA_VISIBLE_DEVICES' -- unset it and use cuda:0"
 else
     say "CUDA_VISIBLE_DEVICES" "unset (correct)"
+fi
+
 fi
 
 # ------------------------------------------------------- 2. the HF token
@@ -170,6 +187,11 @@ echo
 if [ "$FAIL" -ne 0 ]; then
     echo "  NOT READY -- fix the FAIL lines above before starting."
     exit 1
+fi
+if [ "$DATA_ONLY" -eq 1 ]; then
+    echo "  data checks passed -- GPU not verified. Re-run without --data-only"
+    echo "  when the slot opens, then use --go for the command."
+    exit 0
 fi
 echo "  all checks passed"
 
