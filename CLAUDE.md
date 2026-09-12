@@ -1425,10 +1425,36 @@ sentence". Exactly the uniform-template failure this project recorded against
 A4 v4 a few hours earlier, reproduced in a different guise by the file whose
 own docstring criticises it.
 
-Fixed in v2: five paraphrase forms for the heading sentence and three each for
-chapter and commencement, selected by hashing the section id so a given section
-reads the same way in every category. Distinct four-word openings across the
-legal half went from about one to 369, largest cluster 180 of 2,093.
+v2 adds five paraphrase forms for the heading sentence and three each for
+chapter and commencement, hash-selected per section.
+
+IT DOES NOT FIX THE PROBLEM, and the first measurement claiming it did was
+wrong. That measurement counted distinct four-word openings without stripping
+list markers, and v1's openings all begin "Section {N} of the" -- so the SECTION
+NUMBER made them look diverse while the template was identical. It was measuring
+section-number variety.
+
+Measured on what the answers actually assert -- which graph fields appear, in
+what order:
+
+                     distinct openings   largest   FACT schemas   largest
+    format_v1              312          35 ( 2%)        7           26%
+    format_v2              271         297 (14%)        7           26%
+
+Identical on the schema measure. The failure was semantic, not lexical: asked
+for section 152's punishment, the model answered with its heading. v2 still
+teaches "legal question -> state the heading" in a quarter of its items, in
+different words.
+
+The real fix is to vary the FACT rather than the phrasing -- the graph holds 643
+`punished_by` relations, so word_limit and only_number items can answer with
+punishments and extraction items with cross-references. That is a change to the
+generator, not a paraphrase table, and it is not yet made.
+
+LESSON: a diversity metric can measure the wrong axis and report success. Check
+what the proxy is actually counting before trusting it -- here, surface strings
+varied because an identifier was embedded in them, while the structure they
+expressed did not vary at all.
 
 ### PER-ITEM REPORTS ARE WHAT MADE THIS FINDABLE
 
