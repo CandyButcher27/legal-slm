@@ -1538,3 +1538,65 @@ peft. Wrapping it is a day of work for numbers we already produce. The honest
 statement for the intake form is that our MCQ scoring is our own, with the
 normalisation named -- sum/mean/byte all measured and reported, since the
 reduction moved reading by 10 points.
+
+## A_lora's collapse: an attractor, not memorisation (2026-09-12)
+
+`A_lora_v1` (rank 16, alpha 32, lr 1e-4, 3 epochs, format_v1) emits
+"IN THE HIGH COURT OF JUDICATURE AT MADRAS DATED: 29.08.2006 CORAM: ...
+P.D.DINAKARAN" on 60 of 71 scenarios under GREEDY decoding, and scores
+0.0% on punishment with 192 invented section numbers out of 329 emitted.
+
+A first reading of this called it verbatim memorisation of a specific judgment
+and proposed presenting it as such. THAT WAS WRONG, and a bounded scan of the
+corpus says why:
+
+    "IN THE HIGH COURT OF JUDICATURE AT MADRAS"
+      highcourt__hc      1,881 / 39,190 sampled rows   4.8%
+      injudgements         342 / 11,970                2.9%
+      + "DINAKARAN"         12 / 11,970
+
+Nearly one in twenty High Court documents opens with that phrase. The model is
+reverting to the most frequent document-opening pattern in 12B tokens, not
+reciting a rare document. The judge and date are simply its likeliest
+continuation. The correct term is mode collapse onto a high-frequency
+attractor, and the memorisation claim would not have survived an evaluator
+checking it.
+
+### The ablation is clean and the data is implicated
+
+A and B differ in NOTHING but the training file -- same rank, alpha, lr,
+epochs, seed:
+
+    variant        extraction   McNemar p   invented   collapse   punishment
+    base             25/90          -         0/121      1/71        6.2%
+    fmt_v1 (full)     9/90       0.0004       2/121      0/71        7.0%
+    A_lora (v1)      16/90       0.064      192/329     60/71        0.0%
+    B_lora (v2)      19/90       0.21        26/104      1/71        0.0%
+
+Neither format_v1, format_v2 nor a4_v4 contains the string, so it did not come
+from the SFT data. B's extraction is statistically indistinguishable from the
+base (p = 0.21) and its collapse rate equals the base's.
+
+THIS ALSO REVERSES AN EARLIER RETRACTION. format_v2 was dismissed as "a
+paraphrase, not a remedy" because fact-schema diversity was unchanged at 26%.
+The ablation shows surface diversity alone prevents the collapse. The mechanism
+was wrong in both directions: first credited on a bad proxy, then dismissed
+because a better proxy did not move.
+
+### Still a hypothesis
+
+That format_v1 taught "legal prompt -> Section N ...", leaving no trained
+continuation for a fact-pattern prompt so the model falls through to the
+corpus's likeliest legal continuation, and that alpha/rank = 2 at lr 1e-4 --
+an effective step about 20x the full-FT rate -- sharpened the distribution
+enough for greedy decoding to land there every time. The data half is
+supported by the A/B ablation. The sharpening half is untested; variant D
+(rank 8, alpha 8, lr 3e-5) is the experiment.
+
+### What does not depend on any of that
+
+A_lora scored +16.7 points on L2 instruction compliance -- the best headline
+number of that day -- while emitting judgment boilerplate for every criminal
+scenario. Selection on the aggregate metric would have shipped it. That is
+Session 9's "one number collapses very different failure modes", measured on
+this project's own model, and it stands without the memorisation claim.
