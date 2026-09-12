@@ -145,6 +145,27 @@ if float(rt.get("data_progress", 0.0)) > 0.5:
 PY
 fi
 
+# ------------------------------------------------- 6. the BPB eval slices
+# train.py guards SliceVal with `os.path.isdir(a.eval_dir)`, so a missing
+# directory means per-slice bits-per-byte is SILENTLY not reported -- and the
+# per-slice trace is what made Round 1's anneal transition legible at all.
+# Default is data/eval2, which will not exist here, so it must be passed.
+EVALD=$WORK/eval
+N_PPL=$(ls "$EVALD"/ppl_*.json 2>/dev/null | wc -l)
+if [ "$N_PPL" -lt 1 ]; then
+    say "BPB eval slices" "none in $EVALD -- download with:"
+    echo "      huggingface-cli download legalslm/legal-slm-eval --repo-type dataset --local-dir $EVALD"
+    echo "      (not fatal: the run proceeds, but reports NO per-slice BPB)"
+else
+    say "BPB eval slices" "$N_PPL ppl_*.json in $EVALD"
+fi
+
+# --------------------------------------- 7. nothing of Round 1 gets clobbered
+# push() uses the BASENAME as the name in the Hub repo, so an empty or wrong
+# --ckpt-prefix would push predecay.pt / final.pt / model_bf16.pt straight over
+# Round 1's. predecay.pt is both this run's resume source and its fallback.
+say "ckpt prefix" "r2_ -> r2_predecay.pt, r2_final.pt (Round 1 untouched)"
+
 echo
 if [ "$FAIL" -ne 0 ]; then
     echo "  NOT READY -- fix the FAIL lines above before starting."
@@ -161,8 +182,9 @@ cat <<CMD
     python train.py \\
       --resume $CK --reset-data-position \\
       --shards $SHARDS --tokenizer $TOKJSON \\
-      --end-by 2026-09-13T15:45 --decay-frac 0.10 \\
-      --compile --out $WORK/ckpt --ckpt-prefix r2 \\
+      --end-by 2026-09-13T15:45 --decay-frac 0.18 \
+      --eval-dir $WORK/eval \\
+      --compile --out $WORK/ckpt --ckpt-prefix r2_ \\
       --hf-repo $REPO_MODEL
 
   --compile was worth 69% throughput and 30 GB in Round 1; a short test
