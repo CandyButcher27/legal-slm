@@ -174,7 +174,14 @@ def main():
                 json.load(io.open(a.scenarios, encoding="utf-8"))]
     scen = {"completion_template": COMPLETION,
             "instruction_template": INSTRUCTION,
-            "source": a.scenarios if os.path.exists(a.scenarios) else "builtin",
+            # POSIX-NORMALISED, because this string is HASHED into
+            # kit_version. os.path.join gives "data\r2\scenarios_v2.json"
+            # while the chain passes "data/r2/scenarios_v2.json", so the same
+            # 71 items exported two ways produced two different kit versions
+            # and the integrity check reported a kit change that had not
+            # happened. A check that cries wolf gets ignored.
+            "source": (a.scenarios.replace(os.sep, "/").replace("\\", "/")
+                       if os.path.exists(a.scenarios) else "builtin"),
             "items": [{"n": i, "facts": f, "expect_ipc": ipc,
                        "expect_bns": bns, "expect_punishment": pun}
                       for i, (f, ipc, bns, pun) in enumerate(rows, 1)]}
