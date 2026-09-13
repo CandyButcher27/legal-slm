@@ -92,6 +92,23 @@ def main():
                     help="score reports that already exist, run nothing")
     a = ap.parse_args()
 
+    # FAIL FAST ON THE DEVICE. Without this the loop runs every candidate,
+    # every eval fails identically on "Torch not compiled with CUDA enabled",
+    # and ten tracebacks bury the one line that matters. Colab hands out CPU
+    # runtimes without warning, so this is not a hypothetical.
+    if a.device.startswith("cuda") and not a.skip_eval:
+        try:
+            import torch
+            if not torch.cuda.is_available():
+                raise SystemExit(
+                    "\n  --device cuda requested but torch reports no CUDA."
+                    "\n  On Colab: Runtime -> Change runtime type -> T4 GPU."
+                    "\n  Or pass --device cpu, but five checkpoints over 90+71"
+                    "\n  items takes hours there rather than ~20 minutes.\n")
+            print("  device: %s\n" % torch.cuda.get_device_name(0))
+        except ImportError:
+            raise SystemExit("torch not installed")
+
     out = a.out_dir or os.path.join(a.work, "select")
     os.makedirs(out, exist_ok=True)
     tok = os.path.join(a.work, "shards", "bpe_32768_v2.json")
