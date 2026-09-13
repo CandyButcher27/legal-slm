@@ -276,6 +276,15 @@ def correctness(out, it):
     compliance number depend on legal correctness, which is the confusion this
     file exists to avoid.
     """
+    # STRIP THE ECHO FIRST. 52 of the 90 extraction items contain their own
+    # expected phrase in the PROMPT -- "for example \"3 years\"" in max_term,
+    # and fine_role asks "ALTERNATIVE ... ADDITIONAL ... or the ONLY" so every
+    # possible answer is in the question. A model that restates the prompt
+    # therefore scores correct knowing nothing, and the effect is not small:
+    # it turned a 20/90 baseline into 50/90 for the checkpoint that echoed
+    # most, and a p = 4e-05 "improvement" into p = 0.23. c_says_not_stated
+    # already stripped for exactly this reason; correctness did not.
+    out = strip_echo(out, it["prompt"]) if it.get("prompt") else out
     if it.get("expect_section"):
         return it["expect_section"] in {m.group(1) for m in SECTION.finditer(out)}
     if it.get("expect_phrase"):

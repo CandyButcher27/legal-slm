@@ -40,7 +40,12 @@ sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 # Pre-registered, measured on model_bf16.pt before any slot-2 checkpoint
 # existed. A baseline chosen after seeing the candidates is not a baseline.
-BASE_EXTR_CORRECT = 25          # of 90  = 27.8%
+# RE-BASELINED after the echo defect. 52 of the 90 items contain their own
+# expected phrase in the prompt, so a model that restates the question scored
+# correct knowing nothing. correctness() now strips the echo first; the base
+# falls 25 -> 20 and every slot-2 candidate falls further, because they echoed
+# more. The old 25 would make every comparison against it look worse than it is.
+BASE_EXTR_CORRECT = 20          # of 90  = 22.2%, echo-stripped
 BASE_SCEN_SECTION = 18          # of 71  = 25.4%
 BASE_INVENT_RATE = 2.9          # percent of emitted sections
 COLLAPSE_MARK = "JUDICATURE AT MADRAS"

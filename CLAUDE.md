@@ -1843,3 +1843,65 @@ Further checks, all clean: every document re-verified absent from the packed
 fingerprints; ZERO overlap with heldout_ids_v2 (so it is independent of the
 sets that built the existing evals) and zero with contaminated_ids; no exact
 duplicates within any slice.
+
+## THE EXTRACTION METRIC WAS MEASURING PROMPT ECHO (2026-09-13)
+
+Slot 2's five checkpoints looked like a clean monotone story: extraction
+50 -> 36 -> 22 across the decay, every adjacent pair significant, `step077324`
+beating the base at p = 4.13e-05. It was an artefact.
+
+    items whose OWN PROMPT contains their expected phrase:  52 of 90
+
+  max_term   'Give the number and the unit only, for example "3 years".'
+             and some items expect "3 year".
+  fine_role  'is a fine an ALTERNATIVE to imprisonment, ADDITIONAL to it, or
+             the ONLY punishment?' -- all three possible answers are in the
+             question, so ANY echo satisfies ANY expected phrase.
+
+`correctness()` tested `expect_phrase in out` on the raw output.
+`c_says_not_stated` had stripped the echo since it was written, for exactly
+this reason; `correctness` never did.
+
+                as scored   echo stripped   echoed
+    BASE          25/90        20/90        19/90
+    step077324    50/90        27/90        39/90   72% of its correct
+    step078667    36/90        24/90        31/90        answers were echoes
+    step080009    22/90        15/90        32/90
+
+    step077324 vs BASE        p = 4.13e-05  ->  0.23
+    step077324 vs step078667  p = 0.020     ->  0.736
+    step078667 vs step080009  p = 0.0066    ->  0.093
+
+NOTHING IS SIGNIFICANTLY DIFFERENT FROM ANYTHING once the echo is removed. The
+"monotone decline in extraction across the decay" was a monotone decline in
+prompt-echoing.
+
+### What this revises elsewhere
+
+    variant   as scored  stripped  paired vs BASE (stripped)
+    fmt_v1      10/90      10/90   p = 0.021  SIGNIFICANT -- STANDS
+    A_lora      16/90      14/90   p = 0.263
+    B_lora      19/90      17/90   p = 0.648
+    C_full      14/90      12/90   p = 0.134  -- WAS p = 0.043 "significant"
+    D_lora      18/90      17/90   p = 0.648
+
+`fmt_v1`'s damage is real. `C_full`'s recorded "significant knowledge loss" is
+not -- that was echo rate. And the A4 v4 result (27.8% -> 14.4%, p = 0.0004),
+used to drop A4 from the Round 2 mix, CANNOT BE RECHECKED: `extr_sft.json` was
+lost to a Colab recycle. Treat it as unproven.
+
+### Fixes
+
+`correctness()` now strips the echo before testing. The base re-scores 25 -> 20
+and `select_checkpoint.BASE_EXTR_CORRECT` is re-baselined to 20.
+
+THE ITEMS ARE STILL LEAKY and stripping is a patch, not a cure. A model that
+paraphrases rather than copies can still recover the answer from a prompt that
+lists every option. `fine_role` needs rewriting so the question does not
+enumerate its own answers.
+
+LESSON: the scorer and the item set are one system. A metric can be both
+deterministic and reproducible -- these numbers reproduced exactly across two
+runs -- and still measure something other than the capability named on it. What
+exposed it was reading the ECHOED column beside the CORRECT column, not any
+amount of re-running.
