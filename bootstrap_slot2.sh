@@ -235,8 +235,27 @@ if [ "${1:-}" = "--go" ]; then
     echo
     echo "    tmux new -s slot2"
     echo
-    printf '    python train.py --resume %s --reset-data-position --shards %s --tokenizer %s --end-by 2026-09-13T15:45 --decay-frac 0.18 --eval-dir %s --compile --out %s --ckpt-prefix r2_ --hf-repo %s
+    printf '    python train.py --resume %s --reset-data-position --shards %s --tokenizer %s --end-by 2026-09-13T15:45 --decay-frac 0.18 --ckpt-minutes 15 --eval-dir %s --compile --out %s --ckpt-prefix r2_ --hf-repo %s
 '         "$CK" "$SHARDS" "$TOKJSON" "$WORK/eval" "$WORK/ckpt" "$REPO_MODEL"
+    echo
+    echo "  IN A SECOND PANE. r2_latest.pt and r2_model_bf16.pt are OVERWRITTEN"
+    echo "  in place, so without this there is one candidate at the end, not a"
+    echo "  series. It idles until the decay starts -- r2_predecay.pt appearing"
+    echo "  is exactly that moment -- then copies each NEW bf16 as it is written:"
+    echo
+    echo "    mkdir -p $WORK/snaps"
+    echo "    until [ -s $WORK/ckpt/r2_predecay.pt ]; do sleep 60; done"
+    echo "    last=; while sleep 120; do"
+    echo "      f=$WORK/ckpt/r2_model_bf16.pt; [ -s \"\$f\" ] || continue"
+    echo "      m=\$(stat -c %Y \"\$f\"); [ \"\$m\" = \"\$last\" ] && continue"
+    echo "      cp \"\$f\" $WORK/snaps/r2_bf16_\$(date +%H%M).pt; last=\$m; done"
+    echo
+    echo "  --ckpt-minutes 15 rather than the default 30: at 30 a 45-minute"
+    echo "  decay produces ONE distinct mid-point, and the question worth asking"
+    echo "  is whether a PARTIALLY decayed model beats both ends. Round 1's"
+    echo "  predecay.pt beat its final.pt by 8 points on outcome prediction"
+    echo "  while losing on BPB, and nobody has looked in between. The cost is"
+    echo "  ~21 saves of 4.65 GB and ~14 GB of Hub history."
     echo
     echo "  --compile was worth 69% throughput and 30 GB in Round 1; a short"
     echo "  test understates it because compilation sits inside the average."

@@ -1,0 +1,28 @@
+  eot id 0 · prefix 5 tags · fingerprint 64 tokens
+
+  loaded 6,004,713 fingerprints from data\r2\packed_fp.npy
+
+  SELF-TEST: files whose every row was packed
+
+    ipc_bns_map__mapping.parquet          549 rows   hit    549   100.0%  OK
+    bns_scenarios__raw.parquet          2,480 rows   hit  2,480   100.0%  OK
+
+  SURVEY: never-packed documents by source
+
+    source                                     scanned    unseen     pct
+    (sampled: each source stops at 5,000 unseen or 200,000 rows)
+
+    bns_scenarios__raw.parquet                   2,480         0    0.0%
+    fineweb_edu__sample-10BT.parquet           200,000         1    0.0%
+    hfforlegal__us.parquet                     200,000         8    0.0%
+    highcourt__hc.parquet                      200,000         0    0.0%
+    iltur__cjpe_train.parquet                    6,000     5,996   99.9%
+    indiacode__central_acts.parquet             28,000     5,608   20.0%
+    injudgements__kanoon.parquet                 9,280     3,123   33.7%
+    inlegalllama__cpt.parquet                    2,371         0    0.0%
+    ipc_bns_map__mapping.parquet                   549         0    0.0%
+    nyayaanumana__all_courts.parquet           200,000         5    0.0%
+    open_australian__corpus.parquet            165,000     5,008    3.0%
+    pile_of_law__canadian_decisions.parquet      8,156     1,903   23.3%
+    pile_of_law__cfr.parquet                     1,531         2    0.1%
+    pile_of_law__constitutions.parquet             144         0    0.0%
