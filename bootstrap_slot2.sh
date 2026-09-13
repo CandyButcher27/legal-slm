@@ -119,6 +119,32 @@ else
         shard_0121.bin) say "overlay position" "sorts last (correct)" ;;
         *) bad "overlay position" "last shard is $(basename "$LAST"), expected shard_0121.bin" ;;
     esac
+    # CONTIGUITY, NOT JUST COUNT AND LAST. An interrupted transfer left 120 of
+    # 122 with shard_0116 and shard_0119 missing -- both in the anneal region
+    # 108-120, which is exactly what the decay phase reads. The last shard was
+    # still shard_0121.bin, so a check on count-and-last passes while the
+    # curriculum is quietly thinned. numpy memmaps a short set without
+    # complaint and nothing downstream reports it.
+    MISS=$(python - "$SHARDS" <<'PY'
+import os, sys, glob, re
+d = sys.argv[1]
+have = {int(re.search(r"(\d+)", os.path.basename(f)).group(1))
+        for f in glob.glob(os.path.join(d, "shard_*.bin"))}
+gaps = [i for i in range(0, max(have) + 1) if i not in have] if have else []
+print(",".join("shard_%04d.bin" % i for i in gaps[:8]))
+PY
+)
+    if [ -n "$MISS" ]; then
+        bad "shard contiguity" "MISSING: $MISS"
+    else
+        say "shard contiguity" "no gaps in 0000..$(basename "$LAST" .bin | tr -dc 0-9)"
+    fi
+    # A truncated shard reads as a short array with no error, so size matters
+    # as much as presence. Every full shard is 200,000,000 bytes; only the
+    # overlay and the final shard are legitimately smaller.
+    SHORT=$(find "$SHARDS" -name "shard_*.bin" -size -190000000c             ! -name shard_0121.bin | sort | head -4 | tr '
+' ' ')
+    [ -n "$SHORT" ] && say "shard sizes" "unexpectedly small: $SHORT"                     || say "shard sizes" "none truncated"
 fi
 
 # ------------------------------------------------------ 4. tokenizer match
