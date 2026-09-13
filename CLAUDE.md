@@ -1699,3 +1699,36 @@ including high-school biology. Dropping them:
 23.3% is exactly what the earlier harness reported, so that discrepancy is
 explained. Still at chance (z = -0.52), so G stays unwinnable -- but do not
 prepend the legal control tags for out-of-domain prompts.
+
+## Two errors in the "never-packed documents" claim (2026-09-13)
+
+A proposal to build a broader held-out perplexity set from the documents the
+pack never reached. Both halves were wrong.
+
+ARITHMETIC. The eligible count subtracted the contaminated set (415,481) and
+the held-out set (43,983) independently, but 41,589 documents are in BOTH.
+
+    9,092,091 - |contaminated UNION held|  =  8,674,216   (not 8,632,627)
+    packed                                 =  6,127,121
+    never packed                           =  2,547,095   (not 2,505,506)
+
+MEMBERSHIP. "Provably unseen" does not follow from the count. The shard
+manifest records `documents: 6127121` -- a COUNT, not a list -- so nothing says
+WHICH documents were packed. `data/augmented2`, `data/dedup` and `data/clean`
+are empty, so the pack's input no longer exists, and the parquets in
+`data/base/clean` predate deduplication, so the eligible set cannot be rebuilt
+from them. The count is inferable; the membership is not. The proposal is
+withdrawn.
+
+WHAT DID VERIFY. The held-out documents are fully accounted for and there is no
+contamination: 41,589 of 43,983 (94.6%) were removed by 13-gram decontamination
+by TEXT, and the 2,394 remaining -- all India Code, short sections a 32-probe
+13-gram scan would not reliably flag -- were handled by id at pack time
+(`heldout_excluded: 2233`, the other 161 never reached). So the layered design
+worked: decontamination is the backstop for id-based exclusion and here it did
+almost all of the work.
+
+CONSEQUENCE. The split's narrowness -- held-out BPB covering 5 of 23 sources,
+a contiguous prefix for three of them -- is a DISCLOSURE item before the 19th,
+not a fixable one. It is another reason to judge the slot-2 checkpoints on
+downstream tasks rather than per-slice BPB.
