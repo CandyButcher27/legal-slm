@@ -1806,3 +1806,40 @@ IT DOES NOT: claim an unbiased sample of the corpus. These are the tail of each
 source's read order -- what the quota did not reach. And it must not inform the
 slot-2 checkpoint choice, or it stops being a test set and becomes a validation
 set; selection stays on extraction and scenario, both pre-registered.
+
+### The unseen set, verified independently (2026-09-13)
+
+The 100% self-test proved the fingerprint method reproduces itself, not that it
+is right, so the set was checked a second way: search the shards for a 24-token
+window from the MIDDLE of each document -- a region the fingerprint never
+examines.
+
+    controls    6/6 FOUND      documents known to be packed; the search works
+    candidates  2/8 FOUND      two "unseen" documents had matching text
+
+That looked like 25% false negatives. Growing the window on those same two
+documents settles it:
+
+    doc             w24  w48  w96  w192
+    global_legal     Y    -    -    -
+    statutes         Y    -    -    -
+
+Both die at 48 tokens. A 24-token stretch matched somewhere in 12B tokens; 48
+from the same document did not. So a DIFFERENT document shares that stretch --
+recurring boilerplate, not the document being packed. The search produced false
+positives; the fingerprint did not produce false negatives.
+
+This is the phenomenon `decontaminate.py` is built around: its 13-gram
+threshold is >=3 hits precisely because "in the high court of judicature at
+bombay ordinary original civil jurisdiction" is a legitimate 13-gram in
+thousands of unrelated judgments. Two of eight legal documents containing one
+recurring 24-token stretch is unremarkable.
+
+VERDICT: the set is usable. Also a caution about window length -- a single
+short-window match is not evidence of contamination in legal text, and treating
+it as such would have discarded a valid holdout.
+
+Further checks, all clean: every document re-verified absent from the packed
+fingerprints; ZERO overlap with heldout_ids_v2 (so it is independent of the
+sets that built the existing evals) and zero with contaminated_ids; no exact
+duplicates within any slice.
