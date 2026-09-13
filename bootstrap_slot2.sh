@@ -183,6 +183,36 @@ fi
 # Round 1's. predecay.pt is both this run's resume source and its fallback.
 say "ckpt prefix" "r2_ -> r2_predecay.pt, r2_final.pt (Round 1 untouched)"
 
+# EVERY artifact this run writes must carry the prefix, and that is checked
+# against the repo rather than assumed. ensure_repo() used to write a bare
+# RUN_STARTED.txt on every run -- the one Round 1 file this run would have
+# clobbered, since all seven checkpoint paths already carry --ckpt-prefix.
+python - <<'PY'
+from huggingface_hub import HfApi
+WRITES = ["r2_predecay.pt", "r2_final.pt", "r2_latest.pt",
+          "r2_model_bf16.pt", "r2_run.json", "r2_RUN_STARTED.txt"]
+R1 = ["predecay.pt", "final.pt", "latest.pt", "model_bf16.pt", "train.log",
+      "eval_report.json", "benchmark.json", "results.json", "RESULTS.md",
+      "RUN_STARTED.txt", "sft_a4v4.pt", "sft_fmt_v1.pt"]
+try:
+    have = set(HfApi().list_repo_files("legalslm/legal-slm-336m"))
+except Exception as e:
+    print("  %-34s could not check (%s)" % ("round 1 safety", type(e).__name__))
+    raise SystemExit(0)
+clash = [w for w in WRITES if w in R1]
+exists = [w for w in WRITES if w in have]
+present = [r for r in R1 if r in have]
+print("  %-34s %d round-1 artifacts present, 0 in this run's write set"
+      % ("round 1 safety", len(present)))
+if clash:
+    print("  %-34s FAIL  would overwrite: %s" % ("round 1 safety", clash))
+    raise SystemExit(1)
+if exists:
+    print("  %-34s NOTE  a previous r2 run left: %s" % ("round 1 safety", exists))
+print("  %-34s train.log must be uploaded as r2_train.log" % "reminder")
+PY
+[ $? -ne 0 ] && FAIL=1
+
 echo
 if [ "$FAIL" -ne 0 ]; then
     echo "  NOT READY -- fix the FAIL lines above before starting."

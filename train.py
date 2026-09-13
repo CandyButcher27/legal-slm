@@ -551,7 +551,7 @@ def overfit_one_batch(model, opt, data, dev, autocast, steps=200):
             "  Fix it before spending a GPU block on it.")
 
 
-def ensure_repo(repo, private=True):
+def ensure_repo(repo, private=True, prefix=""):
     """Prove the push target is writable BEFORE training starts.
 
     `push` below deliberately swallows failures, because a network blip at hour
@@ -580,11 +580,17 @@ def ensure_repo(repo, private=True):
             api.create_repo(repo, repo_type="model", private=private,
                             exist_ok=True)
             info = api.model_info(repo)
+        # THE PROBE MUST CARRY THE PREFIX TOO. Written as a bare
+        # RUN_STARTED.txt, a second run silently overwrites the first run's
+        # start time in the Hub repo -- the one artifact of Round 1 that this
+        # run would have clobbered, since every checkpoint path already carries
+        # --ckpt-prefix. An artifact a run writes is an artifact it must name.
         api.upload_file(
             path_or_fileobj=io.BytesIO(
                 f"training started {datetime.now().isoformat(timespec='seconds')}\n"
                 .encode()),
-            path_in_repo="RUN_STARTED.txt", repo_id=repo, repo_type="model")
+            path_in_repo=(prefix or "") + "RUN_STARTED.txt",
+            repo_id=repo, repo_type="model")
     except Exception as e:
         raise SystemExit(
             f"CANNOT WRITE TO --hf-repo {repo}: {type(e).__name__}: {str(e)[:160]}\n"
@@ -787,7 +793,7 @@ def main():
         model = torch.compile(model)
 
     if a.hf_repo:
-        ensure_repo(a.hf_repo)
+        ensure_repo(a.hf_repo, prefix=a.ckpt_prefix)
 
     data = Shards(a.shards, cfg.seq_len, a.val_tokens,
                   window_frac=a.data_window)
