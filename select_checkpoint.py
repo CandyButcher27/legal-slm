@@ -88,6 +88,13 @@ def main():
     ap.add_argument("--base-extr", default=None,
                     help="per-item base extraction report, for the paired test")
     ap.add_argument("--base-scen", default=None)
+    ap.add_argument("--push-to", default="legalslm/legal-slm-336m",
+                    help="Hub repo to push each report to AS IT IS WRITTEN. "
+                         "Colab has recycled three times during this project "
+                         "and taken every per-item report with it; aggregates "
+                         "survive in a transcript, the pairing does not, and "
+                         "the pairing is what decides between candidates. "
+                         "Empty string disables.")
     ap.add_argument("--skip-eval", action="store_true",
                     help="score reports that already exist, run nothing")
     a = ap.parse_args()
@@ -143,6 +150,20 @@ def main():
                  "--scenarios", os.path.join(a.repo, "data/r2/scenarios_v2.json"),
                  "--ckpt", path, "--device", a.device, "--form", "completion",
                  "--temperature", "0", "--out", sc])
+        # PUSH AFTER EACH CANDIDATE, not at the end. A runtime that dies on
+        # candidate four should cost candidate four, not all of them.
+        if a.push_to:
+            for f in (ex, sc):
+                if os.path.exists(f):
+                    try:
+                        from huggingface_hub import HfApi
+                        HfApi().upload_file(
+                            path_or_fileobj=f,
+                            path_in_repo="reports/select/" + os.path.basename(f),
+                            repo_id=a.push_to)
+                    except Exception as e:
+                        print("      [push failed] %s: %s"
+                              % (type(e).__name__, str(e)[:110]), flush=True)
 
     base_ex = base_sc = None
     if a.base_extr and os.path.exists(a.base_extr):
