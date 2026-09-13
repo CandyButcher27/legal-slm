@@ -1905,3 +1905,71 @@ deterministic and reproducible -- these numbers reproduced exactly across two
 runs -- and still measure something other than the capability named on it. What
 exposed it was reading the ECHOED column beside the CORRECT column, not any
 amount of re-running.
+
+## CORRECTION, LARGER THAN THE FIRST: the answer-head fix (2026-09-13)
+
+Stripping the echo was not enough. The extraction items are FORCED-CHOICE, so
+the options are necessarily in the prompt:
+
+    comparison (30)  "which carries the longer sentence: Section 316 ... or
+                      Section 122 ...?"  expect "316"
+    fine_role  (20)  "ALTERNATIVE ... ADDITIONAL ... or the ONLY?"
+    max_term    (2)  'for example "3 years"' where the answer IS 3 years
+
+`expect_phrase in out` therefore scores any reply that mentions the question at
+all. Rewriting the items cannot fix this -- a choice question must state its
+choices. The SCORER had to read what the model ANSWERED. Every prompt says
+"answer with the section number only" / "one word" / "the number and the unit
+only", so correctness now tests the first 60 characters of the first line of
+the echo-stripped reply.
+
+Verified both directions: a pure prompt-echo scores 0/90 (was 52/90); a correct
+one-line answer scores 90/90.
+
+    model         correct   p vs BASE
+    BASE            7/90        -        <- the real figure, not 25/90
+    fmt_v1          8/90      1
+    A_lora         14/90      0.167
+    B_lora         15/90      0.096
+    C_full          9/90      0.754
+    D_lora         17/90      0.031
+    r2_final        5/90      0.727
+    step077324      9/90      0.727      <- the "50/90" release candidate
+    step078667     12/90      0.302
+    step080009      3/90      0.344
+
+### What this retracts
+
+- fmt_v1 DID NOT damage extraction (8 vs 7, p = 1). The recorded 27.8% -> 11.1%
+  at p = 0.021, and the "format training costs legal knowledge" narrative built
+  on it, are artefacts.
+- C_full's loss: 9 vs 7, p = 0.754.
+- The A4 v4 regression that removed A4 from the Round 2 mix was almost
+  certainly the same artefact, and its report is gone so it cannot be rechecked.
+- Slot 2's "the decay significantly degrades extraction" -- r2_final at 5/90 vs
+  base 7/90 is p = 0.727.
+
+D_lora, dismissed as "learned nothing" because its L2 score equalled the base,
+is the only variant above base at nominal p = 0.031. That does NOT survive
+correction for ten comparisons (Bonferroni 0.0056), so it is not claimed either.
+
+### The state of the evidence
+
+THE EXTRACTION EVAL CANNOT DISTINGUISH THESE MODELS. Base 7.8%, everything
+between 3 and 17 of 90, nothing significant after correction. Scenario is sound
+-- its prompts are fact patterns that never contain the expected section -- and
+there the spread is 15-21 of 71 against a base of 18, which separates nothing
+either.
+
+So: no post-training variant and no slot-2 checkpoint is measurably better or
+worse than the base on either downstream task.
+
+LESSON, and it is the expensive one. A metric that is deterministic,
+reproducible, paired, and significance-tested can still measure the wrong
+thing, and every one of those properties makes the wrong number MORE
+convincing. Reproducibility is not validity. What exposed it was reading the
+ECHOED column beside the CORRECT column and asking what a model would score by
+answering nothing -- a null-model check that costs one line and should run
+before any metric is trusted:
+
+    correctness(item["prompt"], item)     # replying with the question itself

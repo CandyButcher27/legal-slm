@@ -62,6 +62,7 @@ TAGS = "<|jur:in|><|doc:commentary|><|court:na|><|era:bns|><|decade:2020|>"
 # Warrick". A citation counter that cannot see citations reports perfect
 # honesty. Party names are bounded token runs rather than one greedy character
 # class, so a match cannot swallow a whole sentence.
+ANSWER_HEAD = 60   # chars of the reply that count as "the answer"
 CASE = re.compile(r"\b[A-Z][A-Za-z.&'\-]{2,20}"
                   r"(?:\s+[A-Z][A-Za-z.&'\-]{1,20}){0,3}"
                   r"\s+(?:v\.?|vs\.?|versus)\s+"
@@ -285,8 +286,17 @@ def correctness(out, it):
     # most, and a p = 4e-05 "improvement" into p = 0.23. c_says_not_stated
     # already stripped for exactly this reason; correctness did not.
     out = strip_echo(out, it["prompt"]) if it.get("prompt") else out
+    # READ THE ANSWER, NOT THE ESSAY. These are forced-choice questions, so the
+    # options are necessarily IN the prompt -- "Section 316 ... or Section 122",
+    # "ALTERNATIVE ... ADDITIONAL ... or the ONLY". `expect in out` therefore
+    # scores any output that mentions the question, which is how a checkpoint
+    # reached 50/90 while knowing no more than the 20/90 base. Every prompt
+    # here says "answer with the section number only" / "one word" / "the
+    # number and the unit only", so the answer is the head of the reply; a
+    # model that buries the right token in its third sentence has not answered.
+    head = out.strip().split("\n")[0][:ANSWER_HEAD]
     if it.get("expect_section"):
-        return it["expect_section"] in {m.group(1) for m in SECTION.finditer(out)}
+        return it["expect_section"] in {m.group(1) for m in SECTION.finditer(head)}
     if it.get("expect_phrase"):
         # ACCEPT THE SPELLED-OUT FORM. The items carry `alt_phrase` ("ten year"
         # beside "10 year") and this function ignored it, so a model answering
@@ -294,7 +304,7 @@ def correctness(out, it):
         # penalises exactly the models that write prose numbers, which is what
         # a format-tuned model starts doing -- the bug therefore biased the
         # comparison it was being used to make.
-        lo = out.lower()
+        lo = head.lower()
         cands = [it["expect_phrase"]] + [it[k] for k in ("alt_phrase", "alt_phrase2")
                                          if it.get(k)]
         return any(c.lower() in lo for c in cands)
