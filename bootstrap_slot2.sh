@@ -82,7 +82,7 @@ fi
 # variable set".
 TOKFILE=$HOME/.cache/huggingface/token
 if [ ! -s "$TOKFILE" ]; then
-    bad "hf token file" "$TOKFILE missing. Run: huggingface-cli login"
+    bad "hf token file" "$TOKFILE missing. Run: hf auth login"
 else
     say "hf token file" "present"
 fi
@@ -107,7 +107,7 @@ mkdir -p "$SHARDS"
 N=$(ls "$SHARDS"/*.bin 2>/dev/null | wc -l)
 if [ "$N" -eq 0 ]; then
     say "shards" "none yet -- download with:"
-    echo "      huggingface-cli download $REPO_SHARDS --repo-type dataset --local-dir $SHARDS"
+    echo "      hf download $REPO_SHARDS --repo-type dataset --local-dir $SHARDS"
     FAIL=1
 else
     LAST=$(ls "$SHARDS"/*.bin | sort | tail -1)
@@ -169,7 +169,7 @@ fi
 CK=$WORK/predecay.pt
 if [ ! -s "$CK" ]; then
     say "predecay.pt" "not present -- download with:"
-    echo "      huggingface-cli download $REPO_MODEL predecay.pt --local-dir $WORK"
+    echo "      hf download $REPO_MODEL predecay.pt --local-dir $WORK"
     FAIL=1
 else
     python - <<PY
@@ -197,7 +197,7 @@ EVALD=$WORK/eval
 N_PPL=$(ls "$EVALD"/ppl_*.json 2>/dev/null | wc -l)
 if [ "$N_PPL" -lt 1 ]; then
     say "BPB eval slices" "none in $EVALD -- download with:"
-    echo "      huggingface-cli download legalslm/legal-slm-eval --repo-type dataset --local-dir $EVALD"
+    echo "      hf download legalslm/legal-slm-eval --repo-type dataset --local-dir $EVALD"
     echo "      (not fatal: the run proceeds, but reports NO per-slice BPB)"
 else
     say "BPB eval slices" "$N_PPL ppl_*.json in $EVALD"
