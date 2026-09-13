@@ -26,3 +26,17 @@
     pile_of_law__canadian_decisions.parquet      8,156     1,903   23.3%
     pile_of_law__cfr.parquet                     1,531         2    0.1%
     pile_of_law__constitutions.parquet             144         0    0.0%
+    pile_of_law__courtlisteneropinions.0.parquet   200,000         4    0.0%
+    pile_of_law__courtlisteneropinions.1.parquet   181,000     5,391    3.0%
+    pile_of_law__echr.parquet                    7,064       908   12.9%
+    pile_of_law__eurlex.parquet                 76,000     5,220    6.9%
+    pile_of_law__state_code.parquet              5,555     2,475   44.6%
+    pile_of_law__us_bills.parquet               61,000     5,605    9.2%
+    pile_of_law__uscode.parquet                    501         0    0.0%
+    tathyanyaya__nyayafacts.parquet             12,889     3,657   28.4%
+    vidhikdastaavej__docgen.parquet              5,000     5,000  100.0%
+    TOTAL                                    1,572,520    49,914    3.2%
+
+    wrote data\r2\never_packed.json
+
+  self-test passed — misses can be read as 'not packed'
