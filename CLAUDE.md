@@ -1732,3 +1732,77 @@ CONSEQUENCE. The split's narrowness -- held-out BPB covering 5 of 23 sources,
 a contiguous prefix for three of them -- is a DISCLOSURE item before the 19th,
 not a fixable one. It is another reason to judge the slot-2 checkpoints on
 downstream tasks rather than per-slice BPB.
+
+## A held-out set from the documents the packer never read (2026-09-13)
+
+The corpus held-out set covers 5 of 23 sources and is a contiguous PREFIX for
+three of them. The pack consumed 6,127,121 of the 8,676,610 eligible documents
+and stopped at its 12B-token target, leaving 2,549,489 unread -- material the
+model provably never saw, spanning every packed source.
+
+`packed_membership.py` recovers WHICH documents those are. The shards carry no
+ids, but `pack_corpus` writes every document as
+`[5 tag tokens][text][<|endoftext|>]`, so boundaries are recoverable in token
+space: hash the first 64 text tokens of each packed document, hash the same for
+each candidate, and absence means "not packed".
+
+    7,040,479 document instances in the shards
+    6,004,713 distinct fingerprints          (2% share a 64-token head)
+    6,127,121 documents the manifest reports packed
+
+THE SELF-TEST IS WHAT MAKES A MISS MEANINGFUL. The repeat histogram's 549 at 30x
+and 2,480 at 8x are the entire `ipc_bns_map` and `bns_scenarios` files, so every
+row had to hit: 549/549 and 2,480/2,480, 100% each. Head-collisions err in the
+SAFE direction -- an unseen document sharing a head with a packed one is called
+packed and excluded, whereas the dangerous error would need a miss.
+
+### The head-of-file scan was measuring the wrong thing
+
+A first survey read the first 200,000 rows of each file and reported ~0% unseen
+for the four largest sources, concluding they were exhausted. That is exactly
+the region `interleave` reads FIRST. Probing late row groups instead:
+
+    highcourt 50.0%   fineweb_edu 49.6%   nyayaanumana 48.8%   hfforlegal 48.0%
+
+The near-exact 50% is two of four sampled groups being wholly packed and two
+wholly unseen, putting the boundary between 70% and 85% of each file --
+consistent with 71% of eligible documents consumed. So the big sources DO have
+large unseen tails, and `general` can be improved after all.
+
+### `build_unseen_eval.py`, and the coverage bug inside the fix
+
+    slice           docs      chars     ~tokens  sources
+    general        4,962   22,825,507     5.3M      1
+    global_legal  10,000  128,719,938    29.9M      3
+    indian_legal  10,000   81,815,070    19.0M      4
+    statutes       4,142    5,902,986     1.4M      1
+                          239,263,501    ~56M
+
+56M tokens, 28x the 1,998,848-token in-training validation set.
+
+The first version filled each slice from whichever file it read first, giving
+ONE source per slice -- the coverage problem this set exists to fix, reproduced
+inside the fix. It now gathers per (slice, source) and round-robins across
+sources to fill.
+
+`general` and `statutes` are single-source BY CORPUS CONSTRUCTION: only
+fineweb_edu carries slice=general and only indiacode carries slice=statutes.
+No sampling strategy changes that, and the write-up must say "every source that
+contributes to the slice" rather than implying multi-source coverage everywhere.
+`statutes` at 4,142 is also near its ceiling -- India Code's unique post-dedup
+content is ~9.5M tokens over 30,570 documents, of which the pack took 68%.
+
+Excluded deliberately: `*_QUARANTINE` and `*_MASKED` slices. `iltur__cjpe` was
+quarantined as 100% duplicate with ILDC, `vidhikdastaavej` is masked. Both are
+unseen and neither is representative.
+
+### What it licenses saying, and what it does not
+
+IT DOES: test perplexity across every source that contributes to a slice,
+sampled across each file's tail rather than as a prefix, on documents verified
+unseen, used for no training, scheduling or selection decision.
+
+IT DOES NOT: claim an unbiased sample of the corpus. These are the tail of each
+source's read order -- what the quota did not reach. And it must not inform the
+slot-2 checkpoint choice, or it stops being a test set and becomes a validation
+set; selection stays on extraction and scenario, both pre-registered.

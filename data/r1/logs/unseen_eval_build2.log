@@ -1,0 +1,38 @@
+  6,004,713 packed fingerprints loaded
+
+    bns_scenarios__raw.parquet               tail groups   1  scanned     480  kept      0
+    fineweb_edu__sample-10BT.parquet         tail groups  60  scanned   5,000  kept  4,962
+    hfforlegal__us.parquet                   tail groups  60  scanned   5,000  kept  4,992
+    highcourt__hc.parquet                    tail groups  60  scanned   5,000  kept  4,965
+    iltur__cjpe_train.parquet                tail groups   9  scanned   8,097  kept      0
+    indiacode__central_acts.parquet          tail groups  11  scanned   5,000  kept  4,142
+    injudgements__kanoon.parquet             tail groups   3  scanned   2,280  kept  2,278
+    inlegalllama__cpt.parquet                tail groups   1  scanned     371  kept      0
+    ipc_bns_map__mapping.parquet             tail groups   1  scanned     549  kept      0
+    nyayaanumana__all_courts.parquet         tail groups  60  scanned   4,000  kept  4,000
+    open_australian__corpus.parquet          tail groups  60  scanned   5,000  kept  4,994
+    pile_of_law__canadian_decisions.parquet  tail groups   3  scanned   2,156  kept  1,902
+    pile_of_law__cfr.parquet                 tail groups   1  scanned     531  kept      1
+    pile_of_law__constitutions.parquet       tail groups   1  scanned     144  kept      0
+    pile_of_law__courtlisteneropinions.0.parquet tail groups  60  scanned   5,000  kept  4,767
+    pile_of_law__courtlisteneropinions.1.parquet tail groups  60  scanned  60,000  kept  3,330
+    pile_of_law__echr.parquet                tail groups   3  scanned   2,064  kept      0
+    pile_of_law__eurlex.parquet              tail groups  28  scanned  21,000  kept      0
+    pile_of_law__state_code.parquet          tail groups   2  scanned   1,555  kept      0
+    pile_of_law__us_bills.parquet            tail groups  23  scanned  21,000  kept      0
+    pile_of_law__uscode.parquet              tail groups   1  scanned     501  kept      0
+    tathyanyaya__nyayafacts.parquet          tail groups   4  scanned   3,889  kept  3,657
+    vidhikdastaavej__docgen.parquet          tail groups   3  scanned   2,159  kept      0
+
+  slice                      docs      chars  sources
+  general                   4,962 22,825,507        1   -> ppl_unseen_general.json
+  global_legal             10,000 128,719,938        3   -> ppl_unseen_global_legal.json
+  indian_legal             10,000 81,815,070        4   -> ppl_unseen_indian_legal.json
+  statutes                  4,142  5,902,986        1   -> ppl_unseen_statutes.json
+
+  667s   wrote data\r2\eval_unseen
+
+  Representativeness is REPORTED, not assumed -- top courts per
+  slice are in manifest.json. A slice whose draw is one court or
+  one year is a bad holdout however many documents it has.
+
