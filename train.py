@@ -675,6 +675,12 @@ def main():
                         "every published number refers to. Set it per run, "
                         "e.g. --ckpt-prefix r2_.")
     p.add_argument("--ckpt-minutes", type=float, default=30)
+    p.add_argument("--snap-decay", action="store_true",
+                   help="keep a numbered weights-only copy at every "
+                        "--ckpt-minutes ONCE THE DECAY HAS BEGUN, so the end of "
+                        "the run offers a series to select from rather than "
+                        "predecay/final and one arbitrary sample. Local only, "
+                        "never pushed.")
     p.add_argument("--ckpt-full-hours", type=float, default=4.0,
                    help="how often to push a RESUMABLE checkpoint (with "
                         "optimizer state) to --hf-repo. 0 disables. Hours, "
@@ -1086,6 +1092,21 @@ def main():
                   flush=True)
             if a.hf_repo:
                 push(a.hf_repo, bf)
+            # KEEP A NUMBERED COPY WHILE THE LR IS DECAYING. `latest.pt` and
+            # `model_bf16.pt` are overwritten in place, so the end of a run
+            # offers exactly three checkpoints: before the decay, one arbitrary
+            # sample, and after. Round 1 shipped `final.pt` when `predecay.pt`
+            # was 8 points better on outcome prediction and worse on BPB, and
+            # nothing exists between them to look at. These copies are weights
+            # only (0.66 GB), written only after the decay begins, and never
+            # pushed -- they exist to be SCORED at the end of the slot, and the
+            # winner is pushed by hand.
+            if a.snap_decay and predecay_saved:
+                snap = os.path.join(
+                    a.out, f"{a.ckpt_prefix}bf16_step{step:06d}.pt")
+                save(snap, model, opt, step, tokens_done, cfg, bf16_only=True)
+                print(f"    decay snapshot -> {os.path.basename(snap)}",
+                      flush=True)
             last_ckpt = time.time()
 
         # A RESUMABLE CHECKPOINT MUST ALSO LEAVE THE BOX, JUST LESS OFTEN.
