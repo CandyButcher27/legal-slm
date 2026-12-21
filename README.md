@@ -1,170 +1,182 @@
-# Legal SLM — Indian legal corpus pipeline
+# legal-slm
 
-Data pipeline for a ~300M-parameter Indian legal small language model: source
-selection, conversion, filtering, deduplication, enrichment, evaluation
-carve-out, decontamination, tokenizer selection and packing into training
-shards.
+A 332M-parameter language model for Indian law, pretrained from scratch on a
+12-billion-token legal corpus. This repository holds the whole pipeline: source
+selection, corpus construction, deduplication, decontamination, tokenizer,
+packing, training, evaluation, a legal knowledge graph, post-training
+experiments and a live demo.
 
-This repository holds **code, measurements and plans**. It deliberately does
-not hold the corpus — see [What is not here](#what-is-not-here).
+Weights: [`legalslm/legal-slm-336m-release`](https://huggingface.co/legalslm/legal-slm-336m-release)
+(loads as a standard `LlamaForCausalLM`, no `trust_remote_code`).
 
-## Current state — corpus COMPLETE
+## Result
 
-The corpus is packed, verified and published:
-**[`legalslm/legal-slm-shards`](https://huggingface.co/datasets/legalslm/legal-slm-shards)**
-(private) — 12,000,002,846 tokens, 6,127,121 documents, 121 uint16 shards, 24 GB.
+Bits per byte on held-out text (lower is better). Every model scored at context
+1024 on identical documents. Bits per byte, not perplexity, because perplexity
+is per token and a custom vocabulary would flatter this model.
 
-| stage | script | status |
-|---|---|---|
-| 5.0 download | `download_corpus.py` | done — 73 GB, 19 dataset repos |
-| 5.1/b/c convert | `build_corpus.py`, `build_corpus_v2.py` | done — 11.05M documents |
-| 5.2 eval blocklist | `build_blocklist.py` | done, **result unverified** (see below) |
-| 5.3 carve eval sets | `carve_eval.py` | superseded — its ids were wrong |
-| 5.5 quality filter | `filter_corpus.py` | superseded |
-| 5.5b quality filter v2 | `filter_corpus_v2.py` | done — 11.05M -> 9.70M documents |
-| 5.6a exact dedup | `dedup_corpus.py` | done — 9.70M -> 9.09M |
-| 5.6b near-duplicate | — | not written, deferred |
-| 5.7 court + case key | `enrich_court.py` | done — adds `uid`, `court_level`, `case_key` |
-| 5.3b re-carve eval | `carve_eval_v2.py` | done — `data/eval2`, 43,983 held-out ids |
-| 5.8 decontamination | `decontaminate.py` | done — 9.09M -> 8.68M |
-| 5.9b BNS augmentation | `augment_bns_v2.py` | done — 801,714 documents annotated |
-| 5.10b tokenizer | `train_tokenizer.py` | done — `bpe_32768_v2.json`, 38 reserved tags |
-| 5.11b pack to shards | `pack_corpus.py` | done — 121 shards, 12.00B tokens |
-| upload | `upload_shards.py` | done — private Hub dataset, verified byte-for-byte |
-| training | `train.py` | written, rehearsed end-to-end; not yet run at full scale |
-| evaluation | `evaluate.py` | written, exercised on a rehearsal checkpoint only |
+| model | params | general | global legal | **Indian legal** | **statutes** |
+|---|---|---|---|---|---|
+| Qwen2.5-0.5B | 494M | 0.8346 | 1.2951 | 0.9319 | 0.6719 |
+| pythia-410m | 405M | 0.8917 | **1.2655** | 0.9903 | 0.7877 |
+| SmolLM2-360M | 362M | **0.8002** | 1.3669 | 0.9851 | 0.7696 |
+| gpt2-medium | 355M | 0.9264 | 1.5731 | 1.0195 | 0.7574 |
+| **legal-slm** | **332M** | 1.0332 | 1.3249 | **0.6444** | **0.5029** |
+| gpt2 | 124M | 1.0123 | 1.8129 | 1.1133 | 0.8569 |
 
-**[`PIPELINE.md`](PIPELINE.md) is the sequence to follow** — exact invocations,
-which script version is final, and where reproducibility is imperfect.
-**[`ROUND2.md`](ROUND2.md) is what happens next** — the corpus gap that matters,
-the legal-LLM benchmark queue, and the three training changes Round 1 earned.
-**[`STORAGE.md`](STORAGE.md) is the disk layout** — what is safe to delete,
-what is irreplaceable, and the delete order when space runs short.
-**[`TRAINING.md`](TRAINING.md) is the data-training contract** — what the corpus
-promises the trainer, what the trainer assumes, and which assumptions cannot be
-checked automatically.
+- **30.9% better** than the best comparison model on Indian legal text and
+  **25.2% better** on statutes.
+- **Worst in the table on general web text.** That is the cost of specialising.
+- The training corpus was decontaminated against these exact evaluation sets
+  (415,481 documents removed). The comparison models carry no such guarantee,
+  so these margins are a lower bound.
 
-## Quick start
+## Run the demo
 
-**Running the benchmark kit? Stop here and use these three cells instead.**
-Most people cloning this repo are doing that, not rebuilding the corpus. The
-kit needs three packages and nothing from `requirements.txt`:
+```bash
+pip install torch transformers huggingface_hub
+hf download legalslm/legal-slm-336m-release --local-dir data/release
+python demo.py
+# open http://127.0.0.1:7860
+```
+
+The demo is one file built on the standard library's HTTP server. It runs on
+the CPU at about 6 tokens per second and streams output as it is generated.
+It has three tabs:
+
+- **Generate.** The model continues your text. Five dropdowns set the
+  structural tags (jurisdiction, document type, court, legal era, decade)
+  that began every training document. Changing only the tags changes the kind
+  of text it writes: the same prompt `Section 1.` gives a US statute amendment,
+  a Bharatiya Nyaya Sanhita section, or a project contract.
+- **Score candidates.** Nothing is generated. The model ranks candidate
+  continuations by mean log-probability per token. This is the measurement
+  behind the benchmark. Example: after "Section 420 IPC now corresponds, under
+  the BNS, to Section", it ranks `318` far above `103` and `64`.
+- **Benchmark.** The table above, with the limits below.
+
+`chat.py` is a terminal equivalent for the original training checkpoints.
+
+**It is a base model, not a chat model.** It continues text and does not
+answer questions. Write the opening of the answer
+(`Theft is punishable under Section 303 of the BNS with`), not a question.
+
+## How it works
+
+```
+ 19 Hub datasets ──> convert ──> quality filter ──> exact dedup ──> enrich
+  (73 GB raw)        11.05M docs    9.70M            9.09M           court, case key
+                                                                       │
+     eval sets carved AFTER dedup <────────────────────────────────────┘
+                │
+                └──> 13-gram Bloom decontamination ──> 8.68M docs
+                                                         │
+          BPE tokenizer (32,768, 38 reserved tags) <─────┘
+                │
+                └──> pack: 12.0B tokens, 121 shards, weighted by repetition
+                                                         │
+          train: Llama-style 332M, one H200, 17h43m <────┘
+                │
+                └──> evaluate: BPB vs 5 models, downstream legal tasks
+```
+
+1. **Sources** (`verify_datasets.py`, `download_corpus.py`). Each candidate
+   corpus was sized by opening its records, not by trusting file sizes. Sources
+   include Indian judgments (NyayaAnumana, IL-TUR, InJudgements, High Court
+   sets), India Code statutes, IPC to BNS mapping tables, pile-of-law, and
+   FineWeb-Edu as general text.
+2. **Convert, filter, deduplicate** (`build_corpus_v2.py`,
+   `filter_corpus_v2.py`, `dedup_corpus.py`). Exact deduplication hashes each
+   whole document after collapsing whitespace. India Code turned out to repeat
+   each full section once per sub-clause: 92.8% of its characters were
+   duplicates.
+3. **Hold out evaluation data, then decontaminate** (`carve_eval_v2.py`,
+   `decontaminate.py`). Evaluation sets are carved after deduplication so a
+   duplicate cannot leak held-out text back in. A Bloom filter of every 13-gram
+   in the evaluation sets then removes any training document that overlaps them.
+4. **Tokenizer and structural tags** (`train_tokenizer.py`). A byte-level BPE
+   trained on this corpus. Every document gets five reserved tag tokens, for
+   example `<|jur:in|><|doc:judgment|><|court:supreme|><|era:bns|><|decade:2020|>`,
+   so the model learns which kind of legal text it is writing.
+5. **Packing** (`pack_corpus.py`). Documents are tokenised into `uint16`
+   shards. Source weights are applied as repetition at pack time: the BNS
+   mapping table 30x, India Code 12x. The final 5% of tokens is an anneal set
+   rich in statutes and Supreme Court judgments.
+6. **Training** (`train.py`). RMSNorm, RoPE, SwiGLU, grouped-query attention
+   (16 query heads, 4 key-value heads), tied embeddings, context 1024. AdamW
+   with a warmup-stable-decay schedule. `torch.compile` raised throughput 69%,
+   to 205,000 tokens per second at 44.5% MFU.
+7. **Evaluation** (`benchmark_external.py`, `scenario_eval.py`,
+   `instruction_eval.py`, `colab_eval.py`). Bits per byte against five open
+   models, plus downstream legal tasks: identifying the BNS section for a fact
+   pattern, extracting facts from statutes, and following format instructions.
+   Comparisons are paired (McNemar) on per-item reports.
+8. **Knowledge graph** (`build_legal_kg.py`, `derive_mappings.py`). 2,293
+   sections from the BNS, BNSS, BSA and the codes they replaced. CrPC to BNSS
+   and Evidence Act to BSA mappings were derived by TF-IDF on section bodies.
+   The method was validated at 97.8% precision on the known IPC to BNS table,
+   and an independent table agrees on 607 of 608 overlapping mappings.
+9. **Release** (`select_checkpoint.py`). The released checkpoint was picked from
+   a five-point decay series by a five-seed downstream study, choosing for the
+   lowest fabrication rate and seed variance rather than taking the final step.
+
+`PIPELINE.md` gives the exact invocation for every stage. `FINDINGS.md` records
+what went wrong along the way and what each fix measured. Most non-obvious
+choices in the code exist because of an entry there.
+
+## Limits
+
+- **Does not know which punishment goes with which section.** Shown the real
+  section or a different one, it picks the same answer (paired test, p = 1.0).
+  Do not use it to look up penalties.
+- **Invents citations.** 4.7% of the section numbers it emits are fabricated.
+  Case numbers and judge names are fluent and often false.
+- **Copies examples in the prompt.** A worked example such as
+  `for example "3 years"` is echoed as the answer on 90-100% of prompts.
+- **Thin on post-2023 law.** The corpus is mostly from the IPC era. Only 0.07%
+  of dated documents are from 2024 or later.
+
+Pair it with retrieval for anything that must be correct. Its strength is
+modelling the language of Indian law.
+
+## Layout
+
+```
+*.py                 one pipeline, training or evaluation stage per file
+run_stage.py         runs a stage and records commit, argv, versions, outputs
+runs/                one JSON record per stage run, plus logs
+analysis/            the measurements behind every number in the docs
+data/*.json          reports and id lists (no document text)
+data/base/tokenizer* the v1 and v2 tokenizers
+data/r1, data/r2     Round 1 and Round 2 reports, item sets, knowledge graph
+shared_eval*/        evaluation kits that contain no gated text
+gpt2/gpt2/           a separate GPT-2-from-scratch exercise, 32 tests
+demo.py, chat.py     run the model
+PIPELINE.md          stage order and exact commands
+TRAINING.md          what the corpus promises the trainer
+STORAGE.md           disk layout and what is safe to delete
+FINDINGS.md          the full findings log
+```
+
+## Running the evaluation kit on Colab
 
 ```python
 !git clone https://github.com/CandyButcher27/legal-slm.git
 %cd legal-slm
 !pip -q install transformers accelerate bitsandbytes
+!python colab_eval.py --model Equall/Saul-7B-Base --load-4bit
 ```
 
-`colab_eval.py` imports exactly `torch`, `transformers` and `bitsandbytes`;
-everything else it uses is the standard library. Full instructions are in
-[`docs/Colab_Benchmark_Kit.pdf`](docs/Colab_Benchmark_Kit.pdf).
-
-DO NOT `pip install -r requirements.txt` on Colab or any Linux box. That file
-is a `pip freeze` of the Windows build machine: it is UTF-16 encoded so pip on
-Linux cannot parse it at all, it pins `torch==2.13.0` (a Windows CUDA 13.0
-build) over the one the runtime already has, and it contains no
-`bitsandbytes`, so every `--load-4bit` model would fail anyway. The line below
-is Windows-only for the same reason — note the `.venv/Scripts/pip` path.
-
-### Rebuilding the pipeline, on this Windows machine
-
-```bash
-git clone https://github.com/CandyButcher27/legal-slm.git && cd legal-slm
-python -m venv .venv && .venv/Scripts/pip install -r requirements.txt
-
-# the corpus is not in git. Pull it from the Hub (needs access to the org):
-hf auth login
-hf download legalslm/legal-slm-shards --repo-type dataset --local-dir shards
-
-python train.py --shards shards --tokenizer shards/bpe_32768_v2.json     --out ckpt --max-minutes 60 --tiny        # --tiny fits a laptop GPU
-```
-
-Read `PIPELINE.md` first, then `CLAUDE.md` for the findings behind the design
-decisions. Most of the non-obvious choices in the code exist because something
-measurably went wrong; `CLAUDE.md` records what.
-
-## Layout
-
-```
-*.py                  pipeline stages, one per file
-run_stage.py          wrapper: runs a stage and records commit, argv, outputs
-analysis/             the measurements behind every number quoted in the plans
-analysis/scratch/     35 one-off scripts, rescued from a temp directory
-runs/                 one JSON record per stage run, plus stdout logs
-data/*.json           reports and id lists (no document text)
-Legal_SLM_*.pdf       versioned plan and audit documents
-PIPELINE.md           stage map, run records, reproducibility caveats
-CLAUDE.md             accumulated findings about the corpus and the tools
-```
-
-## Running a stage
-
-```bash
-git add -A && git commit -m "..."          # run_stage refuses a dirty tree
-python run_stage.py 5.6a dedup_corpus.py
-```
-
-Every run writes `runs/<stage>__<timestamp>.json` with the git commit, exact
-argv, package versions, duration, and a before/after listing of output
-directories including parquet row counts.
-
-Use the venv Python (`D:\SLM++\.venv\Scripts\python.exe`), not the system one —
-the pinned torch/datasets/transformers differ and fail silently.
-
-## Findings worth knowing before reading the code
-
-Full detail in `CLAUDE.md`; these are the ones that changed the design.
-
-- **India Code is denormalised.** 34.75% of documents but **92.8% of
-  characters** are duplicates: the source stores one record per sub-clause
-  while each record carries the whole section text, so Income-tax Act s.10
-  appears 2,241 times at 25,806 words. 2,381 of 2,382 duplicate clusters have
-  perfectly consecutive ids.
-- **The High Court set is 16.2% duplicate by document, 34.5% by character.**
-  In both cases the duplicated documents are the long ones — never size dedup
-  impact from document counts.
-- **The v1 quality filter had a denominator bug.** It computed the alphabetic
-  ratio over all characters including whitespace, so heavily indented sources
-  failed on formatting: 99% of CourtListener's alpha-drops and 87% of CFR's
-  pass once whitespace is excluded.
-- **The corpus has almost no post-BNS material.** 406 documents of 597,427 are
-  dated 2024 or later (0.07%), and the BNS came into force in July 2024. The
-  model can learn BNS statutory text but not how any court has applied it.
-- **Stage 5.3 shipped with ids that pointed at the wrong documents.** They were
-  synthesised from source section numbers while corpus ids are row indices;
-  0 of 140 resolved correctly, so none of the 500 statute eval documents were
-  actually excluded from training. `carve_eval_v2.py` refuses to write unless
-  every held-out id resolves to the document its eval item came from.
-- **Stage 5.2's "zero contamination" is unverified.** A Bloom filter bug found
-  in stage 5.8 — buffered fancy indexing silently dropping bits — is the kind
-  of failure that produces a reassuring zero. Re-run before trusting it.
+Do not install `requirements.txt` on Colab or Linux. It is a `pip freeze` of
+the Windows build machine, encoded as UTF-16, and pins a Windows CUDA build of
+torch.
 
 ## What is not here
 
-**The corpus.** Hundreds of gigabytes, and four sources are `research (see
-card)` gated datasets. Redistributing them, or shards derived from them, would
-breach the terms accepted at the gate. `data/source_revisions.json` pins all 19
-dataset repos to exact commits, so the corpus rebuilds from
-`download_corpus.py` given your own accepted gates.
-
-**Course materials.** Third-party teaching material is not ours to
-redistribute.
-
-**Document text of any kind.** Sample dumps and evaluation sets are gitignored
-because they embed source text from gated corpora. Only ids, counts and
-statistics are tracked.
-
-Model weights, once trained, are not subject to these constraints.
-
-## Conventions
-
-Three rules, each of which exists because something went wrong:
-
-1. **A stage never writes to its input directory.** Stage 5.1b migrated in
-   place and destroyed the ability to re-derive `data/clean` in one command.
-2. **A materially changed stage becomes a new file with a version suffix**, so
-   the code that produced an existing artifact still exists.
-3. **Measurement code is code.** Anything producing a number quoted in a plan
-   belongs in `analysis/`. Thirty-five such scripts were nearly lost to a temp
-   directory being cleared.
+- **The corpus.** Several sources (NyayaAnumana, IL-TUR) are gated datasets
+  whose terms forbid redistribution. `data/source_revisions.json` pins all 19
+  source repositories to exact commits, so the corpus rebuilds from
+  `download_corpus.py` once you have accepted the same gates.
+- **Any document text from gated sources.** Sample dumps and held-out sets are
+  ignored by git. Only ids, counts and statistics are tracked.
+- **Course materials** and third-party documents.

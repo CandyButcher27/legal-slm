@@ -1,6 +1,6 @@
 # Dependencies for running colab_eval.py on Google Colab.
 #
-# USE THIS FILE, OR THE THREE CELLS IN docs/Colab_Benchmark_Kit.pdf. Do not use
+# USE THIS FILE, OR THE THREE CELLS IN README.md. Do not use
 # requirements.txt. That file is a `pip freeze` of the Windows build machine and
 # it fails on Colab in three separate ways:
 #

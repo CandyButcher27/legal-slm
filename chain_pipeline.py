@@ -92,9 +92,7 @@ def commit(msg):
         return
     body = msg + "\n\nCo-Authored-By: Claude Opus 5 <noreply@anthropic.com>"
     subprocess.run(["git", "add", "-A"], cwd=ROOT)
-    subprocess.run(["git", "-c", "user.name=CandyButcher27",
-                    "-c", "user.email=169124276+CandyButcher27@users.noreply.github.com",
-                    "commit", "-q", "-m", body], cwd=ROOT)
+    subprocess.run(["git", "commit", "-q", "-m", body], cwd=ROOT)
     print(f"  committed: {msg}")
 
 

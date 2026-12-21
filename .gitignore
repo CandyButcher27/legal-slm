@@ -128,3 +128,17 @@ data/r2/reports/returned/*/*
 !data/r2/format_v*.jsonl
 !data/r2/eval/
 !data/r2/eval/*.json
+
+# --- private or third-party material, never published -----------------------
+# Local agent memory, personal documents, and documents written by others.
+mimi/
+*.docx
+SLM_Evaluation_Framework.pdf
+Government_Legal_Datasets.pdf
+Indian_Legal_SLM_Tokenizer_Research_Summary.pdf
+docs/intake-form.md
+docs/colab-handout.html
+docs/Colab_Benchmark_Kit.pdf
+# returned reports carry other people's usernames in their filenames
+data/r2/reports/returned/
+gpt2/gpt2/handouts/
