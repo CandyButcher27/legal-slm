@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 """Browser demo for the released legal-slm-336m.
 
-    hf download legalslm/legal-slm-336m-release --local-dir data/release
     python demo.py                      # then open http://127.0.0.1:7860
 
 Stdlib server, so it needs only torch + transformers. CPU only: this machine's
