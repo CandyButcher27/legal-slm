@@ -6,8 +6,7 @@ selection, corpus construction, deduplication, decontamination, tokenizer,
 packing, training, evaluation, a legal knowledge graph, post-training
 experiments and a live demo.
 
-Weights: [`legalslm/legal-slm-336m-release`](https://huggingface.co/legalslm/legal-slm-336m-release)
-(loads as a standard `LlamaForCausalLM`, no `trust_remote_code`).
+Built as part of a team.
 
 ## Result
 
@@ -34,11 +33,13 @@ is per token and a custom vocabulary would flatter this model.
 ## Run the demo
 
 ```bash
-pip install torch transformers huggingface_hub
-hf download legalslm/legal-slm-336m-release --local-dir data/release
+pip install torch transformers
 python demo.py
 # open http://127.0.0.1:7860
 ```
+
+The demo needs the model weights in `data/release`. They are not included in this
+repository.
 
 The demo is one file built on the standard library's HTTP server. It runs on
 the CPU at about 6 tokens per second and streams output as it is generated.
